@@ -105,11 +105,15 @@ class Rooms {
             .set(mapOf("seen" to FieldValue.serverTimestamp())).await()
     }
 
-    /** Azoknak az azonosítója, akik éppen életjelet adtak. */
-    fun beats(code: String): Flow<List<String>> = callbackFlow {
+    /** Az életjelek: azonosító és a szerver ideje ezredmásodpercben. */
+    fun beats(code: String): Flow<List<Pair<String, Long>>> = callbackFlow {
         val registration = doc(code).collection("presence").addSnapshotListener { snapshot, error ->
             if (error != null) close(error)
-            else if (snapshot != null) trySend(snapshot.documentChanges.map { it.document.id })
+            else if (snapshot != null) trySend(
+                snapshot.documentChanges.mapNotNull { change ->
+                    change.document.getTimestamp("seen")?.let { change.document.id to it.toDate().time }
+                }
+            )
         }
         awaitClose { registration.remove() }
     }

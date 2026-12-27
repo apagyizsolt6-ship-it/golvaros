@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Kezdő sípszó mellé és a „Te jössz!” jelzéshez -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Beépített frissítő -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 

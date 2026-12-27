@@ -48,6 +48,7 @@ import hu.csalad.golvaros.BuildConfig
 import hu.csalad.golvaros.GameViewModel
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Phase
+import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.pawnNames
 import hu.csalad.golvaros.game.roundChoices
@@ -125,7 +126,7 @@ private fun HomeScreen(vm: GameViewModel) {
             vm.lastRoom?.let { last ->
                 Spacer(Modifier.height(10.dp))
                 LineButton({ vm.joinRoom(last) }, Modifier.fillMaxWidth(), enabled = !vm.busy) {
-                    Text("Vissza a(z) $last szobába")
+                    Text("Folytatás: $last szoba")
                 }
             }
         }
@@ -134,6 +135,8 @@ private fun HomeScreen(vm: GameViewModel) {
             Text("Kinézet", fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
             LookPicker(vm)
+            Spacer(Modifier.height(8.dp))
+            SignalSwitches(vm)
         }
         TextButton(onClick = updates::checkManually) {
             Text("Verzió: ${BuildConfig.VERSION_NAME} · Frissítés keresése")
@@ -256,15 +259,20 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
             Panel(Modifier.fillMaxWidth()) {
                 Text("A játék hossza", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    roundChoices.forEach { (rounds, label) ->
-                        Choice(game.settings.rounds == rounds, {
-                            vm.edit { it.copy(settings = it.settings.copy(rounds = rounds)) }
-                        }, Modifier.weight(1f), !vm.busy) {
-                            Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("$rounds kör", fontSize = 13.sp)
+                roundChoices.chunked(3).forEach { row ->
+                    Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        row.forEach { (rounds, label) ->
+                            Choice(game.settings.rounds == rounds, {
+                                vm.edit { it.copy(settings = it.settings.copy(rounds = rounds)) }
+                            }, Modifier.weight(1f), !vm.busy) {
+                                Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                                Text("$rounds kör", fontSize = 13.sp)
+                            }
                         }
                     }
+                }
+                if (game.settings.rounds > SEASON) {
+                    Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(12.dp))
                 SettingsEditor(game.settings, !vm.busy) { s -> vm.edit { it.copy(settings = s) } }
@@ -308,6 +316,12 @@ fun SettingsEditor(settings: Settings, enabled: Boolean, onChange: (Settings) ->
     Text("A helyettes szintje", fontSize = 13.sp)
     Spacer(Modifier.height(6.dp))
     BotPicker(settings.substituteLevel, enabled) { onChange(settings.copy(substituteLevel = it)) }
+}
+
+@Composable
+fun SignalSwitches(vm: GameViewModel) {
+    SwitchRow("Hang (sípszó)", vm.sound, true, vm::useSound)
+    SwitchRow("Rezgés", vm.vibration, true, vm::useVibration)
 }
 
 @Composable

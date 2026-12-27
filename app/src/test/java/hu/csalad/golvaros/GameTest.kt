@@ -6,10 +6,13 @@ import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Card
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Group
+import hu.csalad.golvaros.game.Mission
 import hu.csalad.golvaros.game.Phase
+import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Player
 import hu.csalad.golvaros.game.Rules
 import hu.csalad.golvaros.game.Settings
+import hu.csalad.golvaros.game.Stats
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.roundChoices
@@ -71,7 +74,7 @@ class GameTest {
                 assertTrue(game.owners.keys.containsAll(game.levels.keys))
                 assertTrue(game.owners.keys.containsAll(game.staff.keys))
                 assertTrue(game.players.all { it.vars >= 0 })
-                assertTrue(++steps < 3000)
+                assertTrue(++steps < 12_000)
             }
             assertEquals(game.settings.rounds, game.round)
             if (game.players.any { it.ring == Board.INNER }) inner++
@@ -84,6 +87,60 @@ class GameTest {
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         assertEquals(Phase.entries.toSet() - Phase.LOBBY - Phase.OVER, phases)
         assertEquals(Card.entries.toSet(), cards)
+    }
+
+    /** Kiírja, milyen gyakran sikerülnek a küldetések; ebből van beállítva a célszámuk. */
+    @Test
+    fun missionsAreDoableButNotCertain() {
+        for (rounds in listOf(12, 20, 30, 50)) {
+            val done = mutableMapOf<Mission, MutableList<Boolean>>()
+            repeat(1500) { seed ->
+                val random = Random(seed + rounds * 10_000)
+                val people = List(2 + seed % 3) { Player("p$it", "J$it", it, bot = BotLevel.MEDIUM) }
+                var game = Rules.start(Game(players = people, settings = Settings(rounds = rounds)), random)
+                assertEquals(people.size, game.players.map { it.mission }.toSet().size)
+                while (game.phase != Phase.OVER) game = Bot.step(game, BotLevel.MEDIUM, random)
+                game.report!!.missions.forEach { done.getOrPut(it.mission) { mutableListOf() } += it.done }
+                assertTrue(game.winReason().isNotEmpty())
+            }
+            done.toSortedMap().forEach { (mission, list) ->
+                println("KULDETES $rounds ${mission.difficulty} $mission ${list.count { it } * 100 / list.size}%")
+            }
+        }
+    }
+
+    @Test
+    fun seasonGivesPrizesNewLoanAndNewMission() {
+        val start = Rules.start(
+            Game(players = players(3), settings = Settings(rounds = 100)), Random(1)
+        )
+        val last = start.copy(
+            phase = Phase.UPGRADE, round = SEASON, turn = 2,
+            players = start.players.mapIndexed { i, p ->
+                p.copy(mission = Mission.GIANT, loan = i == 0, debts = if (i == 0) 1 else 0, money = million(100 - i * 40))
+            }
+        )
+        val g = Rules.endTurn(last)
+        assertEquals(SEASON + 1, g.round)
+        assertEquals(1, g.report!!.season)
+        assertEquals(listOf(0, 1, 2), g.report!!.ranking)
+        assertEquals(listOf(million(120), million(70), million(20)), g.players.map { it.money })
+        assertTrue(g.players.none { it.loan || it.mission == Mission.GIANT })
+        // A régi tartozás megmarad
+        assertEquals(million(95), g.worth(0))
+    }
+
+    @Test
+    fun finalMissionBonusCanDecide() {
+        val last = game(
+            Phase.UPGRADE, Player("a", "A", 0, money = million(100), mission = Mission.GIANT),
+            Player("b", "B", 1, money = million(90), mission = Mission.DERBY, stats = Stats(derbyWins = 2))
+        ).copy(turn = 1, round = 20)
+        val g = Rules.endTurn(last)
+        assertEquals(Phase.OVER, g.phase)
+        assertEquals(1, g.ranking().first())
+        assertEquals(million(115), g.worth(1))
+        assertTrue("küldetés" in g.winReason())
     }
 
     @Test

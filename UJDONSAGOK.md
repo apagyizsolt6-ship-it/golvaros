@@ -1,2 +1,5 @@
-- Választható játékhossz: 12, 20 vagy 30 kör (az alap a 20)
-- Könnyebb feljutás: elég áthaladni a FEL mezőn, és már dönthetsz is
+- Titkos küldetés: mindenki véletlenszerűen kap egyet, a végén derül ki
+- Kezdő sípszó, rezgés és „Te jössz!” jelzés (kikapcsolható)
+- Részletes végeredmény: teljes sorrend, és hogy mi döntött
+- Szünet és mentés: másnap is ugyanonnan folytatható
+- Extra futamok: 50, 100 és 150 kör, 50 körönként szezonzárással

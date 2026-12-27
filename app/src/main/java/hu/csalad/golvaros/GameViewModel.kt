@@ -37,6 +37,8 @@ private const val BEAT_MILLIS = 25_000L
 const val DICE_MILLIS = 800L
 const val STEP_MILLIS = 230L
 
+enum class Banner { START, TURN }
+
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
     private val rooms by lazy { Rooms() }
@@ -69,12 +71,27 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private var turnSeenAt = 0L
     private var animatedUntil = 0L
     private val seenAt = mutableMapOf<String, Long>()
+    private val beatAt = mutableMapOf<String, Long>()
+    private val signals = Signals(application)
+    private var signalJob: Job? = null
+
+    /** Akiknek éppen nyitva van a játék. */
+    var online by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var banner by mutableStateOf<Banner?>(null)
+        private set
+    /** Igaz, amikor új titkos küldetés érkezett, és meg kell mutatni. */
+    var newMission by mutableStateOf(false)
+    var sound by mutableStateOf(prefs.getBoolean("sound", true))
+        private set
+    var vibration by mutableStateOf(prefs.getBoolean("vibration", true))
+        private set
 
     val isHost: Boolean get() = room?.host == uid
     val myIndex: Int get() = room?.game?.players?.indexOfFirst { it.id == uid } ?: -1
     val me: Player? get() = room?.game?.players?.getOrNull(myIndex)
     val myTurn: Boolean
-        get() = room?.game?.let { it.playing && it.actor == myIndex && !it.players[myIndex].away } == true
+        get() = room?.game?.let { it.playing && it.pausedBy == null && it.actor == myIndex && !it.players[myIndex].away } == true
 
     fun rename(value: String) {
         name = value.take(16)
@@ -84,6 +101,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun choose(value: Look) {
         look = value
         prefs.edit().putString("look", value.name).apply()
+    }
+
+    fun useSound(value: Boolean) {
+        sound = value
+        prefs.edit().putBoolean("sound", value).apply()
+    }
+
+    fun useVibration(value: Boolean) {
+        vibration = value
+        prefs.edit().putBoolean("vibration", value).apply()
     }
 
     fun createRoom() = run {
@@ -111,10 +138,21 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private fun follow(code: String) {
         roomJob?.cancel()
         seenAt.clear()
+        beatAt.clear()
+        online = emptySet()
         missing = emptySet()
         roomJob = viewModelScope.launch {
             launch { guarded { rooms.listen(code).collect(::received) } }
-            launch { quietly { rooms.beats(code).collect { ids -> ids.forEach { seenAt[it] = now() } } } }
+            launch {
+                quietly {
+                    rooms.beats(code).collect { beats ->
+                        beats.forEach { (id, time) ->
+                            seenAt[id] = now()
+                            beatAt[id] = time
+                        }
+                    }
+                }
+            }
             launch {
                 while (isActive) {
                     quietly { rooms.beat(code, uid!!) }
@@ -140,7 +178,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (old != null && fresh.rev <= old.rev) return
         val time = now()
         if (old == null || old.game.actor != fresh.game.actor || old.game.turn != fresh.game.turn || old.game.round != fresh.game.round ||
-            old.game.phase == Phase.LOBBY
+            old.game.phase == Phase.LOBBY || (old.game.pausedBy != null && fresh.game.pausedBy == null)
         ) turnSeenAt = time
         revSeenAt = time
         if (old != null) {
@@ -153,13 +191,48 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
+        val wasMine = old != null && myTurn
         room = fresh
+        val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
+        val newSeason = old != null && fresh.game.playing && fresh.game.report?.season != old.game.report?.season
+        if (started || newSeason || (old != null && !wasMine && myTurn)) signal(started, newSeason)
     }
+
+    /** Sípszó a kezdéskor, rövid jelzés, amikor én jövök. */
+    private fun signal(started: Boolean, newSeason: Boolean) {
+        signalJob?.cancel()
+        signalJob = viewModelScope.launch {
+            if (started) {
+                if (sound) signals.whistle()
+                if (vibration) signals.longBuzz()
+                banner = Banner.START
+                delay(2_600)
+                banner = null
+            } else {
+                // A jelzés megvárja, amíg a másik bábu a helyére ér
+                delay((animatedUntil + 400 - now()).coerceAtLeast(0))
+            }
+            if (myTurn) {
+                if (vibration) signals.shortBuzz()
+                banner = Banner.TURN
+                delay(1_400)
+                banner = null
+            }
+            if (started || newSeason) newMission = true
+        }
+    }
+
+    fun pause() = edit { it.copy(pausedBy = me?.name ?: "Valaki") }
+
+    fun resume() = edit { it.copy(pausedBy = null) }
 
     /** Leállítja a szoba figyelését. A játékba később vissza lehet lépni. */
     fun close(forget: Boolean = false) {
         roomJob?.cancel()
         roomJob = null
+        signalJob?.cancel()
+        banner = null
+        newMission = false
         room = null
         secondsLeft = null
         if (forget) {
@@ -237,7 +310,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private suspend fun tick() {
         val game = room?.game ?: return
         missing = game.players.filter(::isMissing).map { it.id }.toSet()
-        if (!game.playing) {
+        // A saját friss életjelem adja a viszonyítási időt
+        val latest = beatAt.values.maxOrNull() ?: 0L
+        online = game.players.filter { p ->
+            p.id == uid || (!isMissing(p) && latest - (beatAt[p.id] ?: 0L) < TURN_MILLIS)
+        }.map { it.id }.toSet()
+        if (!game.playing || game.pausedBy != null) {
             secondsLeft = null
             return
         }
