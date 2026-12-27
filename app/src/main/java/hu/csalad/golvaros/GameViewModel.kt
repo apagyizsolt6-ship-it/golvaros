@@ -146,7 +146,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (old != null) {
             val move = fresh.game.move
             if (move != null && move.seq != old.game.move?.seq) {
-                animatedUntil = time + DICE_MILLIS + move.path.size * STEP_MILLIS
+                animatedUntil = time + (if (move.rolled) DICE_MILLIS else 0L) + move.path.size * STEP_MILLIS
             } else if (fresh.game.rollSeq != old.game.rollSeq) {
                 animatedUntil = time + DICE_MILLIS
             }
@@ -265,7 +265,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** Lejárt idő: a játék dob, de nem vásárol és nem fejleszt. */
     private fun timeUp(game: Game): Game = when (game.phase) {
         Phase.ROLL -> Rules.roll(game, Random.Default)
-        Phase.BUY, Phase.PROMOTE -> Rules.pass(game)
+        Phase.BUY, Phase.PROMOTE -> Rules.pass(game, Random.Default)
         Phase.UPGRADE -> Rules.endTurn(game)
         Phase.VAR -> Rules.passVar(game, Random.Default)
         Phase.TRANSFER, Phase.DERBY -> Rules.done(game)

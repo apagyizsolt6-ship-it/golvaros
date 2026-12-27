@@ -39,7 +39,7 @@ object Board {
         club("DEB", "Debrecen", Group.NAGY),
         club("ETO", "Győr", Group.NAGY),
         club("UTE", "Újpest", Group.NAGY),
-        Field("FEL", "Feljutás", info = "10 millióért átléphetsz a belső kör KUPA mezőjére."),
+        Field("FEL", "Feljutás", info = "Ha rálépsz vagy áthaladsz rajta, 10 millióért átléphetsz a belső kör KUPA mezőjére."),
         club("FTC", "Ferencváros", Group.NAGY),
         club("AJA", "Ajax", Group.KIHIVO),
         club("CEL", "Celtic", Group.KIHIVO),

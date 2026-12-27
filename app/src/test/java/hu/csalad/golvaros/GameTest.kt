@@ -9,8 +9,10 @@ import hu.csalad.golvaros.game.Group
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Player
 import hu.csalad.golvaros.game.Rules
+import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
+import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.game.ticket
 import hu.csalad.golvaros.game.upgradePrice
 import kotlinx.serialization.encodeToString
@@ -49,9 +51,16 @@ class GameTest {
     fun botGamesAlwaysFinish() {
         val phases = mutableSetOf<Phase>()
         val cards = mutableSetOf<Card>()
+        var inner = 0
         repeat(600) { seed ->
             val random = Random(seed)
-            var game = Rules.start(Game(players = players(2 + seed % 3)), random)
+            var game = Rules.start(
+                Game(
+                    players = players(2 + seed % 3),
+                    settings = Settings(rounds = roundChoices[seed % roundChoices.size].first)
+                ),
+                random
+            )
             var steps = 0
             while (game.phase != Phase.OVER) {
                 phases += game.phase
@@ -62,13 +71,16 @@ class GameTest {
                 assertTrue(game.owners.keys.containsAll(game.levels.keys))
                 assertTrue(game.owners.keys.containsAll(game.staff.keys))
                 assertTrue(game.players.all { it.vars >= 0 })
-                assertTrue(++steps < 1000)
+                assertTrue(++steps < 3000)
             }
-            assertEquals(12, game.round)
+            assertEquals(game.settings.rounds, game.round)
+            if (game.players.any { it.ring == Board.INNER }) inner++
             val json = Json.encodeToString(game)
             assertEquals(game, Json.decodeFromString<Game>(json))
             assertTrue(json.length < 30_000)
         }
+        // Könnyű feljutni: a játékok többségében jár valaki a belső körben a végén is
+        assertTrue("$inner", inner > 300)
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         assertEquals(Phase.entries.toSet() - Phase.LOBBY - Phase.OVER, phases)
         assertEquals(Card.entries.toSet(), cards)
@@ -102,6 +114,29 @@ class GameTest {
         assertEquals(Board.INNER, g.players[0].ring)
         assertEquals(0, g.players[0].pos)
         assertEquals(million(90), g.players[0].money)
+    }
+
+    @Test
+    fun passingTheGateOffersPromotion() {
+        val start = game(Phase.ROLL, Player("a", "A", 0, pos = 14), Player("b", "B", 1))
+        val stopped = Rules.roll(start, Random(2))
+        val total = stopped.dice.sum()
+        assertEquals(Phase.PROMOTE, stopped.phase)
+        assertEquals(Board.FEL_POS, stopped.players[0].pos)
+        assertEquals(total - 1, stopped.remaining)
+        val up = Rules.promote(stopped)
+        assertEquals(Board.INNER, up.players[0].ring)
+        assertEquals(0, up.remaining)
+        val on = Rules.pass(stopped, Random(2))
+        assertEquals(Board.cell(0, 14 + total), on.move!!.path.last())
+        assertEquals(0, on.remaining)
+    }
+
+    @Test
+    fun gateIsIgnoredWithoutMoney() {
+        val poor = game(Phase.ROLL, Player("a", "A", 0, pos = 14, money = million(9)), Player("b", "B", 1))
+        assertEquals(Board.OUTER, Rules.roll(poor, Random(2)).players[0].ring)
+        assertTrue(Rules.roll(poor, Random(2)).phase != Phase.PROMOTE)
     }
 
     @Test

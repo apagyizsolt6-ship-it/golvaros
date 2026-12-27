@@ -50,6 +50,7 @@ import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.pawnNames
+import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.net.Room
 import hu.csalad.golvaros.update.UpdateDialog
 import hu.csalad.golvaros.update.UpdateViewModel
@@ -253,6 +254,19 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 BotPicker(null, !vm.busy, vm::addBot)
             }
             Panel(Modifier.fillMaxWidth()) {
+                Text("A játék hossza", fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    roundChoices.forEach { (rounds, label) ->
+                        Choice(game.settings.rounds == rounds, {
+                            vm.edit { it.copy(settings = it.settings.copy(rounds = rounds)) }
+                        }, Modifier.weight(1f), !vm.busy) {
+                            Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text("$rounds kör", fontSize = 13.sp)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
                 SettingsEditor(game.settings, !vm.busy) { s -> vm.edit { it.copy(settings = s) } }
             }
             GoldButton(vm::start, Modifier.fillMaxWidth(), enabled = !vm.busy && game.players.size >= 2) {
@@ -262,6 +276,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
+            Text("A játék hossza: ${game.settings.rounds} kör", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
                 color = LocalLook.current.text)
         }

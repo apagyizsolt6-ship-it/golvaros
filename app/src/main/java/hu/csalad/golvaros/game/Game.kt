@@ -12,7 +12,8 @@ fun money(half: Int): String {
     return sign + (abs / 2) + (if (abs % 2 == 1) ",5" else "") + " M"
 }
 
-const val ROUNDS = 12
+/** A választható játékhosszok, körökben. */
+val roundChoices = listOf(12 to "Gyors", 20 to "Normál", 30 to "Hosszú")
 const val MAX_LEVEL = 3
 val levelNames = listOf("Füves pálya", "Lelátó", "Stadion", "Aréna")
 val pawnNames = listOf("Labda", "Kupa", "Csapatbusz", "Hangosbemondó")
@@ -72,13 +73,14 @@ data class Player(
 
 @Serializable
 data class Settings(
+    val rounds: Int = 20,
     val timer: Boolean = true,
     val substitute: Boolean = true,
     val substituteLevel: BotLevel = BotLevel.MEDIUM
 )
 
 @Serializable
-data class Move(val seq: Int, val player: Int, val path: List<Int>)
+data class Move(val seq: Int, val player: Int, val path: List<Int>, val rolled: Boolean = true)
 
 @Serializable
 data class Game(
@@ -92,6 +94,8 @@ data class Game(
     /** Minden dobásnál nő, ebből tudja a képernyő, hogy guruljon a kocka. */
     val rollSeq: Int = 0,
     val move: Move? = null,
+    /** Ennyi lépés maradt még, ha a bábu a Feljutásnál megállt dönteni. */
+    val remaining: Int = 0,
     /** Igazolt játékosok klubonként, a [staffNames] sorszámaival. */
     val staff: Map<String, List<Int>> = emptyMap(),
     val card: Card? = null,
@@ -179,20 +183,36 @@ object Rules {
     }
 
     private fun advance(game: Game, random: Random): Game {
+        val p = game.current
+        val steps = game.dice.sum()
+        val toGate = Board.FEL_POS - p.pos
+        // Áthaladáskor is fel lehet jutni, ezért a bábu előbb megáll a FEL mezőn
+        if (p.ring == Board.OUTER && toGate in 1 until steps && p.money >= million(10)) {
+            return walk(game, toGate, rolled = true)
+                .copy(phase = Phase.PROMOTE, remaining = steps - toGate)
+        }
+        return land(walk(game, steps, rolled = true), random)
+    }
+
+    private fun walk(game: Game, steps: Int, rolled: Boolean): Game {
         val dice = game.dice
         val p = game.current
         val size = Board.ring(p.ring).size
-        val raw = p.pos + dice.sum()
-        val path = (1..dice.sum()).map { Board.cell(p.ring, (p.pos + it) % size) }
+        val raw = p.pos + steps
+        val path = (1..steps).map { Board.cell(p.ring, (p.pos + it) % size) }
         var g = game.copy(
             review = null,
-            move = Move((game.move?.seq ?: 0) + 1, game.turn, path)
+            remaining = 0,
+            move = Move((game.move?.seq ?: 0) + 1, game.turn, path, rolled)
         ).me { it.copy(pos = raw % size) }
-        g = g.say("${p.name} dobott: ${dice[0]} + ${dice[1]} = ${dice.sum()}, ide lépett: ${g.field.name}.")
+        g = g.say(
+            if (rolled) "${p.name} dobott: ${dice[0]} + ${dice[1]} = ${dice.sum()}, ide ért: ${g.field.name}."
+            else "${p.name} továbblépett ide: ${g.field.name}."
+        )
         if (p.ring == Board.OUTER && raw >= size) {
             g = g.me { it.copy(money = it.money + million(10)) }.say("${p.name} áthaladt a STARTon: +10 M.")
         }
-        return land(g, random)
+        return g
     }
 
     private fun land(game: Game, random: Random): Game {
@@ -366,15 +386,19 @@ object Rules {
     }
 
     /** A vásárlás vagy a feljutás kihagyása. */
-    fun pass(game: Game): Game {
+    fun pass(game: Game, random: Random): Game {
         check(game.phase == Phase.BUY || game.phase == Phase.PROMOTE)
+        // Ha csak áthaladt a Feljutáson, lelépi a dobás maradékát
+        if (game.phase == Phase.PROMOTE && game.remaining > 0) {
+            return land(walk(game, game.remaining, rolled = false), random)
+        }
         return finish(game.me { if (game.phase == Phase.BUY) it.copy(seen = it.seen + 1) else it })
     }
 
     fun promote(game: Game): Game {
         check(game.phase == Phase.PROMOTE && game.current.money >= million(10))
         return finish(
-            game.me { it.copy(money = it.money - million(10)) }
+            game.copy(remaining = 0).me { it.copy(money = it.money - million(10)) }
                 .jump(Board.INNER, 0)
                 .say("Feljutás! ${game.current.name} a belső körben folytatja.")
         )
@@ -411,7 +435,7 @@ object Rules {
         while (true) {
             val last = g.turn == g.players.lastIndex
             val round = if (last) g.round + 1 else g.round
-            if (round > ROUNDS) {
+            if (round > g.settings.rounds) {
                 val over = g.copy(phase = Phase.OVER)
                 return over.say("Vége! A győztes: ${over.players[over.ranking().first()].name}.")
             }
@@ -500,7 +524,7 @@ object Bot {
                     // A legolcsóbbakat csak akkor veszi meg, ha marad pénze a drágábbakra
                     BotLevel.HARD -> left >= million(if (game.field.group == Group.HAZAI) 30 else 10)
                 }
-                if (buys) Rules.buy(game) else Rules.pass(game)
+                if (buys) Rules.buy(game) else Rules.pass(game, random)
             }
             Phase.PROMOTE -> {
                 val limit = when (level) {
@@ -508,7 +532,7 @@ object Bot {
                     BotLevel.MEDIUM -> 50
                     BotLevel.HARD -> 35
                 }
-                if (money >= million(limit)) Rules.promote(game) else Rules.pass(game)
+                if (money >= million(limit)) Rules.promote(game) else Rules.pass(game, random)
             }
             Phase.UPGRADE -> {
                 val options = game.upgradable()

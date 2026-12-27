@@ -82,7 +82,7 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     LaunchedEffect(seq) {
         if (seq != arrived) {
             val steps = if (moveSeq != arrivedMove) game.move?.path?.size ?: 0 else 0
-            delay(DICE_MILLIS + steps * STEP_MILLIS + 300)
+            delay((if (steps == 0 || game.move?.rolled == true) DICE_MILLIS else 0L) + steps * STEP_MILLIS + 300)
             arrivedMove = moveSeq
             arrived = seq
         }
@@ -173,7 +173,7 @@ private fun Controls(vm: GameViewModel, game: Game, ready: Boolean, onMenu: () -
             }
             TextButton(onClick = onMenu) { Text("Menü") }
         }
-        val lines = if (ready) game.log.takeLast(2) else listOf("Gurul a kocka…")
+        val lines = if (ready) game.log.takeLast(2) else listOf("Mozgás a pályán…")
         Column(Modifier.heightIn(min = 38.dp)) {
             lines.forEach { Text(it, fontSize = 13.sp, lineHeight = 18.sp) }
         }
@@ -190,10 +190,12 @@ private fun Controls(vm: GameViewModel, game: Game, ready: Boolean, onMenu: () -
                 }
             game.phase == Phase.BUY -> TwoButtons(
                 "Megveszem (${money(million(game.field.group!!.price))})", { vm.act(Rules::buy) },
-                "Kihagyom", { vm.act(Rules::pass) }, enabled
+                "Kihagyom", { vm.act { Rules.pass(it, Random.Default) } }, enabled
             )
             game.phase == Phase.PROMOTE -> TwoButtons(
-                "Feljutok (10 M)", { vm.act(Rules::promote) }, "Maradok", { vm.act(Rules::pass) }, enabled
+                "Feljutok (10 M)", { vm.act(Rules::promote) },
+                if (game.remaining > 0) "Továbblépek" else "Maradok",
+                { vm.act { Rules.pass(it, Random.Default) } }, enabled
             )
             game.phase == Phase.UPGRADE -> UpgradeButtons(vm, game, enabled)
             game.phase == Phase.VAR -> VarButtons(vm, game, enabled)

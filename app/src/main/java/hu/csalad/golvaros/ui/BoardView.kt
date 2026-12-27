@@ -47,7 +47,6 @@ import hu.csalad.golvaros.DICE_MILLIS
 import hu.csalad.golvaros.STEP_MILLIS
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Game
-import hu.csalad.golvaros.game.ROUNDS
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -95,7 +94,7 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
         }
 
         Text(
-            "${game.round.coerceAtMost(ROUNDS)}. kör",
+            "${game.round} / ${game.settings.rounds} kör",
             Modifier.align(Alignment.TopCenter).offset(y = unit * 196f),
             color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp
         )
@@ -163,7 +162,7 @@ private fun Pawn(game: Game, index: Int, cell: Int, shift: Offset, unit: Dp) {
     var played by remember { mutableIntStateOf(seq) }
     LaunchedEffect(seq, cell, shift) {
         if (move != null && seq != played) {
-            delay(DICE_MILLIS)
+            if (move.rolled) delay(DICE_MILLIS)
             move.path.forEach { position.animateTo(center(it), tween(STEP_MILLIS.toInt())) }
             played = seq
         }

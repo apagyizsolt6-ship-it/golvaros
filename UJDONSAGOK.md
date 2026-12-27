@@ -1,7 +1,2 @@
-Teljes lett a tábla, minden mező működik!
-
-- Sporthír: öt eseménykártya
-- Átigazolás: kapus, védő és csatár a klubjaidba
-- Rangadó: hívj ki egy játékost, a győztes 10 milliót kap
-- Videóbíró: egyszer újradobathatsz egy ellenfelet
-- A gépi játékosok gyorsabban lépnek, és az új mezőket is használják
+- Választható játékhossz: 12, 20 vagy 30 kör (az alap a 20)
+- Könnyebb feljutás: elég áthaladni a FEL mezőn, és már dönthetsz is
