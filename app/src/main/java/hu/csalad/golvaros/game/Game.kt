@@ -413,17 +413,9 @@ object Rules {
             return g.copy(phase = Phase.VAR, review = Review(loser, derby = true))
                 .say("${home.name} $homeSum : $awaySum ${away.name}")
         }
-        val won = if (winner == game.turn) home else away
-        val beaten = if (winner == game.turn) away else home
         return finish(
             g.change(winner) { it.copy(money = it.money + million(10)) }
-                .stat(winner) {
-                    it.copy(
-                        derbyWins = it.derbyWins + 1,
-                        rivalWins = it.rivalWins + (if (won.code == "FTC" || won.code == "UTE") 1 else 0),
-                        giantKills = it.giantKills + (if (game.power(beaten) > game.power(won)) 1 else 0)
-                    )
-                }
+                .stat(winner) { it.copy(derbyWins = it.derbyWins + 1) }
                 .change(g.turn) { it.copy(derbyBonus = false) }
                 .change(derby.rival) { it.copy(derbyBonus = false) }
                 .say("${home.name} $homeSum : $awaySum ${away.name}. ${g.players[winner].name} nyert, +10 M.")
@@ -559,7 +551,9 @@ object Rules {
                 g.turn -> p.copy(money = p.money - paid)
                 to -> p.copy(
                     money = p.money + paid, tickets = p.tickets + paid,
-                    stats = p.stats.copy(tickets = p.stats.tickets + paid)
+                    stats = p.stats.copy(
+                        tickets = p.stats.tickets + paid, bestTicket = maxOf(p.stats.bestTicket, paid)
+                    )
                 )
                 else -> p
             }

@@ -16,42 +16,48 @@ data class Stats(
     val upgrades: Int = 0,
     val arenas: Int = 0,
     val derbyWins: Int = 0,
-    val rivalWins: Int = 0,
-    val giantKills: Int = 0,
+    /** A legnagyobb egyszerre kapott jegyár, fél millióban. */
+    val bestTicket: Int = 0,
     /** Jegybevétel fél millióban. */
     val tickets: Int = 0
 )
 
 /**
- * Titkos küldetések. A [short] célszám a 12–30 körös meccsé, a [long] az 50 körös szezoné;
- * a [text] kettőskeresztje helyére a célszám kerül.
+ * Titkos küldetések. A célszámok sorban a 12, 20, 30 és 50 körös játékhoz (szezonhoz) tartoznak,
+ * gépi meccseken kimérve; a [text] kettőskeresztje helyére a célszám kerül.
  */
 @Serializable
 enum class Mission(
     val title: String,
     val text: String,
     val difficulty: Difficulty,
-    val short: Int,
-    val long: Int
+    private vararg val targets: Int
 ) {
-    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el őket", Difficulty.EASY, 3, 6),
-    PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 3, 4),
-    PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 3, 5),
-    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe (# alkalommal)", Difficulty.EASY, 1, 2),
-    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 5, 12),
-    DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 2, 4),
-    ARENA("Arénaépítő", "Építs fel arénát (# db)", Difficulty.MEDIUM, 1, 3),
-    CROWD("Teltház", "Szedj be összesen # millió jegybevételt", Difficulty.MEDIUM, 40, 200),
-    RIVALS("Örök rivális", "Nyerj rangadót a Fradival vagy az Újpesttel (# alkalommal)", Difficulty.MEDIUM, 1, 1),
-    DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is", Difficulty.MEDIUM, 3, 3),
-    THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 5, 8),
-    STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 2, 3),
-    INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 8, 12),
-    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 6),
-    GIANT("Óriásölő", "Nyerj rangadót egy nálad erősebb klub ellen (# alkalommal)", Difficulty.HARD, 1, 2),
-    ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.HARD, 5, 5);
+    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 1, 2, 3, 5),
+    PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 2, 3, 3, 4),
+    PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 1, 1, 1, 2),
+    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 1, 2, 2, 3),
+    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 5, 6, 8, 11),
+    DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 1, 1, 1, 1),
+    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 1, 2, 2, 3),
+    CROWD("Teltház", "Szedj be összesen # millió jegybevételt", Difficulty.MEDIUM, 15, 30, 45, 120),
+    RIVALS("Örök riválisok", "Legyen a Fradi és az Újpest is a tiéd a végén (# klub)", Difficulty.MEDIUM, 2, 2, 2, 2),
+    THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 5, 6, 7, 8),
+    DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
+    STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 2, 3, 3, 3),
+    INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 8, 8, 10, 13),
+    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 3, 4, 6),
+    CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 16, 24, 32),
+    ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.HARD, 5, 5, 5, 5);
 
-    fun target(rounds: Int): Int = if (rounds >= SEASON) long else short
+    fun target(rounds: Int): Int = targets[
+        when {
+            rounds <= 12 -> 0
+            rounds <= 20 -> 1
+            rounds <= 30 -> 2
+            else -> 3
+        }
+    ]
 
     fun describe(rounds: Int): String = text.replace("#", target(rounds).toString())
 
@@ -69,12 +75,12 @@ enum class Mission(
             DERBY -> stats.derbyWins
             ARENA, MAGNATE -> stats.arenas
             CROWD -> stats.tickets / 2
-            RIVALS -> stats.rivalWins
+            RIVALS -> clubs.count { it.code == "FTC" || it.code == "UTE" }
             DREAM -> clubs.maxOfOrNull { game.staffOf(it.code).size } ?: 0
             THRIFTY -> if (player.loan) 0 else clubs.size
             STARS -> clubs.count { it.group == Group.SZTAR }
             INVESTOR -> clubs.size
-            GIANT -> stats.giantKills
+            CATCH -> stats.bestTicket / 2
             ALLROUND -> clubs.map { it.group }.distinct().size
         }
     }

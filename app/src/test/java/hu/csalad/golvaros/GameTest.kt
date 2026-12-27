@@ -117,7 +117,7 @@ class GameTest {
         val last = start.copy(
             phase = Phase.UPGRADE, round = SEASON, turn = 2,
             players = start.players.mapIndexed { i, p ->
-                p.copy(mission = Mission.GIANT, loan = i == 0, debts = if (i == 0) 1 else 0, money = million(100 - i * 40))
+                p.copy(mission = Mission.MAGNATE, loan = i == 0, debts = if (i == 0) 1 else 0, money = million(100 - i * 40))
             }
         )
         val g = Rules.endTurn(last)
@@ -125,7 +125,7 @@ class GameTest {
         assertEquals(1, g.report!!.season)
         assertEquals(listOf(0, 1, 2), g.report!!.ranking)
         assertEquals(listOf(million(120), million(70), million(20)), g.players.map { it.money })
-        assertTrue(g.players.none { it.loan || it.mission == Mission.GIANT })
+        assertTrue(g.players.none { it.loan || it.mission == Mission.MAGNATE })
         // A régi tartozás megmarad
         assertEquals(million(95), g.worth(0))
     }
@@ -133,7 +133,7 @@ class GameTest {
     @Test
     fun finalMissionBonusCanDecide() {
         val last = game(
-            Phase.UPGRADE, Player("a", "A", 0, money = million(100), mission = Mission.GIANT),
+            Phase.UPGRADE, Player("a", "A", 0, money = million(100), mission = Mission.MAGNATE),
             Player("b", "B", 1, money = million(90), mission = Mission.DERBY, stats = Stats(derbyWins = 2))
         ).copy(turn = 1, round = 20)
         val g = Rules.endTurn(last)
