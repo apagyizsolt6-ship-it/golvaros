@@ -160,13 +160,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun leaveLobby() = run {
         val current = room ?: return@run
-        if (isHost) {
+        val host = isHost
+        // Előbb a figyelés áll le, hogy a saját kilépésünkről ne jöjjön hibaüzenet
+        close(forget = true)
+        if (host) {
             rooms.delete(current.code)
         } else {
             val game = current.game.copy(players = current.game.players.filter { it.id != uid })
             rooms.write(current, game, current.uids - uid!!)
         }
-        close(forget = true)
     }
 
     /** Bármilyen változtatás a szobán: váróterem, beállítások, helyettesítés. */
