@@ -3,16 +3,22 @@ package hu.csalad.golvaros.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +38,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -93,8 +100,10 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp
         )
         if (game.dice.size == 2) {
-            Dice(game.dice, game.move?.seq ?: 0, unit * 34f, Modifier.align(Alignment.TopCenter).offset(y = unit * 288f))
+            Dice(game.dice, game.rollSeq, unit * 34f, Modifier.align(Alignment.TopCenter).offset(y = unit * 288f))
         }
+
+        Notice(game, unit, Modifier.align(Alignment.TopCenter).offset(y = unit * 346f))
 
         game.players.forEachIndexed { index, player ->
             val cell = Board.cell(player.ring, player.pos)
@@ -103,6 +112,44 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             }
             val shift = if (together.size > 1) spread[together.indexOf(index)] else Offset.Zero
             Pawn(game, index, cell, shift, unit)
+        }
+    }
+}
+
+/** A pálya alsó felén a húzott kártya vagy a rangadó állása látszik. */
+@Composable
+private fun Notice(game: Game, unit: Dp, modifier: Modifier) {
+    val card = game.card
+    val derby = game.derby
+    val (title, text) = when {
+        card != null -> card.title to card.text
+        derby != null -> "Rangadó" to "${derby.club} – ${derby.rivalClub ?: "?"}"
+        else -> return
+    }
+    // Csak akkor jelenik meg, amikor a bábu már odaért
+    var visible by remember { mutableStateOf(true) }
+    var last by remember { mutableIntStateOf(game.rollSeq) }
+    LaunchedEffect(game.rollSeq) {
+        if (game.rollSeq != last) {
+            visible = false
+            delay(DICE_MILLIS + (if (card != null) game.dice.sum() * STEP_MILLIS else 0L))
+            last = game.rollSeq
+            visible = true
+        }
+    }
+    if (!visible) return
+    Surface(
+        modifier.width(unit * 94f),
+        shape = RoundedCornerShape(8.dp),
+        color = Color(0xF01B1711),
+        border = BorderStroke(1.dp, GoldBrush)
+    ) {
+        Column(Modifier.padding(5.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                title, color = Color(0xFFF0CC6A), fontWeight = FontWeight.Bold,
+                fontSize = 11.sp, lineHeight = 13.sp, textAlign = TextAlign.Center
+            )
+            Text(text, color = Color(0xFFEFE6CF), fontSize = 10.sp, lineHeight = 13.sp, textAlign = TextAlign.Center)
         }
     }
 }

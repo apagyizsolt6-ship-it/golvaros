@@ -53,6 +53,7 @@ import hu.csalad.golvaros.game.Rules
 import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
+import hu.csalad.golvaros.game.staffNames
 import hu.csalad.golvaros.game.ticket
 import hu.csalad.golvaros.game.upgradePrice
 import hu.csalad.golvaros.net.Room
@@ -74,11 +75,15 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     }
 
     // A gombok csak akkor jelennek meg, amikor a bábu már megérkezett
-    val seq = game.move?.seq ?: 0
+    val moveSeq = game.move?.seq ?: 0
+    val seq = game.rollSeq + moveSeq
     var arrived by remember { mutableIntStateOf(seq) }
+    var arrivedMove by remember { mutableIntStateOf(moveSeq) }
     LaunchedEffect(seq) {
         if (seq != arrived) {
-            delay(DICE_MILLIS + (game.move?.path?.size ?: 0) * STEP_MILLIS + 300)
+            val steps = if (moveSeq != arrivedMove) game.move?.path?.size ?: 0 else 0
+            delay(DICE_MILLIS + steps * STEP_MILLIS + 300)
+            arrivedMove = moveSeq
             arrived = seq
         }
     }
@@ -159,6 +164,7 @@ private fun Controls(vm: GameViewModel, game: Game, ready: Boolean, onMenu: () -
             val title = when {
                 vm.me?.away == true -> "Most a gép játszik helyetted"
                 mine -> "Te jössz!"
+                game.phase == Phase.VAR || game.phase == Phase.DERBY_REPLY -> "${game.players[game.actor].name} dönt"
                 else -> "${game.current.name} jön"
             }
             GoldText(title, 17.sp, Modifier.weight(1f))
@@ -190,6 +196,20 @@ private fun Controls(vm: GameViewModel, game: Game, ready: Boolean, onMenu: () -
                 "Feljutok (10 M)", { vm.act(Rules::promote) }, "Maradok", { vm.act(Rules::pass) }, enabled
             )
             game.phase == Phase.UPGRADE -> UpgradeButtons(vm, game, enabled)
+            game.phase == Phase.VAR -> VarButtons(vm, game, enabled)
+            game.phase == Phase.TRANSFER -> TransferButtons(vm, game, enabled)
+            game.phase == Phase.DERBY -> DerbyButtons(vm, game, enabled)
+            game.phase == Phase.DERBY_REPLY -> {
+                var open by remember { mutableStateOf(true) }
+                GoldButton({ open = true }, Modifier.fillMaxWidth(), enabled) {
+                    Text("Válassz klubot a rangadóra", fontWeight = FontWeight.Bold)
+                }
+                val derby = game.derby
+                if (open && derby != null) ClubPicker(
+                    "${game.current.name} kihívott: ${Board.clubs.getValue(derby.club).name}. Kivel állsz ki?",
+                    game, game.actor, { open = false }
+                ) { code -> open = false; vm.act { Rules.reply(it, code, Random.Default) } }
+            }
         }
     }
 }
@@ -226,6 +246,94 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
             }
         },
         confirmButton = { TextButton(onClick = { open = false }) { Text("Mégse") } }
+    )
+}
+
+@Composable
+private fun VarButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
+    val question = if (game.review?.derby == true) "Kikapsz a rangadón. Bevetés?"
+    else "${game.current.name} ide lépne: ${game.target.name}."
+    Text(question, fontSize = 13.sp)
+    Spacer(Modifier.height(6.dp))
+    TwoButtons(
+        "Videóbíró: újra!", { vm.act { Rules.useVar(it, Random.Default) } },
+        "Maradjon", { vm.act { Rules.passVar(it, Random.Default) } }, enabled
+    )
+}
+
+@Composable
+private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
+    var open by remember { mutableStateOf(true) }
+    TwoButtons("Igazolok", { open = true }, "Kör vége", { vm.act(Rules::done) }, enabled)
+    if (open) AlertDialog(
+        onDismissRequest = { open = false },
+        title = { Text("Átigazolás") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Vétel: 3 M, +1 erő. Eladás: 2 M. A pénzed: ${money(game.current.money)}", fontSize = 13.sp)
+                game.clubsOf(game.turn).sortedByDescending { game.power(it) }.forEach { club ->
+                    Text("${club.name}, erő +${game.power(club)}", fontWeight = FontWeight.Bold)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        staffNames.forEachIndexed { role, name ->
+                            val has = role in game.staffOf(club.code)
+                            Choice(
+                                has,
+                                {
+                                    vm.act {
+                                        if (has) Rules.release(it, club.code, role) else Rules.hire(it, club.code, role)
+                                    }
+                                },
+                                Modifier.weight(1f),
+                                enabled && (has || game.current.money >= million(3))
+                            ) {
+                                Text(name, fontSize = 13.sp)
+                                Text(if (has) "Eladom" else "Veszem", fontSize = 11.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { open = false; vm.act(Rules::done) }, enabled = enabled) { Text("Kész") } }
+    )
+}
+
+@Composable
+private fun DerbyButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
+    var rival by remember { mutableStateOf<Int?>(null) }
+    Text("Rangadó! Kit hívsz ki?", fontSize = 13.sp)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        game.rivals().forEach { i ->
+            GoldButton({ rival = i }, Modifier.weight(1f), enabled) {
+                Text(game.players[i].name, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+    rival?.let { chosen ->
+        ClubPicker("Melyik klubod játsszon?", game, game.turn, { rival = null }) { code ->
+            rival = null
+            vm.act { Rules.challenge(it, code, chosen) }
+        }
+    }
+}
+
+@Composable
+private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Unit, onPick: (String) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(title, fontSize = 18.sp) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                game.clubsOf(player).sortedByDescending { game.power(it) }.forEach { club ->
+                    LineButton({ onPick(club.code) }, Modifier.fillMaxWidth()) {
+                        Text(club.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                        Text("Erő +${game.derbyPower(club, player)}")
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text("Mégse") } }
     )
 }
 
@@ -276,7 +384,9 @@ private fun FieldDialog(game: Game, field: Field, onClose: () -> Unit) {
                     val now = owner != null && game.level(field.code) == level
                     Line("Jegy: $name" + if (now) " (most)" else "", money(ticket(field, level)), now)
                 }
-                Line("Erő", "+${group.power}")
+                Line("Erő", "+${game.power(field)}")
+                val staff = game.staffOf(field.code)
+                if (staff.isNotEmpty()) Line("Igazolt", staff.sorted().joinToString { staffNames[it] })
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text("Bezárás") } }
@@ -303,6 +413,10 @@ private fun PlayerDialog(game: Game, index: Int, onClose: () -> Unit) {
                 Line("Pénz", money(p.money))
                 if (p.loan) Line("Kölcsön", money(-million(25)))
                 Line("A birodalom értéke", money(game.worth(index)), true)
+                if (p.vars > 0) Line("Videóbíró", "${p.vars} db")
+                if (p.fullHouse) Text("Telt ház: a következő jegybevétele dupla.")
+                if (p.derbyBonus) Text("A következő rangadóján +2 erő.")
+                if (p.missesTurn) Text("A következő körből kimarad.")
                 Spacer(Modifier.height(6.dp))
                 val clubs = game.clubsOf(index).sortedByDescending { game.value(it) }
                 if (clubs.isEmpty()) Text("Még nincs klubja.")

@@ -21,7 +21,7 @@ object Board {
     const val FEL_POS = 15
 
     private fun club(code: String, name: String, group: Group) = Field(code, name, group)
-    private fun hir() = Field("HÍR", "Sporthír", info = "Eseménykártya. A következő verzióban érkezik, most nem történik semmi.")
+    private fun hir() = Field("HÍR", "Sporthír", info = "Húzol egy eseménykártyát, és rögtön teljesül.")
 
     val outer: List<Field> = listOf(
         Field("START", "Kezdőrúgás", info = "Ha áthaladsz rajta vagy rálépsz, 10 milliót kapsz."),
@@ -32,7 +32,7 @@ object Board {
         club("NYI", "Nyíregyháza", Group.HAZAI),
         club("MTK", "MTK", Group.HAZAI),
         club("ZTE", "Zalaegerszeg", Group.HAZAI),
-        Field("IGAZ", "Átigazolás", info = "Játékosvásárlás. A következő verzióban érkezik, most nem történik semmi."),
+        Field("IGAZ", "Átigazolás", info = "Vehetsz vagy eladhatsz játékost. Egy játékos 3 millió, és +1 erőt ad egy klubodnak. Eladáskor 2 milliót kapsz."),
         club("PAK", "Paks", Group.NAGY),
         club("PUS", "Puskás Akadémia", Group.NAGY),
         Field("SZP", "Szponzor", info = "Dobsz egy kockával, és annyi milliót kapsz."),
@@ -43,14 +43,14 @@ object Board {
         club("FTC", "Ferencváros", Group.NAGY),
         club("AJA", "Ajax", Group.KIHIVO),
         club("CEL", "Celtic", Group.KIHIVO),
-        Field("VB", "Videóbíró", info = "Újradobatás. A következő verzióban érkezik, most nem történik semmi."),
+        Field("VB", "Videóbíró", info = "Kapsz egy videóbírót. Egyszer újradobathatsz vele egy ellenfelet, a táblán vagy rangadón."),
         club("FEN", "Fenerbahçe", Group.KIHIVO),
         club("FEY", "Feyenoord", Group.KIHIVO),
         club("GAL", "Galatasaray", Group.KIHIVO),
         hir(),
         club("BEN", "Benfica", Group.KIHIVO),
         club("MAR", "Marseille", Group.KIHIVO),
-        Field("RNG", "Rangadó", info = "Két klub meccse. A következő verzióban érkezik, most nem történik semmi."),
+        Field("RNG", "Rangadó", info = "Kihívsz egy játékost. Dobás + a klub ereje: a nagyobb összeg nyer, és 10 milliót ér."),
         club("POR", "Porto", Group.KIHIVO),
         club("PSV", "PSV Eindhoven", Group.KIHIVO),
         club("SCP", "Sporting CP", Group.KIHIVO)

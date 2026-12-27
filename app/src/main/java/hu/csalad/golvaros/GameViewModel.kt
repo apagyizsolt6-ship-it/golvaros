@@ -30,6 +30,7 @@ import kotlin.random.Random
 
 /** Ennyi idő van egy körre, és ennyi után számít valaki hiányzónak. */
 const val TURN_MILLIS = 60_000L
+const val VAR_MILLIS = 20_000L
 private const val BEAT_MILLIS = 25_000L
 
 /** Ennyi ideig tart a kockák gurulása, illetve egy mezőnyi lépés a táblán. */
@@ -66,13 +67,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private var acting = false
     private var revSeenAt = 0L
     private var turnSeenAt = 0L
+    private var animatedUntil = 0L
     private val seenAt = mutableMapOf<String, Long>()
 
     val isHost: Boolean get() = room?.host == uid
     val myIndex: Int get() = room?.game?.players?.indexOfFirst { it.id == uid } ?: -1
     val me: Player? get() = room?.game?.players?.getOrNull(myIndex)
     val myTurn: Boolean
-        get() = room?.game?.let { it.playing && it.turn == myIndex && !it.current.away } == true
+        get() = room?.game?.let { it.playing && it.actor == myIndex && !it.players[myIndex].away } == true
 
     fun rename(value: String) {
         name = value.take(16)
@@ -137,10 +139,18 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val old = room
         if (old != null && fresh.rev <= old.rev) return
         val time = now()
-        if (old == null || old.game.turn != fresh.game.turn || old.game.round != fresh.game.round ||
+        if (old == null || old.game.actor != fresh.game.actor || old.game.turn != fresh.game.turn || old.game.round != fresh.game.round ||
             old.game.phase == Phase.LOBBY
         ) turnSeenAt = time
         revSeenAt = time
+        if (old != null) {
+            val move = fresh.game.move
+            if (move != null && move.seq != old.game.move?.seq) {
+                animatedUntil = time + DICE_MILLIS + move.path.size * STEP_MILLIS
+            } else if (fresh.game.rollSeq != old.game.rollSeq) {
+                animatedUntil = time + DICE_MILLIS
+            }
+        }
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
         room = fresh
@@ -231,22 +241,24 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             secondsLeft = null
             return
         }
-        val player = game.current
+        val player = game.players[game.actor]
         val settings = game.settings
         val absent = isMissing(player)
         val bot = player.bot ?: settings.substituteLevel.takeIf { player.away || (absent && settings.substitute) }
         val waited = now() - revSeenAt
-        val left = TURN_MILLIS - (now() - turnSeenAt)
-        secondsLeft = if (settings.timer && bot == null) (left / 1000).toInt().coerceAtLeast(0) else null
+        // A videóbíróra mindig rövid az idő, hogy ne álljon a játék
+        val timed = settings.timer || game.phase == Phase.VAR
+        val limit = if (game.phase == Phase.VAR) VAR_MILLIS else TURN_MILLIS
+        val left = limit - (now() - turnSeenAt)
+        secondsLeft = if (timed && bot == null) (left / 1000).toInt().coerceAtLeast(0) else null
 
         // A lépés animációját mindenki megvárja
-        val moving = game.phase != Phase.ROLL || game.dice.isNotEmpty()
-        val pause = 1_300L + if (moving) DICE_MILLIS + game.dice.sum() * STEP_MILLIS else 0L
+        val early = waited < 1_300L || now() < animatedUntil + 900L
         when {
-            waited < pause && bot != null -> Unit
+            early && bot != null -> Unit
             bot != null -> if (iDrive(game)) step { Bot.step(it, bot, Random.Default) }
-            absent -> if (iDrive(game)) step(Rules::skip)
-            settings.timer && left <= 0 && player.id == uid -> step(::timeUp)
+            absent -> if (iDrive(game)) step { if (it.actor == it.turn) Rules.skip(it) else timeUp(it) }
+            timed && left <= 0 && player.id == uid -> step(::timeUp)
         }
     }
 
@@ -255,6 +267,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         Phase.ROLL -> Rules.roll(game, Random.Default)
         Phase.BUY, Phase.PROMOTE -> Rules.pass(game)
         Phase.UPGRADE -> Rules.endTurn(game)
+        Phase.VAR -> Rules.passVar(game, Random.Default)
+        Phase.TRANSFER, Phase.DERBY -> Rules.done(game)
+        Phase.DERBY_REPLY -> Rules.reply(game, game.strongest(game.actor)!!.code, Random.Default)
         Phase.LOBBY, Phase.OVER -> game
     }
 

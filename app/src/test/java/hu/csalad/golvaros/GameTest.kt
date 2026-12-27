@@ -3,6 +3,7 @@ package hu.csalad.golvaros
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
+import hu.csalad.golvaros.game.Card
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Group
 import hu.csalad.golvaros.game.Phase
@@ -46,15 +47,21 @@ class GameTest {
 
     @Test
     fun botGamesAlwaysFinish() {
+        val phases = mutableSetOf<Phase>()
+        val cards = mutableSetOf<Card>()
         repeat(600) { seed ->
             val random = Random(seed)
             var game = Rules.start(Game(players = players(2 + seed % 3)), random)
             var steps = 0
             while (game.phase != Phase.OVER) {
-                game = Bot.step(game, game.current.bot!!, random)
+                phases += game.phase
+                game.card?.let { cards += it }
+                game = Bot.step(game, game.players[game.actor].bot!!, random)
                 assertTrue(game.players.all { it.money >= 0 })
                 assertTrue(game.owners.values.all { it in game.players.indices })
                 assertTrue(game.owners.keys.containsAll(game.levels.keys))
+                assertTrue(game.owners.keys.containsAll(game.staff.keys))
+                assertTrue(game.players.all { it.vars >= 0 })
                 assertTrue(++steps < 1000)
             }
             assertEquals(12, game.round)
@@ -62,6 +69,9 @@ class GameTest {
             assertEquals(game, Json.decodeFromString<Game>(json))
             assertTrue(json.length < 30_000)
         }
+        // Minden lépésfajta és kártya előfordult a próbajátékokban
+        assertEquals(Phase.entries.toSet() - Phase.LOBBY - Phase.OVER, phases)
+        assertEquals(Card.entries.toSet(), cards)
     }
 
     @Test
@@ -111,6 +121,69 @@ class GameTest {
             }
         }
         assertTrue(checked > 0)
+    }
+
+    private fun derbyGame(vars: Int) = game(
+        Phase.DERBY, Player("a", "A", 0, pos = 26), Player("b", "B", 1, vars = vars, derbyBonus = true)
+    ).copy(owners = mapOf("RMA" to 0, "HON" to 1), staff = mapOf("RMA" to listOf(0, 1, 2)))
+
+    @Test
+    fun derbyPaysTheWinner() {
+        repeat(100) { seed ->
+            val asked = Rules.challenge(derbyGame(0), "RMA", 1)
+            assertEquals(1, asked.actor)
+            val g = Rules.reply(asked, "HON", Random(seed))
+            val derby = g.derby!!
+            // Real: 5 + 3 igazolás; Honvéd: 2 + 2 a kártyáért
+            val home = derby.die + 8
+            val away = derby.rivalDie + 4
+            assertTrue(home != away)
+            assertEquals(million(if (home > away) 110 else 100), g.players[0].money)
+            assertEquals(million(if (home > away) 100 else 110), g.players[1].money)
+            assertTrue(!g.players[1].derbyBonus)
+        }
+    }
+
+    @Test
+    fun derbyLoserCanAskForVar() {
+        val asked = Rules.challenge(derbyGame(1), "RMA", 1)
+        val g = (0..50).map { Rules.reply(asked, "HON", Random(it)) }.first { it.phase == Phase.VAR }
+        assertEquals(1, g.actor)
+        assertEquals(million(200), g.players.sumOf { it.money })
+        val again = Rules.useVar(g, Random(3))
+        assertEquals(0, again.players[1].vars)
+        assertEquals(million(210), again.players.sumOf { it.money })
+    }
+
+    @Test
+    fun varStopsTheMoveUntilDecision() {
+        val start = game(Phase.ROLL, Player("a", "A", 0), Player("b", "B", 1, vars = 1))
+        val rolled = Rules.roll(start, Random(5))
+        assertEquals(Phase.VAR, rolled.phase)
+        assertEquals(0, rolled.players[0].pos)
+        val target = rolled.target
+        val passed = Rules.passVar(rolled, Random(5))
+        assertEquals(target, Board.field(passed.move!!.path.last()))
+        assertEquals(1, passed.players[1].vars)
+        assertEquals(0, Rules.useVar(rolled, Random(6)).players[1].vars)
+    }
+
+    @Test
+    fun transferAddsPower() {
+        val g = game(Phase.TRANSFER, Player("a", "A", 0, pos = 8), Player("b", "B", 1))
+            .copy(owners = mapOf("FTC" to 0))
+        val hired = Rules.hire(g, "FTC", 2)
+        assertEquals(3, hired.power(Board.clubs.getValue("FTC")))
+        assertEquals(million(97), hired.players[0].money)
+        assertEquals(million(99), Rules.release(hired, "FTC", 2).players[0].money)
+    }
+
+    @Test
+    fun missedBusSkipsOneTurn() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1, missesTurn = true), Player("c", "C", 2))
+        val after = Rules.endTurn(g)
+        assertEquals(2, after.turn)
+        assertTrue(!after.players[1].missesTurn)
     }
 
     @Test

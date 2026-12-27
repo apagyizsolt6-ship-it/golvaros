@@ -1,8 +1,7 @@
-Az első játszható Gólváros!
+Teljes lett a tábla, minden mező működik!
 
-- Szoba nyitása és belépés kóddal, 2–4 játékos külön telefonokon
-- Élő tábla, dobás, klubvásárlás, jegyfizetés és stadionfejlesztés
-- START-pénz, Szponzor, Kupaeste, Feljutás és Kiesés
-- Kölcsön, kikapcsolható időzítő és végeredmény
-- Gépi játékos három szinten, kikapcsolható helyettesítéssel
-- Három választható kinézet
+- Sporthír: öt eseménykártya
+- Átigazolás: kapus, védő és csatár a klubjaidba
+- Rangadó: hívj ki egy játékost, a győztes 10 milliót kap
+- Videóbíró: egyszer újradobathatsz egy ellenfelet
+- A gépi játékosok gyorsabban lépnek, és az új mezőket is használják
