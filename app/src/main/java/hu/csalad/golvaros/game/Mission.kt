@@ -33,20 +33,20 @@ enum class Mission(
     val difficulty: Difficulty,
     private vararg val targets: Int
 ) {
-    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 1, 2, 3, 5),
+    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 1, 1, 2, 4),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 2, 3, 3, 4),
     PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 1, 1, 1, 2),
     TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 1, 2, 2, 3),
     BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 5, 6, 8, 11),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 1, 1, 1, 1),
-    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 1, 2, 2, 3),
+    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 1, 1, 2, 3),
     CROWD("Teltház", "Szedj be összesen # millió jegybevételt", Difficulty.MEDIUM, 15, 30, 45, 120),
-    RIVALS("Örök riválisok", "Legyen a Fradi és az Újpest is a tiéd a végén (# klub)", Difficulty.MEDIUM, 2, 2, 2, 2),
+    RIVALS("Örök rivális", "Legyen tiéd a Fradi vagy az Újpest, legalább # szinttel fejlesztve", Difficulty.MEDIUM, 1, 2, 2, 3),
     THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 5, 6, 7, 8),
     DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
     STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 2, 3, 3, 3),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 8, 8, 10, 13),
-    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 3, 4, 6),
+    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 2, 3, 5),
     CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 16, 24, 32),
     ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.HARD, 5, 5, 5, 5);
 
@@ -75,7 +75,7 @@ enum class Mission(
             DERBY -> stats.derbyWins
             ARENA, MAGNATE -> stats.arenas
             CROWD -> stats.tickets / 2
-            RIVALS -> clubs.count { it.code == "FTC" || it.code == "UTE" }
+            RIVALS -> clubs.filter { it.code == "FTC" || it.code == "UTE" }.maxOfOrNull { game.level(it.code) } ?: 0
             DREAM -> clubs.maxOfOrNull { game.staffOf(it.code).size } ?: 0
             THRIFTY -> if (player.loan) 0 else clubs.size
             STARS -> clubs.count { it.group == Group.SZTAR }
@@ -90,8 +90,10 @@ enum class Mission(
     companion object {
         /** Mindenki más küldetést kap, és nem ismétlődik meg a saját előzője. */
         fun deal(game: Game, random: Random): Game {
-            // A 12 körös meccsen nincs idő a nehezekre
-            val pool = entries.filter { game.settings.rounds > 12 || it.difficulty != Difficulty.HARD }
+            // A 12 körös meccsen nincs idő a nehezekre, és a ritka mezőkre sem biztos, hogy rálép valaki
+            val rare = setOf(SCOUT, DERBY)
+            val pool = entries
+                .filter { game.settings.rounds > 12 || (it.difficulty != Difficulty.HARD && it !in rare) }
                 .shuffled(random).toMutableList()
             return game.copy(players = game.players.map { player ->
                 val mission = pool.first { it != player.mission }
