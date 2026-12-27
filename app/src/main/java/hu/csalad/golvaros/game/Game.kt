@@ -634,7 +634,8 @@ object Bot {
                     BotLevel.MEDIUM -> 50
                     BotLevel.HARD -> 35
                 }.let { if (level != BotLevel.EASY && unfinished(game) in innerMissions) 25 else it }
-                if (money >= million(limit)) Rules.promote(game) else Rules.pass(game, random)
+                val stays = level != BotLevel.EASY && missesOuterGroup(game)
+                if (money >= million(limit) && !stays) Rules.promote(game) else Rules.pass(game, random)
             }
             Phase.LEAVE -> if (wantsOut(game, level, random)) Rules.leave(game) else Rules.pass(game, random)
             Phase.UPGRADE -> {
@@ -657,7 +658,7 @@ object Bot {
     private fun wantsOut(game: Game, level: BotLevel, random: Random): Boolean {
         if (level == BotLevel.EASY) return random.nextInt(3) == 0
         val mission = unfinished(game)
-        if (mission in outerMissions) return true
+        if (mission in outerMissions || missesOuterGroup(game)) return true
         if (mission in innerMissions && mission != Mission.TRAVELLER) return false
         fun danger(ring: Int): Float = Board.ring(ring).sumOf { field ->
             val owner = game.owners[field.code]
@@ -665,6 +666,13 @@ object Bot {
         }.toFloat() / Board.ring(ring).size
         val free = Board.inner.any { it.group != null && it.code !in game.owners }
         return !free && danger(Board.INNER) > danger(Board.OUTER) || danger(Board.INNER) > 2 * danger(Board.OUTER) + 4
+    }
+
+    /** A Mindenevőnek előbb a külső kör csoportjaiból kell klub. */
+    private fun missesOuterGroup(game: Game): Boolean {
+        if (unfinished(game) != Mission.ALLROUND) return false
+        val groups = game.clubsOf(game.turn).map { it.group }
+        return listOf(Group.HAZAI, Group.NAGY, Group.KIHIVO).any { it !in groups }
     }
 
     private val outerMissions = setOf(
