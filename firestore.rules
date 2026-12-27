@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Gólváros: a szobát csak a kód ismeretében lehet megnyitni, módosítani csak a játékosai tudják.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{code} {
+      function uid() { return request.auth.uid; }
+      function old() { return resource.data; }
+      function neu() { return request.resource.data; }
+      function valid() {
+        return neu().keys().hasOnly(['host', 'uids', 'phase', 'rev', 'state', 'updatedAt'])
+          && neu().host is string
+          && neu().uids is list && neu().uids.size() >= 1 && neu().uids.size() <= 4
+          && neu().phase in ['lobby', 'game', 'end']
+          && neu().rev is int
+          && neu().state is string && neu().state.size() <= 60000
+          && neu().updatedAt == request.time;
+      }
+      // Belépés: a váróteremben mindenki csak saját magát adhatja hozzá
+      function joins() {
+        return old().phase == 'lobby' && neu().phase == 'lobby'
+          && !(uid() in old().uids)
+          && neu().uids.size() == old().uids.size() + 1
+          && neu().uids.hasAll(old().uids) && uid() in neu().uids;
+      }
+      function plays() {
+        return uid() in old().uids && old().uids.hasAll(neu().uids);
+      }
+
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && code.matches('^[A-Z0-9]{6}$')
+        && valid() && neu().host == uid() && neu().uids == [uid()] && neu().rev == 1;
+      // A rev sorszám miatt két telefon nem írhatja felül egymás lépését
+      allow update: if request.auth != null && valid()
+        && neu().host == old().host && neu().rev == old().rev + 1
+        && (joins() || plays());
+      allow delete: if request.auth != null && old().host == uid();
+
+      // Ki van éppen a játékban: mindenki csak a sajátját írja
+      match /presence/{who} {
+        function inRoom() {
+          return request.auth != null && request.auth.uid
+            in get(/databases/$(database)/documents/rooms/$(code)).data.uids;
+        }
+        allow read: if inRoom();
+        allow create, update: if inRoom() && who == request.auth.uid
+          && request.resource.data.keys().hasOnly(['seen'])
+          && request.resource.data.seen == request.time;
+      }
+    }
+  }
+}
