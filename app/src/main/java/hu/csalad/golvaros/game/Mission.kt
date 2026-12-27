@@ -36,7 +36,7 @@ enum class Mission(
     SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 1, 1, 2, 4),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 3, 3, 4, 4),
     PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 1, 1, 2, 2),
-    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 2, 4, 6, 9),
+    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 2, 3, 5, 8),
     BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 9, 16, 23, 30),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 1, 1, 1, 1),
     ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 3, 5, 7, 8),
@@ -47,7 +47,7 @@ enum class Mission(
     STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 3, 5, 6, 5),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 8, 10, 11, 13),
     MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 6, 9, 11),
-    CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 32, 48, 64),
+    CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 32, 48, 48),
     ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
 
     fun target(rounds: Int): Int = targets[
