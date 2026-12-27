@@ -1,5 +1,3 @@
-- Titkos küldetés: mindenki véletlenszerűen kap egyet, a végén derül ki
-- Kezdő sípszó, rezgés és „Te jössz!” jelzés (kikapcsolható)
-- Részletes végeredmény: teljes sorrend, és hogy mi döntött
-- Szünet és mentés: másnap is ugyanonnan folytatható
-- Extra futamok: 50, 100 és 150 kör, 50 körönként szezonzárással
+- Könnyű kijárat: a KI mezőn áthaladva is megkérdezi a játék, kilépsz-e a külső körbe (ingyen)
+- A KI mező már nem dob ki senkit, te döntesz
+- 500 millió a kezdőpénz

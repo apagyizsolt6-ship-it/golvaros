@@ -19,6 +19,7 @@ object Board {
     const val OUTER = 0
     const val INNER = 1
     const val FEL_POS = 15
+    const val KI_POS = 9
 
     private fun club(code: String, name: String, group: Group) = Field(code, name, group)
     private fun hir() = Field("HÍR", "Sporthír", info = "Húzol egy eseménykártyát, és rögtön teljesül.")
@@ -66,7 +67,7 @@ object Board {
         club("BVB", "Borussia Dortmund", Group.AGYU),
         club("ATM", "Atlético Madrid", Group.AGYU),
         club("MUN", "Manchester United", Group.SZTAR),
-        Field("KI", "Kiesés", info = "Visszakerülsz a külső kör FEL mezőjére."),
+        Field("KI", "Kijárat", info = "Ha rálépsz vagy áthaladsz rajta, ingyen kiléphetsz a külső kör FEL mezőjére. A játék megkérdezi, akarod-e."),
         club("INT", "Inter", Group.SZTAR),
         club("ARS", "Arsenal", Group.SZTAR),
         club("LIV", "Liverpool", Group.SZTAR),

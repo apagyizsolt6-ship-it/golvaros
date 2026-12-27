@@ -343,7 +343,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** Lejárt idő: a játék dob, de nem vásárol és nem fejleszt. */
     private fun timeUp(game: Game): Game = when (game.phase) {
         Phase.ROLL -> Rules.roll(game, Random.Default)
-        Phase.BUY, Phase.PROMOTE -> Rules.pass(game, Random.Default)
+        Phase.BUY, Phase.PROMOTE, Phase.LEAVE -> Rules.pass(game, Random.Default)
         Phase.UPGRADE -> Rules.endTurn(game)
         Phase.VAR -> Rules.passVar(game, Random.Default)
         Phase.TRANSFER, Phase.DERBY -> Rules.done(game)

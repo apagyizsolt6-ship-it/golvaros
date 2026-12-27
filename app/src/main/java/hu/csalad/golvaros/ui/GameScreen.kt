@@ -229,6 +229,15 @@ private fun Controls(
                 if (game.remaining > 0) "Továbblépek" else "Maradok",
                 { vm.act { Rules.pass(it, Random.Default) } }, enabled
             )
+            game.phase == Phase.LEAVE -> {
+                Text("Kilépsz a külső körbe? Ingyen van.", fontSize = 13.sp)
+                Spacer(Modifier.height(6.dp))
+                TwoButtons(
+                    "Kilépek", { vm.act(Rules::leave) },
+                    if (game.remaining > 0) "Továbblépek" else "Maradok",
+                    { vm.act { Rules.pass(it, Random.Default) } }, enabled
+                )
+            }
             game.phase == Phase.UPGRADE -> UpgradeButtons(vm, game, enabled)
             game.phase == Phase.VAR -> VarButtons(vm, game, enabled)
             game.phase == Phase.TRANSFER -> TransferButtons(vm, game, enabled)

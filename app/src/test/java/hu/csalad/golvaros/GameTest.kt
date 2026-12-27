@@ -145,8 +145,8 @@ class GameTest {
 
     @Test
     fun buyingAndTicket() {
-        val a = Player("a", "A", 0, pos = 7)
-        val b = Player("b", "B", 1)
+        val a = Player("a", "A", 0, money = million(100), pos = 7)
+        val b = Player("b", "B", 1, money = million(100))
         val bought = Rules.buy(game(Phase.BUY, a, b))
         assertEquals(million(94), bought.players[0].money)
         assertEquals(0, bought.owners["ZTE"])
@@ -160,14 +160,14 @@ class GameTest {
 
     @Test
     fun startGivesTenMillion() {
-        val g = Rules.roll(game(Phase.ROLL, Player("a", "A", 0, pos = 29), Player("b", "B", 1)), Random(1))
+        val g = Rules.roll(game(Phase.ROLL, Player("a", "A", 0, money = million(100), pos = 29), Player("b", "B", 1, money = million(100))), Random(1))
         assertTrue(g.log.any { "STARTon" in it })
         assertTrue(g.players[0].money >= million(110))
     }
 
     @Test
     fun promotionMovesToInnerRing() {
-        val g = Rules.promote(game(Phase.PROMOTE, Player("a", "A", 0, pos = 15), Player("b", "B", 1)))
+        val g = Rules.promote(game(Phase.PROMOTE, Player("a", "A", 0, money = million(100), pos = 15), Player("b", "B", 1, money = million(100))))
         assertEquals(Board.INNER, g.players[0].ring)
         assertEquals(0, g.players[0].pos)
         assertEquals(million(90), g.players[0].money)
@@ -175,7 +175,7 @@ class GameTest {
 
     @Test
     fun passingTheGateOffersPromotion() {
-        val start = game(Phase.ROLL, Player("a", "A", 0, pos = 14), Player("b", "B", 1))
+        val start = game(Phase.ROLL, Player("a", "A", 0, money = million(100), pos = 14), Player("b", "B", 1, money = million(100)))
         val stopped = Rules.roll(start, Random(2))
         val total = stopped.dice.sum()
         assertEquals(Phase.PROMOTE, stopped.phase)
@@ -190,8 +190,25 @@ class GameTest {
     }
 
     @Test
+    fun leavingTheInnerRingIsOptional() {
+        val start = game(Phase.ROLL, Player("a", "A", 0, ring = 1, pos = 8), Player("b", "B", 1))
+        val stopped = Rules.roll(start, Random(2))
+        assertEquals(Phase.LEAVE, stopped.phase)
+        assertEquals(Board.KI_POS, stopped.players[0].pos)
+        val out = Rules.leave(stopped)
+        assertEquals(Board.OUTER, out.players[0].ring)
+        assertEquals(Board.FEL_POS, out.players[0].pos)
+        assertEquals(million(500), out.players[0].money)
+        val on = Rules.pass(stopped, Random(2))
+        assertEquals(Board.cell(1, 8 + stopped.dice.sum()), on.move!!.path.last())
+        // Ha pontosan rálép, akkor is ő dönt
+        val exact = stopped.copy(remaining = 0)
+        assertEquals(Board.INNER, Rules.pass(exact, Random(2)).players[0].ring)
+    }
+
+    @Test
     fun gateIsIgnoredWithoutMoney() {
-        val poor = game(Phase.ROLL, Player("a", "A", 0, pos = 14, money = million(9)), Player("b", "B", 1))
+        val poor = game(Phase.ROLL, Player("a", "A", 0, pos = 14, money = million(9)), Player("b", "B", 1, money = million(100)))
         assertEquals(Board.OUTER, Rules.roll(poor, Random(2)).players[0].ring)
         assertTrue(Rules.roll(poor, Random(2)).phase != Phase.PROMOTE)
     }
@@ -203,7 +220,7 @@ class GameTest {
         val levels = Board.clubs.keys.associateWith { 3 }
         var checked = 0
         repeat(200) { seed ->
-            val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, ring = 1), Player("b", "B", 1))
+            val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, ring = 1), Player("b", "B", 1, money = million(100)))
                 .copy(owners = owners - "HON" + ("HON" to 0), levels = levels - "HON")
             val g = Rules.roll(start, Random(seed))
             if (g.players[0].loan) {
@@ -216,7 +233,7 @@ class GameTest {
     }
 
     private fun derbyGame(vars: Int) = game(
-        Phase.DERBY, Player("a", "A", 0, pos = 26), Player("b", "B", 1, vars = vars, derbyBonus = true)
+        Phase.DERBY, Player("a", "A", 0, money = million(100), pos = 26), Player("b", "B", 1, money = million(100), vars = vars, derbyBonus = true)
     ).copy(owners = mapOf("RMA" to 0, "HON" to 1), staff = mapOf("RMA" to listOf(0, 1, 2)))
 
     @Test
@@ -249,7 +266,7 @@ class GameTest {
 
     @Test
     fun varStopsTheMoveUntilDecision() {
-        val start = game(Phase.ROLL, Player("a", "A", 0), Player("b", "B", 1, vars = 1))
+        val start = game(Phase.ROLL, Player("a", "A", 0, money = million(100)), Player("b", "B", 1, money = million(100), vars = 1))
         val rolled = Rules.roll(start, Random(5))
         assertEquals(Phase.VAR, rolled.phase)
         assertEquals(0, rolled.players[0].pos)
@@ -262,7 +279,7 @@ class GameTest {
 
     @Test
     fun transferAddsPower() {
-        val g = game(Phase.TRANSFER, Player("a", "A", 0, pos = 8), Player("b", "B", 1))
+        val g = game(Phase.TRANSFER, Player("a", "A", 0, money = million(100), pos = 8), Player("b", "B", 1, money = million(100)))
             .copy(owners = mapOf("FTC" to 0))
         val hired = Rules.hire(g, "FTC", 2)
         assertEquals(3, hired.power(Board.clubs.getValue("FTC")))
@@ -272,7 +289,7 @@ class GameTest {
 
     @Test
     fun missedBusSkipsOneTurn() {
-        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1, missesTurn = true), Player("c", "C", 2))
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(100)), Player("b", "B", 1, money = million(100), missesTurn = true), Player("c", "C", 2, money = million(100)))
         val after = Rules.endTurn(g)
         assertEquals(2, after.turn)
         assertTrue(!after.players[1].missesTurn)
