@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1088833291644",
+    "project_id": "golvaros-78554",
+    "storage_bucket": "golvaros-78554.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088833291644:android:dda663a4e309f50bdc50f9",
+        "android_client_info": {
+          "package_name": "hu.csalad.golvaros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCFucj9GCQcsud4FLLKSeSF0hlrxhqb0jk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
