@@ -36,19 +36,19 @@ enum class Mission(
     SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 1, 1, 2, 4),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 3, 3, 4, 4),
     PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 1, 1, 2, 2),
-    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 2, 3, 5, 8),
-    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 7, 13, 18, 24),
+    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 2, 4, 6, 9),
+    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 9, 16, 23, 30),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 1, 1, 1, 1),
-    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 2, 3, 5, 6),
+    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 3, 5, 7, 8),
     CROWD("Teltház", "Szedj be összesen # millió jegybevételt", Difficulty.MEDIUM, 15, 45, 80, 180),
     RIVALS("Örök rivális", "Legyen tiéd a Fradi vagy az Újpest, legalább # szinttel fejlesztve", Difficulty.MEDIUM, 1, 2, 2, 3),
-    THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 6, 8, 9, 9),
+    THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 7, 9, 10, 9),
     DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
-    STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 3, 4, 5, 4),
+    STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 3, 5, 6, 5),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 8, 10, 11, 13),
-    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 5, 7, 9),
-    CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 24, 40, 48),
-    ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.HARD, 5, 5, 5, 5);
+    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 3, 6, 9, 11),
+    CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.HARD, 12, 32, 48, 64),
+    ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
 
     fun target(rounds: Int): Int = targets[
         when {
