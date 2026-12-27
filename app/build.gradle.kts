@@ -84,3 +84,8 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
 }
+
+// A küldetések mért teljesítési aránya így látszik a GitHub naplójában
+tasks.withType<Test> {
+    testLogging { showStandardStreams = true }
+}
