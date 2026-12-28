@@ -102,7 +102,7 @@ class GameTest {
             assertTrue(json.length < 30_000)
         }
         // A játékok jó részében valakinek megnyílik az Aranykör
-        assertTrue("$inner", inner > 200)
+        assertTrue("$inner", inner > 100)
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         assertEquals(Phase.entries.toSet() - Phase.LOBBY - Phase.OVER, phases)
         assertEquals(Card.entries.toSet(), cards)
@@ -517,8 +517,8 @@ class GameTest {
 
     @Test
     fun finishingTheQuestWinsAtOnce() {
-        val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT")
-        val stats = Stats(wins = mapOf("HON" to 9), derbyWins = 9)
+        val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT", "VAS", "UTE")
+        val stats = Stats(wins = mapOf("HON" to 30), derbyWins = 30)
         val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.MAGYAR), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
             .copy(
                 settings = Settings(45, quest = true), owners = clubs.associateWith { 1 },

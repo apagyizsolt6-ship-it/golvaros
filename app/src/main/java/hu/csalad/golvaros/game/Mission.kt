@@ -22,7 +22,9 @@ data class Stats(
     val tickets: Int = 0,
     /** Rangadó- és Nagydöntő-győzelmek klubonként; a Nagydöntő rangadónak is számít. */
     val wins: Map<String, Int> = emptyMap(),
-    val finals: Map<String, Int> = emptyMap()
+    val finals: Map<String, Int> = emptyMap(),
+    /** Lejátszott Nagydöntők klubonként, a kihívott oldalán is. */
+    val played: Map<String, Int> = emptyMap()
 )
 
 /**

@@ -705,6 +705,8 @@ object Rules {
                 )
             }
             .recruit(winner, club)
+            .stat(derby.by) { if (derby.prize == FINAL_REWARD) it.copy(played = it.played.plusOne(home.code)) else it }
+            .stat(derby.rival) { if (derby.prize == FINAL_REWARD) it.copy(played = it.played.plusOne(away.code)) else it }
             .change(derby.by) { it.copy(derbyBonus = false) }
             .change(derby.rival) { it.copy(derbyBonus = false) }
             .say("$result. ${game.players[winner].name} nyert, +$prize M.")
@@ -1086,7 +1088,7 @@ object Bot {
             Phase.GRAND -> Rules.grand(
                 game, game.rivals().minBy { game.derbyPower(game.strongest(it)!!, it) }, random,
                 game.clubsOf(game.turn).maxBy {
-                    game.power(it) + (if (quest && open(game, game.turn).any { t -> t.kind == Kind.FINAL && t.clubs != null && t.fits(it) }) 20 else 0)
+                    game.power(it) + (if (quest && open(game, game.turn).any { t -> (t.kind == Kind.FINAL || t.kind == Kind.PLAYED) && t.clubs != null && t.fits(it) }) 20 else 0)
                 }.code
             )
             Phase.BUY -> {
@@ -1190,7 +1192,7 @@ object Bot {
         return open(game, player).any { task ->
             when (task.kind) {
                 Kind.CLUBS, Kind.ARENAS, Kind.FULL -> task.fits(club)
-                Kind.WINS, Kind.FINAL -> task.clubs != null && task.fits(club)
+                Kind.WINS, Kind.FINAL, Kind.PLAYED -> task.clubs != null && task.fits(club)
                 Kind.COLORS -> game.clubsOf(player).none { it.group == club.group }
                 Kind.GOLD_MIX, Kind.POWER, Kind.BEST -> club.group == Group.ARANY
                 else -> false
@@ -1199,7 +1201,7 @@ object Bot {
     }
 
     private val Task.wantsGold: Boolean
-        get() = kind in setOf(Kind.FINAL, Kind.TROPHIES, Kind.CUPS, Kind.GOLD_MIX, Kind.COLORS, Kind.POWER, Kind.BEST) ||
+        get() = kind in setOf(Kind.FINAL, Kind.PLAYED, Kind.TROPHIES, Kind.CUPS, Kind.GOLD_MIX, Kind.COLORS, Kind.POWER, Kind.BEST) ||
             (clubs != null && Board.gold.any { it.group != null && clubs.invoke(it) })
 
     /** Melyik körben van most dolga a küldetése szerint. */
