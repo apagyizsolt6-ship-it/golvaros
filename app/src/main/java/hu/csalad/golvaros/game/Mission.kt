@@ -19,7 +19,10 @@ data class Stats(
     /** A legnagyobb egyszerre kapott jegyár, fél millióban. */
     val bestTicket: Int = 0,
     /** Jegybevétel fél millióban. */
-    val tickets: Int = 0
+    val tickets: Int = 0,
+    /** Rangadó- és Nagydöntő-győzelmek klubonként; a Nagydöntő rangadónak is számít. */
+    val wins: Map<String, Int> = emptyMap(),
+    val finals: Map<String, Int> = emptyMap()
 )
 
 /**
