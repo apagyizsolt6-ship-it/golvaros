@@ -475,7 +475,8 @@ class GameTest {
     @Test
     fun strongerTeamWinsMoreOften() {
         listOf(0 to 50, 1 to 58, 2 to 66, 5 to 75, -2 to 34).forEach { (difference, percent) ->
-            val won = (0 until 20_000).count { Match.play(1, difference, Random(it * 31 + difference)).homeWon }
+            val random = Random(1)
+            val won = (0 until 20_000).count { Match.play(1, difference, random).homeWon }
             assertTrue("$difference: $won", won / 200.0 in percent - 2.0..percent + 2.0)
         }
     }

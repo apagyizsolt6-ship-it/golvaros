@@ -13,7 +13,7 @@ const val SWAP_PRICE = 50
 /** Ennyi kész feladatnál szól a játék, hogy valaki közel jár. */
 const val NEAR = 3
 
-enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, COLORS, POWER, FULL, GOLD_MIX }
+enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, COLORS, POWER, FULL, GOLD_MIX }
 
 /**
  * Egy küldetés egyik feladata. A célszámok sorban a rövid, a normál és a hosszú játékhoz tartoznak;
@@ -27,13 +27,18 @@ class Task(
     private val long: Int,
     val clubs: ((Field) -> Boolean)? = null
 ) {
-    fun target(settings: Settings): Int = when {
-        settings.rounds < 45 -> short
-        settings.rounds < 60 -> normal
-        else -> long
+    /** Négyen kevesebb klub jut egy játékosra, ezért ott eggyel kisebb a nagy klub- és arénaszám. */
+    fun target(game: Game): Int {
+        val base = when {
+            game.settings.rounds < 45 -> short
+            game.settings.rounds < 60 -> normal
+            else -> long
+        }
+        val crowded = game.players.size >= 4 && clubs == null && base >= 5
+        return if (crowded && (kind == Kind.CLUBS || kind == Kind.ARENAS)) base - 1 else base
     }
 
-    fun describe(settings: Settings): String = text.replace("#", target(settings).toString())
+    fun describe(game: Game): String = text.replace("#", target(game).toString())
 
     fun fits(club: Field): Boolean = clubs?.invoke(club) ?: true
 
@@ -53,16 +58,18 @@ class Task(
             Kind.TICKETS -> stats.tickets / 2
             Kind.BEST -> stats.bestTicket / 2
             Kind.TROPHIES -> game.trophiesOf(index).size
+            // A megnyert Nagydöntő is trófeának számít
+            Kind.CUPS -> game.trophiesOf(index).size + sum(stats.finals)
             Kind.COLORS -> own.map { it.group }.distinct().size
             Kind.POWER -> own.maxOfOrNull { game.power(it) } ?: 0
             // Aréna (3 szint) és teljes keret (3 játékos) ugyanannál a klubnál
             Kind.FULL -> own.maxOfOrNull { game.level(it.code) + game.staffOf(it.code).size } ?: 0
-            Kind.GOLD_MIX -> own.count { it.group == Group.ARANY }.coerceAtMost(target(game.settings) - 1) +
+            Kind.GOLD_MIX -> own.count { it.group == Group.ARANY }.coerceAtMost(target(game) - 1) +
                 game.trophiesOf(index).size.coerceAtMost(1)
         }
     }
 
-    fun done(game: Game, index: Int): Boolean = progress(game, index) >= target(game.settings)
+    fun done(game: Game, index: Int): Boolean = progress(game, index) >= target(game)
 }
 
 private val hungarian = { f: Field -> f.group == Group.HAZAI || f.group == Group.NAGY }
@@ -78,87 +85,87 @@ private val middle = { f: Field -> f.code in Board.innerClubs }
 enum class Quest(val title: String, vararg val tasks: Task) {
     MAGYAR(
         "Magyar Álom",
-        Task(Kind.CLUBS, "Legyen # magyar klubod", 5, 6, 6, hungarian),
-        Task(Kind.ARENAS, "Legyen # magyar arénád", 2, 3, 4, hungarian),
-        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 2, 4, 5, hungarian),
+        Task(Kind.CLUBS, "Legyen # magyar klubod", 5, 6, 7, hungarian),
+        Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 4, 6, hungarian),
+        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 3, 5, 7, hungarian),
         Task(Kind.FINAL, "Nyerj Nagydöntőt magyar klubbal", 1, 1, 1, hungarian)
     ),
     DERBI(
         "Derbikirály",
-        Task(Kind.CLUBS, "Legyen # klubod", 5, 5, 6),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 1, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 7, 9),
+        Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 3),
+        Task(Kind.WINS, "Nyerj # rangadót", 6, 9, 12),
         Task(Kind.FINAL, "Nyerj Nagydöntőt", 1, 1, 1)
     ),
     MAGNAS(
         "Stadionmágnás",
         Task(Kind.CLUBS, "Legyen # klubod", 6, 7, 8),
         Task(Kind.ARENAS, "Legyen # arénád", 5, 7, 8),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 100, 200, 300),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 80, 130, 200),
         Task(Kind.ARENAS, "Legyen # aranyklubod arénával", 1, 1, 1, golden)
     ),
     ARANYLAZ(
         "Aranyláz",
-        Task(Kind.CLUBS, "Legyen # középső köri klubod", 3, 3, 4, middle),
-        Task(Kind.ARENAS, "Legyen # arénád", 3, 3, 4),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 5),
+        Task(Kind.CLUBS, "Legyen # középső köri klubod", 3, 4, 5, middle),
+        Task(Kind.ARENAS, "Legyen # arénád", 3, 5, 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.GOLD_MIX, "Legyen 2 aranyklubod és 1 trófeád", 3, 3, 3)
     ),
     VILAG(
         "Világhódító",
         Task(Kind.COLORS, "Legyen klubod mind a # színből", 6, 6, 6),
-        Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 5),
+        Task(Kind.ARENAS, "Legyen # arénád", 2, 4, 5),
         Task(Kind.HIRES, "Igazolj # játékost", 4, 6, 8),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
     ),
     JEGY(
         "Jegykirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 5),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 150, 400, 600),
-        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 48, 90, 96)
+        Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 6),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 90, 150, 220),
+        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 32, 48, 48)
     ),
     ANGOL(
         "Angol Korona",
-        Task(Kind.CLUBS, "Legyen # angol klubod", 2, 3, 3, english),
-        Task(Kind.ARENAS, "Legyen # angol arénád", 1, 2, 3, english),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 3, 5),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 100, 200, 300)
+        Task(Kind.CLUBS, "Legyen # angol klubod", 3, 3, 3, english),
+        Task(Kind.ARENAS, "Legyen # angol arénád", 2, 3, 3, english),
+        Task(Kind.WINS, "Nyerj # rangadót", 4, 6, 8),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 100, 170, 260)
     ),
     OLASZ(
         "Olasz Mester",
-        Task(Kind.CLUBS, "Legyen # olasz klubod", 2, 3, 3, italian),
-        Task(Kind.ARENAS, "Legyen # olasz arénád", 1, 2, 3, italian),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 3, 5),
+        Task(Kind.CLUBS, "Legyen # olasz klubod", 3, 3, 4, italian),
+        Task(Kind.ARENAS, "Legyen # olasz arénád", 2, 3, 4, italian),
+        Task(Kind.WINS, "Nyerj # rangadót", 4, 6, 8),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
     ),
     KEK(
         "Kék Birodalom",
-        Task(Kind.CLUBS, "Legyen # kihívó (kék) klubod", 4, 5, 5, blue),
-        Task(Kind.ARENAS, "Legyen # kihívó arénád", 2, 3, 4, blue),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 5),
-        Task(Kind.CLUBS, "Legyen # aranyklubod", 1, 1, 2, golden)
+        Task(Kind.CLUBS, "Legyen # kihívó (kék) klubod", 6, 7, 7, blue),
+        Task(Kind.ARENAS, "Legyen # kihívó arénád", 4, 6, 7, blue),
+        Task(Kind.WINS, "Nyerj # rangadót", 4, 6, 8),
+        Task(Kind.CLUBS, "Legyen # aranyklubod", 1, 2, 2, golden)
     ),
     EDZO(
         "Edzőzseni",
-        Task(Kind.CLUBS, "Legyen # klubod", 5, 5, 6),
+        Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
         Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 4),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 8, 9, 9)
+        Task(Kind.WINS, "Nyerj # rangadót", 4, 7, 9),
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 8, 8, 9)
     ),
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
         Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
-        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 5, eternal),
+        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 6, eternal),
         Task(Kind.FINAL, "Nyerj vele Nagydöntőt", 1, 1, 1, eternal)
     ),
     TROFEA(
         "Trófeavadász",
-        Task(Kind.CLUBS, "Legyen # klubod", 4, 4, 6),
-        Task(Kind.ARENAS, "Legyen # arénád", 3, 3, 4),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 5),
-        Task(Kind.TROPHIES, "Szerezd meg mind a # trófeát", 2, 2, 2)
+        Task(Kind.CLUBS, "Legyen # klubod", 4, 6, 7),
+        Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
+        Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is annak számít)", 2, 2, 3)
     );
 
     fun doneCount(game: Game, index: Int): Int = tasks.count { it.done(game, index) }

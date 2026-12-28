@@ -704,6 +704,7 @@ object Rules {
                     finals = if (derby.prize == FINAL_REWARD) it.finals.plusOne(club) else it.finals
                 )
             }
+            .recruit(winner, club)
             .change(derby.by) { it.copy(derbyBonus = false) }
             .change(derby.rival) { it.copy(derbyBonus = false) }
             .say("$result. ${game.players[winner].name} nyert, +$prize M.")
@@ -712,6 +713,13 @@ object Rules {
                 .say("Három győzelem sorban: ${game.players[winner].name} +$STREAK_BONUS M.")
         }
         return finish(g)
+    }
+
+    /** A küldetéses módban a győztes klubhoz ingyen csatlakozik egy játékos, amíg nincs teljes kerete. */
+    private fun Game.recruit(player: Int, code: String): Game {
+        val role = staffNames.indices.firstOrNull { it !in staffOf(code) }
+        if (!settings.quest || role == null || owners[code] != player) return this
+        return copy(staff = staff + (code to staffOf(code) + role)).stat(player) { it.copy(hired = it.hired + 1) }
     }
 
     private fun Map<String, Int>.plusOne(code: String): Map<String, Int> = this + (code to (this[code] ?: 0) + 1)
@@ -1191,7 +1199,7 @@ object Bot {
     }
 
     private val Task.wantsGold: Boolean
-        get() = kind in setOf(Kind.FINAL, Kind.TROPHIES, Kind.GOLD_MIX, Kind.COLORS, Kind.POWER, Kind.BEST) ||
+        get() = kind in setOf(Kind.FINAL, Kind.TROPHIES, Kind.CUPS, Kind.GOLD_MIX, Kind.COLORS, Kind.POWER, Kind.BEST) ||
             (clubs != null && Board.gold.any { it.group != null && clubs.invoke(it) })
 
     /** Melyik körben van most dolga a küldetése szerint. */
