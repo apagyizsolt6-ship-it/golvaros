@@ -1,0 +1,15 @@
+01|1.0|Szeretettel köszöntöm Önöket Gólvárosban! A pályán ma: Zsolt, Niki, Máté és Réka!
+02|1.0|A sorsolás szerint Réka kezdi a játékot.
+03|1.0|Zsolt megvette! Új klubja: Mancseszter Junájtid.
+04|1.0|Máté jegyet vesz, harminckét millió. Niki mosolyog.
+05|1.0|Jön a rangadó! Niki a kihívó, az ellenfél Máté. Szín: sárga.
+06|0.95|Sípszó! Réál Madrid, Juventusz. Elindult a labda!
+07|0.9|Hatalmas védés! Micsoda reflex!
+08|0.9|Kapufa! Még mindig rezeg!
+09|0.85|Góóól! Réál Madrid! Felrobbant a lelátó!
+10|0.85|Góóól! Juventusz! Egyenlített Máté csapata!
+11|0.9|Ezt a nagymamám is bevágta volna!
+12|0.85|Aranygól! Vége! Niki megnyerte a rangadót!
+13|1.0|Figyelem! Valaki közel jár a küldetéséhez!
+14|1.0|Bajern München, Liverpúl, Arzenál, Pári Szen Zsermen, Boruszia Dortmund, Fejenórd, Galataszaráj.
+15|0.95|Gólváros bajnoka: Réka! Gratulálunk!

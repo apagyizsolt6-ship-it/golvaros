@@ -1,0 +1,19 @@
+name: Hangminta
+on:
+  push:
+    branches: [hangminta]
+    paths: ['lines.txt', 'make.py', '.github/workflows/hang.yml']
+permissions:
+  contents: write
+jobs:
+  hang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q piper-tts faster-whisper
+      - run: python -m piper.download_voices hu_HU-imre-medium && mkdir -p hang && python make.py
+      - run: |
+          git config user.name hang && git config user.email hang@users.noreply.github.com
+          git add hang && git commit -qm "Hangminta" && git push -q
