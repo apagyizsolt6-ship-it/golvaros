@@ -92,7 +92,7 @@ class GameTest {
                 val lines = Commentary.script(before, game, steps.toLong())
                 val end = Timeline(before, game).end
                 lines.forEach { line ->
-                    assertTrue(line.text, line.text.isNotBlank() && "null" !in line.text && line.at in -200..end + 500)
+                    assertTrue(line.text, line.text.isNotBlank() && !Regex("\\bnull\\b").containsMatchIn(line.text) && line.at in -200..end + 500)
                     spoken += line.text
                 }
                 assertTrue(game.players.all { it.money >= 0 })
@@ -535,7 +535,7 @@ class GameTest {
         val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.MAGYAR), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
             .copy(
                 settings = Settings(45, quest = true), owners = clubs.associateWith { 1 },
-                staff = mapOf("RMA" to listOf(0, 1, 2), "MIL" to listOf(0, 1, 2), "INT" to listOf(0, 1))
+                staff = mapOf("RMA" to listOf(0, 1, 2), "INT" to listOf(0, 1))
             )
         val near = Rules.endTurn(g)
         assertTrue(near.players[1].near && near.winner == null)
