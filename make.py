@@ -1,22 +1,26 @@
-import subprocess,glob,wave,re,difflib,shutil,os
+import wave,re,os,shutil,itertools
 import numpy as np
+from piper import PiperVoice, SynthesisConfig
 from faster_whisper import WhisperModel
-REF={'03':'Zsolt megvette! Új klubja: Manchester United','06':'Sípszó! Real Madrid, Juventus. Elindult a labda!','09':'Góól! Real Madrid! Felrobbant a lelátó!','10':'Góól! Juventus! Egyenlített Máté csapata!','14':'Bayern München, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasaray','04':'Máté jegyet vesz, 32 millió. Niki mosolyog.'}
+v=PiperVoice.load('hu_HU-imre-medium.onnx'); m=WhisperModel('medium',compute_type='int8')
 def load(p):
     w=wave.open(p); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
     n=int(len(a)*16000/w.getframerate()); return np.interp(np.linspace(0,len(a)-1,n),np.arange(len(a)),a).astype(np.float32)
-norm=lambda t:re.sub(r'[^\w ]','',re.sub(r'(.)\1+',r'\1',t.lower()))
-m=WhisperModel('medium',compute_type='int8')
-SET=[(1.0,.667,.8),(1.1,.4,.6),(1.1,.2,.3),(1.2,.4,.5),(1.2,.2,.2),(1.3,.3,.3)]
-os.makedirs('t',exist_ok=True); out=[]
-for l in open('lines.txt',encoding='utf-8'):
-    n,r,t=l.rstrip('\n').split('|'); best=None
+Z=['Zsolt','Zsólt','Zzsolt','[[ʒːolt]]','[[ʒˈolt]]','[[dʒˈolt]]','[[ʒˈoltː]]']
+CZ=[('{} megvette!','zsolt'),('Gratulálok, {}!','zsolt'),('Jön {}, ő dob!','zsolt')]
+G=['Gól!','Góól!','Góóóól!','[[ɡˈoːːːl]]!','[[ɡɡˈoːːl]]!','És gól!','És góóól!','Ez gól!','Bent van! Gól!','Micsoda gól!','Gól, gól, gól!']
+S=['Sípszó!','Síp, szó!','[[ʃˈiːpsoː]]!','Itt a sípszó!','Megszólal a sípszó!','Sípol a bíró!','A bíró a sípjába fúj!','Kezdődik a meccs!','Elindult a labda!']
+jobs=[(f'z{i}{j}',c.format(z),w) for i,z in enumerate(Z) for j,(c,w) in enumerate(CZ)]+[(f'g{i}',t,'gól') for i,t in enumerate(G)]+[(f's{i}',t,None) for i,t in enumerate(S)]
+SET=[(1.0,.667,.8),(1.15,.4,.5),(1.15,.15,.2),(1.3,.4,.4)]
+shutil.rmtree('proba',ignore_errors=True); os.makedirs('proba'); out=[]
+norm=lambda t:re.sub(r'(.)\1+',r'\1',re.sub(r'[^\w ]','',t.lower())).strip()
+for k,t,w in jobs:
+    try: out.append(f'# {k} {t} FONEMA {v.phonemize(t)}')
+    except Exception as e: out.append(f'# {k} {e}')
     for i,(a,b,c) in enumerate(SET):
-        p=f't/{n}_{i}.wav'
-        subprocess.run(['python','-m','piper','-m','hu_HU-imre-medium','--length-scale',str(a*float(r)),'--noise-scale',str(b),'--noise-w-scale',str(c),'-f',p,'--',t],check=True,stderr=subprocess.DEVNULL)
+        p=f'proba/{k}_{i}.wav'
+        with wave.open(p,'wb') as f: v.synthesize_wav(t,f,syn_config=SynthesisConfig(length_scale=a,noise_scale=b,noise_w_scale=c))
         x=' '.join(s.text.strip() for s in m.transcribe(load(p),language='hu',beam_size=5)[0])
-        q=difflib.SequenceMatcher(None,norm(REF.get(n,t)),norm(x)).ratio()
-        out.append(f'{n}|{i}|{q:.2f}|{x}')
-        if best is None or q>best[0]: best=(q,p)
-    shutil.copy(best[1],f'hang/{n}.wav'); out.append(f'{n}|LEGJOBB|{best[0]:.2f}|{best[1]}')
-open('hang/atirat.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+        ok=(w in norm(x)) if w else norm(t)==norm(x)
+        out.append(f'{k}|{i}|{"OK" if ok else "--"}|{x}')
+open('proba/atirat.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
