@@ -122,7 +122,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     ),
     VILAG(
         "Világhódító",
-        Task(Kind.COLORS, "Legyen klubod mind a # színből", 6, 6, 6),
+        Task(Kind.COLORS, "Legyen klubod # különböző színből", 6, 6, 6),
         Task(Kind.ARENAS, "Legyen # arénád", 2, 4, 6),
         Task(Kind.HIRES, "Igazolj # játékost", 4, 8, 12),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
