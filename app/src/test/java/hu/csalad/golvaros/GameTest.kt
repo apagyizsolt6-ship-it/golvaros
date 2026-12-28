@@ -330,7 +330,7 @@ class GameTest {
             assertEquals(Phase.LEAVE, first.phase)
             assertEquals(Board.EXIT_POS, first.players[0].pos)
             assertEquals(1, first.players[0].goldLaps)
-            assertEquals(Board.GOLD, Rules.pass(first.copy(remaining = 0), Random(seed)).players[0].ring)
+            assertEquals(Board.GOLD, Rules.pass(first.copy(remaining = 0, spin = false), Random(seed)).players[0].ring)
             val second = Rules.roll(gold(5, laps = 1), Random(seed))
             assertEquals(Board.INNER, second.players[0].ring.coerceAtMost(Board.INNER))
             assertTrue(second.move!!.path.first() == Board.cell(Board.INNER, Board.KI_POS))
@@ -366,7 +366,7 @@ class GameTest {
         assertEquals(million(497), Rules.buy(g).players[0].money)
         val start = game(Phase.ROLL, Player("a", "A", 0, pos = 16), Player("b", "B", 1, money = 0))
             .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
-        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.dice.distinct().size == 2 && it.field.group == Group.KIHIVO }
+        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && Board.outer[it.players[0].pos].group == Group.KIHIVO }
         assertEquals(million(6), paid.players[1].money)
     }
 
