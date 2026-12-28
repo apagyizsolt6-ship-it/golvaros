@@ -45,11 +45,11 @@ enum class Mission(
     RIVALS("Örök rivális", "Legyen tiéd a Fradi vagy az Újpest, legalább # szinttel fejlesztve", Difficulty.MEDIUM, 2, 3, 2, 3),
     THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 11, 12, 11, 12),
     DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
-    STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 5, 5, 5, 5),
+    STARS("Sztárgyűjtő", "Legyen # sztár- vagy aranyklubod a végén", Difficulty.HARD, 5, 5, 5, 5),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 13, 14, 13, 14),
     MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 9, 13, 9, 13),
     CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.MEDIUM, 48, 48, 48, 48),
-    ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
+    ALLROUND("Mindenevő", "Legyen klubod # különböző csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
 
     fun target(settings: Settings): Int =
         targets[(if (settings.rounds < SEASON) 0 else 1) + (if (settings.dice == 1) 2 else 0)]
@@ -73,7 +73,7 @@ enum class Mission(
             RIVALS -> clubs.filter { it.code == "FTC" || it.code == "UTE" }.maxOfOrNull { game.level(it.code) } ?: 0
             DREAM -> clubs.maxOfOrNull { game.staffOf(it.code).size } ?: 0
             THRIFTY -> if (player.loan) 0 else clubs.size
-            STARS -> clubs.count { it.group == Group.SZTAR }
+            STARS -> clubs.count { it.group == Group.SZTAR || it.group == Group.ARANY }
             INVESTOR -> clubs.size
             CATCH -> stats.bestTicket / 2
             ALLROUND -> clubs.map { it.group }.distinct().size

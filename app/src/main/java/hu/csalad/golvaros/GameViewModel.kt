@@ -39,7 +39,10 @@ private const val BEAT_MILLIS = 25_000L
 const val DICE_MILLIS = 800L
 const val STEP_MILLIS = 230L
 
-enum class Banner { START, TURN, UNLOCKED }
+/** A Szerencsekerék pörgése és az eredmény kiírása együtt. */
+const val WHEEL_MILLIS = 4_600L
+
+enum class Banner { START, TURN, UNLOCKED, GOLD, CRAZY }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
@@ -210,20 +213,29 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             } else if (fresh.game.rollSeq != old.game.rollSeq) {
                 animatedUntil = time + DICE_MILLIS
             }
+            if (fresh.game.wheel?.seq != old.game.wheel?.seq) {
+                animatedUntil = maxOf(animatedUntil, time) + WHEEL_MILLIS
+            }
         }
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
         val wasMine = old != null && myTurn
         val wasLocked = old != null && me?.unlocked == false
+        val wasGoldLocked = old != null && me?.goldOpen == false
         room = fresh
         val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
         val newSeason = old != null && fresh.game.playing && fresh.game.report?.season != old.game.report?.season
         val opened = wasLocked && me?.unlocked == true && fresh.game.playing
-        if (started || newSeason || opened || (old != null && !wasMine && myTurn)) signal(started, newSeason, opened)
+        val notices = listOfNotNull(
+            Banner.UNLOCKED.takeIf { opened },
+            Banner.GOLD.takeIf { wasGoldLocked && me?.goldOpen == true && fresh.game.playing },
+            Banner.CRAZY.takeIf { old != null && fresh.game.crazy != null && old.game.round != fresh.game.round }
+        )
+        if (started || newSeason || notices.isNotEmpty() || (old != null && !wasMine && myTurn)) signal(started, newSeason, notices)
     }
 
     /** Sípszó a kezdéskor, rövid jelzés, amikor én jövök. */
-    private fun signal(started: Boolean, newSeason: Boolean, opened: Boolean) {
+    private fun signal(started: Boolean, newSeason: Boolean, notices: List<Banner>) {
         signalJob?.cancel()
         signalJob = viewModelScope.launch {
             if (started) {
@@ -236,9 +248,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 // A jelzés megvárja, amíg a másik bábu a helyére ér
                 delay((animatedUntil + 400 - now()).coerceAtLeast(0))
             }
-            if (opened) {
+            for (notice in notices) {
                 if (vibration) signals.longBuzz()
-                banner = Banner.UNLOCKED
+                banner = notice
                 delay(2_600)
                 banner = null
             }
@@ -376,12 +388,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** Lejárt idő: a játék dob, de nem vásárol és nem fejleszt. */
     private fun timeUp(game: Game): Game = when (game.phase) {
         Phase.ROLL -> Rules.roll(game, Random.Default)
-        Phase.BUY, Phase.PROMOTE, Phase.LEAVE -> Rules.pass(game, Random.Default)
+        Phase.BUY, Phase.PROMOTE, Phase.LEAVE, Phase.TROPHY -> Rules.pass(game, Random.Default)
         Phase.UPGRADE -> Rules.endTurn(game)
         Phase.VAR -> Rules.passVar(game, Random.Default)
-        Phase.TRANSFER, Phase.DERBY -> Rules.done(game)
+        Phase.TRANSFER, Phase.DERBY, Phase.GRAND -> Rules.done(game)
         // Ha nem választ, a legolcsóbb klubja megy el
         Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
+        Phase.PICK -> Rules.walkTo(game, game.walkable().random(), Random.Default)
         Phase.TRADE_REPLY -> Rules.answer(game, accept = false)
         Phase.DERBY_REPLY -> Rules.reply(game, game.strongest(game.actor)!!.code, Random.Default)
         Phase.LOBBY, Phase.OVER -> game

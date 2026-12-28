@@ -60,10 +60,18 @@ import androidx.compose.ui.unit.sp
 import hu.csalad.golvaros.DICE_MILLIS
 import hu.csalad.golvaros.GameViewModel
 import hu.csalad.golvaros.STEP_MILLIS
+import hu.csalad.golvaros.WHEEL_MILLIS
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.ENTRY_CLUBS
 import hu.csalad.golvaros.game.ENTRY_LEVELS
 import hu.csalad.golvaros.game.Trade
+import hu.csalad.golvaros.game.Crazy
+import hu.csalad.golvaros.game.FINAL_REWARD
+import hu.csalad.golvaros.game.GOLD_ARENAS
+import hu.csalad.golvaros.game.TROPHY_PRICE
+import hu.csalad.golvaros.game.TROPHY_WORTH
+import hu.csalad.golvaros.game.Wheel
+import hu.csalad.golvaros.game.goldClubs
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Rules
@@ -94,17 +102,28 @@ fun GameScreen(vm: GameViewModel, room: Room) {
 
     // A gombok csak akkor jelennek meg, amikor a bábu már megérkezett
     val moveSeq = game.move?.seq ?: 0
-    val seq = game.rollSeq + moveSeq
+    val wheelSeq = game.wheel?.seq ?: 0
+    val seq = game.rollSeq + moveSeq + wheelSeq
     var arrived by remember { mutableIntStateOf(seq) }
     var arrivedMove by remember { mutableIntStateOf(moveSeq) }
+    var arrivedWheel by remember { mutableIntStateOf(wheelSeq) }
+    var spinning by remember { mutableStateOf<Wheel?>(null) }
     LaunchedEffect(seq) {
+        spinning = null
         if (seq != arrived) {
             val steps = if (moveSeq != arrivedMove) game.move?.path?.size ?: 0 else 0
             delay((if (steps == 0 || game.move?.rolled == true) DICE_MILLIS else 0L) + steps * STEP_MILLIS + 300)
             arrivedMove = moveSeq
+            if (wheelSeq != arrivedWheel) {
+                arrivedWheel = wheelSeq
+                spinning = game.wheel
+                delay(WHEEL_MILLIS)
+                spinning = null
+            }
             arrived = seq
         }
     }
+    var walkTo by remember { mutableStateOf<Int?>(null) }
 
     BackHandler { leaving = true }
     Column(
@@ -117,7 +136,11 @@ fun GameScreen(vm: GameViewModel, room: Room) {
             }
         }
         Box(Modifier.weight(1f).padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
-            BoardView(game) { field = it }
+            BoardView(game) { cell ->
+                val picking = game.phase == Phase.PICK && vm.myTurn && arrived == seq
+                if (picking && cell / 100 == game.current.ring && cell % 100 in game.walkable()) walkTo = cell % 100
+                else field = cell
+            }
         }
         if (game.phase == Phase.OVER && arrived == seq) {
             Results(vm, game)
@@ -127,7 +150,20 @@ fun GameScreen(vm: GameViewModel, room: Room) {
         Spacer(Modifier.height(6.dp))
     }
 
-    vm.banner?.let { BannerOverlay(it) }
+    walkTo?.let { pos ->
+        AlertDialog(
+            onDismissRequest = { walkTo = null },
+            title = { Text("Ide sétálsz?") },
+            text = { Text(Board.ring(game.current.ring)[pos].name) },
+            confirmButton = {
+                TextButton(onClick = { walkTo = null; vm.act { Rules.walkTo(it, pos, Random.Default) } }) { Text("Igen") }
+            },
+            dismissButton = { TextButton(onClick = { walkTo = null }) { Text("Mást választok") } }
+        )
+    }
+
+    spinning?.let { WheelOverlay(it, game.players[it.player].name) }
+    vm.banner?.let { BannerOverlay(it, game.crazy) }
     if (game.pausedBy != null && game.playing) PauseOverlay(vm, game) { vm.close() }
 
     // Csak a most érkező szezonzárást mutatja, a régit belépéskor nem
@@ -207,6 +243,9 @@ private fun Controls(
             if (vm.me?.mission != null) TextButton(onClick = onMission) { Text("Küldetés") }
             TextButton(onClick = onMenu) { Text("Menü") }
         }
+        game.crazy?.let {
+            Text("${it.title}: ${it.text}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFFED6FA3))
+        }
         val lines = if (ready) game.log.takeLast(2) else listOf("Mozgás a pályán…")
         Column(Modifier.heightIn(min = 38.dp)) {
             lines.forEach { Text(it, fontSize = 13.sp, lineHeight = 18.sp) }
@@ -232,17 +271,50 @@ private fun Controls(
                     vm.act { Rules.offer(it, trade) }
                 }
             }
+            game.phase == Phase.PICK -> Text(
+                "Séta! Koppints a táblán arra a mezőre a saját körödben, ahova lépnél.",
+                Modifier.heightIn(min = 52.dp), fontWeight = FontWeight.Bold
+            )
+            game.phase == Phase.TROPHY -> TwoButtons(
+                "Megveszem ($TROPHY_PRICE M)", { vm.act(Rules::buyTrophy) },
+                "Kihagyom", { vm.act { Rules.pass(it, Random.Default) } }, enabled
+            )
+            game.phase == Phase.GRAND -> {
+                Text("Nagydöntő $FINAL_REWARD millióért! Kit hívsz ki? A legerősebb klubjaitok játszanak.", fontSize = 13.sp)
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    game.rivals().forEach { i ->
+                        GoldButton({ vm.act { Rules.grand(it, i, Random.Default) } }, Modifier.weight(1f), enabled) {
+                            Text(
+                                game.players[i].name, fontWeight = FontWeight.Bold,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
             game.phase == Phase.SELL -> SellButtons(vm, game, enabled)
             game.phase == Phase.TRADE_REPLY -> TradeAnswer(vm, game, enabled)
             game.phase == Phase.BUY -> TwoButtons(
-                "Megveszem (${money(million(game.field.group!!.price))})", { vm.act(Rules::buy) },
+                "Megveszem (${money(game.price(game.field))})", { vm.act(Rules::buy) },
                 "Kihagyom", { vm.act { Rules.pass(it, Random.Default) } }, enabled
             )
             game.phase == Phase.PROMOTE || game.phase == Phase.LEAVE -> {
                 val inside = game.phase == Phase.LEAVE
                 val left = if (game.remaining > 0) " Még ${game.remaining} lépésed van." else ""
-                Text((if (inside) "Kapu! Kimész a külső körbe?" else "Kapu! Bemész a belső körbe?") + left, fontSize = 13.sp)
+                val question = when {
+                    !inside -> "Kapu! Bemész a középső körbe?"
+                    game.current.ring == Board.GOLD -> "Kimész az Aranykörből? Legközelebb már muszáj."
+                    else -> "Kapu! Kimész a külső körbe?"
+                }
+                Text(question + left, fontSize = 13.sp)
                 Spacer(Modifier.height(6.dp))
+                if (game.canEnterGold) {
+                    GoldButton({ vm.act(Rules::enterGold) }, Modifier.fillMaxWidth(), enabled) {
+                        Text("Bemegyek az Aranykörbe!", fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
                 TwoButtons(
                     if (inside) "Kimegyek" else "Bemegyek",
                     { vm.act { if (inside) Rules.leave(it, Random.Default) else Rules.promote(it, Random.Default) } },
@@ -280,7 +352,7 @@ private fun TwoButtons(yes: String, onYes: () -> Unit, no: String, onNo: () -> U
 @Composable
 private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
     var open by remember(game.turn, game.round) { mutableStateOf(false) }
-    TwoButtons("Fejlesztek", { open = true }, "Kör vége", { vm.act(Rules::endTurn) }, enabled)
+    TwoButtons(if (game.freeUpgrade) "Ingyen fejlesztek!" else "Fejlesztek", { open = true }, "Kör vége", { vm.act(Rules::endTurn) }, enabled)
     if (open) AlertDialog(
         onDismissRequest = { open = false },
         title = { Text("Melyik klubot fejleszted?") },
@@ -292,7 +364,7 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                         Column(Modifier.weight(1f)) {
                             Text("${club.name}: ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
                             Text(
-                                "Ára ${money(upgradePrice(club))} · jegy: ${money(ticket(club, level))} → ${money(ticket(club, level + 1))}",
+                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(ticket(club, level))} → ${money(ticket(club, level + 1))}",
                                 fontSize = 12.sp
                             )
                         }
@@ -568,6 +640,7 @@ private fun ResultRow(game: Game, place: Int, index: Int, best: Int) {
         Color(0xFFF0CC6A) to p.money,
         Color(0xFF4C9DF5) to game.clubsWorth(index),
         Color(0xFF4CC468) to game.upgradesWorth(index),
+        Color(0xFFFFFBE0) to game.trophiesWorth(index),
         Color(0xFFA47BFF) to p.bonus
     )
     Column {
@@ -590,6 +663,7 @@ private fun ResultRow(game: Game, place: Int, index: Int, best: Int) {
         val text = buildString {
             append("Pénz ${money(p.money)} · Klubok ${money(game.clubsWorth(index))}")
             append(" · Fejlesztés ${money(game.upgradesWorth(index))}")
+            if (game.trophiesWorth(index) > 0) append(" · Trófeák ${money(game.trophiesWorth(index))}")
             if (p.bonus > 0) append(" · Küldetés ${money(p.bonus)}")
             if (game.debt(index) > 0) append(" · Kölcsön ${money(-game.debt(index))}")
         }
@@ -629,7 +703,9 @@ private fun MissionDialog(game: Game, index: Int, onClose: () -> Unit) {
         onDismissRequest = onClose,
         title = { GoldText("Titkos küldetésed", 20.sp) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(mission.title, fontWeight = FontWeight.Bold, fontSize = 18.sp)
                 Text(mission.describe(settings) + ".")
                 LinearProgressIndicator(
@@ -640,13 +716,20 @@ private fun MissionDialog(game: Game, index: Int, onClose: () -> Unit) {
                 Line(mission.difficulty.label, "Jutalom: ${mission.difficulty.reward} M")
                 Text("Csak te látod. A végén derül ki a többieknek.", fontSize = 13.sp)
                 Spacer(Modifier.height(6.dp))
-                Text("Belépő a belső körbe", fontWeight = FontWeight.Bold)
+                Text("Belépő a középső körbe", fontWeight = FontWeight.Bold)
                 if (game.players[index].unlocked) {
                     Text("Megvan! A négy kapunál bemehetsz.", color = Color(0xFF7EE08F))
                 } else {
                     Line("Klubok", "${game.clubsOf(index).size} / $ENTRY_CLUBS")
                     Line("Fejlesztések", "${game.levelsOf(index)} / $ENTRY_LEVELS")
                     Text("Ha mindkettő megvan, a játék szól, és a kapuknál rákérdez.", fontSize = 13.sp)
+                }
+                Text("Belépő az Aranykörbe", fontWeight = FontWeight.Bold)
+                if (game.players[index].goldOpen) {
+                    Text("Megvan! A KUPA mezőnél bemehetsz.", color = Color(0xFFFFE594))
+                } else {
+                    Line("Középső köri klubok", "${game.innerClubsOf(index)} / ${goldClubs(game.players.size)}")
+                    Line("Arénák", "${game.arenasOf(index)} / $GOLD_ARENAS")
                 }
             }
         },
@@ -709,7 +792,7 @@ private fun PauseOverlay(vm: GameViewModel, game: Game, onLeave: () -> Unit) {
 
 /** Nem fogja meg az érintéseket, így közben is lehet nyomni a gombokat. */
 @Composable
-private fun BannerOverlay(banner: Banner) {
+private fun BannerOverlay(banner: Banner, crazy: Crazy?) {
     val pulse = rememberInfiniteTransition(label = "villanás")
     val alpha by pulse.animateFloat(
         0.35f, 1f, infiniteRepeatable(tween(300), RepeatMode.Reverse), label = "villanás"
@@ -717,7 +800,9 @@ private fun BannerOverlay(banner: Banner) {
     val (label, color) = when (banner) {
         Banner.START -> "Kezdődik a meccs!" to Color(0xFFF0CC6A)
         Banner.TURN -> "Te jössz!" to Color(0xFFFF7A52)
-        Banner.UNLOCKED -> "Megnyílt a belső kör!" to Color(0xFF4CC468)
+        Banner.UNLOCKED -> "Megnyílt a középső kör!" to Color(0xFF4CC468)
+        Banner.GOLD -> "Megnyílt az Aranykör!" to Color(0xFFFFE594)
+        Banner.CRAZY -> "Őrült kör: ${crazy?.title.orEmpty()}!" to Color(0xFFED6FA3)
     }
     Box(
         Modifier.fillMaxSize().border(8.dp, color.copy(alpha = alpha)),
@@ -727,7 +812,7 @@ private fun BannerOverlay(banner: Banner) {
             color = Color(0xF017130D), shape = RoundedCornerShape(20.dp), border = BorderStroke(2.dp, color)
         ) {
             GoldText(
-                label, if (banner == Banner.UNLOCKED) 23.sp else 28.sp,
+                label, if (banner == Banner.START || banner == Banner.TURN) 28.sp else 20.sp,
                 Modifier.padding(horizontal = 26.dp, vertical = 18.dp)
             )
         }
@@ -738,20 +823,21 @@ private fun BannerOverlay(banner: Banner) {
 private fun FieldDialog(game: Game, cell: Int, onClose: () -> Unit) {
     val field = Board.field(cell)
     val gate = Board.gate(cell / 100, cell % 100)?.let { Board.ring(1 - cell / 100)[it].name }
+    val holder = game.trophies[field.code]?.let { "\n\nA gazdája: ${game.players[it].name}." }.orEmpty()
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(field.name) },
         text = {
             val group = field.group
             if (group == null) {
-                Text(field.info + if (gate != null) "\n\nKapu: innen ide lehet átmenni: $gate." else "")
+                Text(field.info + holder + if (gate != null) "\n\nKapu: innen ide lehet átmenni: $gate." else "")
             } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Surface(color = group.color, contentColor = Color.White, shape = RoundedCornerShape(8.dp)) {
                     Text(group.label, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), fontWeight = FontWeight.Bold)
                 }
                 val owner = game.owners[field.code]
                 Text(if (owner == null) "Szabad klub" else "Tulajdonos: ${game.players[owner].name}")
-                Line("Ár", money(million(group.price)))
+                Line(if (game.crazy == Crazy.AKCIO) "Ár (Akciónap)" else "Ár", money(game.price(field)))
                 Line("Fejlesztés szintenként", money(upgradePrice(field)))
                 levelNames.forEachIndexed { level, name ->
                     val now = owner != null && game.level(field.code) == level
@@ -787,6 +873,7 @@ private fun PlayerDialog(game: Game, index: Int, onClose: () -> Unit) {
                 Line("Pénz", money(p.money))
                 if (game.debt(index) > 0) Line("Kölcsön", money(-game.debt(index)))
                 Line("A birodalom értéke", money(game.worth(index)), true)
+                game.trophiesOf(index).forEach { Line(it.name, "$TROPHY_WORTH M") }
                 if (p.vars > 0) Line("Videóbíró", "${p.vars} db")
                 if (p.fullHouse) Text("Telt ház: a következő jegybevétele dupla.")
                 if (p.derbyBonus) Text("A következő rangadóján +2 erő.")

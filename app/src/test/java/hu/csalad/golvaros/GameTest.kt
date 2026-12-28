@@ -4,7 +4,10 @@ import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Card
+import hu.csalad.golvaros.game.Crazy
 import hu.csalad.golvaros.game.Game
+import hu.csalad.golvaros.game.Prize
+import hu.csalad.golvaros.game.goldClubs
 import hu.csalad.golvaros.game.Group
 import hu.csalad.golvaros.game.Mission
 import hu.csalad.golvaros.game.Phase
@@ -39,7 +42,10 @@ class GameTest {
         assertEquals(18, Board.inner.size)
         assertEquals(38, Board.clubs.size)
         assertEquals("FEL", Board.outer[Board.FEL_POS].code)
-        assertEquals(listOf(6, 6, 10, 7, 9), Group.entries.map { g -> Board.clubs.values.count { it.group == g } })
+        assertEquals(12, Board.gold.size)
+        assertEquals("KAPU", Board.gold[Board.EXIT_POS].code)
+        assertEquals("KI", Board.inner[Board.KI_POS].code)
+        assertEquals(listOf(6, 6, 10, 7, 3, 6), Group.entries.map { g -> Board.clubs.values.count { it.group == g } })
     }
 
     @Test
@@ -48,13 +54,15 @@ class GameTest {
         assertEquals("7,5 M", money(15))
         assertEquals("–0,5 M", money(-1))
         assertEquals(15, upgradePrice(Board.clubs.getValue("JUV")))
-        assertEquals(million(48), ticket(Board.clubs.getValue("RMA"), 3))
+        assertEquals(million(96), ticket(Board.clubs.getValue("RMA"), 3))
     }
 
     @Test
     fun botGamesAlwaysFinish() {
         val phases = mutableSetOf<Phase>()
         val cards = mutableSetOf<Card>()
+        val prizes = mutableSetOf<Prize>()
+        val crazies = mutableSetOf<Crazy>()
         var inner = 0
         repeat(600) { seed ->
             val random = Random(seed)
@@ -69,6 +77,8 @@ class GameTest {
             while (game.phase != Phase.OVER) {
                 phases += game.phase
                 game.card?.let { cards += it }
+                game.wheel?.let { prizes += it.prize }
+                game.crazy?.let { crazies += it }
                 game = Bot.step(game, game.players[game.actor].bot!!, random)
                 assertTrue(game.players.all { it.money >= 0 })
                 assertTrue(game.owners.values.all { it in game.players.indices })
@@ -78,16 +88,19 @@ class GameTest {
                 assertTrue(++steps < 12_000)
             }
             assertEquals(game.settings.rounds, game.round)
-            if (game.players.any { it.ring == Board.INNER }) inner++
+            if (game.players.any { it.goldOpen }) inner++
+            assertTrue(game.players.none { it.ring == Board.GOLD && it.goldLaps > 1 })
             val json = Json.encodeToString(game)
             assertEquals(game, Json.decodeFromString<Game>(json))
             assertTrue(json.length < 30_000)
         }
-        // Könnyű feljutni: a játékok többségében jár valaki a belső körben a végén is
+        // A játékok jó részében valakinek megnyílik az Aranykör
         assertTrue("$inner", inner > 300)
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         assertEquals(Phase.entries.toSet() - Phase.LOBBY - Phase.OVER - Phase.TRADE_REPLY, phases)
         assertEquals(Card.entries.toSet(), cards)
+        assertEquals(Prize.entries.toSet(), prizes)
+        assertEquals(Crazy.entries.toSet(), crazies)
     }
 
     /** Kiírja, milyen gyakran sikerülnek a küldetések; ebből van beállítva a célszámuk. */
@@ -97,6 +110,9 @@ class GameTest {
             val done = mutableMapOf<Mission, MutableList<Boolean>>()
             var opened = 0
             var loans = 0
+            var gold = 0
+            var trophies = 0
+            var worth = 0L
             repeat(1500) { seed ->
                 val random = Random(seed + rounds * 10_000 + dice)
                 val people = List(2 + seed % 3) { Player("p$it", "J$it", it, bot = BotLevel.MEDIUM) }
@@ -106,10 +122,16 @@ class GameTest {
                 game.report!!.missions.forEach { done.getOrPut(it.mission) { mutableListOf() } += it.done }
                 if (game.players.all { it.unlocked }) opened++
                 if (game.players.any { it.debts > 0 }) loans++
+                if (game.players.any { it.goldOpen }) gold++
+                trophies += game.trophies.size
+                worth += game.players.indices.sumOf { game.worth(it) } / game.players.size / 2
                 assertTrue(game.winReason().isNotEmpty())
             }
             println("KULDETES $rounds/$dice X BELEPO ${opened * 100 / 1500}%")
             println("KULDETES $rounds/$dice X KOLCSON ${loans * 100 / 1500}%")
+            println("KULDETES $rounds/$dice X ARANYKOR ${gold * 100 / 1500}%")
+            println("KULDETES $rounds/$dice X TROFEA ${trophies * 100 / 3000}%")
+            println("KULDETES $rounds/$dice X VAGYON_MILLIO ${worth / 1500}%")
             done.toSortedMap().forEach { (mission, list) ->
                 println("KULDETES $rounds/$dice ${mission.difficulty} $mission ${list.count { it } * 100 / list.size}%")
             }
@@ -257,12 +279,12 @@ class GameTest {
         val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, pos = 16), Player("b", "B", 1, money = 0))
             .copy(owners = owners, levels = levels)
         // Kihívó arénában 24 M a jegy: a kölcsönnel kijön
-        val paid = (0..50).map { Rules.roll(start, Random(it)) }.first { it.field.group == Group.KIHIVO }
+        val paid = (0..50).map { Rules.roll(start, Random(it)) }.first { it.field.group == Group.KIHIVO && !it.spin && it.wheel == null }
         assertEquals(million(24), paid.players[1].money)
         assertTrue(paid.players[0].loan)
         // Ha a szezonban már volt kölcsöne, választania kell
         val broke = start.copy(players = start.players.map { it.copy(loan = it.id == "a") })
-        val sell = (0..50).map { Rules.roll(broke, Random(it)) }.first { it.phase == Phase.SELL }
+        val sell = (0..50).map { Rules.roll(broke, Random(it)) }.first { it.phase == Phase.SELL && !it.spin }
         assertEquals(0, sell.actor)
         val one = Rules.sell(sell, "FTC")
         assertTrue("FTC" !in one.owners && one.phase == Phase.SELL)
@@ -294,6 +316,90 @@ class GameTest {
         assertEquals(1, Bot.step(bad, BotLevel.MEDIUM, Random(1)).owners["AJA"])
         val good = Rules.offer(g, Trade(1, "FTC", null, 0))
         assertEquals(1, Bot.step(good, BotLevel.MEDIUM, Random(1)).owners["FTC"])
+    }
+
+    private fun gold(pos: Int, laps: Int = 0) = game(
+        Phase.ROLL, Player("a", "A", 0, ring = Board.GOLD, pos = pos, goldLaps = laps, goldOpen = true), Player("b", "B", 1)
+    )
+
+    @Test
+    fun goldRingAsksFirstThenSendsOut() {
+        repeat(40) { seed ->
+            val first = Rules.roll(gold(5), Random(seed))
+            assertEquals(1, first.dice.size)
+            assertEquals(Phase.LEAVE, first.phase)
+            assertEquals(Board.EXIT_POS, first.players[0].pos)
+            assertEquals(1, first.players[0].goldLaps)
+            assertEquals(Board.GOLD, Rules.pass(first.copy(remaining = 0), Random(seed)).players[0].ring)
+            val second = Rules.roll(gold(5, laps = 1), Random(seed))
+            assertEquals(Board.INNER, second.players[0].ring.coerceAtMost(Board.INNER))
+            assertTrue(second.move!!.path.first() == Board.cell(Board.INNER, Board.KI_POS))
+        }
+    }
+
+    @Test
+    fun goldOpensWithInnerClubsAndArenas() {
+        val levels = mapOf("ROM" to 3, "NAP" to 2)
+        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1))
+            .copy(owners = mapOf("ROM" to 0, "NAP" to 0, "MIL" to 0), levels = levels)
+        assertTrue(!Rules.endTurn(g).players[0].goldOpen)
+        assertTrue(Rules.upgrade(g, "NAP").players[0].goldOpen)
+        assertEquals(2, goldClubs(4))
+        val at = game(Phase.LEAVE, Player("a", "A", 0, ring = 1, pos = 0, goldOpen = true), Player("b", "B", 1))
+        val inside = Rules.enterGold(at.copy(remaining = 4))
+        assertEquals(Board.GOLD, inside.players[0].ring)
+        assertEquals(0, inside.players[0].pos)
+        assertTrue(!at.copy(players = at.players.map { it.copy(goldOpen = false) }).canEnterGold)
+    }
+
+    @Test
+    fun trophyIsWorthDouble() {
+        val g = game(Phase.TROPHY, Player("a", "A", 0, ring = Board.GOLD, pos = 2), Player("b", "B", 1))
+        val bought = Rules.buyTrophy(g)
+        assertEquals(million(440), bought.players[0].money)
+        assertEquals(million(560), bought.worth(0))
+    }
+
+    @Test
+    fun crazyRoundsChangePricesAndTickets() {
+        val g = game(Phase.BUY, Player("a", "A", 0, pos = 7), Player("b", "B", 1)).copy(crazy = Crazy.AKCIO)
+        assertEquals(million(497), Rules.buy(g).players[0].money)
+        val start = game(Phase.ROLL, Player("a", "A", 0, pos = 16), Player("b", "B", 1, money = 0))
+            .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
+        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.dice.distinct().size == 2 && it.field.group == Group.KIHIVO }
+        assertEquals(million(6), paid.players[1].money)
+    }
+
+    @Test
+    fun crazyRoundComesEveryTenth() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1)).copy(turn = 1, round = 9)
+        val ten = Rules.endTurn(g)
+        assertTrue(ten.crazy != null)
+        assertTrue(Rules.endTurn(ten.copy(phase = Phase.UPGRADE, turn = 1)).crazy == null)
+    }
+
+    @Test
+    fun doubleGivesASpin() {
+        val start = game(Phase.ROLL, Player("a", "A", 0), Player("b", "B", 1))
+        (0..200).map { Rules.roll(start, Random(it)) }.forEach { g ->
+            // Vásárlásnál a pörgetés még hátravan
+            val lucky = g.dice[0] == g.dice[1]
+            if (g.phase == Phase.BUY) assertEquals(lucky, g.spin)
+            else if (g.field.code != "KERÉK") assertEquals(lucky, g.wheel != null)
+        }
+        val one = start.copy(settings = Settings(dice = 1))
+        val six = (0..80).map { Rules.roll(one, Random(it)) }.first { it.dice == listOf(6) }
+        assertTrue(Rules.pass(six, Random(1)).wheel != null)
+    }
+
+    @Test
+    fun freeUpgradeCostsNothing() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = 0), Player("b", "B", 1))
+            .copy(owners = mapOf("RMA" to 0), freeUpgrade = true)
+        val up = Rules.upgrade(g, "RMA")
+        assertEquals(1, up.level("RMA"))
+        assertEquals(0, up.players[0].money)
+        assertTrue(!up.freeUpgrade)
     }
 
     @Test
@@ -332,8 +438,8 @@ class GameTest {
             assertEquals(1, asked.actor)
             val g = Rules.reply(asked, "HON", Random(seed))
             val derby = g.derby!!
-            // Real: 5 + 3 igazolás; Honvéd: 2 + 2 a kártyáért
-            val home = derby.die + 8
+            // Real: 6 + 3 igazolás; Honvéd: 2 + 2 a kártyáért
+            val home = derby.die + 9
             val away = derby.rivalDie + 4
             assertTrue(home != away)
             assertEquals(million(if (home > away) 130 else 100), g.players[0].money)
@@ -345,7 +451,7 @@ class GameTest {
     @Test
     fun derbyLoserCanAskForVar() {
         val asked = Rules.challenge(derbyGame(1), "RMA", 1)
-        val g = (0..50).map { Rules.reply(asked, "HON", Random(it)) }.first { it.phase == Phase.VAR }
+        val g = (0..200).map { Rules.reply(asked, "HON", Random(it)) }.first { it.phase == Phase.VAR }
         assertEquals(1, g.actor)
         assertEquals(million(200), g.players.sumOf { it.money })
         val again = Rules.useVar(g, Random(3))
@@ -386,11 +492,13 @@ class GameTest {
 
     @Test
     fun fieldsDoNotOverlap() {
-        val cells = Board.outer.indices.map { Board.cell(0, it) } + Board.inner.indices.map { Board.cell(1, it) }
+        val cells = Board.outer.indices.map { Board.cell(0, it) } + Board.inner.indices.map { Board.cell(1, it) } +
+            Board.gold.indices.map { Board.cell(2, it) }
         for (a in cells) for (b in cells) if (a < b) {
             val (ax, ay) = Board.xy(a)
             val (bx, by) = Board.xy(b)
-            assertTrue((ax - bx) * (ax - bx) + (ay - by) * (ay - by) > 43f * 43f)
+            val gap = Board.radius(a) + Board.radius(b)
+            assertTrue((ax - bx) * (ax - bx) + (ay - by) * (ay - by) > gap * gap)
         }
     }
 }

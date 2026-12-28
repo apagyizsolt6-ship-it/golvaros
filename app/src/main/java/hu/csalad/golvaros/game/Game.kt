@@ -34,6 +34,40 @@ const val CATCH_UP = 30
 /** Ennyi klub és fejlesztés kell a belső körhöz. */
 const val ENTRY_CLUBS = 5
 const val ENTRY_LEVELS = 5
+
+/** Az Aranykör belépője: ennyi középső köri klub és aréna. Négyen kevesebb klub jut egy játékosra. */
+fun goldClubs(players: Int): Int = if (players >= 4) 2 else 3
+const val GOLD_ARENAS = 2
+const val TROPHY_PRICE = 60
+const val TROPHY_WORTH = 120
+const val FINAL_REWARD = 100
+
+/** Ennyi körönként jön egy Őrült kör. */
+const val CRAZY_EVERY = 10
+
+@Serializable
+enum class Crazy(val title: String, val text: String) {
+    AKCIO("Akciónap", "minden szabad klub féláron"),
+    TELT_HAZ("Telt házas nap", "minden jegy dupla"),
+    DERBI("Derbinap", "mindenki játszik egy rangadót"),
+    KEREK("Kerékparti", "mindenki pörget egyet")
+}
+
+/** A Szerencsekerék mezői, a rajzolt sorrendben. */
+@Serializable
+enum class Prize(val label: String, val text: String) {
+    M50("+50 M", "50 milliót nyert"),
+    BUILD("Építkezés", "ingyen fejleszthet egy klubot"),
+    TAX("–20 M", "20 milliót fizet"),
+    AGAIN("Újra", "még egyszer jön"),
+    M100("+100 M", "a főnyereményt, 100 milliót nyert"),
+    WALK("Séta", "bármelyik mezőre léphet a körében"),
+    SWAP("Csere", "helyet cserél valakivel"),
+    VAR("VB", "kapott egy videóbírót")
+}
+
+@Serializable
+data class Wheel(val seq: Int, val player: Int, val prize: Prize)
 const val MAX_LEVEL = 3
 const val START_MONEY = 500
 val levelNames = listOf("Füves pálya", "Lelátó", "Stadion", "Aréna")
@@ -49,7 +83,7 @@ const val COLOR_COUNT = 16
 enum class BotLevel(val label: String) { EASY("Könnyű"), MEDIUM("Közepes"), HARD("Nehéz") }
 
 @Serializable
-enum class Phase { LOBBY, ROLL, VAR, BUY, PROMOTE, LEAVE, TRANSFER, DERBY, DERBY_REPLY, SELL, TRADE_REPLY, UPGRADE, OVER }
+enum class Phase { LOBBY, ROLL, VAR, BUY, PROMOTE, LEAVE, TRANSFER, DERBY, DERBY_REPLY, SELL, TRADE_REPLY, PICK, TROPHY, GRAND, UPGRADE, OVER }
 
 /** Sporthír-kártyák. */
 @Serializable
@@ -70,7 +104,8 @@ data class Derby(
     val rival: Int,
     val rivalClub: String? = null,
     val die: Int = 0,
-    val rivalDie: Int = 0
+    val rivalDie: Int = 0,
+    val prize: Int = DERBY_REWARD
 )
 
 /** Valaki videóbírót kérhet az utolsó dobásra. */
@@ -108,6 +143,10 @@ data class Player(
     val vars: Int = 0,
     /** Teljesítette a belépőt, bemehet a belső körbe. */
     val unlocked: Boolean = false,
+    /** Teljesítette az Aranykör belépőjét is. */
+    val goldOpen: Boolean = false,
+    /** Hányszor érte el az Aranykör kapuját a mostani bent létében. */
+    val goldLaps: Int = 0,
     /** Hány kölcsönt vett fel összesen; a [loan] csak az aktuális szezoné. */
     val debts: Int = 0,
     val mission: Mission? = null,
@@ -154,6 +193,17 @@ data class Game(
     val trade: Trade? = null,
     /** Körönként egy csereajánlat tehető. */
     val traded: Boolean = false,
+    /** Trófeák gazdái. */
+    val trophies: Map<String, Int> = emptyMap(),
+    val wheel: Wheel? = null,
+    /** Dupla vagy hatos dobás után a lépés végén pörgetés jár. */
+    val spin: Boolean = false,
+    /** A kerék ajándékai erre a körre: újabb dobás, ingyen fejlesztés. */
+    val again: Boolean = false,
+    val freeUpgrade: Boolean = false,
+    val crazy: Crazy? = null,
+    /** Derbinapon a soron lévő már játszott. */
+    val derbyDone: Boolean = false,
     /** Aki szünetet kért; amíg nem null, áll a játék. */
     val pausedBy: String? = null,
     /** Klubonként az összes jegybevétel. */
@@ -190,8 +240,28 @@ data class Game(
 
     fun worth(player: Int): Int {
         val p = players[player]
-        return p.money + clubsOf(player).sumOf { value(it) } + p.bonus - debt(player)
+        return p.money + clubsOf(player).sumOf { value(it) } + trophiesWorth(player) + p.bonus - debt(player)
     }
+
+    fun trophiesOf(player: Int): List<Field> = Board.trophies.filter { trophies[it.code] == player }
+    fun trophiesWorth(player: Int): Int = million(TROPHY_WORTH) * trophiesOf(player).size
+    fun arenasOf(player: Int): Int = clubsOf(player).count { level(it.code) == MAX_LEVEL }
+    fun innerClubsOf(player: Int): Int = clubsOf(player).count { it.code in Board.innerClubs }
+
+    /** Szabad klub ára, fél millióban; Akciónapon a fele. */
+    fun price(club: Field): Int = million(club.group!!.price) / (if (crazy == Crazy.AKCIO) 2 else 1)
+    fun upgradeCost(club: Field): Int = if (freeUpgrade) 0 else upgradePrice(club)
+
+    /** Hány kockával dob a soron lévő; az Aranykörben mindig eggyel. */
+    val diceCount: Int get() = if (current.ring == Board.GOLD) 1 else settings.dice
+
+    /** A Séta nyereménynél választható mezők a saját körben. */
+    fun walkable(): List<Int> = Board.ring(current.ring).indices.filter {
+        it != current.pos && Board.ring(current.ring)[it].code !in setOf("KERÉK", "KAPU")
+    }
+
+    val canEnterGold: Boolean
+        get() = phase == Phase.LEAVE && current.ring == Board.INNER && current.pos == 0 && current.goldOpen
 
     fun debt(player: Int): Int = million(LOAN_BACK) * maxOf(players[player].debts, if (players[player].loan) 1 else 0)
     fun clubsWorth(player: Int): Int = clubsOf(player).sumOf { million(it.group!!.price) }
@@ -212,6 +282,7 @@ data class Game(
         val parts = listOf(
             Triple("a fejlesztések döntöttek", upgradesWorth(first), upgradesWorth(second)),
             Triple("a klubok értéke döntött", clubsWorth(first), clubsWorth(second)),
+            Triple("a trófeák döntöttek", trophiesWorth(first), trophiesWorth(second)),
             Triple("a megmaradt pénz döntött", players[first].money, players[second].money),
             Triple("a titkos küldetés döntött", players[first].bonus, players[second].bonus),
             Triple("a kölcsön döntött", -debt(first), -debt(second))
@@ -255,7 +326,7 @@ data class Game(
     }
 
     fun canUpgrade(club: Field): Boolean =
-        owners[club.code] == turn && level(club.code) < MAX_LEVEL && current.money >= upgradePrice(club)
+        owners[club.code] == turn && level(club.code) < MAX_LEVEL && current.money >= upgradeCost(club)
 
     fun upgradable(): List<Field> = clubsOf(turn).filter { canUpgrade(it) }
 }
@@ -275,7 +346,7 @@ object Rules {
 
     fun roll(game: Game, random: Random): Game {
         check(game.phase == Phase.ROLL)
-        val dice = List(game.settings.dice) { random.nextInt(1, 7) }
+        val dice = List(game.diceCount) { random.nextInt(1, 7) }
         val rolled = game.copy(
             dice = dice, rollSeq = game.rollSeq + 1, card = null, derby = null, review = null
         )
@@ -286,10 +357,20 @@ object Rules {
         else rolled.copy(phase = Phase.VAR, review = Review(holder))
     }
 
-    private fun advance(game: Game, random: Random): Game {
-        val p = game.current
-        val steps = game.dice.sum()
+    private fun advance(start: Game, random: Random): Game {
+        val p = start.current
+        val steps = start.dice.sum()
+        val lucky = if (start.dice.size == 1) start.dice[0] == 6 else start.dice.distinct().size == 1
+        val game = start.copy(spin = lucky || start.crazy == Crazy.KEREK)
         val size = Board.ring(p.ring).size
+        if (p.ring == Board.GOLD) {
+            val exit = (1..steps).firstOrNull { (p.pos + it) % size == Board.EXIT_POS }
+                ?: return land(walk(game, steps, rolled = true), random)
+            // Először kérdez, másodszorra vége az Aranykörnek
+            val there = walk(game, exit, rolled = true).copy(remaining = steps - exit)
+            if (p.goldLaps == 0) return there.copy(phase = Phase.LEAVE).me { it.copy(goldLaps = 1) }
+            return cross(there, Board.INNER, Board.KI_POS, "Letelt az Aranykör, ${p.name} visszakerült a középső körbe.", random)
+        }
         // Ha a dobás kaput ér, a bábu ott megáll, és a játékos eldönti, átmegy-e. Körönként egyszer kérdez.
         val open = p.ring == Board.INNER || p.unlocked
         val gate = (1..steps).firstOrNull { open && Board.gate(p.ring, (p.pos + it) % size) != null }
@@ -316,7 +397,7 @@ object Rules {
             if (rolled) "${p.name} dobott: ${rolledText(game.dice)}, ide ért: ${g.field.name}."
             else "${p.name} továbblépett ide: ${g.field.name}."
         )
-        if (raw >= size) {
+        if (raw >= size && p.ring != Board.GOLD) {
             val where = if (p.ring == Board.OUTER) "STARTon" else "KUPÁN"
             g = g.me { it.copy(money = it.money + million(LAP_REWARD)) }
                 .say("${p.name} áthaladt a $where: +$LAP_REWARD M.")
@@ -327,11 +408,8 @@ object Rules {
     private fun rolledText(dice: List<Int>): String =
         if (dice.size == 1) "${dice[0]}" else "${dice.joinToString(" + ")} = ${dice.sum()}"
 
-    /** Átlépés a kapun: a dobás maradékát már a másik körben lépi le. */
-    private fun cross(game: Game, text: String, random: Random): Game {
-        val p = game.current
-        val ring = if (p.ring == Board.OUTER) Board.INNER else Board.OUTER
-        val pos = checkNotNull(Board.gate(p.ring, p.pos))
+    /** Átlépés egy kapun: a dobás maradékát már a másik körben lépi le. */
+    private fun cross(game: Game, ring: Int, pos: Int, text: String, random: Random): Game {
         val moved = game.jump(ring, pos).say(text)
         return land(walk(moved, game.remaining, rolled = false, through = Board.cell(ring, pos)), random)
     }
@@ -342,12 +420,13 @@ object Rules {
         if (field.group != null) {
             val owner = game.owners[field.code]
             return when {
-                owner == null && p.money >= million(field.group.price) -> game.copy(phase = Phase.BUY)
+                owner == null && p.money >= game.price(field) -> game.copy(phase = Phase.BUY)
                 owner == null -> finish(game.say("${p.name} most nem tudja megvenni: ${field.name}."))
                 owner == game.turn -> finish(game)
                 else -> {
                     val full = game.players[owner].fullHouse
-                    val price = ticket(field, game.level(field.code)) * (if (full) 2 else 1)
+                    val price = ticket(field, game.level(field.code)) *
+                        (if (full) 2 else 1) * (if (game.crazy == Crazy.TELT_HAZ) 2 else 1)
                     val g = if (full) {
                         game.change(owner) { it.copy(fullHouse = false) }.say("Telt ház: dupla jegyár!")
                     } else game
@@ -367,11 +446,31 @@ object Rules {
                     .say("Kupaeste: a dobás $die, ${p.name} ${die * 10} M-t kapott."))
             }
             "HÍR" -> draw(game, random)
+            "KERÉK" -> spinWheel(game)
+            "KINCS" -> {
+                val die = random.nextInt(1, 7)
+                finish(game.me { it.copy(money = it.money + million(die * 20)) }
+                    .say("Kincstár: a dobás $die, ${p.name} ${die * 20} M-t kapott."))
+            }
+            "VIP" -> {
+                val gift = 10 * game.clubsOf(game.turn).size
+                finish(game.me { it.copy(money = it.money + million(gift)) }
+                    .say("VIP-páholy: ${p.name} $gift M-t kapott."))
+            }
+            "ADÓ" -> pay(game, p.money / 10, null, "Luxusadó: ${p.name} befizette a pénze tizedét")
+            "T1", "T2" -> when (game.trophies[field.code]) {
+                null -> if (p.money >= million(TROPHY_PRICE)) game.copy(phase = Phase.TROPHY)
+                else finish(game.say("${p.name} most nem tudja megvenni: ${field.name}."))
+                else -> finish(game)
+            }
+            "DÖNTŐ" -> if (game.clubsOf(game.turn).isNotEmpty() && game.rivals().isNotEmpty()) {
+                game.copy(phase = Phase.GRAND)
+            } else finish(game.say("A Nagydöntő elmarad, nincs hozzá két klub."))
             "VB" -> finish(game.me { it.copy(vars = it.vars + 1) }.say("${p.name} kapott egy videóbírót."))
             "IGAZ" -> if (game.canTransfer()) game.copy(phase = Phase.TRANSFER)
             else finish(game.say("${p.name} most nem tud igazolni."))
             "RNG" -> if (game.clubsOf(game.turn).isNotEmpty() && game.rivals().isNotEmpty()) {
-                game.copy(phase = Phase.DERBY)
+                game.copy(phase = Phase.DERBY, derbyDone = true)
             } else finish(game.say("A rangadó elmarad, nincs hozzá két klub."))
             else -> finish(game)
         }
@@ -404,7 +503,7 @@ object Rules {
             .copy(rollSeq = game.rollSeq + 1)
             .say("Videóbíró! $name újradobat.")
         if (!review.derby) {
-            return advance(g.copy(dice = List(g.settings.dice) { random.nextInt(1, 7) }), random)
+            return advance(g.copy(dice = List(g.diceCount) { random.nextInt(1, 7) }), random)
         }
         val derby = checkNotNull(g.derby)
         // A vesztes kérte, tehát a másik dob újra
@@ -439,7 +538,7 @@ object Rules {
 
     /** Az igazolás vége, illetve a rangadó kihagyása, ha lejárt az idő. */
     fun done(game: Game): Game {
-        check(game.phase == Phase.TRANSFER || game.phase == Phase.DERBY)
+        check(game.phase == Phase.TRANSFER || game.phase == Phase.DERBY || game.phase == Phase.GRAND)
         return finish(game)
     }
 
@@ -448,6 +547,72 @@ object Rules {
         return game.copy(phase = Phase.DERBY_REPLY, derby = Derby(code, rival))
             .say("Rangadó! ${game.current.name} (${Board.clubs.getValue(code).name}) kihívta: ${game.players[rival].name}.")
     }
+
+    /** Nagydöntő: mindkét oldalon a legerősebb klub áll ki. */
+    fun grand(game: Game, rival: Int, random: Random): Game {
+        check(game.phase == Phase.GRAND && rival in game.rivals())
+        val derby = Derby(
+            game.strongest(game.turn)!!.code, rival, game.strongest(rival)!!.code,
+            random.nextInt(1, 7), random.nextInt(1, 7), FINAL_REWARD
+        )
+        return settle(
+            game.copy(rollSeq = game.rollSeq + 1, derby = derby)
+                .say("Nagydöntő! ${game.current.name} kihívta: ${game.players[rival].name}."),
+            random, final = false
+        )
+    }
+
+    fun buyTrophy(game: Game): Game {
+        check(game.phase == Phase.TROPHY && game.field.code !in game.trophies)
+        check(game.current.money >= million(TROPHY_PRICE))
+        return finish(
+            game.copy(trophies = game.trophies + (game.field.code to game.turn))
+                .me { it.copy(money = it.money - million(TROPHY_PRICE)) }
+                .say("Trófea! ${game.current.name} megszerezte: ${game.field.name}.")
+        )
+    }
+
+    /** Séta: a kerék nyereménye, a játékos által választott mezőre lép. */
+    fun walkTo(game: Game, pos: Int, random: Random): Game {
+        check(game.phase == Phase.PICK && pos in game.walkable())
+        val ring = game.current.ring
+        val move = Move((game.move?.seq ?: 0) + 1, game.turn, listOf(Board.cell(ring, pos)), rolled = false)
+        val g = game.jump(ring, pos).copy(move = move)
+        return land(g.say("${g.current.name} ide sétált: ${g.field.name}."), random)
+    }
+
+    /** Pörgetés; a nyeremény azonnal jár, a képernyő közben mutatja a kereket. */
+    private fun spinWheel(game: Game): Game {
+        val luck = game.luck()
+        val prize = Prize.entries[luck.nextInt(Prize.entries.size)]
+        val name = game.current.name
+        val g = game.copy(wheel = Wheel((game.wheel?.seq ?: 0) + 1, game.turn, prize))
+            .say("Szerencsekerék: $name ${prize.text}.")
+        return when (prize) {
+            Prize.M50 -> finish(g.me { it.copy(money = it.money + million(50)) })
+            Prize.M100 -> finish(g.me { it.copy(money = it.money + million(100)) })
+            Prize.TAX -> pay(g, million(20), null, "$name befizette")
+            Prize.BUILD -> finish(g.copy(freeUpgrade = true))
+            Prize.AGAIN -> finish(g.copy(again = true))
+            Prize.WALK -> g.copy(phase = Phase.PICK)
+            Prize.VAR -> finish(g.me { it.copy(vars = it.vars + 1) })
+            Prize.SWAP -> {
+                val other = g.players.indices.filter { it != g.turn }.random(luck)
+                val a = g.current
+                val b = g.players[other]
+                finish(
+                    g.me { it.copy(ring = b.ring, pos = b.pos, goldLaps = b.goldLaps) }
+                        .change(other) { it.copy(ring = a.ring, pos = a.pos, goldLaps = a.goldLaps) }
+                        .say("$name és ${b.name} helyet cserélt.")
+                )
+            }
+        }
+    }
+
+    /** Az állásból számolt véletlen azokhoz a sorsolásokhoz, amiket nem a játékos dobása indít. */
+    private fun Game.luck(): Random = Random(
+        rollSeq * 7919L + (move?.seq ?: 0) * 104_729L + (wheel?.seq ?: 0) * 31L + players.sumOf { it.money } * 17L + round
+    )
 
     fun reply(game: Game, code: String, random: Random): Game {
         val derby = checkNotNull(game.derby)
@@ -483,18 +648,18 @@ object Rules {
                 .say("${home.name} $homeSum : $awaySum ${away.name}")
         }
         return finish(
-            g.change(winner) { it.copy(money = it.money + million(DERBY_REWARD)) }
+            g.change(winner) { it.copy(money = it.money + million(derby.prize)) }
                 .stat(winner) { it.copy(derbyWins = it.derbyWins + 1) }
                 .change(g.turn) { it.copy(derbyBonus = false) }
                 .change(derby.rival) { it.copy(derbyBonus = false) }
-                .say("${home.name} $homeSum : $awaySum ${away.name}. ${g.players[winner].name} nyert, +$DERBY_REWARD M.")
+                .say("${home.name} $homeSum : $awaySum ${away.name}. ${g.players[winner].name} nyert, +${derby.prize} M.")
         )
     }
 
     fun buy(game: Game): Game {
         check(game.phase == Phase.BUY)
         val field = game.field
-        val price = million(field.group!!.price)
+        val price = game.price(field)
         check(game.current.money >= price && field.code !in game.owners)
         return finish(
             game.me { it.copy(money = it.money - price, seen = it.seen + 1) }
@@ -503,9 +668,10 @@ object Rules {
         )
     }
 
-    /** A vásárlás vagy a feljutás kihagyása. */
+    /** A vásárlás vagy a kapu kihagyása. */
     fun pass(game: Game, random: Random): Game {
-        check(game.phase == Phase.BUY || game.phase == Phase.PROMOTE || game.phase == Phase.LEAVE)
+        check(game.phase in setOf(Phase.BUY, Phase.TROPHY, Phase.PROMOTE, Phase.LEAVE))
+        if (game.phase == Phase.TROPHY) return finish(game)
         if (game.phase == Phase.BUY) return finish(game.me { it.copy(seen = it.seen + 1) })
         // A kapunál maradva lelépi a dobás maradékát, vagy ha pont itt állt meg, a mező hatása jön
         return land(if (game.remaining > 0) walk(game, game.remaining, rolled = false) else game, random)
@@ -515,14 +681,33 @@ object Rules {
         check(game.phase == Phase.PROMOTE && game.current.unlocked)
         return cross(
             game.stat(game.turn) { it.copy(inner = it.inner + 1) },
-            "Feljutás! ${game.current.name} a belső körben folytatja.", random
+            Board.INNER, checkNotNull(Board.gate(Board.OUTER, game.current.pos)),
+            "Feljutás! ${game.current.name} a középső körben folytatja.", random
         )
     }
 
-    /** Kilépés a belső körből a külsőbe. */
+    /** Kilépés eggyel kijjebb: a középső körből a külsőbe, az Aranykörből a középsőbe. */
     fun leave(game: Game, random: Random): Game {
         check(game.phase == Phase.LEAVE)
-        return cross(game, "${game.current.name} kilépett a külső körbe.", random)
+        val p = game.current
+        return if (p.ring == Board.GOLD) {
+            cross(game, Board.INNER, Board.KI_POS, "${p.name} kilépett az Aranykörből.", random)
+        } else {
+            cross(
+                game, Board.OUTER, checkNotNull(Board.gate(Board.INNER, p.pos)),
+                "${p.name} kilépett a külső körbe.", random
+            )
+        }
+    }
+
+    /** Belépés a KUPA mezőről. A dobás maradéka elvész, a következő körben indul bentről. */
+    fun enterGold(game: Game): Game {
+        check(game.canEnterGold)
+        val move = Move((game.move?.seq ?: 0) + 1, game.turn, listOf(Board.cell(Board.GOLD, 0)), rolled = false)
+        return finish(
+            game.copy(remaining = 0, move = move).jump(Board.GOLD, 0).me { it.copy(goldLaps = 0) }
+                .say("${game.current.name} belépett az Aranykörbe!")
+        )
     }
 
     /** Csereajánlat a saját kör elején, dobás előtt. */
@@ -564,8 +749,8 @@ object Rules {
         check(game.canUpgrade(club))
         val level = game.level(code) + 1
         return next(
-            game.me { it.copy(money = it.money - upgradePrice(club)) }
-                .copy(levels = game.levels + (code to level))
+            game.me { it.copy(money = it.money - game.upgradeCost(club)) }
+                .copy(freeUpgrade = false, levels = game.levels + (code to level))
                 .stat(game.turn) {
                     it.copy(upgrades = it.upgrades + 1, arenas = it.arenas + (if (level == MAX_LEVEL) 1 else 0))
                 }
@@ -584,21 +769,38 @@ object Rules {
         return next(game.say("${game.current.name} nincs itt, ezért kimarad."))
     }
 
-    private fun finish(game: Game): Game =
-        game.unlock().let { if (it.upgradable().isNotEmpty()) it.copy(phase = Phase.UPGRADE) else next(it) }
+    /** A lépés vége: jöhet még pörgetés, Derbinapon rangadó, aztán a fejlesztés. */
+    private fun finish(game: Game): Game {
+        val g = game.unlock()
+        return when {
+            g.spin -> spinWheel(g.copy(spin = false))
+            g.crazy == Crazy.DERBI && !g.derbyDone && g.clubsOf(g.turn).isNotEmpty() && g.rivals().isNotEmpty() ->
+                g.copy(phase = Phase.DERBY, derbyDone = true)
+            g.upgradable().isNotEmpty() -> g.copy(phase = Phase.UPGRADE)
+            else -> next(g)
+        }
+    }
 
     /** Akinek megvan a belépője, annak végleg megnyílik a belső kör. */
     private fun Game.unlock(): Game {
         val ready = players.indices.filter {
             !players[it].unlocked && clubsOf(it).size >= ENTRY_CLUBS && levelsOf(it) >= ENTRY_LEVELS
         }
-        return ready.fold(this) { g, i ->
-            g.change(i) { it.copy(unlocked = true) }.say("Megnyílt a belső kör neki: ${players[i].name}!")
+        val golden = players.indices.filter {
+            !players[it].goldOpen && innerClubsOf(it) >= goldClubs(players.size) && arenasOf(it) >= GOLD_ARENAS
+        }
+        val first = ready.fold(this) { g, i ->
+            g.change(i) { it.copy(unlocked = true) }.say("Megnyílt a középső kör neki: ${players[i].name}!")
+        }
+        return golden.fold(first) { g, i ->
+            g.change(i) { it.copy(goldOpen = true) }.say("Megnyílt az Aranykör neki: ${players[i].name}!")
         }
     }
 
     private fun next(game: Game): Game {
-        var g = game.unlock().copy(traded = false, due = null, trade = null)
+        var g = game.unlock().copy(due = null, trade = null, freeUpgrade = false, spin = false, derbyDone = false)
+        if (g.again) return g.copy(phase = Phase.ROLL, again = false).say("${g.current.name} újra jön!")
+        g = g.copy(traded = false)
         while (true) {
             val last = g.turn == g.players.lastIndex
             val round = if (last) g.round + 1 else g.round
@@ -620,6 +822,11 @@ object Rules {
             }
             if (last && g.round % SEASON == 0) g = closeSeason(g)
             g = g.copy(phase = Phase.ROLL, turn = if (last) 0 else g.turn + 1, round = round)
+            if (last) {
+                val crazy = if (round % CRAZY_EVERY == 0) Crazy.entries.random(g.luck()) else null
+                g = g.copy(crazy = crazy)
+                if (crazy != null) g = g.say("Őrült kör! ${crazy.title}: ${crazy.text}.")
+            }
             if (!g.current.missesTurn) return g
             g = g.me { it.copy(missesTurn = false) }.say("${g.current.name} lekéste a buszt, kimarad.")
         }
@@ -645,7 +852,7 @@ object Rules {
             report = SeasonReport(season, results, ranking)
         ).say("Vége a(z) $season. szezonnak! Az élen: ${g.players[ranking.first()].name}.")
         // Az állásból számolt mag, hogy a szabályok kiszámíthatók maradjanak
-        return Mission.deal(g, Random(g.rollSeq * 7919 + g.players.sumOf { it.money }))
+        return Mission.deal(g, g.luck())
     }
 
     /**
@@ -733,8 +940,13 @@ object Bot {
             }
             Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
             Phase.TRADE_REPLY -> Rules.answer(game, likes(game, level))
+            Phase.PICK -> Rules.walkTo(game, bestWalk(game), random)
+            Phase.TROPHY -> if (money >= million(TROPHY_PRICE + 30)) Rules.buyTrophy(game) else Rules.pass(game, random)
+            Phase.GRAND -> Rules.grand(
+                game, game.rivals().minBy { game.derbyPower(game.strongest(it)!!, it) }, random
+            )
             Phase.BUY -> {
-                val left = money - million(game.field.group!!.price)
+                val left = money - game.price(game.field)
                 val buys = when (level) {
                     BotLevel.EASY -> game.current.seen % 2 == 0
                     BotLevel.MEDIUM -> left >= million(20)
@@ -752,21 +964,36 @@ object Bot {
                 val stays = level != BotLevel.EASY && missesOuterGroup(game)
                 if (money >= million(limit) && !stays) Rules.promote(game, random) else Rules.pass(game, random)
             }
-            Phase.LEAVE -> if (wantsOut(game, level, random)) Rules.leave(game, random) else Rules.pass(game, random)
+            Phase.LEAVE -> if (game.canEnterGold && money >= million(100) && (level != BotLevel.EASY || random.nextInt(3) == 0)) {
+                Rules.enterGold(game)
+            } else if (game.current.ring == Board.GOLD) {
+                if (money >= million(100)) Rules.pass(game, random) else Rules.leave(game, random)
+            } else if (wantsOut(game, level, random)) Rules.leave(game, random) else Rules.pass(game, random)
             Phase.UPGRADE -> {
                 val options = game.upgradable()
                 val pick = when (level) {
                     BotLevel.EASY -> if (random.nextInt(4) == 0) options.random(random) else null
-                    BotLevel.MEDIUM -> options.filter { money - upgradePrice(it) >= million(30) }
+                    BotLevel.MEDIUM -> options.filter { money - game.upgradeCost(it) >= million(30) }
                         .maxByOrNull { it.group!!.ticket }
                     // Ahol egy millióért a legtöbbet nő a jegyár
-                    BotLevel.HARD -> options.filter { money - upgradePrice(it) >= million(10) }
+                    BotLevel.HARD -> options.filter { money - game.upgradeCost(it) >= million(10) }
                         .maxByOrNull { ticket(it, game.level(it.code)).toFloat() / upgradePrice(it) }
                 }
                 if (pick != null) Rules.upgrade(game, pick.code) else Rules.endTurn(game)
             }
             Phase.LOBBY, Phase.OVER -> game
         }
+    }
+
+    /** A legdrágább megvehető klub, ha nincs, akkor egy biztonságos mező. */
+    private fun bestWalk(game: Game): Int {
+        val ring = Board.ring(game.current.ring)
+        val options = game.walkable()
+        return options.filter { i ->
+            ring[i].group != null && ring[i].code !in game.owners && game.price(ring[i]) + million(20) <= game.current.money
+        }.maxByOrNull { game.price(ring[it]) }
+            ?: options.firstOrNull { ring[it].code in setOf("KINCS", "KUPA", "VIP", "SZP") }
+            ?: options.first { ring[it].group == null || game.owners[ring[it].code] == game.turn }
     }
 
     /** Megéri-e a csere annak, aki kapta: a klub értéke mellett a jegyára is számít. */
@@ -819,7 +1046,7 @@ object Bot {
         val group = game.field.group
         return when (unfinished(game)) {
             Mission.PATRIOT -> group == Group.HAZAI || group == Group.NAGY
-            Mission.STARS -> group == Group.SZTAR
+            Mission.STARS -> group == Group.SZTAR || group == Group.ARANY
             Mission.INVESTOR, Mission.THRIFTY -> true
             Mission.ALLROUND -> game.clubsOf(game.turn).none { it.group == group }
             Mission.RIVALS -> game.field.code == "FTC" || game.field.code == "UTE"

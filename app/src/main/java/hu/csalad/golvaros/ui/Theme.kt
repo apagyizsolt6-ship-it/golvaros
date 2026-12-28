@@ -91,6 +91,7 @@ val Group.color: Color
         Group.KIHIVO -> Color(0xFF2673D9)
         Group.AGYU -> Color(0xFF7547DB)
         Group.SZTAR -> Color(0xFFDDA21F)
+        Group.ARANY -> Color(0xFF5A4718)
     }
 
 @Composable

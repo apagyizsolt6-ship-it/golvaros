@@ -1,7 +1,5 @@
-- 12 bábu és 16 szín, külön választható
-- Négy kapu a két kör között, be és ki is; a dobás maradéka a másik körben folytatódik
-- Belépő a belső körbe: 5 klub és 5 fejlesztés, a játék szól, ha megvan
-- Klubcsere: a köröd elején ajánlatot tehetsz bárkinek
-- Ha elfogy a pénzed, te választod ki, mit adsz el
-- Egy vagy két kocka, 30, 50, 100 és 150 körös játék
-- Nagyobb jutalmak és kölcsön, 10 körönként segítség az utolsónak
+- Aranykör: harmadik kör a tábla közepén, hat aranyklubbal, két trófeával és Nagydöntővel
+- Belépő az Aranykörbe: 3 középső köri klub (négy játékosnál 2) és 2 aréna
+- Szerencsekerék: dupla dobásra, egy kockával hatosra, és a KERÉK mezőkön
+- Őrült kör minden 10. körben: Akciónap, Telt házas nap, Derbinap vagy Kerékparti
+- Új mezők a középső körben: Kincstár, VIP-páholy, Kerék, Szponzor, Sporthír, Rangadó
