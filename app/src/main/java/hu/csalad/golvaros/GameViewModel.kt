@@ -391,12 +391,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         Phase.BUY, Phase.PROMOTE, Phase.LEAVE, Phase.TROPHY -> Rules.pass(game, Random.Default)
         Phase.UPGRADE -> Rules.endTurn(game)
         Phase.VAR -> Rules.passVar(game, Random.Default)
-        Phase.TRANSFER, Phase.DERBY, Phase.GRAND -> Rules.done(game)
+        Phase.REVEAL -> Rules.reveal(game)
+        // A kör rangadója nem maradhat el, a játék választ helyette
+        Phase.DERBY -> if (game.clash != null) Bot.step(game, BotLevel.MEDIUM, Random.Default) else Rules.done(game)
+        Phase.TRANSFER, Phase.GRAND -> Rules.done(game)
         // Ha nem választ, a legolcsóbb klubja megy el
         Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
         Phase.PICK -> Rules.walkTo(game, game.walkable().random(), Random.Default)
         Phase.TRADE_REPLY -> Rules.answer(game, accept = false)
-        Phase.DERBY_REPLY -> Rules.reply(game, game.strongest(game.actor)!!.code, Random.Default)
+        Phase.DERBY_REPLY -> Rules.reply(game, game.derbyClubs(game.actor).maxBy { game.power(it) }.code, Random.Default)
         Phase.LOBBY, Phase.OVER -> game
     }
 

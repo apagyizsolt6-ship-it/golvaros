@@ -17,13 +17,9 @@ data class Scene(val min: Int, val beat: Beat, val home: Boolean)
  */
 @Serializable
 data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
-    fun score(home: Boolean, upTo: Int = scenes.size): Int = scenes.take(upTo).sumOf {
-        when {
-            it.home != home -> 0
-            it.beat == Beat.GOAL || it.beat == Beat.GOLDEN -> 1
-            it.beat == Beat.OFF -> -1
-            else -> 0
-        }
+    fun score(home: Boolean, upTo: Int = scenes.size): Int {
+        val own = scenes.take(upTo).filter { it.home == home }.map { it.beat }
+        return own.count { it == Beat.GOAL || it == Beat.GOLDEN } - own.count { it == Beat.OFF }
     }
 
     val homeWon: Boolean get() = score(true) > score(false)
