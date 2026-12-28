@@ -35,6 +35,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -80,10 +81,14 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             allCells.forEach { cell ->
                 val code = Board.field(cell).code
                 val owner = game.owners[code] ?: return@forEach
-                val color = pawnColors[game.players[owner].pawn]
                 val c = center(cell) * u
                 drawCircle(Color.Black, 23.5f * u, c, style = Stroke(2f * u))
-                drawCircle(color, 21.5f * u, c, style = Stroke(4f * u))
+                translate(c.x - 23.5f * u, c.y - 23.5f * u) {
+                    drawCircle(
+                        game.players[owner].look.brush(47f * u), 21.5f * u, Offset(23.5f * u, 23.5f * u),
+                        style = Stroke(4f * u)
+                    )
+                }
                 val level = game.level(code)
                 repeat(level) { i ->
                     val dot = c + Offset((i - (level - 1) / 2f) * 9f, -21f) * u
@@ -98,7 +103,7 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             Modifier.align(Alignment.TopCenter).offset(y = unit * 196f),
             color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp
         )
-        if (game.dice.size == 2) {
+        if (game.dice.isNotEmpty()) {
             Dice(game.dice, game.rollSeq, unit * 34f, Modifier.align(Alignment.TopCenter).offset(y = unit * 288f))
         }
 
@@ -169,9 +174,8 @@ private fun Pawn(game: Game, index: Int, cell: Int, shift: Offset, unit: Dp) {
         position.animateTo(center(cell) + shift, tween(450))
     }
     val width = unit * 32f
-    Image(
-        painterResource(pawnImages[game.players[index].pawn]),
-        game.players[index].name,
+    PawnImage(
+        game.players[index],
         Modifier
             .offset {
                 val u = unit.toPx()
@@ -192,7 +196,7 @@ fun Dice(dice: List<Int>, seq: Int, size: Dp, modifier: Modifier = Modifier) {
     LaunchedEffect(seq) {
         if (seq != last) {
             repeat(8) {
-                shown = List(2) { Random.nextInt(1, 7) }
+                shown = List(dice.size) { Random.nextInt(1, 7) }
                 delay(DICE_MILLIS / 8)
             }
             last = seq

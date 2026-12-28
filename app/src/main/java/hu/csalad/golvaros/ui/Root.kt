@@ -3,6 +3,7 @@ package hu.csalad.golvaros.ui
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -34,7 +36,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -92,7 +97,9 @@ private fun HomeScreen(vm: GameViewModel) {
         GoldText("GÓLVÁROS", 42.sp, spacing = 2.sp)
         Text("Focis társasjáték 2–4 játékosnak", color = LocalLook.current.text)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            pawnImages.forEach { Image(painterResource(it), null, Modifier.height(84.dp)) }
+            listOf(0 to 1, 6 to 6, 10 to 14, 11 to 10).forEach { (pawn, color) ->
+                PawnImage(pawn, pawnPalette[color], Modifier.height(84.dp))
+            }
         }
 
         Panel(Modifier.fillMaxWidth()) {
@@ -207,14 +214,14 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
             Text("Játékosok (${game.players.size}/4)", fontWeight = FontWeight.Bold)
             game.players.forEach { player ->
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(pawnImages[player.pawn]), pawnNames[player.pawn], Modifier.height(48.dp))
+                    PawnImage(player, Modifier.height(48.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(player.name, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         val role = when {
                             player.bot != null -> "Gépi játékos, ${player.bot.label.lowercase()}"
                             player.id == room.host -> "A szoba nyitója"
-                            else -> pawnNames[player.pawn]
+                            else -> "${pawnNames[player.pawn]}, ${player.look.name.lowercase()}"
                         }
                         Text(role, fontSize = 12.sp)
                     }
@@ -231,22 +238,38 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
         Panel(Modifier.fillMaxWidth()) {
             Text("A bábud", fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                pawnImages.forEachIndexed { pawn, image ->
-                    val owner = game.players.firstOrNull { it.pawn == pawn }
-                    val mine = owner?.id == vm.uid
-                    Choice(mine, {
-                        vm.edit { g ->
-                            if (g.players.any { it.pawn == pawn }) g
-                            else g.copy(players = g.players.map { if (it.id == vm.uid) it.copy(pawn = pawn) else it })
+            val enabled = !vm.busy
+            pawnNames.indices.chunked(4).forEach { row ->
+                Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { pawn ->
+                        val owner = game.players.firstOrNull { it.pawn == pawn }
+                        val mine = owner?.id == vm.uid
+                        Choice(mine, { vm.choosePawn(pawn) }, Modifier.weight(1f), enabled && owner == null) {
+                            PawnImage(
+                                pawn, (owner ?: vm.me)?.look ?: pawnPalette[0],
+                                Modifier.height(60.dp).alpha(if (owner == null || mine) 1f else 0.3f)
+                            )
+                            Text(pawnNames[pawn], fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
-                    }, Modifier.weight(1f), enabled = owner == null && !vm.busy) {
-                        Image(
-                            painterResource(image), pawnNames[pawn], Modifier.height(60.dp),
-                            alpha = if (owner == null || mine) 1f else 0.3f
-                        )
                     }
                 }
+            }
+            Spacer(Modifier.height(6.dp))
+            Text("A színed: ${vm.me?.look?.name.orEmpty()}", fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(8.dp))
+            pawnPalette.indices.chunked(6).forEach { row ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { index ->
+                        val owner = game.players.firstOrNull { it.color == index }
+                        ColorDot(pawnPalette[index], owner?.id == vm.uid, enabled && owner == null) {
+                            vm.chooseColor(index)
+                        }
+                    }
+                }
+            }
+            val mine = vm.me
+            game.players.firstOrNull { mine != null && it.id != mine.id && it.look.near(mine.look) }?.let {
+                Text("Vigyázz, ${it.name} színe nagyon hasonlít a tiédre!", fontSize = 13.sp, color = Color(0xFFFF9A76))
             }
         }
 
@@ -259,7 +282,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
             Panel(Modifier.fillMaxWidth()) {
                 Text("A játék hossza", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                roundChoices.chunked(3).forEach { row ->
+                roundChoices.chunked(2).forEach { row ->
                     Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { (rounds, label) ->
                             Choice(game.settings.rounds == rounds, {
@@ -275,6 +298,20 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(12.dp))
+                Text("Kockák száma", fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(1 to "Lassabb, több mezőre jutsz", 2 to "Gyorsabb körök").forEach { (dice, text) ->
+                        Choice(game.settings.dice == dice, {
+                            vm.edit { it.copy(settings = it.settings.copy(dice = dice)) }
+                        }, Modifier.weight(1f), !vm.busy) {
+                            Dice(List(dice) { 5 }, 0, 26.dp)
+                            Text("$dice kocka", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text, fontSize = 11.sp, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
                 SettingsEditor(game.settings, !vm.busy) { s -> vm.edit { it.copy(settings = s) } }
             }
             GoldButton(vm::start, Modifier.fillMaxWidth(), enabled = !vm.busy && game.players.size >= 2) {
@@ -284,13 +321,27 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
-            Text("A játék hossza: ${game.settings.rounds} kör", color = LocalLook.current.text)
+            Text("${game.settings.rounds} kör, ${game.settings.dice} kockával", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
                 color = LocalLook.current.text)
         }
         TextButton(onClick = vm::leaveLobby, enabled = !vm.busy) {
             Text(if (vm.isHost) "Szoba bezárása" else "Kilépés a szobából")
         }
+    }
+}
+
+@Composable
+private fun ColorDot(color: PawnColor, selected: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val line = LocalLook.current.text
+    Canvas(
+        Modifier.size(42.dp).clip(CircleShape)
+            .clickable(enabled = enabled, onClickLabel = color.name, onClick = onClick)
+            .alpha(if (enabled || selected) 1f else 0.25f)
+    ) {
+        val radius = size.width / 2
+        drawCircle(color.brush(size.width), radius * 0.78f)
+        if (selected) drawCircle(line, radius * 0.92f, style = Stroke(radius * 0.13f))
     }
 }
 

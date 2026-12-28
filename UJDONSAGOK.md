@@ -1,3 +1,7 @@
-- Könnyű kijárat: a KI mezőn áthaladva is megkérdezi a játék, kilépsz-e a külső körbe (ingyen)
-- A KI mező már nem dob ki senkit, te döntesz
-- 500 millió a kezdőpénz
+- 12 bábu és 16 szín, külön választható
+- Négy kapu a két kör között, be és ki is; a dobás maradéka a másik körben folytatódik
+- Belépő a belső körbe: 5 klub és 5 fejlesztés, a játék szól, ha megvan
+- Klubcsere: a köröd elején ajánlatot tehetsz bárkinek
+- Ha elfogy a pénzed, te választod ki, mit adsz el
+- Egy vagy két kocka, 30, 50, 100 és 150 körös játék
+- Nagyobb jutalmak és kölcsön, 10 körönként segítség az utolsónak

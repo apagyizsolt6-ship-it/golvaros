@@ -77,10 +77,6 @@ val GoldBrush = Brush.linearGradient(
     listOf(Color(0xFFFFF0B8), Color(0xFFD9A93A), Color(0xFFFFE9A0), Color(0xFFC08A1E))
 )
 
-/** A bábuk színe a játékosok sorában és a birtokolt mezőkön. */
-val pawnColors = listOf(Color(0xFFFF7A52), Color(0xFF4C9DF5), Color(0xFFA47BFF), Color(0xFF4CC468))
-val pawnImages = listOf(R.drawable.pawn_0, R.drawable.pawn_1, R.drawable.pawn_2, R.drawable.pawn_3)
-
 val BotLevel.image: Int
     get() = when (this) {
         BotLevel.EASY -> R.drawable.robot_easy

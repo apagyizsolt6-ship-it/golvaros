@@ -41,12 +41,12 @@ class Rooms {
         return result.user?.uid ?: throw RoomException("Nem sikerült a belépés.")
     }
 
-    suspend fun create(name: String): String {
+    suspend fun create(name: String, pawn: Int, color: Int): String {
         val uid = signIn()
         repeat(5) {
             val code = List(6) { ALPHABET[Random.nextInt(ALPHABET.length)] }.joinToString("")
             if (!doc(code).get(Source.SERVER).await().exists()) {
-                val game = Game(players = listOf(Player(id = uid, name = name, pawn = 0)))
+                val game = Game(players = listOf(Player(id = uid, name = name, pawn = pawn, color = color)))
                 doc(code).set(fields(uid, listOf(uid), 1, game)).await()
                 return code
             }
@@ -54,7 +54,7 @@ class Rooms {
         throw RoomException("Nem sikerült szobát nyitni, próbáld újra.")
     }
 
-    suspend fun join(code: String, name: String) {
+    suspend fun join(code: String, name: String, pawn: Int, color: Int) {
         val uid = signIn()
         // Ha ketten egyszerre lépnek be, a lassabb újra próbálja
         repeat(4) {
@@ -63,8 +63,11 @@ class Rooms {
             if (uid in room.uids) return
             if (room.game.phase != Phase.LOBBY) throw RoomException("Ez a játék már elkezdődött.")
             if (room.game.players.size >= 4) throw RoomException("Ez a szoba megtelt.")
-            val pawn = (0..3).first { p -> room.game.players.none { it.pawn == p } }
-            val game = room.game.copy(players = room.game.players + Player(id = uid, name = name, pawn = pawn))
+            val game = room.game.copy(
+                players = room.game.players + Player(
+                    id = uid, name = name, pawn = room.game.freePawn(pawn), color = room.game.freeColor(color)
+                )
+            )
             if (write(room, game, room.uids + uid)) return
         }
         throw RoomException("Nem sikerült belépni, próbáld újra.")

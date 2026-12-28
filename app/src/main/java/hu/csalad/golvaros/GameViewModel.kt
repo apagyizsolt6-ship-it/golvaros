@@ -11,12 +11,14 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestoreException
+import hu.csalad.golvaros.game.COLOR_COUNT
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Player
 import hu.csalad.golvaros.game.Rules
+import hu.csalad.golvaros.game.pawnNames
 import hu.csalad.golvaros.net.Room
 import hu.csalad.golvaros.net.RoomException
 import hu.csalad.golvaros.net.Rooms
@@ -37,7 +39,7 @@ private const val BEAT_MILLIS = 25_000L
 const val DICE_MILLIS = 800L
 const val STEP_MILLIS = 230L
 
-enum class Banner { START, TURN }
+enum class Banner { START, TURN, UNLOCKED }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
@@ -103,6 +105,26 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString("look", value.name).apply()
     }
 
+    /** A legutóbb választott bábu és szín, ezt ajánlja fel legközelebb is. */
+    private val pawn: Int get() = prefs.getInt("pawn", 0)
+    private val color: Int get() = prefs.getInt("color", 0)
+
+    fun choosePawn(value: Int) {
+        prefs.edit().putInt("pawn", value).apply()
+        edit { game ->
+            if (game.players.any { it.pawn == value }) game
+            else game.copy(players = game.players.map { if (it.id == uid) it.copy(pawn = value) else it })
+        }
+    }
+
+    fun chooseColor(value: Int) {
+        prefs.edit().putInt("color", value).apply()
+        edit { game ->
+            if (game.players.any { it.color == value }) game
+            else game.copy(players = game.players.map { if (it.id == uid) it.copy(color = value) else it })
+        }
+    }
+
     fun useSound(value: Boolean) {
         sound = value
         prefs.edit().putBoolean("sound", value).apply()
@@ -114,14 +136,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun createRoom() = run {
-        val code = rooms.create(cleanName())
+        val code = rooms.create(cleanName(), pawn, color)
         enter(code)
     }
 
     fun joinRoom(code: String) = run {
         val clean = code.filter { it.isLetterOrDigit() }.uppercase()
         if (clean.length != 6) throw RoomException("A szobakód 6 betűből vagy számból áll.")
-        rooms.join(clean, cleanName())
+        rooms.join(clean, cleanName(), pawn, color)
         enter(clean)
     }
 
@@ -192,14 +214,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
         val wasMine = old != null && myTurn
+        val wasLocked = old != null && me?.unlocked == false
         room = fresh
         val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
         val newSeason = old != null && fresh.game.playing && fresh.game.report?.season != old.game.report?.season
-        if (started || newSeason || (old != null && !wasMine && myTurn)) signal(started, newSeason)
+        val opened = wasLocked && me?.unlocked == true && fresh.game.playing
+        if (started || newSeason || opened || (old != null && !wasMine && myTurn)) signal(started, newSeason, opened)
     }
 
     /** Sípszó a kezdéskor, rövid jelzés, amikor én jövök. */
-    private fun signal(started: Boolean, newSeason: Boolean) {
+    private fun signal(started: Boolean, newSeason: Boolean, opened: Boolean) {
         signalJob?.cancel()
         signalJob = viewModelScope.launch {
             if (started) {
@@ -211,6 +235,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 // A jelzés megvárja, amíg a másik bábu a helyére ér
                 delay((animatedUntil + 400 - now()).coerceAtLeast(0))
+            }
+            if (opened) {
+                if (vibration) signals.longBuzz()
+                banner = Banner.UNLOCKED
+                delay(2_600)
+                banner = null
             }
             if (myTurn) {
                 if (vibration) signals.shortBuzz()
@@ -268,10 +298,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     fun addBot(level: BotLevel) = edit { game ->
         if (game.players.size >= 4) return@edit game
-        val pawn = (0..3).first { p -> game.players.none { it.pawn == p } }
         val number = game.players.count { it.bot != null } + 1
         val id = generateSequence(1) { it + 1 }.map { "bot$it" }.first { i -> game.players.none { it.id == i } }
-        game.copy(players = game.players + Player(id = id, name = "Robi $number", pawn = pawn, bot = level))
+        val bot = Player(
+            id = id, name = "Robi $number", bot = level,
+            pawn = game.freePawn(pawnNames.indices.random()), color = game.freeColor((0 until COLOR_COUNT).random())
+        )
+        game.copy(players = game.players + bot)
     }
 
     fun start() = edit { Rules.start(it, Random.Default) }
@@ -280,7 +313,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun again() = edit { game ->
         Game(
             settings = game.settings,
-            players = game.players.map { Player(id = it.id, name = it.name, pawn = it.pawn, bot = it.bot) }
+            players = game.players.map { Player(id = it.id, name = it.name, pawn = it.pawn, color = it.color, bot = it.bot) }
         )
     }
 
@@ -335,7 +368,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         when {
             early && bot != null -> Unit
             bot != null -> if (iDrive(game)) step { Bot.step(it, bot, Random.Default) }
-            absent -> if (iDrive(game)) step { if (it.actor == it.turn) Rules.skip(it) else timeUp(it) }
+            absent -> if (iDrive(game)) step { if (it.phase == Phase.ROLL) Rules.skip(it) else timeUp(it) }
             timed && left <= 0 && player.id == uid -> step(::timeUp)
         }
     }
@@ -347,6 +380,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         Phase.UPGRADE -> Rules.endTurn(game)
         Phase.VAR -> Rules.passVar(game, Random.Default)
         Phase.TRANSFER, Phase.DERBY -> Rules.done(game)
+        // Ha nem választ, a legolcsóbb klubja megy el
+        Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
+        Phase.TRADE_REPLY -> Rules.answer(game, accept = false)
         Phase.DERBY_REPLY -> Rules.reply(game, game.strongest(game.actor)!!.code, Random.Default)
         Phase.LOBBY, Phase.OVER -> game
     }
