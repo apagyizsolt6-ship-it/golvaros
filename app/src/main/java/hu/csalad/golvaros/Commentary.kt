@@ -282,7 +282,7 @@ class Commentary private constructor(private val old: Game, private val new: Gam
         if (new.phase == Phase.VAR) add(end, true, false, "Várjunk még! ${name(new.actor)} videóbírót kérhet.", "Még nincs vége! Kér videóbírót ${name(new.actor)}?")
         else add(
             end, true, false,
-            "Vége! ${maxOf(a, b).word} ${minOf(a, b).word}, győztes: $won. Gratulálok, ${name(if (match.homeWon) d.by else d.rival)}!",
+            "Vége: ${maxOf(a, b).word} ${minOf(a, b).word}, győztes: $won. Gratulálok, ${name(if (match.homeWon) d.by else d.rival)}!",
             "Hármas sípszó! $won nyert, ${maxOf(a, b).word} ${minOf(a, b).word}.",
             "Lefújták! $won örülhet. ${name(if (match.homeWon) d.by else d.rival)} viszi a pénzt."
         )

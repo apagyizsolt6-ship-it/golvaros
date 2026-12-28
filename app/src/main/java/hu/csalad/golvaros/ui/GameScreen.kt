@@ -180,7 +180,8 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     kicking?.let { derby ->
         val match = derby.match ?: return@let
         val prize = game.log.lastOrNull { "nyert, +" in it }?.substringAfterLast(". ")?.takeIf { game.phase != Phase.VAR }
-        MatchOverlay(game, derby, match, prize)
+        // Az erőket a meccs előtti állásból mutatja, a győztes ugyanis közben új játékost kap
+        MatchOverlay(settled, derby, match, prize)
     }
     drawing?.let { ClashOverlay(game, it) }
     if (game.phase == Phase.OVER && game.settings.quest && arrived == seq) {

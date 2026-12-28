@@ -301,6 +301,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** Sípszó a kezdéskor, rövid jelzés, amikor én jövök. */
     private fun signal(started: Boolean, newSeason: Boolean, notices: List<Banner>) {
         signalJob?.cancel()
+        banner = null
         signalJob = viewModelScope.launch {
             if (started) {
                 if (sound) signals.whistle()

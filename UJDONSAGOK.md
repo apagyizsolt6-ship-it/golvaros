@@ -1,5 +1,6 @@
-- Aranykör: harmadik kör a tábla közepén, hat aranyklubbal, két trófeával és Nagydöntővel
-- Belépő az Aranykörbe: 3 középső köri klub (négy játékosnál 2) és 2 aréna
-- Szerencsekerék: dupla dobásra, egy kockával hatosra, és a KERÉK mezőkön
-- Őrült kör minden 10. körben: Akciónap, Telt házas nap, Derbinap vagy Kerékparti
-- Új mezők a középső körben: Kincstár, VIP-páholy, Kerék, Szponzor, Sporthír, Rangadó
+- Új játékmód: Nagy Küldetés. Az nyer, aki elsőként teljesíti a titkos, négyrészes küldetését (12 küldetés, 30, 45 vagy 60 kör)
+- Minden kör végén rangadó: a legnagyobbat dobó hív ki valakit annak a mezőnek a színéből, ahol áll
+- A rangadó kockadobás helyett élő meccsszimuláció, gólokkal, védésekkel, videóbíróval és aranygóllal
+- Hangos magyar kommentátor férfias hangon; a szoba nyitója kiválasztja, melyik telefon legyen a hangszóró
+- Három rangadógyőzelem sorban +50 M, az aranygól +10 M
+- A régi, birodalomépítős mód is megmaradt
