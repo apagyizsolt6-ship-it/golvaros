@@ -37,7 +37,7 @@ enum class Mission(
     SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 2, 4, 2, 4),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 4, 4, 4, 4),
     PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 2, 2, 2, 2),
-    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 6, 12, 6, 12),
+    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 7, 15, 6, 12),
     BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 25, 33, 25, 33),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 1, 1, 1, 1),
     ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 8, 10, 8, 10),
@@ -47,7 +47,7 @@ enum class Mission(
     DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
     STARS("Sztárgyűjtő", "Legyen # sztárklubod a végén", Difficulty.HARD, 5, 5, 5, 5),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 13, 14, 13, 14),
-    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 10, 13, 10, 13),
+    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 9, 13, 9, 13),
     CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.MEDIUM, 48, 48, 48, 48),
     ALLROUND("Mindenevő", "Legyen klubod mind az # csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
 
