@@ -166,7 +166,7 @@ fun Dice(dice: List<Int>, seq: Int, size: Dp, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Die(value: Int, size: Dp) {
+fun Die(value: Int, size: Dp) {
     Canvas(Modifier.size(size)) {
         val s = this.size.width
         val corner = CornerRadius(s * 0.22f)

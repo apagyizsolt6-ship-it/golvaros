@@ -103,14 +103,14 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Derbikirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
         Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 7, 11, 15),
+        Task(Kind.WINS, "Nyerj # rangadót", 8, 11, 15),
         Task(Kind.FINAL, "Nyerj Nagydöntőt", 1, 1, 1)
     ),
     MAGNAS(
         "Stadionmágnás",
         Task(Kind.CLUBS, "Legyen # klubod", 6, 7, 8),
         Task(Kind.ARENAS, "Legyen # arénád", 5, 7, 8),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 75, 130, 190),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 65, 115, 170),
         Task(Kind.ARENAS, "Legyen # aranyklubod arénával", 1, 1, 1, golden)
     ),
     ARANYLAZ(
@@ -131,7 +131,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Jegykirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 7, 8),
         Task(Kind.ARENAS, "Legyen # arénád", 3, 5, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 110, 150),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 100, 130),
         Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 32, 32, 48)
     ),
     ANGOL(
@@ -158,9 +158,9 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     EDZO(
         "Edzőzseni",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 3),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 3),
         Task(Kind.WINS, "Nyerj # rangadót", 5, 9, 13),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 7, 7, 8)
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 7, 7, 7)
     ),
     RIVALIS(
         "Örök Rivális",

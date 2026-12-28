@@ -337,7 +337,7 @@ data class Game(
     }
 
     /** Hány feladattal van kész a küldetéséből. */
-    fun tasksDone(player: Int): Int = players[player].quest?.doneCount(this, player) ?: 0
+    fun tasksDone(player: Int): Int = players.getOrNull(player)?.quest?.doneCount(this, player) ?: 0
 
     /** A játékosok sorszáma a legjobbtól; egyenlőségnél a több klub dönt. */
     fun ranking(): List<Int> = players.indices.sortedWith(
@@ -769,7 +769,7 @@ object Rules {
         }
         val clash = order.firstNotNullOfOrNull { of(it) }
             ?: Clash(seq, rolls, order.first { game.clubsOf(it).isNotEmpty() })
-        return game.copy(phase = Phase.DERBY, clash = clash, clashSeq = seq, derby = null)
+        return game.copy(phase = Phase.DERBY, clash = clash, clashSeq = seq)
             .say("A kör rangadója! ${game.players[clash.by].name} dobta a legnagyobbat a játszani tudók közül.")
     }
 

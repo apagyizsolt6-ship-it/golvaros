@@ -8,6 +8,7 @@ import com.google.firebase.firestore.Source
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Player
+import hu.csalad.golvaros.game.Settings
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -46,7 +47,10 @@ class Rooms {
         repeat(5) {
             val code = List(6) { ALPHABET[Random.nextInt(ALPHABET.length)] }.joinToString("")
             if (!doc(code).get(Source.SERVER).await().exists()) {
-                val game = Game(players = listOf(Player(id = uid, name = name, pawn = pawn, color = color)))
+                val game = Game(
+                    players = listOf(Player(id = uid, name = name, pawn = pawn, color = color)),
+                    settings = Settings(rounds = 45, quest = true, speaker = uid)
+                )
                 doc(code).set(fields(uid, listOf(uid), 1, game)).await()
                 return code
             }

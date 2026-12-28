@@ -5,13 +5,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** A klubok csoportjai; az ár és a jegy millióban értendő. */
-enum class Group(val label: String, val price: Int, val ticket: Int, val power: Int) {
-    HAZAI("Hazai csapatok", 6, 1, 2),
-    NAGY("Hazai nagyok", 8, 2, 2),
-    KIHIVO("Kihívók", 10, 3, 3),
-    AGYU("Nagyágyúk", 15, 4, 4),
-    SZTAR("Sztárklubok", 20, 6, 5),
-    ARANY("Aranyklubok", 40, 12, 6)
+enum class Group(val label: String, val price: Int, val ticket: Int, val power: Int, val colour: String) {
+    HAZAI("Hazai csapatok", 6, 1, 2, "piros"),
+    NAGY("Hazai nagyok", 8, 2, 2, "zöld"),
+    KIHIVO("Kihívók", 10, 3, 3, "kék"),
+    AGYU("Nagyágyúk", 15, 4, 4, "lila"),
+    SZTAR("Sztárklubok", 20, 6, 5, "sárga"),
+    ARANY("Aranyklubok", 40, 12, 6, "arany")
 }
 
 data class Field(val code: String, val name: String, val group: Group? = null, val info: String = "")
@@ -41,7 +41,7 @@ object Board {
     private fun hir() = Field("HÍR", "Sporthír", info = "Húzol egy eseménykártyát, és rögtön teljesül.")
 
     private fun sponsor() = Field("SZP", "Szponzor", info = "Dobsz egy kockával, és a dobás ötszörösét kapod millióban.")
-    private fun derby() = Field("RNG", "Rangadó", info = "Kihívsz egy játékost. Dobás + a klub ereje: a nagyobb összeg nyer, és $DERBY_REWARD milliót ér.")
+    private fun derby() = Field("RNG", "Rangadó", info = "Kihívsz egy játékost egy meccsre. Az erősebb klubnak nagyobb az esélye, a győzelem $DERBY_REWARD milliót ér.")
 
     val outer: List<Field> = listOf(
         Field("START", "Kezdőrúgás", info = "Ha áthaladsz rajta vagy rálépsz, 50 milliót kapsz."),
@@ -104,7 +104,7 @@ object Board {
     )
 
     val gold: List<Field> = listOf(
-        Field("DÖNTŐ", "Nagydöntő", info = "Kihívsz valakit, és a legerősebb klubjaitok megmérkőznek $FINAL_REWARD millióért."),
+        Field("DÖNTŐ", "Nagydöntő", info = "Kihívsz valakit, és megmérkőztök $FINAL_REWARD millióért. Az ellenfél a legerősebb klubjával áll ki."),
         club("RMA", "Real Madrid", Group.ARANY),
         trophy("T1", "Gólvárosi Serleg"),
         club("BAR", "Barcelona", Group.ARANY),

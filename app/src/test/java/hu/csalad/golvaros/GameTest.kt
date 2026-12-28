@@ -68,6 +68,7 @@ class GameTest {
         val cards = mutableSetOf<Card>()
         val prizes = mutableSetOf<Prize>()
         val crazies = mutableSetOf<Crazy>()
+        val spoken = mutableSetOf<String>()
         var inner = 0
         repeat(600) { seed ->
             val random = Random(seed)
@@ -85,7 +86,15 @@ class GameTest {
                 game.card?.let { cards += it }
                 game.wheel?.let { prizes += it.prize }
                 game.crazy?.let { crazies += it }
+                val before = game
                 game = Bot.step(game, game.players[game.actor].bot!!, random)
+                // A közvetítés minden helyzetben értelmes, és nem lóg túl az animáción
+                val lines = Commentary.script(before, game, steps.toLong())
+                val end = Timeline(before, game).end
+                lines.forEach { line ->
+                    assertTrue(line.text, line.text.isNotBlank() && "null" !in line.text && line.at in -200..end + 500)
+                    spoken += line.text
+                }
                 assertTrue(game.players.all { it.money >= 0 })
                 assertTrue(game.owners.values.all { it in game.players.indices })
                 assertTrue(game.owners.keys.containsAll(game.levels.keys))
@@ -105,6 +114,8 @@ class GameTest {
         assertTrue("$inner", inner > 100)
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         // Az eladás ritka, azt külön teszt nézi
+        println("MONDATOK ${spoken.size}")
+        spoken.shuffled(Random(5)).take(45).forEach { println("MONDAT $it") }
         println("HIANYZO_FAZIS ${Phase.entries.toSet() - phases}")
         assertEquals(emptySet<Phase>(), Phase.entries.toSet() - phases - setOf(Phase.LOBBY, Phase.OVER, Phase.SELL))
         assertEquals(Card.entries.toSet(), cards)

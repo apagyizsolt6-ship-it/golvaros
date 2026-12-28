@@ -35,14 +35,7 @@ const val TURN_MILLIS = 60_000L
 const val VAR_MILLIS = 20_000L
 private const val BEAT_MILLIS = 25_000L
 
-/** Ennyi ideig tart a kockák gurulása, illetve egy mezőnyi lépés a táblán. */
-const val DICE_MILLIS = 800L
-const val STEP_MILLIS = 230L
-
-/** A Szerencsekerék pörgése és az eredmény kiírása együtt. */
-const val WHEEL_MILLIS = 4_600L
-
-enum class Banner { START, TURN, UNLOCKED, GOLD, CRAZY }
+enum class Banner { START, TURN, UNLOCKED, GOLD, CRAZY, NEAR, TASK, DONE }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
@@ -79,6 +72,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val beatAt = mutableMapOf<String, Long>()
     private val signals = Signals(application)
     private var signalJob: Job? = null
+    private var talkJob: Job? = null
+    /** A kommentátor a saját telefonon. */
+    var voiceState by mutableStateOf(VoiceState.STARTING)
+        private set
+    var talk by mutableStateOf(Talk.entries.firstOrNull { it.name == prefs.getString("talk", null) } ?: Talk.MUCH)
+        private set
+    var depth by mutableStateOf(Depth.entries.firstOrNull { it.name == prefs.getString("depth", null) } ?: Depth.AUTO)
+        private set
+    var voice by mutableStateOf(prefs.getInt("voice", 0))
+        private set
+    private val commentator = Commentator(application) { state ->
+        voiceState = state
+        if (state == VoiceState.READY) applyVoice()
+    }
+    val voiceCount: Int get() = commentator.voiceCount
+
+    /** A kommentátor legutóbbi mondata, feliratként. */
+    var caption by mutableStateOf("")
+        private set
 
     /** Akiknek éppen nyitva van a játék. */
     var online by mutableStateOf<Set<String>>(emptySet())
@@ -136,6 +148,54 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     fun useVibration(value: Boolean) {
         vibration = value
         prefs.edit().putBoolean("vibration", value).apply()
+    }
+
+    fun useTalk(value: Talk) {
+        talk = value
+        prefs.edit().putString("talk", value.name).apply()
+        if (value == Talk.OFF) commentator.hush()
+    }
+
+    fun useDepth(value: Depth) {
+        depth = value
+        prefs.edit().putString("depth", value.name).apply()
+        applyVoice()
+        tryVoice()
+    }
+
+    fun nextVoice() {
+        voice = (voice + 1) % voiceCount.coerceAtLeast(1)
+        prefs.edit().putInt("voice", voice).apply()
+        applyVoice()
+        tryVoice()
+    }
+
+    private fun applyVoice() = commentator.use(voice, depth)
+
+    fun tryVoice() {
+        commentator.hush()
+        commentator.say("Jó napot kívánok Gólvárosból! Góóól! Micsoda meccs!", key = true, excited = false)
+    }
+
+    /** Elmondja, mi történt; hangosan csak a kijelölt telefon beszél, a felirat mindenhol megjelenik. */
+    private fun narrate(old: Room, fresh: Room) {
+        val lines = Commentary.script(old.game, fresh.game, fresh.rev * 7919 + fresh.code.hashCode())
+        if (lines.isEmpty() || talk == Talk.OFF) return
+        val start = now()
+        talkJob = viewModelScope.launch {
+            lines.forEach { line ->
+                delay((start + line.at - now()).coerceAtLeast(0))
+                val speaker = (room ?: return@launch).game.settings.speaker
+                caption = line.text
+                if ((speaker == null || speaker == uid) && (line.key || talk == Talk.MUCH)) {
+                    commentator.say(line.text, line.key, line.excited)
+                }
+            }
+        }
+    }
+
+    override fun onCleared() {
+        commentator.shutdown()
     }
 
     fun createRoom() = run {
@@ -207,14 +267,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         ) turnSeenAt = time
         revSeenAt = time
         if (old != null) {
-            val move = fresh.game.move
-            if (move != null && move.seq != old.game.move?.seq) {
-                animatedUntil = time + (if (move.rolled) DICE_MILLIS else 0L) + move.path.size * STEP_MILLIS
-            } else if (fresh.game.rollSeq != old.game.rollSeq) {
-                animatedUntil = time + DICE_MILLIS
-            }
-            if (fresh.game.wheel?.seq != old.game.wheel?.seq) {
-                animatedUntil = maxOf(animatedUntil, time) + WHEEL_MILLIS
+            val length = Timeline(old.game, fresh.game).end
+            if (length > 0) {
+                animatedUntil = time + length
+                // A meccs és a kerék ideje nem megy le a gondolkodási időből
+                if (length > 3_000 || turnSeenAt == time) turnSeenAt = animatedUntil
             }
         }
         // Aki most került a szobába, annak is jár a türelmi idő
@@ -222,6 +279,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val wasMine = old != null && myTurn
         val wasLocked = old != null && me?.unlocked == false
         val wasGoldLocked = old != null && me?.goldOpen == false
+        val tasksBefore = old?.game?.tasksDone(myIndex) ?: 0
         room = fresh
         val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
         val newSeason = old != null && fresh.game.playing && fresh.game.report?.season != old.game.report?.season
@@ -229,8 +287,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val notices = listOfNotNull(
             Banner.UNLOCKED.takeIf { opened },
             Banner.GOLD.takeIf { wasGoldLocked && me?.goldOpen == true && fresh.game.playing },
+            Banner.TASK.takeIf { old != null && fresh.game.playing && fresh.game.phase != Phase.REVEAL && fresh.game.tasksDone(myIndex) > tasksBefore },
+            Banner.NEAR.takeIf { old != null && fresh.game.players.count { it.near } > old.game.players.count { it.near } },
+            Banner.DONE.takeIf { old != null && fresh.game.phase == Phase.REVEAL && old.game.phase != Phase.REVEAL },
             Banner.CRAZY.takeIf { old != null && fresh.game.crazy != null && old.game.round != fresh.game.round }
         )
+        if (old != null) narrate(old, fresh)
+        val swapped = old != null && fresh.game.playing && fresh.game.players.getOrNull(myIndex)?.swapped == true && old.game.players.getOrNull(myIndex)?.swapped == false
+        if (swapped) newMission = true
         if (started || newSeason || notices.isNotEmpty() || (old != null && !wasMine && myTurn)) signal(started, newSeason, notices)
     }
 
@@ -249,7 +313,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 delay((animatedUntil + 400 - now()).coerceAtLeast(0))
             }
             for (notice in notices) {
-                if (vibration) signals.longBuzz()
+                if (vibration) { if (notice == Banner.TASK) signals.shortBuzz() else signals.longBuzz() }
+                if (sound && notice == Banner.DONE) signals.whistle()
                 banner = notice
                 delay(2_600)
                 banner = null
@@ -273,6 +338,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         roomJob?.cancel()
         roomJob = null
         signalJob?.cancel()
+        talkJob?.cancel()
+        commentator.hush()
+        caption = ""
         banner = null
         newMission = false
         room = null
@@ -370,10 +438,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val bot = player.bot ?: settings.substituteLevel.takeIf { player.away || (absent && settings.substitute) }
         val waited = now() - revSeenAt
         // A videóbíróra mindig rövid az idő, hogy ne álljon a játék
-        val timed = settings.timer || game.phase == Phase.VAR
-        val limit = if (game.phase == Phase.VAR) VAR_MILLIS else TURN_MILLIS
+        val quick = game.phase == Phase.VAR || game.phase == Phase.REVEAL
+        val timed = settings.timer || quick
+        val limit = if (quick) VAR_MILLIS else TURN_MILLIS
         val left = limit - (now() - turnSeenAt)
-        secondsLeft = if (timed && bot == null) (left / 1000).toInt().coerceAtLeast(0) else null
+        secondsLeft = if (timed && bot == null) (left / 1000).toInt().coerceIn(0, (limit / 1000).toInt()) else null
 
         // A lépés animációját mindenki megvárja
         val early = waited < 1_300L || now() < animatedUntil + 900L

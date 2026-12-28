@@ -56,6 +56,7 @@ import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.pawnNames
+import hu.csalad.golvaros.game.questRounds
 import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.net.Room
 import hu.csalad.golvaros.update.UpdateDialog
@@ -144,6 +145,8 @@ private fun HomeScreen(vm: GameViewModel) {
             LookPicker(vm)
             Spacer(Modifier.height(8.dp))
             SignalSwitches(vm)
+            Spacer(Modifier.height(8.dp))
+            TalkSettings(vm)
         }
         TextButton(onClick = updates::checkManually) {
             Text("Verzió: ${BuildConfig.VERSION_NAME} · Frissítés keresése")
@@ -280,9 +283,25 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 BotPicker(null, !vm.busy, vm::addBot)
             }
             Panel(Modifier.fillMaxWidth()) {
-                Text("A játék hossza", fontWeight = FontWeight.Bold)
+                Text("Mi a cél?", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
-                roundChoices.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(
+                        Triple(true, "Nagy Küldetés", "Az nyer, aki elsőként teljesíti a titkos küldetését"),
+                        Triple(false, "Birodalom", "Az nyer, akinek a végén a legtöbbet ér a birodalma")
+                    ).forEach { (quest, label, text) ->
+                        Choice(game.settings.quest == quest, {
+                            vm.edit { it.copy(settings = it.settings.copy(quest = quest, rounds = if (quest) 45 else 50)) }
+                        }, Modifier.weight(1f), !vm.busy) {
+                            Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(text, fontSize = 11.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(if (game.settings.quest) "Legfeljebb ennyi kör" else "A játék hossza", fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                (if (game.settings.quest) questRounds.chunked(3) else roundChoices.chunked(2)).forEach { row ->
                     Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { (rounds, label) ->
                             Choice(game.settings.rounds == rounds, {
@@ -294,7 +313,9 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                         }
                     }
                 }
-                if (game.settings.rounds > SEASON) {
+                if (game.settings.quest) {
+                    Text("Minden kör végén rangadó! Ha előbb teljesül egy küldetés, hamarabb vége.", fontSize = 13.sp)
+                } else if (game.settings.rounds > SEASON) {
                     Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }
                 Spacer(Modifier.height(12.dp))
@@ -312,6 +333,8 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
+                SpeakerPicker(game, !vm.busy) { id -> vm.edit { it.copy(settings = it.settings.copy(speaker = id)) } }
+                Spacer(Modifier.height(8.dp))
                 SettingsEditor(game.settings, !vm.busy) { s -> vm.edit { it.copy(settings = s) } }
             }
             GoldButton(vm::start, Modifier.fillMaxWidth(), enabled = !vm.busy && game.players.size >= 2) {
@@ -321,7 +344,8 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
-            Text("${game.settings.rounds} kör, ${game.settings.dice} kockával", color = LocalLook.current.text)
+            val goal = if (game.settings.quest) "Nagy Küldetés, legfeljebb" else "Birodalom,"
+            Text("$goal ${game.settings.rounds} kör, ${game.settings.dice} kockával", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
                 color = LocalLook.current.text)
         }
