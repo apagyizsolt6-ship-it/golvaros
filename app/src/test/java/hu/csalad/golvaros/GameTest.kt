@@ -124,17 +124,17 @@ class GameTest {
         val last = start.copy(
             phase = Phase.UPGRADE, round = SEASON, turn = 2,
             players = start.players.mapIndexed { i, p ->
-                p.copy(mission = Mission.MAGNATE, loan = i == 0, debts = if (i == 0) 1 else 0, money = million(100 - i * 40))
+                p.copy(mission = Mission.MAGNATE, loan = i == 0, debts = if (i == 0) 1 else 0, money = million(listOf(300, 60, 20)[i]))
             }
         )
         val g = Rules.endTurn(last)
         assertEquals(SEASON + 1, g.round)
         assertEquals(1, g.report!!.season)
         assertEquals(listOf(0, 1, 2), g.report!!.ranking)
-        assertEquals(listOf(million(200), million(110), million(50)), g.players.map { it.money })
+        assertEquals(listOf(million(400), million(110), million(50)), g.players.map { it.money })
         assertTrue(g.players.none { it.loan || it.mission == Mission.MAGNATE })
         // A régi tartozás megmarad
-        assertEquals(million(140), g.worth(0))
+        assertEquals(million(340), g.worth(0))
     }
 
     @Test
