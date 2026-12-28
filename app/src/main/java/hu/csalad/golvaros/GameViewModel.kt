@@ -82,7 +82,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         private set
     var voice by mutableStateOf(prefs.getInt("voice", 0))
         private set
-    private val commentator = Commentator(application) { state ->
+    private val commentator: Commentator = Commentator(application) { state ->
         voiceState = state
         if (state == VoiceState.READY) applyVoice()
     }
