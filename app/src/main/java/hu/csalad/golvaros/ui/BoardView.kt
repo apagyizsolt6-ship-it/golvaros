@@ -113,7 +113,6 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
                     drawText(text, topLeft = at + Offset((w - text.size.width) / 2, (15f * u - text.size.height) / 2))
                 }
             }
-            }
         }
 
         Text(
