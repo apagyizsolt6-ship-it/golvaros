@@ -1,0 +1,235 @@
+0.97|Jó napot kívánok, és üdvözlöm Önöket Gólvárosban!|Jó napot kívánok, és üdvözlöm önöket óvárosban!
+0.97|Az egyik játékos szobát nyit, a többiek a szobakóddal csatlakoznak.|Az egyik játékos szobát nyit, a többiek a szobakóltal csatlakoznak.
+1.00|Amikor te jössz, öt dolog történhet.|Amikor te jössz, öt dolog történhet.
+0.98|Vigyázz, a klubhoz kötött feladat újra megnyílhat, ha eladod a klubot!|Vigyázz a klubhoz kötött feladat újra megnyilhat, ha eladod a klubot.
+0.99|Az Aranyláz aranyklubokat és trófeát kíván.|Az aranyláz aranyklubokat és trófát kíván!
+0.99|Mindenki dob egyet, és a legnagyobbat dobó lesz a kihívó.|Mindenki dob egyet, és a legnagyobba dobó lesz a kihívó.
+0.99|A pirosak a hazai csapatok, az áruk hat millió.|A pirosak a hazai csapatok az árukat millió.
+1.00|A jegy ára viszont minden szinten megduplázódik.|A jegy ára viszont minden szinten megduplázódik.
+1.00|Ugyanezeken a kapukon kifelé is át lehet menni.|Ugyan ezeken a kapukon kifelé is át lehet menni.
+0.98|A Nagy Küldetés módban a belépő rögtön Nagydöntőt is játszhat.|A nagyküldetés módban a belépőröktön nagy döntőt is játszhat.
+0.94|Ha a Kupa mezőn állsz meg, dobsz is egyet, és a dobás tízszeresét kapod millióban.|Ha a kuppamezőn állsz meg, docksz is egyet, és a dobás 10-szeresét kapod milióban.
+1.00|Az Újra mezőnél még egyszer te jössz.|Az újra mezőnél még egyszer te jössz.
+0.96|Itt a következő fejezet: Sporthír-kártyák!|Itt a következő fejezet, sporthirkárták.
+0.98|Igazolni az Átigazolás mezőn lehet, vagy ha a saját klubodra lépsz.|Igazolni az átigazolás mezőn lehet, vagy ha saját tubodra lépsz.
+0.93|Ha egy góllal kikapsz, és van videóbíród, visszavonathatod az ellenfél utolsó gólját.|Ha egy gola kikapsz és van videóbíród, visszavanadhatod az ellenfél utolsó gólyát.
+0.97|Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat!|Vigyázz, aztán meg is sérülhet, és akkor két körig nem játszhat.
+1.00|Semmi pánik!|Semmi pánik!
+0.75|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű hagninc a közetes 50 a nehéz 70 milliót ér.
+0.98|Itt a következő fejezet: Időzítő és gépi játékosok!|Itt a következő fejezet, időzítő és tépi játékosok.
+0.98|A Birodalom módban az utolsó kör után mindenki összeadja a vagyonát.|A birodalom módban az utolsó kör után mindenki összeadja a vagyomát.
+0.98|Ez a játék hangos szabálykönyve.|Ez a játék hangol szabálykönyve.
+0.98|Az üres helyekre gépi játékos is ülhet.|Az üres helyekre gépjátékos is ülhet.
+0.98|Először: dobás előtt egyszer cserét ajánlhatsz valakinek.|Először dobás előtt egyszer cseréthajálhatsz valakinek.
+0.96|A rangadó-győzelmek és a jegybevétel viszont megmaradnak.|A ramvadó győzelmek és a jegybevétel viszont megmaradnak.
+0.92|A Világhódítónak sokféle színből kell klub.|A világkódítónak sokféle színből kell trubb.
+0.97|Mindenki abból a színből választ klubot, amilyen mezőn a saját bábuja áll.|Mindenki abból a színből választ kubot, amilyen mezőn a saját báboja áll.
+0.95|A zöldek a hazai nagyok, például a Ferencváros és az Újpest, nyolc millióért.|A zöldek a hazai nagyok, például a Ferencváros és az Újpest 8 millióért.
+0.94|Az arénában tehát nyolcszor annyit fizetnek, mint a füves pályán.|Az arénában tehát nótszor annyit fizetnek, mint a füves pályán.
+1.00|Egy dobásnál csak az első kapunál kérdez a játék.|Egy dobásnál csak az első kapunál kérdez a játék.
+1.00|Itt a következő fejezet: Az Aranykör kincsei!|Itt a következő fejezet, az aranykör kincsei.
+0.97|A Szponzor a dobásod ötszörösét adja.|A szponzor a dobásot ötszörösét adja.
+0.98|A Sétánál a saját körödben szinte bármelyik mezőre odaléphetsz.|A sétánál a saját körödben szinte bármelyik mezőre oda léthetsz.
+0.90|Hat kártya van a pakliban.|6 kártya van a pakliban.
+1.00|Az ötödik, a tizenötödik és a huszonötödik körben pedig mindenki igazolhat egyet, és így tovább, tízkörönként.|Az ötödik, a tizenötödik és a huszonötödik körben pedig minden kiigazolhat egyet, és így tovább tíz körönként.
+0.97|Utána aranygól dönt.|utána aranygó dönt.
+1.00|Itt a következő fejezet: A kommentátor!|Itt a következő fejezet a kommentátor.
+0.89|Ha nem tudsz fizetni, ötven millió kölcsönt kapsz.|Ha nem tudsz fizetni, 50 millió kölcsön kapsz.
+0.99|Lehet, hogy magyar klubokat kell gyűjtened, rangadókat nyerned, vagy arénákat építened.|Lehet, hogy magyar klubokat kell gyűjtened, rangodókat nyerned, vagy arénákat építened.
+0.89|Ha be van kapcsolva az időzítő, hatvan másodperced van a körödre.|Ha be van kapcsolva az időzítő, 60 másodpercet van a köröldre.
+1.00|Számít a megmaradt pénz, a klubok ára és minden fejlesztés.|Számít a megmaradt pénz a klubok ára, és minden fejlesztés!
+0.99|A Birodalom módban az utolsó kör végén az nyer, akinek a birodalma a legtöbbet éri.|A birodalom módban az utolsó kör végén az nyer, akinek a birodalma a legtöbbet kéri.
+1.00|A Nagy Küldetés módban utána minden kört más játékos kezd.|A nagyküldetés módban utána minden kört más játékos kezd.
+1.00|Egy küldetés négy feladatból áll, és mind a négy kell hozzá.|Egy küldetés négy feladatból áll, és mind a négy kell hozzá.
+0.97|A Derbikirály rangadókat nyer sorozatban.|A Derby királyrangadókat nyersorozatban.
+0.98|Itt a következő fejezet: A kör rangadója!|Itt a következő fejezet, a körrangvadója.
+0.95|Ha a tiéd, nem fizetsz semmit.|ha tiét nem fizetsz semmit.
+0.99|Háromszor fejlesztheted: először lelátó, aztán stadion, végül aréna lesz belőle.|háromszor fejlesztheted, először lelátó, aztán stadion, végül arena lesz belőle.
+0.95|Ha a bábud kapuhoz ér, a játék megkérdezi, átmész-e.|Ha a bábot kapuhoz ér, a játék megkérdezi átmésze.
+1.00|Másodszorra viszont mindenképp visszakerülsz a középső körbe.|Másodszorra viszont mindenképp visszakerülsz a középső körbe.
+1.00|Itt a következő fejezet: Különleges mezők!|Itt a következő fejezet, különleges mezők.
+0.91|Nyerhetsz ötven vagy száz milliót.|nyerec ötven vagy százmilliót.
+0.97|Derbinapon mindenki játszik egy rangadót.|Derby napon mindenki játszik egy rangadót.
+1.00|Egy klubnak egy kapusa, egy védője és egy csatára lehet.|Egy klubnak egy kapusa, egy védője és egy csatára lehet.
+0.93|Döntetlennél aranygól dönt, és az tíz millióval többet ér.|Döntetlenél aranygó dönt, és az 10 millióval többet ér.
+0.81|Egy sztár ára negyven és százötven millió között van, a klub színétől függően.|Egy stárára 40 és 150 millió között van, a klub színétől függően.
+0.95|Trófeát nem lehet cserélni.|Tófát nem lehet cserélni.
+0.99|A Küldetés gombbal bármikor megnézheted, hol tartasz.|A küldetés gomba bármikor megnézheted, hol tartasz.
+0.99|Ha elfáradtatok, a menüben bárki szünetet kérhet.|Ha elfáradtatok, a menüben bárki szünetet kéhet.
+1.00|A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát.|A nagyküldet és akkor érvéget, amikor valaki teljesíti mind a négy feladatát.
+1.00|Itt a következő fejezet: Előkészületek!|Itt a következő fejezet, előkészületek!
+1.00|Itt a következő fejezet: Egy kör menete!|Itt a következő fejezet, egy körmenete.
+1.00|Aki elsőként elkészül, azonnal nyer, és felfedi a küldetését.|Aki elsőként elkészül, azonnal nyer, és felfedi a küldetését.
+1.00|A Stadionmágnás arénákat épít.|a stadionmágnás arénákat épít.
+0.97|A Nagy Küldetés módban minden második kör végén rangadó jön.|A nagyküldetés módban minden második kör végén rangadoljön.
+0.91|A klubok hat színcsoportba tartoznak.|A klubok hadszémcsoportba tartoznak.
+1.00|Egy fejlesztés ára a klub árának a fele.|Egy fejlesztés ára a klub árának a fele.
+1.00|A dobásod maradékát már a másik körben léped le.|A dobásod maradékát már a másik körben léped le.
+1.00|Később újra bejöhetsz.|Később újra bejöhetsz!
+0.90|Ha áthaladsz a Starton vagy a Kupán, ötven milliót kapsz.|Ha áthalatsz a starton vagy a kupán, 50 milliót kapsz.
+1.00|Az Építkezésnél ebben a körben ingyen fejleszthetsz egy klubot.|Az építkezésnél ebben a körben ingyen fejleszthetsz egy klubot.
+0.97|A Kerékpartin pedig mindenki pörget egyet.|A kerékpartén pedig mindenki pörget egyet.
+0.97|Aki mind a hármat megszerzi, annak teljes a kerete.|Aki mind a hármat megszelzi, annak teljes a kerete.
+0.89|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangvadót nyel sorban 50 millió ráadást kap.
+0.99|A sztáros klubnál a jegy másfélszer annyiba kerül.|A Sztáros klubnál a jegy másfészer annyiba kerül.
+0.99|Itt a következő fejezet: Ha elfogy a pénzed!|Itt a következő fejezet, ha elfogyja a pénzed.
+0.97|Vannak könnyű, közepes és nehéz küldetések.|Van a könnyű, közetes és nehéz küldetések.
+0.96|A játék elmentődik, és másnap ugyanonnan folytathatjátok.|A játék elmentődik, és másnap ugyanannal folytathatjátok.
+0.98|Ekkor felfordul minden küldetéskártya, és hull a konfetti.|Ekkor felfordul minden küldetés, kártya és hula konfetté.
+0.99|Dőljön hátra, készítse elő a szotyit, és hallgassa végig, hogyan épül fel egy focibirodalom.|Dőljön hátra, készítse elő a szotit, és hallgass a végig, hogyan épül fel egy focibirodalom.
+0.98|A szoba nyitója kiválasztja a játékmódot és a játék hosszát.|A szobanyítója kiválasztja a játék módot és a játék hosszát.
+0.98|Másodszor: dobsz, és a bábud az óramutató járása szerint lép.|Másodszor dobsz és a bábód az óra mutató járása szerint lép.
+0.98|Ha valaki három feladattal kész, a játék riadót fúj: valaki közel jár!|Ha valaki három feladattal kész, a játék riadót fúj, valaki közeljál.
+1.00|A Jegykirály a kasszát tölti.|a jegykirály a kasszát tölti.
+0.99|Így lehet például zöld a piros elleni rangadó is.|Így lehet például a zöldapiros elleni rangadó is.
+1.00|A kékek a kihívók, tíz millióért.|A kékek a kihívók tíz millióért.
+0.85|Egy aranyklub arénájába kilencvenhat millióba kerül a belépő!|Egy aranyklub barénájába 96 millióba kerül a belépő.
+0.97|Itt a következő fejezet: Az Aranykör!|Itt a következő fejezet, az aranyköl.
+0.98|Két trófea várja a gazdáját: a Gólvárosi Serleg és az Arany Síp.|Két trófe várja a gazdáját, a góvárosi serleg és az arany síp.
+0.98|A Kincstár a húszszorosát!|A kincstára húzszorosát.
+0.98|A Cserénél helyet cserélsz egy kisorsolt játékossal.|A cserénél helyett cserész egy kisosolt játékossal.
+0.99|Telt ház: a következő jegybevételed dupla.|Tetház, a következő jegybevételed dupla.
+1.00|A Nagy Küldetés módban a rangadót nyerő klubhoz ingyen csatlakozik egy játékos, amíg nincs teljes kerete.|A nagy küldetés módban a rangadót nyerő klubhoz ingyen csatlakozik egy játékos, amíg nincs teljes kerete.
+1.00|Itt a következő fejezet: Sztárigazolás!|Itt a következő fejezet, sztárigazolás.
+0.99|A játékot Imre közvetíti, de a telefon női hangját is választhatod.|A játékot imre közvetíti, de a telefon mői hangját is választhatod.
+0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
+1.00|A pontos számot a játék mutatja, mert a meccs hosszától függ.|A pontos számot a játék mutatja, mert a meccs hosszától függ.
+0.96|Ha lejár, a játék dob helyetted, de nem vásárol és nem fejleszt.|Ha lejár, a játék dok helyetted, de nem vásáról és nem fejleszt.
+0.78|Minden trófea százhúsz milliót ér.|Minden trófe a 120 milliót ér.
+1.00|Az egész alig húsz perc, tehát egy félidőnél is rövidebb.|az egész alig húsz perc, tehát egy félidőnél is rövidebb.
+0.71|A Nagy Küldetés legfeljebb harminc, negyvenöt vagy hatvan körig tart.|A nagyküldetés legfeljebb 30, 45 vagy 60 körig tart.
+1.00|Harmadszor: végrehajtod a mezőt, ahova érkeztél.|harmadszor végrehajtod a mezőt, ahova érkeztél.
+1.00|Azt persze nem árulja el, hogy ki az.|Azt persze ne márulja el, hogy ki az.
+1.00|Az Angol Korona angol, az Olasz Mester olasz klubokra épül.|Az angol koronaangol az olaszmester olaszklubokra épül.
+0.98|Aki színtelen mezőn áll, vagy nincs klubja a mezője színéből, az most kimarad.|Aki szintelen mezőnál, vagy nincs klubja a mezője színéből, az most kimarad.
+0.84|A lilák a nagyágyúk, tizenöt millióért.|A Liláka Nagy Ágyúk 15 millióért.
+1.00|Körönként egyetlen klubot fejleszthetsz, egyetlen szinttel.|Körönként egyetlen klubot fejleszthetsz, egyetlen szintel.
+0.98|A tábla közepén van az Aranykör, a legnagyobb nevekkel és a legnagyobb pénzekkel.|A tábla közepén van az aranykő a legnagyobb nevekkel és a legnagyobb pénzekkel.
+0.89|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Minkető hatvan millióval kerül, de a játék végén 120 milliót ír, és senki sem veheti el tőled.
+1.00|A VIP páholyban minden klubod után tíz millió jár.|A VIP páholyban minden klubod után tíz millió jár.
+1.00|Kaphatsz videóbírót is.|Kaphatsz videó bírót is!
+0.93|Beázott az öltöző: fizess tíz milliót a banknak.|Beázott az öltöző, fizes 10 milliót a banknak.
+0.97|Itt a következő fejezet: Így zajlik a rangadó!|Itt a következő fejezet, így zajlik a ramgadó.
+1.00|Ha egy klubodnak arénája van, leigazolhatod hozzá az egyik sztárját.|Ha egy klubodnak arénája van, leigazolhatod hozzá az egyik sztárját.
+0.98|A szoba nyitója választja ki, melyik telefonból szóljon.|A szobanyítója választja ki, melyik telefonból szóljon.
+1.00|Ha ez is kevés, te választod ki, melyik klubodat adod el.|Ha ez is kevés, te választod ki, melyik klubodat adod el.
+1.00|A játék végén minden küldetés felfordul.|A játék végén minden küldetés felfordul.
+0.98|A gépi játékosnak három szintje van: könnyű, közepes és nehéz.|A GP játékosnak három szintje van, könnyű, közepes és nehéz.
+0.94|Hozzáadódik a titkos küldetés jutalma, és levonódik minden kölcsönért hatvan millió.|Hozáadódik a titkos küldetés jutalma, és levonódik minden kölcsönért 60 millió.
+1.00|Itt a következő fejezet: A játék célja!|Itt a következő fejezet, a játék célja.
+0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30-50, 100 vagy 150 körös lehet.
+0.94|Klubot vehetsz, jegyet fizetsz, vagy egy különleges mező szabálya jön.|Tubot vehetsz, jedet fizetsz, vagy egy különleges mező szabályai jön.
+0.95|Ha nem tetszik a küldetésed, a tizedik körig egyszer másikat kérhetsz, ötven millióért.|Ha nem tetszik a küldetésed, a tizedik körig egyszer másikat kérhetsz, 50 millióért.
+1.00|A Kék Birodalom a kihívókat gyűjti.|A Kék Birodaloma kihívókat gyűjti.
+1.00|Ha nincs legalább két ilyen játékos, a rangadó elmarad.|Ha nincs legalább két ilyen játékos, a rangadó elmarad.
+0.90|A sárgák a sztárklubok, húsz millióért.|A sárgákkasztárklubok 20 millió ért.
+1.00|Itt a következő fejezet: A külső és a középső kör!|Itt a következő fejezet, a külső és a középső kör.
+0.94|A belépőhöz három középső köri klub és két aréna kell.|A belépőhöz három középső körű tub és két aréna kell.
+0.97|A Döntő mezőn Nagydöntőt játszhatsz.|A döntőmezőn nagy döntőt játhatsz.
+0.99|Az Átigazolás mezőn játékosokat vehetsz és adhatsz el.|Az átigazolás mezőnyjátékosokat vehetsz és adhatsz el.
+0.93|És van egy kellemetlen mező: ott húsz milliót kell fizetned.|és van egy kellemetlen mező, ott 20 milliót kell fizetned.
+0.93|Sztár a lelátón: minden játékostól öt milliót kapsz.|Sztára le látom, minden játékostól 5 milliót kapsz.
+1.00|Választasz egy saját klubot, és kihívsz egy ellenfelet.|Választassz egy saját klubot és kihívsz egy ellenfelet.
+0.97|Minden klubnál két sztár közül választhatsz.|Minden klubnál két sták közül választhatsz.
+0.99|A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosat mondja, vagy hallgasson.|A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosabb mondja vagy hallgasson.
+0.98|A bank az ár és a fejlesztések felét fizeti ki, a klub pedig újra szabad lesz.|A bank az áll és a fejlesztések felét fizeti ki, a klub pedig újra a szabad lesz.
+1.00|Ha nem sikerült a tiéd, nem veszítesz semmit, csak nem jár érte jutalom.|Ha nem sikerült a tiéd, nem veszítesz semmit, csak nem jár érte jutalom.
+1.00|A gép ugyanúgy dob, mint bárki más, tehát nem csal.|A gép ugyanúgy dob, mint bárki más, tehát nem csal.
+0.99|Egyenlőség esetén az nyer, akinek több klubja van.|Egy előség esetén az nyer, akinek több klubja van.
+0.99|A Gólváros focis társasjáték, két, három vagy négy játékosnak.|A gólváros focistásas játék két, három vagy négy játékosnak.
+0.99|Azt is ő dönti el, hogy egy vagy két kockával játszotok, és hogy melyik telefon legyen a kommentátor.|Azt is ödönti el, hogy egy vagy két kockával játszotok, és hogy melyik telefon legyen a kommentátor.
+0.96|Negyedszer: ha két kockával duplát, vagy egy kockával hatost dobtál, pörgethetsz a Szerencsekeréken.|Megy egyszer, ha két kockával duplát, vagy egy kockával hatos dobtál, pörgethetsz a szerencsek eréken.
+1.00|Ha letelnek a körök, az nyer, akinek a legtöbb feladata kész.|Ha letelnek a körök, az nyer, akinek a legtöbb feladatak kész.
+0.98|Az Edzőzseni teljes kereteket nevel.|Az edzőseni teljes kereteket nevel.
+1.00|Az első rangadóhoz legalább két játékosnak kell, hogy legyen klubja.|Az első rangadóhoz legalább két játékosnak kell, hogy legyen klubja.
+0.88|A legdrágábbak az aranyklubok, negyven millióért.|A legdrágábbak az aranyklubok 40 millióért.
+1.00|A tábla három körből áll, és mindenki a legkülsőn kezd.|A tábla három körből áll, és mindenki a legkülsőnk kezd.
+0.97|Ha négyen játszotok, két középső köri klub is elég.|Ha négyen játszotok, két középső köréklub is elég.
+0.95|Kihívsz valakit, és száz millióért játszotok.|Ki hívsz valakit, egy száz millióért játszotok.
+0.97|A Videóbíró mezőn kapsz egy videóbírót, amivel egyszer újradobathatsz egy ellenfelet, vagy visszavonathatsz egy gólt.|A videóbíró mezőn kapsz egy videóbírót, amivel egyszer újradobathatsz egy ellenfelet, vagy visszavanathatsz egy volt.
+1.00|Itt a következő fejezet: Őrült kör!|Itt a következő fejezet, őrült kör.
+0.98|Lekésett csapatbusz: a következő körből kimaradsz.|Lekésett, csapagbusz, a következő körből kimaradsz!
+1.00|Ő is választ egy klubot, és már kezdődik is a meccs!|Ő is választ egy klubot, és már kezdődik is a meccs.
+0.96|A Gólvágó öt erőt ad, és döntetlennél nagyobb eséllyel lövi az aranygólt.|A Góvágó öt erőt ad, és döntetlenél nagyobb esélyel löhi az aranygót.
+0.98|Itt a következő fejezet: Klubcsere!|Itt a következő fejezet, kubcsere!
+0.94|Ha már klubod sincs, kifizeted, amid van.|Ha már klubot sincs, kifizeted, amit van.
+1.00|Itt a következő fejezet: Hosszú futamok és szünet!|Itt a következő fejezet, hosszú futamok és szünet!
+1.00|A Nagy Küldetés módban néha cserét is ajánl.|A nagy küldetés módban néha cserét is ajánl.
+1.00|Ennyi volt a szabálykönyv.|Ennyi volt a szabálykönyv.
+1.00|Mindenki a saját telefonján játszik.|Mindenki a saját telefonján játszik.
+0.97|Ezután mindenki bábut és színt választ.|Ezután mindenki bábut és szintválaszt.
+0.95|Ötödször: egy klubodat egy szinttel fejlesztheted.|Öt-ötször egy klubodat egy szinten fejlesztheted.
+0.98|Egyenlőségnél a birodalom értéke dönt.|Egyelőségnél a Birodalom értéke dönt.
+0.96|Az Örök Rivális a Fradival vagy az Újpesttel megy a Nagydöntőig.|az örököri vális a Fardival, vagy az Újpest Temegy a Nagy Döntőig.
+0.95|Itt a következő fejezet: Klubok és jegyek!|Itt a következő fejezet, kudok és jegyek!
+0.99|Ilyen például a Real Madrid és a Barcelona.|Ilyen például a Rálmadrid és a Barcelona.
+1.00|A középső körbe csak akkor mehetsz be, ha megvan a belépőd.|A középső körbe, csak akkor mehetsz be, ha megvan a belépőd.
+1.00|A Kupa mezőnél mehetsz be.|a Kupa-mezőnél mehetszbe.
+0.98|Az ellenfél a legerősebb klubjával áll ki.|Az ellenfél a legerősebb kubjával áll ki.
+1.00|A Rangadó mezőn kihívhatsz valakit egy meccsre.|A rangadó mezőn kihívhatsz valakit egy meccsre?
+1.00|Minden tizedik körben elszabadul a pokol!|Minden tizedik körben elszabadul a pokol.
+0.98|Utolsó perces gól: a következő rangadódon két ponttal erősebb a csapatod.|Utolsó percesból a következő rangadódon két ponttal erősebb a csapatod.
+0.98|Minden telefonon ugyanaz a közvetítés látszik, gólokkal, védésekkel és kapufákkal.|Minden telefonon ugyanaz a közvetítés látszik, ólokkal, bédésekkel és kapufákkal.
+1.00|Egy rangadó után viszont pihen egyet.|Egy rangadó után viszont pihen egyet.
+0.98|A köröd elején, még dobás előtt, egyszer ajánlatot tehetsz valakinek.|A köröd elején, még dobás előtt, egyszer ajánlatot tetsz valakinek.
+1.00|Kiesni nem lehet.|Kiesni nem lehet!
+0.79|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és a 150 körös játék 50 körös szezonokból áll.
+0.93|Ha valaki kilép, vagy megszakad a nete, hatvan másodperc után a gép ugrik be a helyére.|Ha valaki kilép, vagy megszakad a nete, 60 másodperc után a gép uglik be a helyére.
+0.99|Jó játékot, sok gólt, és ne feledje: Gólvárosban a labda mindig kerek!|Jó játékot, sok gólt, és ne feledje, gólvárosban a ladda mindig kerek.
+0.95|Klubokat veszel, fejleszted a stadionjaikat, rangadókat játszol, és beszeded a jegyek árát a többiektől.|Klubokat veszel, fejleszted a stadionnyáikat, rangadókat játszol, és beszered a jegyek árát a töbiekről.
+0.71|Tizenkét bábu és tizenhat szín közül lehet válogatni.|12 bábú és 16 szín közül lehet válogatni.
+1.00|Egy kör akkor telik le, amikor mindenki egyszer sorra került.|Egy kör akkor telik le, amikor mindenki egyszer sorra került.
+0.82|Itt a következő fejezet: A tizenhárom küldetés!|Itt a következő fejezet, a 13 küldetés.
+0.97|A Trófeavadász a serlegeket hajtja.|A trófei a vadász a serlegeket hajta.
+0.78|Összesen harmincnyolc klub van a táblán.|Összesen 30 nyolcok van a táblán.
+0.90|Minél drágább egy klub, annál drágább a jegy is.|Minél drágább egy túl, annál drágább egy is.
+0.92|Ehhez öt klub kell, és rajtuk összesen öt fejlesztés.|Ehhez 5 klub kell, és rajtuk összesen 5 fejlesztés.
+0.98|Ilyenkor a dobásod maradéka elvész, és a következő körödben indulsz tovább.|Ilyenkor a dobásod maradéka elvész, és a következő körötben indulsz tovább.
+0.93|Van itt Luxusadó is.|Van itt luxusató is.
+0.98|A Kerék mezőn pörgetsz, a Hír mezőn pedig kártyát húzol.|A kerékmezőn pörgetsz, a hírmezőn pedig kártyát húzom.
+0.99|A játék kisorsol egy különleges szabályt, ami egyetlen körig él.|Ha a játék kisorsol egy különleges szabályt, ami egyetlen körig él.
+1.00|Megsérült a sztár: egy sztárod két körig nem játszhat.|Megsérült a sztár, egy sztárod két körig nem játszhat.
+1.00|Egyforma erőnél ötven-ötven az esély.|Egy forma erőnél ötven-ötven az esély.
+1.00|A Vezér négy erőt ad, de minden meccsen játszhat.|A vezér négy erőt ad, de minden meccsen játszhat.
+1.00|Cserélhetsz klubot klubért, de adhatsz vagy kérhetsz pénzt is.|Cserélhetsz klubot klubért, de adhatsz vagy kérhetsz pénzt is.
+0.88|Ráadásul tíz körönként az utolsó helyezett harminc millió segítséget kap.|Ráadásul 10 körönként az utolsó helyezett 30 millió segítséget kap.
+1.00|Minden szezon végén kiderülnek a küldetések, és mindenki újat húz.|Minden szezon végén kiderülnek a küldetések, és mindenki újat húz.
+0.97|Ezt a szoba nyitója ki is kapcsolhatja.|Ezt a szobanyítója ki is kapcsolhatja.
+0.96|Kétféleképpen lehet nyerni.|Kétféleképpen lehet nyelni.
+0.93|Mindenki ötszáz millióval kezd a Start mezőn, és kap egy titkos küldetést.|Mindenki 500 millióval kezd a Startmezőn, és kap egy titkos küldetést.
+1.00|Itt a következő fejezet: Nagy Küldetés!|Itt a következő fejezet nagy küldetés!
+1.00|Tizenhárom küldetéskártya van.|Tizenhárom küldetés kártya van.
+1.00|A Sztárparádé gazdája pedig sztárokat gyűjt.|A sztárparád égazdája pedig sztárokat gyűjt.
+1.00|Ha szabad klubra lépsz, megveheted, vagy kihagyhatod.|Ha szabad klubra lépsz, megveheted, vagy kihagyhatod.
+1.00|Itt a következő fejezet: Stadionfejlesztés!|Itt a következő fejezet, stadionfejlesztés.
+0.98|Amint megvan, a játék szól, és a középső kör végleg megnyílik előtted.|Amint megvan, a játék szól és a középső köl végleg megnyílik előtted.
+0.97|Az Aranykörben mindig egyetlen kockával dobsz.|Az arany körben mindig egyetlen kockával doksz.
+1.00|Ha rálépsz, befizeted a pénzed tizedét.|Ha rálépsz, befizeted a pénzed tizedét.
+1.00|Itt a következő fejezet: Szerencsekerék!|Itt a következő fejezet, szerencse kerék!
+1.00|Akciónapon minden szabad klub féláron van.|Akciónapon minden Szabadklub féláron van.
+1.00|Itt a következő fejezet: Igazolás!|Itt a következő fejezet, igazolás!
+0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
+0.97|A Barcelonánál például Yamal a Gólvágó, és Pedri a Vezér.|A barcelonánál példáulja már a gólvágó, és pedri a veszér.
+0.99|A másik játékos elfogadja vagy elutasítja.|ha a másik játékos elfogadja vagy elutasítja.
+1.00|Itt a következő fejezet: Küldetések a Birodalom módban!|Itt a következő fejezet, Küldetések a Birodalom módban.
+0.83|Az első helyezett száz, a második ötven milliót kap.|Az első helyezett 100 a második 50 milliót kap.
+1.00|Ha a gép helyetted nyer, a győzelem akkor is a tiéd!|Ha a gép helyetted nyer, a győzelem akkor is a tiéd.
+0.99|A Nagy Küldetés módban az győz, aki elsőként teljesíti a titkos, négyrészes küldetését.|A nagy küldetés módban az győz, aki elsőként teljesít ki a titkos négy részes küldetését.
+0.98|Hogy ki kezd, azt a játék sorsolja ki.|Hogy ki kezd azt a játék? Sossolja ki!
+1.00|Mindenki más küldetést kap, és csak a sajátját látja.|Mindenki más küldetést kap, és csak a sajátját látja.
+1.00|A Magyar Álom gazdája magyar klubokkal hódít.|A magyar álom gazdája magyar klubokkal hódít.
+0.99|A pontos számokat a Küldetés gomb mutatja, mert a játék hosszától és a játékosok számától függenek.|A pontos számokat a küdetés gomb mutatja, mert a játék hosszától és a játékosok számától függenek.
+1.00|Ha a klub másé, jegyet fizetsz a gazdájának.|Ha a klub másé, jegyet fizetsz a gazdájának.
+1.00|Minden klub füves pályával indul.|Minden klub füves pályával indul.
+0.94|A két kört négy kapu köti össze.|A két körtnét kapuk köti össze.
+0.98|Amikor először érsz a Kapu mezőhöz, választhatsz, hogy kimész vagy maradsz.|Amikor először élsz a kapu mezőhöz, választhatz, hogy kimész, vagy maradsz.
+0.96|Ez bizony a leggazdagabbnak fáj a legjobban.|Ez bizony, a leghoz dagabnak fáj a legjobban.
+1.00|A keréken nyolc mező van.|A keréken nyolc mező van.
+0.99|Telt házas napon minden jegy dupla árba kerül.|Tetházas napon mindenje egy dupla árba kerül.
+0.99|Egy igazolt játékos három millióba kerül, és egy ponttal erősebb lesz tőle az egyik klubod.|Egy igazolt játékos három millióba kerül, és egy ponttal erősebb lesz tőle az egyik klubot.
+0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
+1.00|A Liverpool Vezére pedig Szoboszlai!|A Liverpool vezére pedig szoboszlai.
+1.00|A klubbal együtt megy a stadionja és minden igazolt játékosa.|A klubbal együtt megy a stadionja, és minden igazolt játékosa.
+1.00|Mindenki véletlenszerűen kap egy titkos küldetést, amit csak ő lát.|Mindenki véletlenszerűen kap egy titkos küldetést, amit csak ő lát.
+1.00|Újra lehet kölcsönt kérni, de a régi tartozás megmarad.|Újra lehet kölcsönt kérni, de a régi tartozás megmarad.
+1.00|Itt a következő fejezet: A játék vége!|Itt a következő fejezet, a játék vége.
