@@ -98,15 +98,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     MAGYAR(
         "Magyar Álom",
         Task(Kind.CLUBS, "Legyen # magyar klubod", 5, 7, 8, hungarian),
-        Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 6, 7, hungarian),
-        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 3, 5, 6, hungarian),
+        Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 6, 8, hungarian),
+        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 4, 5, 7, hungarian),
         Task(Kind.FINAL, "Nyerj Nagydöntőt magyar klubbal", 1, 1, 1, hungarian)
     ),
     DERBI(
         "Derbikirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 7, 9),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 1, 2),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 7, 8),
         Task(Kind.FINAL, "Nyerj Nagydöntőt", 1, 1, 1)
     ),
     MAGNAS(
@@ -127,15 +127,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Világhódító",
         Task(Kind.COLORS, "Legyen klubod # különböző színből", 6, 6, 6),
         Task(Kind.ARENAS, "Legyen # arénád", 2, 4, 5),
-        Task(Kind.HIRES, "Igazolj # játékost", 4, 7, 10),
+        Task(Kind.HIRES, "Igazolj # játékost", 5, 10, 14),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
     ),
     JEGY(
         "Jegykirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 7, 8),
         Task(Kind.ARENAS, "Legyen # arénád", 3, 5, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 110, 130),
-        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 32, 32, 48)
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 80, 130, 150),
+        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 32, 48, 48)
     ),
     ANGOL(
         "Angol Korona",
@@ -161,15 +161,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     EDZO(
         "Edzőzseni",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 2, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 6, 5, 7),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 6, 7, 7)
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 5, 6),
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 6, 6, 7)
     ),
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
         Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
-        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 5, eternal),
+        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 4, eternal),
         Task(Kind.PLAYED, "Játssz vele Nagydöntőt", 1, 1, 1, eternal)
     ),
     TROFEA(
