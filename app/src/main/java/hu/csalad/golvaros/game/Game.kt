@@ -29,6 +29,12 @@ const val DERBY_REWARD = 30
 const val GOLDEN_BONUS = 10
 const val STREAK = 3
 const val STREAK_BONUS = 50
+
+/** Ennyi körönként van kör végi rangadó. */
+const val CLASH_EVERY = 2
+
+/** Átigazolási időszak: az 5., 15., 25. … körben mindenki igazolhat egy játékost. */
+fun isWindow(round: Int): Boolean = round % 10 == 5
 const val LOAN = 50
 const val LOAN_BACK = 60
 
@@ -231,6 +237,11 @@ data class Game(
     /** Derbinapon a soron lévő már játszott. */
     val derbyDone: Boolean = false,
     val clash: Clash? = null,
+    /** Ha nem null, csak ehhez a klubhoz lehet most igazolni, mert a bábu itt áll. */
+    val hireClub: String? = null,
+    /** Egyetlen játékost lehet igazolni (saját klub vagy átigazolási időszak), eladni nem. */
+    val hireOne: Boolean = false,
+    val windowDone: Boolean = false,
     /** Minden sorsolásnál és meccsnél nő. */
     val clashSeq: Int = 0,
     val matchSeq: Int = 0,
@@ -259,6 +270,10 @@ data class Game(
     /** Aki a rangadón kihív: a kör rangadóján a sorsolás győztese. */
     val challenger: Int get() = clash?.by ?: turn
     val playing: Boolean get() = phase != Phase.LOBBY && phase != Phase.OVER
+
+    /** Amelyik klubjához most igazolhat a soron lévő játékos. */
+    fun hireable(): List<Field> =
+        clubsOf(turn).filter { (hireClub == null || it.code == hireClub) && staffOf(it.code).size < staffNames.size }
 
     fun staffOf(code: String): List<Int> = staff[code].orEmpty()
     fun power(club: Field): Int = club.group!!.power + staffOf(club.code).size
@@ -481,7 +496,10 @@ object Rules {
             return when {
                 owner == null && p.money >= game.price(field) -> game.copy(phase = Phase.BUY)
                 owner == null -> finish(game.say("${p.name} most nem tudja megvenni: ${field.name}."))
-                owner == game.turn -> finish(game)
+                // Hazai pályán egy játékost lehet igazolni a klubhoz
+                owner == game.turn -> game.copy(hireClub = field.code, hireOne = true).let {
+                    if (it.hireable().isNotEmpty() && p.money >= million(3)) it.copy(phase = Phase.TRANSFER) else finish(game)
+                }
                 else -> {
                     val full = game.players[owner].fullHouse
                     val price = ticket(field, game.level(field.code)) *
@@ -574,16 +592,17 @@ object Rules {
     }
 
     fun hire(game: Game, code: String, role: Int): Game {
-        check(game.phase == Phase.TRANSFER && game.owners[code] == game.turn)
+        check(game.phase == Phase.TRANSFER && game.hireable().any { it.code == code })
         check(game.current.money >= million(3) && role in staffNames.indices && role !in game.staffOf(code))
         return game.me { it.copy(money = it.money - million(3)) }
             .copy(staff = game.staff + (code to game.staffOf(code) + role))
             .stat(game.turn) { it.copy(hired = it.hired + 1) }
             .say("${game.current.name} igazolt: ${staffNames[role]} → ${Board.clubs.getValue(code).name}.")
+            .let { if (game.hireOne) finish(it) else it }
     }
 
     fun release(game: Game, code: String, role: Int): Game {
-        check(game.phase == Phase.TRANSFER && game.owners[code] == game.turn && role in game.staffOf(code))
+        check(game.phase == Phase.TRANSFER && !game.hireOne && game.owners[code] == game.turn && role in game.staffOf(code))
         return game.me { it.copy(money = it.money + million(2)) }
             .copy(staff = game.staff + (code to game.staffOf(code) - role))
             .stat(game.turn) { it.copy(hired = it.hired - 1) }
@@ -767,8 +786,7 @@ object Rules {
             val able = game.players.indices.filter { i -> game.clubsOf(i).any { it.group == group } }
             return if (player in able && able.size > 1) Clash(seq, rolls, player, group) else null
         }
-        val clash = order.firstNotNullOfOrNull { of(it) }
-            ?: Clash(seq, rolls, order.first { game.clubsOf(it).isNotEmpty() })
+        val clash = order.firstNotNullOfOrNull { of(it) } ?: return null
         return game.copy(phase = Phase.DERBY, clash = clash, clashSeq = seq)
             .say("A kör rangadója! ${game.players[clash.by].name} dobta a legnagyobbat a játszani tudók közül.")
     }
@@ -889,7 +907,7 @@ object Rules {
 
     /** A lépés vége: jöhet még pörgetés, Derbinapon rangadó, aztán a fejlesztés. */
     private fun finish(game: Game): Game {
-        val g = game.unlock()
+        val g = game.copy(hireClub = null, hireOne = false).unlock()
         champion(g)?.let { return it }
         // A kör rangadója után a következő kör jön
         if (g.clash != null) return onward(g.copy(derbyDone = true))
@@ -897,6 +915,8 @@ object Rules {
             g.spin -> spinWheel(g.copy(spin = false))
             g.crazy == Crazy.DERBI && !g.derbyDone && g.clubsOf(g.turn).isNotEmpty() && g.rivals().isNotEmpty() ->
                 g.copy(phase = Phase.DERBY, derbyDone = true)
+            isWindow(g.round) && !g.windowDone && g.hireable().isNotEmpty() && g.current.money >= million(3) ->
+                g.copy(phase = Phase.TRANSFER, hireOne = true, windowDone = true)
             g.upgradable().isNotEmpty() -> g.copy(phase = Phase.UPGRADE)
             else -> next(g)
         }
@@ -934,8 +954,8 @@ object Rules {
         var g = game
         while (true) {
             val last = g.turn == g.players.lastIndex
-            if (last && g.settings.quest && g.clash == null) startClash(g)?.let { return it }
-            g = g.copy(clash = null, derbyDone = false)
+            if (last && g.settings.quest && g.clash == null && g.round % CLASH_EVERY == 0) startClash(g)?.let { return it }
+            g = g.copy(clash = null, derbyDone = false, windowDone = false)
             val round = if (last) g.round + 1 else g.round
             if (round > g.settings.rounds) {
                 if (g.settings.quest) {
@@ -1059,7 +1079,7 @@ object Bot {
                     BotLevel.HARD -> 25
                 }.let { if (level != BotLevel.EASY && unfinished(game) in staffMissions || quest) 10 else it }
                 // A legerősebb, még nem teljes keretű klubot erősíti
-                val club = game.clubsOf(game.turn).filter { game.staffOf(it.code).size < staffNames.size }
+                val club = game.hireable()
                     .maxByOrNull { game.power(it) + (if (quest && favourite(game, game.turn, it)) 20 else 0) }
                 if (club == null || money < million(limit)) Rules.done(game)
                 else Rules.hire(game, club.code, staffNames.indices.first { it !in game.staffOf(club.code) })

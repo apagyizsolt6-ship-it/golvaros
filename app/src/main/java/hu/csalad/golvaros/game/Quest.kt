@@ -95,15 +95,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     MAGYAR(
         "Magyar Álom",
         Task(Kind.CLUBS, "Legyen # magyar klubod", 5, 6, 7, hungarian),
-        Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 5, 7, hungarian),
-        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 4, 7, 10, hungarian),
+        Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 5, 6, hungarian),
+        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 2, 3, 5, hungarian),
         Task(Kind.FINAL, "Nyerj Nagydöntőt magyar klubbal", 1, 1, 1, hungarian)
     ),
     DERBI(
         "Derbikirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 8, 11, 15),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 3),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 7, 9),
         Task(Kind.FINAL, "Nyerj Nagydöntőt", 1, 1, 1)
     ),
     MAGNAS(
@@ -117,14 +117,14 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Aranyláz",
         Task(Kind.CLUBS, "Legyen # középső köri klubod", 3, 4, 5, middle),
         Task(Kind.ARENAS, "Legyen # arénád", 3, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 10, 15),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.GOLD_MIX, "Legyen 2 aranyklubod és 1 trófeád", 3, 3, 3)
     ),
     VILAG(
         "Világhódító",
         Task(Kind.COLORS, "Legyen klubod # különböző színből", 6, 6, 6),
-        Task(Kind.ARENAS, "Legyen # arénád", 2, 4, 6),
-        Task(Kind.HIRES, "Igazolj # játékost", 4, 8, 12),
+        Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 6),
+        Task(Kind.HIRES, "Igazolj # játékost", 5, 9, 13),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
     ),
     JEGY(
@@ -138,42 +138,42 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Angol Korona",
         Task(Kind.CLUBS, "Legyen # angol klubod", 3, 3, 3, english),
         Task(Kind.ARENAS, "Legyen # angol arénád", 2, 3, 3, english),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 10, 15),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 115, 190, 260)
     ),
     OLASZ(
         "Olasz Mester",
         Task(Kind.CLUBS, "Legyen # olasz klubod", 3, 3, 4, italian),
         Task(Kind.ARENAS, "Legyen # olasz arénád", 2, 3, 4, italian),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 10, 15),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.TROPHIES, "Szerezz # trófeát", 1, 1, 1)
     ),
     KEK(
         "Kék Birodalom",
         Task(Kind.CLUBS, "Legyen # kihívó (kék) klubod", 6, 7, 8, blue),
         Task(Kind.ARENAS, "Legyen # kihívó arénád", 5, 7, 8, blue),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 11, 16),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.CLUBS, "Legyen # aranyklubod", 2, 2, 2, golden)
     ),
     EDZO(
         "Edzőzseni",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 3),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 9, 13),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 7, 7, 7)
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 4),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 8, 8, 9)
     ),
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
         Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
-        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 5, 7, eternal),
+        Task(Kind.WINS, "Nyerj vele # rangadót", 1, 2, 3, eternal),
         Task(Kind.PLAYED, "Játssz vele Nagydöntőt", 1, 1, 1, eternal)
     ),
     TROFEA(
         "Trófeavadász",
         Task(Kind.CLUBS, "Legyen # klubod", 4, 6, 7),
         Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 5),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 10, 15),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is annak számít)", 2, 2, 2)
     );
 

@@ -46,9 +46,10 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
         fun chance(difference: Int): Double {
             val better = when (abs(difference)) {
                 0 -> 0.5
-                1 -> 0.58
-                2 -> 0.66
-                else -> 0.75
+                1 -> 0.65
+                2 -> 0.77
+                3 -> 0.87
+                else -> 0.93
             }
             return if (difference >= 0) better else 1 - better
         }
