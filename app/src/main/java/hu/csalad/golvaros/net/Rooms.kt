@@ -5,9 +5,11 @@ import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
+import hu.csalad.golvaros.game.EDITION
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Player
+import hu.csalad.golvaros.game.QuestPick
 import hu.csalad.golvaros.game.Settings
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -49,7 +51,8 @@ class Rooms {
             if (!doc(code).get(Source.SERVER).await().exists()) {
                 val game = Game(
                     players = listOf(Player(id = uid, name = name, pawn = pawn, color = color)),
-                    settings = Settings(rounds = 45, quest = true, speaker = uid)
+                    settings = Settings(rounds = 45, quest = true, speaker = uid, pick = QuestPick.FIVE),
+                    edition = EDITION
                 )
                 doc(code).set(fields(uid, listOf(uid), 1, game)).await()
                 return code
@@ -99,7 +102,11 @@ class Rooms {
             when {
                 error != null -> close(error)
                 snapshot == null -> Unit
-                snapshot.exists() -> parse(snapshot)?.let { trySend(it) }
+                snapshot.exists() -> try {
+                    parse(snapshot)?.let { trySend(it) }
+                } catch (e: RoomException) {
+                    close(e)
+                }
                 // A gyorsítótár üres válasza még nem jelenti, hogy nincs szoba
                 !snapshot.metadata.isFromCache -> trySend(null)
             }
@@ -145,8 +152,21 @@ class Rooms {
             host = snapshot.getString("host") ?: return null,
             uids = (snapshot.get("uids") as? List<*>)?.filterIsInstance<String>() ?: return null,
             rev = snapshot.getLong("rev") ?: return null,
-            game = json.decodeFromString<Game>(snapshot.getString("state") ?: return null)
+            game = decode(snapshot.getString("state") ?: return null)
         )
+    }
+
+    /** A régebbi verzióval kezdett szobák táblája más, azokat nem lehet folytatni. */
+    private fun decode(state: String): Game {
+        val game = try {
+            json.decodeFromString<Game>(state)
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        if (game == null || game.edition != EDITION) {
+            throw RoomException("Ez a szoba másik verzióval készült. Frissítsen mindenki, és nyissatok új szobát!")
+        }
+        return game
     }
 
     private companion object {

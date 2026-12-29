@@ -74,7 +74,6 @@ private val Beat.caption: String
         Beat.SAVE -> "Hatalmas védés!"
         Beat.POST -> "Kapufa!"
         Beat.CARD -> "Sárga lap"
-        Beat.OFF -> "VIDEÓBÍRÓ: nem ér a gól!"
         Beat.CHANCE -> "Kimaradt helyzet"
     }
 
@@ -82,7 +81,7 @@ private val Beat.caption: String
 @Composable
 fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
     // Az utolsó megkezdett jelenet; a végén eggyel túlmegy rajta
-    var scene by remember(match.seq) { mutableIntStateOf(match.from - 1) }
+    var scene by remember(match.seq) { mutableIntStateOf(-1) }
     var landed by remember(match.seq) { mutableStateOf(true) }
     val ball = remember(match.seq) { Animatable(Offset(0.5f, 0.5f), Offset.VectorConverter) }
     var clock by remember(match.seq) { mutableStateOf(0L) }
@@ -92,7 +91,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
     }
     LaunchedEffect(match.seq) {
         var at = 0L
-        for (i in match.from until match.scenes.size) {
+        for (i in match.scenes.indices) {
             delay(match.startOf(i) - at)
             at = match.startOf(i)
             landed = false
@@ -108,7 +107,6 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             }
             when (s.beat) {
                 Beat.CARD -> kick(0.5f + 0.12f * side, 0.3f + (s.min % 5) / 10f, 450)
-                Beat.OFF -> kick(0.5f, 0.5f, 500)
                 else -> {
                     kick(0.5f + 0.22f * side, if (s.min % 2 == 0) 0.22f else 0.78f, (Match.BUILD_UP - 260).toInt())
                     when (s.beat) {
@@ -129,8 +127,8 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
         scene = match.scenes.size
     }
     val shown = if (landed) scene + 1 else scene
-    val upTo = shown.coerceIn(match.from, match.scenes.size)
-    val current = match.scenes.getOrNull(scene)?.takeIf { scene >= match.from }
+    val upTo = shown.coerceIn(0, match.scenes.size)
+    val current = match.scenes.getOrNull(scene)
     val over = scene >= match.scenes.size
     val home = Board.clubs.getValue(derby.club)
     val away = Board.clubs.getValue(derby.rivalClub ?: return)
@@ -141,6 +139,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
         GoldText(
             when {
                 derby.prize == FINAL_REWARD -> "Nagydöntő"
+                derby.eternal -> "🔥 Örökrangadó"
                 derby.round -> "A kör rangadója"
                 else -> "Rangadó"
             }, 24.sp
@@ -171,10 +170,9 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
         val level = game.level(home.code)
         Text("${home.name}: ${levelNames[level]}", color = levelColor(level), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         val (title, sub) = when {
-            over && prize == null -> "Még nincs vége!" to "Jöhet a videóbíró?"
             over -> "Győztes: ${if (match.homeWon) home.name else away.name}" to prize.orEmpty()
-            current == null -> (if (match.from == 0) "Kezdődik a meccs!" else "Videóbíró!") to "Hajrá!"
-            !landed && current.beat != Beat.OFF -> "Támadás…" to "${current.min}. perc"
+            current == null -> "Kezdődik a meccs!" to if (derby.eternal) "Ősi riválisok, óriási a tét!" else "Hajrá!"
+            !landed -> "Támadás…" to "${current.min}. perc"
             else -> {
                 val club = if (current.home) home else away
                 val scorer = (if (current.home) derby.star else derby.rivalStar)?.takeIf { current.star }
@@ -333,7 +331,7 @@ fun ClashOverlay(game: Game, clash: Clash) {
             val p = game.players[i]
             val chosen = stopped && i == clash.by
             Surface(
-                color = if (chosen) p.look.main.copy(alpha = 0.55f) else Color(0x22FFFFFF),
+                color = if (chosen) p.look.bright.copy(alpha = 0.55f) else Color(0x22FFFFFF),
                 contentColor = Color.White, shape = RoundedCornerShape(12.dp)
             ) {
                 Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -12,7 +12,6 @@ enum class Difficulty(val label: String, val reward: Int) {
 data class Stats(
     val hired: Int = 0,
     val news: Int = 0,
-    val inner: Int = 0,
     val upgrades: Int = 0,
     val arenas: Int = 0,
     val derbyWins: Int = 0,
@@ -23,8 +22,10 @@ data class Stats(
     /** Rangadó- és Nagydöntő-győzelmek klubonként; a Nagydöntő rangadónak is számít. */
     val wins: Map<String, Int> = emptyMap(),
     val finals: Map<String, Int> = emptyMap(),
-    /** Lejátszott Nagydöntők klubonként, a kihívott oldalán is. */
-    val played: Map<String, Int> = emptyMap(),
+    /** Megnyert Örökrangadók klubonként. */
+    val eternal: Map<String, Int> = emptyMap(),
+    /** Győzelmek nála erősebb csapat ellen. */
+    val upsets: Int = 0,
     /** Győzelmek pályán lévő sztárral. */
     val starWins: Int = 0
 )
@@ -44,7 +45,7 @@ enum class Mission(
     SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 2, 4, 2, 4),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 3, 4, 3, 4),
     PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 2, 3, 2, 3),
-    TRAVELLER("Világjáró", "Jusson fel a bábud a belső körbe # alkalommal", Difficulty.EASY, 6, 11, 5, 9),
+    CHAMPION("Döntőhős", "Nyerj meg # Nagydöntőt", Difficulty.MEDIUM, 1, 2, 1, 2),
     BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 50, 75, 45, 65),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 2, 4, 2, 4),
     ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 8, 10, 7, 9),
@@ -72,7 +73,7 @@ enum class Mission(
             SCOUT -> stats.hired
             PATRIOT -> clubs.count { it.group == Group.HAZAI || it.group == Group.NAGY }
             PRESS -> stats.news
-            TRAVELLER -> stats.inner
+            CHAMPION -> stats.finals.values.sum()
             BUILDER -> stats.upgrades
             DERBY -> stats.derbyWins
             ARENA, MAGNATE -> stats.arenas

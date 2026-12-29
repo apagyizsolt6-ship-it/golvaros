@@ -51,7 +51,19 @@ private val clubStars: Map<String, List<String>> = mapOf(
     "FCB" to listOf("Kane", "Olise"),
     "PSG" to listOf("Dembélé", "Vitinha"),
     "MCI" to listOf("Haaland", "Cherki"),
-    "LIV" to listOf("Isak", "Szoboszlai")
+    "LIV" to listOf("Isak", "Szoboszlai"),
+    "DIÓ" to listOf("Molnár", "Borvető"),
+    "VID" to listOf("Németh Dániel", "Zsótér"),
+    "BRU" to listOf("Tresoldi", "Vanaken"),
+    "OLY" to listOf("Jota Silva", "Retsos"),
+    "LYO" to listOf("Nuamah", "Tolisso"),
+    "RBL" to listOf("Nkunku", "Orbán"),
+    "SGE" to listOf("Burkardt", "Koch"),
+    "ATH" to listOf("Berenguer", "Nico Williams"),
+    "TOT" to listOf("Maddison", "Van de Ven"),
+    "AVL" to listOf("Jackson", "McGinn"),
+    "NEW" to listOf("Barnes", "Joelinton"),
+    "B04" to listOf("Schick", "Maza")
 )
 
 /** A sztár ára színcsoportonként. */

@@ -41,6 +41,18 @@
 @PSG=Pári Szen Zsermen
 @MCI=Mancseszter Sziti
 @LIV=Liverpúl
+@DIÓ=Diósgyőr
+@VID=Videoton
+@BRU=Klub Brüzs
+@OLY=Olimpiakosz
+@LYO=Lion
+@RBL=Erbé Lájpcig
+@SGE=Ájntraht Frankfurt
+@ATH=Atletik Bilbaó
+@TOT=Tottenhem
+@AVL=Eszton Villa
+@NEW=Nyúkászl
+@B04=Léverkúzen
 
 @!Matanovic=Matánovics
 @!Urblík=Urblik
@@ -98,13 +110,32 @@
 @!Haaland=Háland
 @!Cherki=Serki
 @!Isak=Iszak
+@!Németh Dániel=Német Dániel
+@!Zsótér=Zsótér
+@!Tresoldi=Trezoldi
+@!Vanaken=Vanáken
+@!Jota Silva=Zsotá Szilva
+@!Retsos=Recosz
+@!Nuamah=Nuáma
+@!Tolisso=Toliszó
+@!Nkunku=Nkunku
+@!Burkardt=Burkárt
+@!Koch=Koh
+@!Berenguer=Berenger
+@!Nico Williams=Níkó Viliamsz
+@!Maddison=Mediszon
+@!Van de Ven=Fan de Fen
+@!Jackson=Dzsekszon
+@!McGinn=Mekgin
+@!Barnes=Bánsz
+@!Joelinton=Zsoelinton
+@!Schick=Sik
+@!Maza=Máza
 
 kezdes: Üdvözlöm Önöket a közvetítőállásból! / Aki ma kezd, az {n}!
 kezdes: Itt a várva várt nagy nap! / Aki ma kezd, az {n}!
 kezdes: Elkészült a gyep, megtelt a lelátó! / Aki ma kezd, az {n}!
 
-var_tabla: Állj, megállt a játék! / Aki dönthet, az {n}!
-var_tabla: Egy pillanat, itt a videóbíró! / Aki dönthet, az {n}!
 
 dupla: Ez dupla! Ez pörgetést ér!
 dupla: Az igen, dupla! Jöhet a kerék!
@@ -143,8 +174,6 @@ nyer_penz: Aki most mosolyog, az {n}! / Összesen {m} millió!
 nyer_penz: Dől a pénz! / Összesen {m} millió!
 nyer_penz: A könyvelő is tapsol! / Összesen {m} millió!
 
-videobiro: Egy videóbíró a zsebben! Ez még jól jöhet!
-videobiro: Itt egy videóbíró, ezt érdemes elrakni!
 ado: Jaj, a luxusadó! Oda a pénz tizede!
 ado: Az adóhivatal is szurkol, csak másnak!
 igazolas_mezo: Átigazolási piac! Itt be lehet vásárolni!
@@ -225,8 +254,6 @@ kihivas: Megvan a párosítás! / Az ellenfele {o}! / A választott csapat: {k}!
 meccs: @sip / Az egyik oldalon {ak}! / A másik oldalon {ak2}! / Elindult a labda!
 meccs: Kivonultak a csapatok! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
 dontomeccs: Ez a Nagydöntő! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
-meccs_var: Állj! Jön a videóbíró!
-meccs_var: Egy pillanat, újra megnézik!
 
 tamad: Itt támad {ak}!
 tamad: Itt támad {ak}!
@@ -341,14 +368,10 @@ sarga: Ezért otthon is szobafogság járna!
 sarga: Akkorát esett, hogy díjat érdemel!
 sarga: A mez is elszakadt!
 
-les: Ez les volt! A gól nem ér!
-les: A gólt visszavonták! Újra döntetlen!
-les: Ezt nem hiszem el, elvették a gólt!
 aranygol: @gol / Ez aranygól! Ezzel vége!
 aranygol: Itt a hosszabbítás! / @gol / Ez aranygól! Ezzel vége!
 
 aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki betalált, az {j}!
-vege_var: Állj, még nincs vége! / Aki dönthet, az {n}!
 vege: @sip / És nyert {ak}! / A végeredmény: {s}! / Aki most ünnepel, az {n}!
 vege: @sip / Ennyi volt! / És nyert {ak}! / Aki most ünnepel, az {n}!
 vege: @sip / A végeredmény: {s}! / És nyert {ak}!
@@ -363,17 +386,10 @@ kerek_M100: Ez a főnyeremény! Százmillió!
 kerek_TAX: Ajaj! Elúszott húszmillió!
 kerek_BUILD: Építkezés! Egy fejlesztés most ingyen van!
 kerek_AGAIN: Újra dobhat, itt a ráadás!
-kerek_WALK: Egy séta! Oda megy, ahova akar!
 kerek_SWAP: Itt a helycsere! Két játékos helyet cserél!
-kerek_VAR: Egy videóbíró a nyeremény!
 
-kozepso: Megnyílt a középső kör! / Aki feljuthat, az {n}!
-kozepso: Ez feljutás! / Aki feljuthat, az {n}!
-arany_nyilt: Az Aranykör kapuja megnyílt! / Aki feljuthat, az {n}!
 arany_be: Az Aranykörbe lépett {n}!
 arany_be: Itt minden csillog! Ez az Aranykör!
-fel: Aki beljebb lép, az {n}!
-le: Aki kijjebb lép, az {n}!
 kozel: Állj! Valaki közel jár a küldetéséhez!
 kozel: Egyre feszültebb! Valakinek már csak egy feladat hiányzik!
 kozel: A kispadokon riadó! Valaki mindjárt kész!
@@ -397,3 +413,17 @@ felfedes: Ez a vége! Megvan a győztes, de ki az?
 bajnok: Aki az új bajnok, az {n}! / Állva tapsol az egész stadion!
 bajnok: Ez óriási meccs volt! / Aki az új bajnok, az {n}!
 proba: Üdvözlöm Önöket a közvetítőállásból! / @gol / Ezt a nagymamám is bevágta volna!
+
+valasztas: Itt vannak a titkos küldetések! Válasszon mindenki egyet!
+kupa: Ötvenmillió a házból!
+kupa: Itt a Kupaeste, és vele ötvenmillió!
+kozep_be: Aki a középső körbe lép, az {n}!
+kint: Aki újra a külső körben jár, az {n}!
+arany_tele: Három aranyklubja már van! Vigaszdíj, húszmillió!
+epitonap: Építőnap! Ma ingyen dolgoznak a munkások!
+epitonap: Itt az Építőnap! Egy szint most ajándék!
+kerek_DOUBLE: Dupla bevétel! A következő jegy kétszer annyit ér!
+kerek_HIRE: Ingyen igazolás! Jöhet az új játékos!
+orokrangado: Ez örökrangadó! Dupla pénz a győztesnek! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
+orokrangado: Itt az örökrangadó! Ősi riválisok, hatvanmillió a tét! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
+dijkioszto: És most következzen a díjkiosztó!

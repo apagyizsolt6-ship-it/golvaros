@@ -15,7 +15,9 @@ import hu.csalad.golvaros.game.COLOR_COUNT
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Game
+import hu.csalad.golvaros.game.EDITION
 import hu.csalad.golvaros.game.Phase
+import hu.csalad.golvaros.game.Quest
 import hu.csalad.golvaros.game.Player
 import hu.csalad.golvaros.game.Rules
 import hu.csalad.golvaros.game.pawnNames
@@ -30,12 +32,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
-/** Ennyi idő van egy körre, és ennyi után számít valaki hiányzónak. */
+/** Ennyi életjel nélküli idő után számít valaki hiányzónak. */
 const val TURN_MILLIS = 60_000L
-const val VAR_MILLIS = 20_000L
 private const val BEAT_MILLIS = 25_000L
 
-enum class Banner { START, TURN, UNLOCKED, GOLD, CRAZY, NEAR, TASK, DONE }
+enum class Banner { START, TURN, CRAZY, NEAR, TASK, DONE }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
@@ -57,16 +58,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     var lastRoom by mutableStateOf(prefs.getString("room", null))
         private set
 
-    /** Hátralévő másodpercek a körből; null, ha nem fut az időzítő. */
-    var secondsLeft by mutableStateOf<Int?>(null)
-        private set
     var missing by mutableStateOf<Set<String>>(emptySet())
         private set
 
     private var roomJob: Job? = null
     private var acting = false
     private var revSeenAt = 0L
-    private var turnSeenAt = 0L
     private var animatedUntil = 0L
     private val seenAt = mutableMapOf<String, Long>()
     private val beatAt = mutableMapOf<String, Long>()
@@ -109,7 +106,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val myIndex: Int get() = room?.game?.players?.indexOfFirst { it.id == uid } ?: -1
     val me: Player? get() = room?.game?.players?.getOrNull(myIndex)
     val myTurn: Boolean
-        get() = room?.game?.let { it.playing && it.pausedBy == null && it.actor == myIndex && !it.players[myIndex].away } == true
+        get() = room?.game?.let { it.playing && it.pausedBy == null && it.phase != Phase.CHOOSE && it.actor == myIndex && !it.players[myIndex].away } == true
+
+    /** Nekem kell most küldetést választanom. */
+    val choosing: Boolean get() = room?.game?.let { it.phase == Phase.CHOOSE && it.pausedBy == null } == true && me?.quest == null
 
     fun rename(value: String) {
         name = value.take(16)
@@ -263,31 +263,19 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val old = room
         if (old != null && fresh.rev <= old.rev) return
         val time = now()
-        if (old == null || old.game.actor != fresh.game.actor || old.game.turn != fresh.game.turn || old.game.round != fresh.game.round ||
-            old.game.phase == Phase.LOBBY || (old.game.pausedBy != null && fresh.game.pausedBy == null)
-        ) turnSeenAt = time
         revSeenAt = time
         if (old != null) {
             val length = Timeline(old.game, fresh.game).end
-            if (length > 0) {
-                animatedUntil = time + length
-                // A meccs és a kerék ideje nem megy le a gondolkodási időből
-                if (length > 3_000 || turnSeenAt == time) turnSeenAt = animatedUntil
-            }
+            if (length > 0) animatedUntil = time + length
         }
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
         val wasMine = old != null && myTurn
-        val wasLocked = old != null && me?.unlocked == false
-        val wasGoldLocked = old != null && me?.goldOpen == false
         val tasksBefore = old?.game?.tasksDone(myIndex) ?: 0
         room = fresh
         val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
         val newSeason = old != null && fresh.game.playing && fresh.game.report?.season != old.game.report?.season
-        val opened = wasLocked && me?.unlocked == true && fresh.game.playing
         val notices = listOfNotNull(
-            Banner.UNLOCKED.takeIf { opened },
-            Banner.GOLD.takeIf { wasGoldLocked && me?.goldOpen == true && fresh.game.playing },
             Banner.TASK.takeIf { old != null && fresh.game.playing && fresh.game.phase != Phase.REVEAL && fresh.game.tasksDone(myIndex) > tasksBefore },
             Banner.NEAR.takeIf { old != null && fresh.game.players.count { it.near } > old.game.players.count { it.near } },
             Banner.DONE.takeIf { old != null && fresh.game.phase == Phase.REVEAL && old.game.phase != Phase.REVEAL },
@@ -350,7 +338,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         banner = null
         newMission = false
         room = null
-        secondsLeft = null
         if (forget) {
             prefs.edit().remove("room").apply()
             lastRoom = null
@@ -398,7 +385,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** Új játék ugyanebben a szobában, ugyanazokkal a játékosokkal. */
     fun again() = edit { game ->
         Game(
-            settings = game.settings,
+            settings = game.settings, edition = EDITION,
             players = game.players.map { Player(id = it.id, name = it.name, pawn = it.pawn, color = it.color, bot = it.bot) }
         )
     }
@@ -406,6 +393,21 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     /** A saját lépésem. */
     fun act(change: (Game) -> Game) {
         if (myTurn) run { step(change) }
+    }
+
+    /** Egyszerre többen is választhatnak, ezért ütközésnél a friss állással újra próbálja. */
+    fun choose(quest: Quest) = run {
+        repeat(8) {
+            val current = room ?: return@run
+            if (!choosing) return@run
+            if (current.game.players.any { it.quest == quest }) {
+                message = "Ez a küldetés már foglalt, válassz másikat!"
+                return@run
+            }
+            if (rooms.write(current, Rules.choose(current.game, myIndex, quest, Random.Default))) return@run
+            delay(350)
+        }
+        message = "Nem sikerült a választás, próbáld újra."
     }
 
     private suspend fun step(change: (Game) -> Game) {
@@ -434,8 +436,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         online = game.players.filter { p ->
             p.id == uid || (!isMissing(p) && latest - (beatAt[p.id] ?: 0L) < TURN_MILLIS)
         }.map { it.id }.toSet()
-        if (!game.playing || game.pausedBy != null) {
-            secondsLeft = null
+        if (!game.playing || game.pausedBy != null) return
+        if (game.phase == Phase.CHOOSE) {
+            // Aki nincs itt, annak a játék választ, hogy a többiek elkezdhessék
+            val late = game.players.indexOfFirst { it.bot == null && it.quest == null && (it.away || isMissing(it)) }
+            if (late >= 0 && iDrive(game)) step { g ->
+                val free = g.players[late].offers.filter { q -> g.players.none { it.quest == q } }
+                Rules.choose(g, late, free.random(), Random.Default)
+            }
             return
         }
         val player = game.players[game.actor]
@@ -443,12 +451,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val absent = isMissing(player)
         val bot = player.bot ?: settings.substituteLevel.takeIf { player.away || (absent && settings.substitute) }
         val waited = now() - revSeenAt
-        // A videóbíróra mindig rövid az idő, hogy ne álljon a játék
-        val quick = game.phase == Phase.VAR || game.phase == Phase.REVEAL
-        val timed = settings.timer || quick
-        val limit = if (quick) VAR_MILLIS else TURN_MILLIS
-        val left = limit - (now() - turnSeenAt)
-        secondsLeft = if (timed && bot == null) (left / 1000).toInt().coerceIn(0, (limit / 1000).toInt()) else null
 
         // A lépés animációját mindenki megvárja
         val early = waited < 1_300L || now() < animatedUntil + 900L
@@ -456,26 +458,23 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             early && bot != null -> Unit
             bot != null -> if (iDrive(game)) step { Bot.step(it, bot, Random.Default) }
             absent -> if (iDrive(game)) step { if (it.phase == Phase.ROLL) Rules.skip(it) else timeUp(it) }
-            timed && left <= 0 && player.id == uid -> step(::timeUp)
         }
     }
 
-    /** Lejárt idő: a játék dob, de nem vásárol és nem fejleszt. */
+    /** A hiányzó játékos helyett a legszükségesebb: nem vásárol és nem fejleszt. */
     private fun timeUp(game: Game): Game = when (game.phase) {
         Phase.ROLL -> Rules.roll(game, Random.Default)
-        Phase.BUY, Phase.PROMOTE, Phase.LEAVE, Phase.TROPHY -> Rules.pass(game, Random.Default)
+        Phase.BUY, Phase.TROPHY -> Rules.pass(game)
         Phase.UPGRADE -> Rules.endTurn(game)
-        Phase.VAR -> Rules.passVar(game, Random.Default)
         Phase.REVEAL -> Rules.reveal(game)
         // A kör rangadója nem maradhat el, a játék választ helyette
         Phase.DERBY -> if (game.clash != null) Bot.step(game, BotLevel.MEDIUM, Random.Default) else Rules.done(game)
         Phase.TRANSFER, Phase.GRAND -> Rules.done(game)
         // Ha nem választ, a legolcsóbb klubja megy el
         Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
-        Phase.PICK -> Rules.walkTo(game, game.walkable().random(), Random.Default)
         Phase.TRADE_REPLY -> Rules.answer(game, accept = false)
         Phase.DERBY_REPLY -> Rules.reply(game, game.derbyClubs(game.actor).maxBy { game.power(it) }.code, Random.Default)
-        Phase.LOBBY, Phase.OVER -> game
+        Phase.CHOOSE, Phase.LOBBY, Phase.OVER -> game
     }
 
     private fun now() = SystemClock.elapsedRealtime()

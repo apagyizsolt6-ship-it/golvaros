@@ -70,7 +70,12 @@ class Commentary private constructor(
 
     private fun script(): List<Line> {
         if (old.phase == Phase.LOBBY) {
-            if (new.playing) say(2_800, "kezdes", true, false, name(0))
+            if (new.phase == Phase.CHOOSE) say(2_800, "valasztas", true)
+            else if (new.playing) say(2_800, "kezdes", true, false, name(0))
+            return lines
+        }
+        if (old.phase == Phase.CHOOSE) {
+            if (new.phase != Phase.CHOOSE) say(200, "kezdes", true, false, name(0))
             return lines
         }
         moving()
@@ -86,11 +91,21 @@ class Commentary private constructor(
     private fun moving() {
         val at = time.matchStart
         val me = name(old.turn)
-        if (new.phase == Phase.VAR && new.review?.derby == false) say(DICE_MILLIS, "var_tabla", true, false, name(new.actor))
         if (time.rolled && new.dice.size == 2 && new.dice[0] == new.dice[1]) say(DICE_MILLIS, "dupla")
         val move = time.move ?: return
         val field = Board.field(move.path.last())
-        if (news.any { "áthaladt" in it }) say(at - 200, "start")
+        if (news.any { "a STARTon" in it }) say(at - 200, "start")
+        if (news.any { "a KUPÁN" in it }) say(at - 200, "kupa")
+        // A körváltást akkor mondja, amikor a bábu odaér
+        val from = Board.cell(old.current.ring, old.current.pos) / 100
+        move.path.indexOfFirst { it / 100 != from }.takeIf { it >= 0 }?.let { i ->
+            val event = when (move.path[i] / 100) {
+                Board.GOLD -> "arany_be"
+                Board.INNER -> "kozep_be"
+                else -> "kint"
+            }
+            say(time.diceEnd + i * STEP_MILLIS, event, move.path[i] / 100 == Board.GOLD, false, me)
+        }
         val owner = old.owners[field.code]
         val ticket = ticketOf(me.second)
         when {
@@ -98,6 +113,7 @@ class Commentary private constructor(
                 val big = (ticket.substringBefore(',').toIntOrNull() ?: 0) >= 60
                 say(at, "jegy", big, big, me, other(owner), "m" to ticket)
             }
+            news.any { "már" in it && "aranyklub gazdája" in it } -> say(at, "arany_tele", true)
             new.phase == Phase.BUY -> say(at, "elado", false, false, me, club(field))
             field.group != null && owner == old.turn ->
                 if (new.phase == Phase.TRANSFER) say(at, "igazolas_otthon", false, false, me) else say(at, "hazai")
@@ -112,10 +128,10 @@ class Commentary private constructor(
 
     private fun special(field: Field, at: Long, me: Pair<String, String>) {
         when (field.code) {
-            "SZP", "KUPA", "KINCS", "VIP" ->
+            "SZP", "KUPA", "KINCS", "VIP", "ARANY" ->
                 news.firstNotNullOfOrNull { Regex("([0-9]+) M-t kapott").find(it)?.groupValues?.get(1) }
-                    ?.let { say(at, "nyer_penz", field.code == "KINCS", false, me, "m" to it) }
-            "VB" -> say(at, "videobiro")
+                    ?.let { say(at, "nyer_penz", field.code == "KINCS" || field.code == "ARANY", field.code == "ARANY", me, "m" to it) }
+            "ÉPÍT" -> if (new.freeUpgrade) say(at, "epitonap", true)
             "ADÓ" -> say(at, "ado")
             "HÍR" -> new.card?.let { say(at, if (news.any { n -> "megvédte a tető" in n }) "teto_ved" else "kartya_${it.name}", true) }
             "IGAZ" -> if (new.phase == Phase.TRANSFER) say(at, "igazolas_mezo")
@@ -166,22 +182,23 @@ class Commentary private constructor(
         fun side(isHome: Boolean) = "ak" to Phrases.withArticle((if (isHome) home else away).name)
         fun star(isHome: Boolean) = "j" to starsOf((if (isHome) home else away).code)[(if (isHome) d.star else d.rivalStar) ?: 0]
         val start = time.matchStart
-        if (match.from == 0) say(
+        if (d.eternal && d.prize != FINAL_REWARD) say(
+            start + 100, "orokrangado", true, true,
+            side(true), "ak2" to Phrases.withArticle(away.name)
+        ) else say(
             start + 100, if (d.prize == FINAL_REWARD) "dontomeccs" else "meccs", true, false,
             side(true), "ak2" to Phrases.withArticle(away.name)
-        ) else say(start, "meccs_var", true)
+        )
         match.scenes.forEachIndexed { i, scene ->
-            if (i < match.from) return@forEachIndexed
             val at = start + match.startOf(i)
             val end = at + Match.BUILD_UP
             val team = side(scene.home)
-            if (scene.beat != Beat.OFF && scene.beat != Beat.CARD) {
+            if (scene.beat != Beat.CARD) {
                 say(at + 100, "tamad", false, false, team, "s" to score(match, i))
             }
             when (scene.beat) {
                 Beat.GOAL -> if (scene.star) say(end, "gol_sztar", true, true, star(scene.home)) else say(end, "gol", true, true, team)
                 Beat.GOLDEN -> if (scene.star) say(end, "aranygol_sztar", true, true, star(scene.home)) else say(end, "aranygol", true, true)
-                Beat.OFF -> say(at + 500, "les", true, true)
                 Beat.CHANCE -> say(end, "melle")
                 Beat.SAVE -> say(end, "vedes")
                 Beat.POST -> say(end, "kapufa")
@@ -189,7 +206,6 @@ class Commentary private constructor(
             }
         }
         val end = start + match.startOf(match.scenes.size) + 200
-        if (new.phase == Phase.VAR) return say(end, "vege_var", true, false, name(new.actor))
         val best = maxOf(match.score(true), match.score(false))
         val less = minOf(match.score(true), match.score(false))
         say(
@@ -208,17 +224,6 @@ class Commentary private constructor(
     }
 
     private fun milestones() {
-        val at = time.matchStart
-        new.players.forEachIndexed { i, p ->
-            val before = old.players.getOrNull(i) ?: return@forEachIndexed
-            if (p.unlocked && !before.unlocked) say(at + 200, "kozepso", true, false, name(i))
-            if (p.goldOpen && !before.goldOpen) say(at + 200, "arany_nyilt", true, false, name(i))
-            if (time.wheel?.prize != Prize.SWAP && p.ring != before.ring) when {
-                p.ring == Board.GOLD -> say(at, "arany_be", true, false, name(i))
-                p.ring > before.ring -> say(0, "fel", false, false, name(i))
-                else -> say(0, "le", false, false, name(i))
-            }
-        }
         if (new.players.count { it.near } > old.players.count { it.near }) say(time.end + 300, "kozel", true, true)
         if (new.round != old.round && new.playing) {
             new.crazy?.let { say(time.end, "orult_${it.name}", true, true) }
@@ -241,6 +246,7 @@ class Commentary private constructor(
         if (new.phase == Phase.OVER && old.phase != Phase.OVER) {
             if (new.winner == null && new.settings.quest) say(time.end + 100, "kozos_vege", true)
             say(time.end + 400, "bajnok", true, true, name(new.ranking().first()))
+            say(time.end + 450, "dijkioszto", true)
         }
     }
 

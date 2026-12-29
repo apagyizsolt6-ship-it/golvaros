@@ -50,7 +50,9 @@ private val capacities = mapOf(
     "MAR" to 67_394, "POR" to 50_033, "PSV" to 35_200, "SCP" to 52_095,
     "ROM" to 70_634, "NAP" to 54_732, "MIL" to 75_817, "JUV" to 41_507, "CHE" to 40_044, "BVB" to 81_365, "ATM" to 70_813,
     "INT" to 75_817, "ARS" to 60_704, "MUN" to 74_244,
-    "RMA" to 83_186, "BAR" to 62_652, "FCB" to 75_024, "PSG" to 48_229, "MCI" to 61_470, "LIV" to 61_276
+    "RMA" to 83_186, "BAR" to 62_652, "FCB" to 75_024, "PSG" to 48_229, "MCI" to 61_470, "LIV" to 61_276,
+    "DIÓ" to 15_325, "VID" to 14_201, "BRU" to 29_042, "OLY" to 33_334, "LYO" to 59_186, "RBL" to 47_800,
+    "SGE" to 59_500, "ATH" to 53_331, "TOT" to 62_850, "AVL" to 43_205, "NEW" to 52_729, "B04" to 30_210
 )
 
 fun capacity(code: String): Int = capacities.getValue(code)

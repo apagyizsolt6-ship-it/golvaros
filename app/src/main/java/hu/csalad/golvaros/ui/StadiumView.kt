@@ -73,7 +73,7 @@ class StadiumScene(private val body: String, val start: Long = SystemClock.elaps
             StadiumScene("mode:'build',level:$level,speed:${if (isMilestone(level)) 1.0 else if (level == ROOF) 2.2 else 1.7},${kit(code)}")
 
         fun match(code: String, level: Int, match: Match, home: Color, away: Color): StadiumScene {
-            val scenes = (match.from until match.scenes.size).joinToString(",") { i ->
+            val scenes = match.scenes.indices.joinToString(",") { i ->
                 val s = match.scenes[i]
                 "[${s.min},'${s.beat.name}',${if (s.home) 1 else 0},${match.startOf(i)},${Match.millis(s.beat)}]"
             }
@@ -243,5 +243,9 @@ private val kits: Map<String, Pair<Int, Int>> = mapOf(
     "BVB" to (0xFDE100 to 0x1A1A1A), "ATM" to (0xCB3524 to 0xF4F4F0), "INT" to (0x1160B0 to 0x1A1A1A),
     "ARS" to (0xE01020 to 0xF4F4F0), "MUN" to (0xDA1F26 to 0x1A1A1A), "RMA" to (0xF4F4F0 to 0xD8B24A),
     "BAR" to (0x1C4A9E to 0xA5123F), "FCB" to (0xDC052D to 0xF4F4F0), "PSG" to (0x14406F to 0xDA291C),
-    "MCI" to (0x6CABDD to 0xF4F4F0), "LIV" to (0xC8102E to 0xF4F4F0)
+    "MCI" to (0x6CABDD to 0xF4F4F0), "LIV" to (0xC8102E to 0xF4F4F0),
+    "DIÓ" to (0xD21F2C to 0xF4F4F0), "VID" to (0x1D3F94 to 0xD8202A), "BRU" to (0x1569B8 to 0x1A1A1A),
+    "OLY" to (0xD81E2C to 0xF4F4F0), "LYO" to (0xF4F4F0 to 0x1C3F94), "RBL" to (0xF4F4F0 to 0xDD0741),
+    "SGE" to (0x1A1A1A to 0xE1000F), "ATH" to (0xDA1F2A to 0xF4F4F0), "TOT" to (0xF4F4F0 to 0x14224A),
+    "AVL" to (0x7A1535 to 0x94C5EC), "NEW" to (0x1A1A1A to 0xF4F4F0), "B04" to (0xE32221 to 0x1A1A1A)
 )

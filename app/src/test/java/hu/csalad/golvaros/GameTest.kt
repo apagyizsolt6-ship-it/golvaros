@@ -7,7 +7,7 @@ import hu.csalad.golvaros.game.Card
 import hu.csalad.golvaros.game.Crazy
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Prize
-import hu.csalad.golvaros.game.goldClubs
+import hu.csalad.golvaros.game.QuestPick
 import hu.csalad.golvaros.game.Group
 import hu.csalad.golvaros.game.Beat
 import hu.csalad.golvaros.game.Clash
@@ -53,17 +53,95 @@ class GameTest {
     private fun game(phase: Phase, vararg players: Player) = Game(phase = phase, players = players.toList())
 
     @Test
-    fun boardHas38Clubs() {
-        assertEquals(30, Board.outer.size)
-        assertEquals(18, Board.inner.size)
-        assertEquals(38, Board.clubs.size)
-        assertEquals("FEL", Board.outer[Board.FEL_POS].code)
-        assertEquals(12, Board.gold.size)
-        assertEquals("KAPU", Board.gold[Board.EXIT_POS].code)
-        assertEquals("KI", Board.inner[Board.KI_POS].code)
-        assertEquals(listOf(6, 6, 10, 7, 3, 6), Group.entries.map { g -> Board.clubs.values.count { it.group == g } })
+    fun boardHas50Clubs() {
+        assertEquals(listOf(32, 22, 18), listOf(Board.outer.size, Board.inner.size, Board.gold.size))
+        assertEquals(50, Board.clubs.size)
+        assertEquals("KUPA", Board.inner[Board.CUP_POS].code)
+        assertEquals("DÖNTŐ", Board.gold[Board.FINAL_POS].code)
+        assertEquals(listOf(7, 7, 10, 7, 7, 12), Group.entries.map { g -> Board.clubs.values.count { it.group == g } })
+        assertEquals(12, Board.clubs.keys.map { Board.country(it) }.toSet().size)
+        assertEquals(14, Board.clubs.keys.count { Board.country(it) == "HU" })
+        assertTrue(Board.rivals.all { it.first in Board.clubs && it.second in Board.clubs })
     }
 
+    /** A bábu körönként teljes kört tesz: külső, középső, arany, és megint a külső. */
+    @Test
+    fun routeIsContinuous() {
+        var at = Triple(Board.OUTER, 0, false)
+        val path = mutableListOf<Int>()
+        repeat(75) { at = Board.next(at.first, at.second, at.third); path += Board.cell(at.first, at.second) }
+        assertEquals(Triple(Board.OUTER, 0, false), at)
+        assertEquals(listOf(1, 2), path.take(2))
+        assertEquals(listOf(31, 0, 100, 101), path.subList(30, 34))
+        assertEquals(listOf(121, 100, 200, 201), path.subList(53, 57))
+        assertEquals(listOf(217, 200, 0), path.takeLast(3))
+    }
+
+    @Test
+    fun everyoneStopsAtTheFinal() {
+        repeat(60) { seed ->
+            val g = Rules.roll(
+                game(Phase.ROLL, Player("a", "A", 0, ring = Board.GOLD, pos = 8), Player("b", "B", 1))
+                    .copy(owners = mapOf("HON" to 0, "FTC" to 1)), Random(seed)
+            )
+            assertEquals(1, g.dice.size)
+            assertEquals(Board.FINAL_POS, g.players[0].pos)
+            assertEquals(Phase.GRAND, g.phase)
+        }
+    }
+
+    @Test
+    fun onlyThreeGoldClubs() {
+        val g = game(Phase.ROLL, Player("a", "A", 0, ring = Board.GOLD, pos = 0), Player("b", "B", 1))
+            .copy(owners = mapOf("BAR" to 0, "CHE" to 0, "INT" to 0, "LIV" to 1, "HON" to 0))
+        val real = (0..60).map { Rules.roll(g, Random(it)) }.first { it.field.code == "RMA" }
+        assertEquals(million(520), real.players[0].money)
+        assertTrue("RMA" !in real.owners)
+        assertTrue(!g.canTrade(Trade(1, "HON", "LIV")))
+        assertTrue(g.canTrade(Trade(1, "BAR", "LIV")))
+    }
+
+    @Test
+    fun questsNeverConflictAndCanBeChosen() {
+        assertEquals(20, Quest.entries.size)
+        val five = Rules.start(
+            Game(players = List(4) { Player("p$it", "J$it", it, bot = if (it == 3) BotLevel.HARD else null) },
+                settings = Settings(45, quest = true, pick = QuestPick.FIVE)), Random(1)
+        )
+        assertEquals(Phase.CHOOSE, five.phase)
+        assertEquals(20, five.players.flatMap { it.offers }.toSet().size)
+        var g = five
+        five.players.indices.filter { five.players[it].bot == null }.reversed().forEach { i -> g = Rules.choose(g, i, g.players[i].offers[2], Random(1)) }
+        assertEquals(Phase.ROLL, g.phase)
+        assertEquals(4, g.players.mapNotNull { it.quest }.toSet().size)
+        val free = Rules.start(five.copy(settings = five.settings.copy(pick = QuestPick.FREE)), Random(1))
+        val human = free.players.indices.filter { free.players[it].bot == null }
+        val one = Rules.choose(free, human[0], Quest.ANGOL, Random(1))
+        assertTrue(runCatching { Rules.choose(one, human[1], Quest.ANGOL, Random(1)) }.isFailure)
+    }
+
+    @Test
+    fun warningsFollowTheQuest() {
+        val g = game(Phase.BUY, Player("a", "A", 0, quest = Quest.ANGOL), Player("b", "B", 1, quest = Quest.EDZO))
+            .copy(settings = Settings(45, quest = true), owners = mapOf("CHE" to 0, "HON" to 0))
+        fun club(code: String) = Board.clubs.getValue(code)
+        assertTrue(g.needs(0, club("TOT")) && g.wanted(0, club("TOT")))
+        assertTrue(!g.needs(0, club("JUV")))
+        assertTrue(g.misses(0, club("CHE")) && !g.misses(0, club("HON")))
+        assertTrue(g.needs(1, club("JUV")) && !g.wanted(1, club("JUV")))
+    }
+
+    @Test
+    fun eternalDerbyPaysDouble() {
+        val g = game(Phase.DERBY, Player("a", "A", 0, money = 0), Player("b", "B", 1, money = 0))
+            .copy(owners = mapOf("UTE" to 0, "FTC" to 1))
+        val end = Rules.reply(Rules.challenge(g, "UTE", 1), "FTC", Random(1))
+        val golden = if (end.derby!!.match!!.golden) 10 else 0
+        assertTrue(end.derby!!.eternal)
+        assertEquals(million(60 + golden), end.players.sumOf { it.money })
+        assertEquals(1, end.players.sumOf { it.stats.eternal.values.sum() })
+        assertEquals("A legtöbb megnyert rangadó", end.awards().last().title)
+    }
     @Test
     fun moneyFormat() {
         assertEquals("100 M", money(million(100)))
@@ -95,7 +173,7 @@ class GameTest {
                 Game(
                     players = players(2 + seed % 3),
                     settings = if (seed % 2 == 0) Settings(roundChoices[seed / 2 % 4].first, dice = 1 + seed / 8 % 2)
-                    else Settings(questRounds[seed / 2 % 3].first, dice = 1 + seed / 8 % 2, quest = true)
+                    else Settings(questRounds[seed / 2 % 3].first, dice = 1 + seed / 8 % 2, quest = true, pick = QuestPick.entries[seed % 3])
                 ),
                 random
             )
@@ -123,19 +201,17 @@ class GameTest {
                 assertTrue(game.owners.values.all { it in game.players.indices })
                 assertTrue(game.owners.keys.containsAll(game.levels.keys))
                 assertTrue(game.owners.keys.containsAll(game.staff.keys))
-                assertTrue(game.players.all { it.vars >= 0 })
+                assertTrue(game.players.indices.all { game.goldOf(it) <= 3 })
                 assertTrue(++steps < 12_000)
             }
             if (game.winner == null && !game.settings.quest) assertEquals(game.settings.rounds, game.round)
             else if (game.winner != null) assertEquals(game.winner, game.ranking().first())
-            if (game.players.any { it.goldOpen }) inner++
-            assertTrue(game.players.none { it.ring == Board.GOLD && it.goldLaps > 1 })
+            if (game.awards().size >= 3) inner++
             val json = Json.encodeToString(game)
             assertEquals(game, Json.decodeFromString<Game>(json))
             assertTrue(json.length < 30_000)
         }
-        // A játékok jó részében valakinek megnyílik az Aranykör
-        assertTrue("$inner", inner > 100)
+        assertTrue("$inner", inner > 300)
         // Minden lépésfajta és kártya előfordult a próbajátékokban
         // Az eladás ritka, azt külön teszt nézi
         println("MONDATOK ${spoken.size}")
@@ -152,9 +228,7 @@ class GameTest {
     fun missionsAreDoableButNotCertain() {
         for ((rounds, dice) in listOf(30 to 2, 50 to 2, 30 to 1, 50 to 1)) {
             val done = mutableMapOf<Mission, MutableList<Boolean>>()
-            var opened = 0
             var loans = 0
-            var gold = 0
             var trophies = 0
             var worth = 0L
             repeat(300) { seed ->
@@ -164,16 +238,12 @@ class GameTest {
                 assertEquals(people.size, game.players.map { it.mission }.toSet().size)
                 while (game.phase != Phase.OVER) game = Bot.step(game, BotLevel.MEDIUM, random)
                 game.report!!.missions.forEach { done.getOrPut(it.mission) { mutableListOf() } += it.done }
-                if (game.players.all { it.unlocked }) opened++
                 if (game.players.any { it.debts > 0 }) loans++
-                if (game.players.any { it.goldOpen }) gold++
                 trophies += game.trophies.size
                 worth += game.players.indices.sumOf { game.worth(it) } / game.players.size / 2
                 assertTrue(game.winReason().isNotEmpty())
             }
-            println("KULDETES $rounds/$dice X BELEPO ${opened * 100 / 1500}%")
             println("KULDETES $rounds/$dice X KOLCSON ${loans * 100 / 1500}%")
-            println("KULDETES $rounds/$dice X ARANYKOR ${gold * 100 / 1500}%")
             println("KULDETES $rounds/$dice X TROFEA ${trophies * 100 / 3000}%")
             println("KULDETES $rounds/$dice X VAGYON_MILLIO ${worth / 1500}%")
             done.toSortedMap().forEach { (mission, list) ->
@@ -218,7 +288,7 @@ class GameTest {
 
     @Test
     fun buyingAndTicket() {
-        val a = Player("a", "A", 0, money = million(100), pos = 7)
+        val a = Player("a", "A", 0, money = million(100), pos = 8)
         val b = Player("b", "B", 1, money = million(100))
         val bought = Rules.buy(game(Phase.BUY, a, b))
         assertEquals(million(94), bought.players[0].money)
@@ -237,86 +307,9 @@ class GameTest {
 
     @Test
     fun startGivesFiftyMillion() {
-        val g = Rules.roll(game(Phase.ROLL, Player("a", "A", 0, money = million(100), pos = 29), Player("b", "B", 1, money = million(100))), Random(1))
+        val g = Rules.roll(game(Phase.ROLL, Player("a", "A", 0, money = million(100), pos = 31), Player("b", "B", 1, money = million(100))), Random(1))
         assertTrue(g.log.any { "STARTon" in it })
         assertTrue(g.players[0].money >= million(150))
-    }
-
-    @Test
-    fun promotionMovesToInnerRing() {
-        val g = Rules.promote(
-            game(Phase.PROMOTE, Player("a", "A", 0, money = million(100), pos = 15, unlocked = true), Player("b", "B", 1)),
-            Random(1)
-        )
-        assertEquals(Board.INNER, g.players[0].ring)
-        assertEquals(Board.KI_POS, g.players[0].pos)
-        assertEquals(million(100), g.players[0].money)
-    }
-
-    @Test
-    fun passingTheGateOffersPromotion() {
-        val start = game(Phase.ROLL, Player("a", "A", 0, money = million(100), pos = 14, unlocked = true), Player("b", "B", 1, money = million(100)))
-        val stopped = Rules.roll(start, Random(2))
-        val total = stopped.dice.sum()
-        assertEquals(Phase.PROMOTE, stopped.phase)
-        assertEquals(Board.FEL_POS, stopped.players[0].pos)
-        assertEquals(total - 1, stopped.remaining)
-        // A maradék lépések már a belső körben folytatódnak
-        val up = Rules.promote(stopped, Random(2))
-        assertEquals(Board.cell(1, (Board.KI_POS + total - 1) % 18), up.move!!.path.last())
-        assertEquals(Board.cell(1, Board.KI_POS), up.move!!.path.first())
-        assertEquals(Board.INNER, up.players[0].ring)
-        assertEquals(0, up.remaining)
-        val on = Rules.pass(stopped, Random(2))
-        assertEquals(Board.cell(0, 14 + total), on.move!!.path.last())
-        assertEquals(0, on.remaining)
-    }
-
-    @Test
-    fun leavingTheInnerRingIsOptional() {
-        val start = game(Phase.ROLL, Player("a", "A", 0, ring = 1, pos = 8), Player("b", "B", 1))
-        val stopped = Rules.roll(start, Random(2))
-        assertEquals(Phase.LEAVE, stopped.phase)
-        assertEquals(Board.KI_POS, stopped.players[0].pos)
-        val out = Rules.leave(stopped.copy(remaining = 0), Random(2))
-        assertEquals(Board.OUTER, out.players[0].ring)
-        assertEquals(Board.FEL_POS, out.players[0].pos)
-        assertEquals(million(500), out.players[0].money)
-        val on = Rules.pass(stopped, Random(2))
-        assertEquals(Board.cell(1, 8 + stopped.dice.sum()), on.move!!.path.last())
-        // Ha pontosan rálép, akkor is ő dönt
-        val exact = stopped.copy(remaining = 0)
-        assertEquals(Board.INNER, Rules.pass(exact, Random(2)).players[0].ring)
-    }
-
-    @Test
-    fun gateIsSilentUntilEntryIsDone() {
-        repeat(50) { seed ->
-            val g = Rules.roll(game(Phase.ROLL, Player("a", "A", 0, pos = 14), Player("b", "B", 1)), Random(seed))
-            assertTrue(g.phase != Phase.PROMOTE)
-            assertEquals(Board.OUTER, g.players[0].ring)
-        }
-    }
-
-    @Test
-    fun entryOpensForeverAfterFiveClubsAndFiveLevels() {
-        val clubs = listOf("HON", "KVA", "VAS", "NYI", "MTK")
-        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1))
-            .copy(owners = clubs.associateWith { 0 }, levels = mapOf("HON" to 6, "KVA" to 1))
-        val opened = Rules.upgrade(g, "KVA")
-        assertTrue(opened.players[0].unlocked)
-        assertTrue(!Rules.endTurn(g).players[0].unlocked)
-    }
-
-    @Test
-    fun gatesConnectNeighbours() {
-        Board.gates.forEach { (outer, inner) ->
-            assertEquals(inner, Board.gate(Board.OUTER, outer))
-            assertEquals(outer, Board.gate(Board.INNER, inner))
-            val (ax, ay) = Board.xy(Board.cell(0, outer))
-            val (bx, by) = Board.xy(Board.cell(1, inner))
-            assertTrue((ax - bx) * (ax - bx) + (ay - by) * (ay - by) < 56f * 56f)
-        }
     }
 
     @Test
@@ -324,7 +317,7 @@ class GameTest {
         // Minden klub a másiké, a legdrágább szinten; csak kettő az első játékosé
         val owners = Board.clubs.keys.associateWith { 1 } + mapOf("HON" to 0, "FTC" to 0)
         val levels = Board.clubs.keys.associateWith { ARENA } - "HON" - "FTC"
-        val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, pos = 16), Player("b", "B", 1, money = 0))
+        val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = owners, levels = levels)
         // Kihívó arénában 24 M a jegy: a kölcsönnel kijön
         val paid = (0..50).map { Rules.roll(start, Random(it)) }.first { it.field.group == Group.KIHIVO && !it.spin && it.wheel == null }
@@ -366,43 +359,9 @@ class GameTest {
         assertEquals(1, Bot.step(good, BotLevel.MEDIUM, Random(1)).owners["FTC"])
     }
 
-    private fun gold(pos: Int, laps: Int = 0) = game(
-        Phase.ROLL, Player("a", "A", 0, ring = Board.GOLD, pos = pos, goldLaps = laps, goldOpen = true), Player("b", "B", 1)
-    )
-
-    @Test
-    fun goldRingAsksFirstThenSendsOut() {
-        repeat(40) { seed ->
-            val first = Rules.roll(gold(5), Random(seed))
-            assertEquals(1, first.dice.size)
-            assertEquals(Phase.LEAVE, first.phase)
-            assertEquals(Board.EXIT_POS, first.players[0].pos)
-            assertEquals(1, first.players[0].goldLaps)
-            assertEquals(Board.GOLD, Rules.pass(first.copy(remaining = 0, spin = false), Random(seed)).players[0].ring)
-            val second = Rules.roll(gold(5, laps = 1), Random(seed))
-            assertEquals(Board.INNER, second.players[0].ring.coerceAtMost(Board.INNER))
-            assertTrue(second.move!!.path.first() == Board.cell(Board.INNER, Board.KI_POS))
-        }
-    }
-
-    @Test
-    fun goldOpensWithInnerClubsAndArenas() {
-        val levels = mapOf("ROM" to ARENA, "NAP" to ARENA - 1)
-        val g = game(Phase.UPGRADE, Player("a", "A", 0), Player("b", "B", 1))
-            .copy(owners = mapOf("ROM" to 0, "NAP" to 0, "MIL" to 0), levels = levels)
-        assertTrue(!Rules.endTurn(g).players[0].goldOpen)
-        assertTrue(Rules.upgrade(g, "NAP").players[0].goldOpen)
-        assertEquals(2, goldClubs(4))
-        val at = game(Phase.LEAVE, Player("a", "A", 0, ring = 1, pos = 0, goldOpen = true), Player("b", "B", 1))
-        val inside = Rules.enterGold(at.copy(remaining = 4))
-        assertEquals(Board.GOLD, inside.players[0].ring)
-        assertEquals(0, inside.players[0].pos)
-        assertTrue(!at.copy(players = at.players.map { it.copy(goldOpen = false) }).canEnterGold)
-    }
-
     @Test
     fun trophyIsWorthDouble() {
-        val g = game(Phase.TROPHY, Player("a", "A", 0, ring = Board.GOLD, pos = 2), Player("b", "B", 1))
+        val g = game(Phase.TROPHY, Player("a", "A", 0, ring = Board.GOLD, pos = 3), Player("b", "B", 1))
         val bought = Rules.buyTrophy(g)
         assertEquals(million(440), bought.players[0].money)
         assertEquals(million(560), bought.worth(0))
@@ -410,11 +369,11 @@ class GameTest {
 
     @Test
     fun crazyRoundsChangePricesAndTickets() {
-        val g = game(Phase.BUY, Player("a", "A", 0, pos = 7), Player("b", "B", 1)).copy(crazy = Crazy.AKCIO)
+        val g = game(Phase.BUY, Player("a", "A", 0, pos = 8), Player("b", "B", 1)).copy(crazy = Crazy.AKCIO)
         assertEquals(million(497), Rules.buy(g).players[0].money)
-        val start = game(Phase.ROLL, Player("a", "A", 0, pos = 16), Player("b", "B", 1, money = 0))
+        val start = game(Phase.ROLL, Player("a", "A", 0, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
-        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && Board.outer[it.players[0].pos].group == Group.KIHIVO }
+        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && it.field.group == Group.KIHIVO && it.phase != Phase.LOBBY }
         assertEquals(million(6), paid.players[1].money)
     }
 
@@ -437,7 +396,7 @@ class GameTest {
         }
         val one = start.copy(settings = Settings(dice = 1))
         val six = (0..80).map { Rules.roll(one, Random(it)) }.first { it.dice == listOf(6) }
-        assertTrue(Rules.pass(six, Random(1)).wheel != null)
+        assertTrue(Rules.pass(six).wheel != null)
     }
 
     @Test
@@ -467,7 +426,7 @@ class GameTest {
     @Test
     fun questModeHasNoRoundLimitButCanEndTogether() {
         val stats = Stats(derbyWins = 3)
-        val g = game(Phase.ROLL, Player("a", "A", 0, quest = Quest.MAGYAR), Player("b", "B", 1, quest = Quest.EDZO, stats = stats), Player("c", "Robi", 2, bot = BotLevel.EASY, quest = Quest.ANGOL))
+        val g = game(Phase.ROLL, Player("a", "A", 0, quest = Quest.OLASZ), Player("b", "B", 1, quest = Quest.EDZO, stats = stats), Player("c", "Robi", 2, bot = BotLevel.EASY, quest = Quest.ANGOL))
             .copy(settings = Settings(30, quest = true), owners = listOf("HON", "KVA", "VAS", "NYI", "MTK").associateWith { 1 })
         val late = Rules.endTurn(g.copy(phase = Phase.UPGRADE, round = 77, turn = 2))
         assertTrue(late.playing)
@@ -513,14 +472,14 @@ class GameTest {
         assertEquals(listOf(7, 0), listOf(g.freeColor(7), g.freeColor(3)))
     }
 
-    private fun derbyGame(vars: Int) = game(
-        Phase.DERBY, Player("a", "A", 0, money = million(100), pos = 26), Player("b", "B", 1, money = million(100), vars = vars, derbyBonus = true)
+    private fun derbyGame() = game(
+        Phase.DERBY, Player("a", "A", 0, money = million(100), pos = 28), Player("b", "B", 1, money = million(100), derbyBonus = true)
     ).copy(owners = mapOf("RMA" to 0, "HON" to 1), staff = mapOf("RMA" to listOf(0, 1, 2)))
 
     @Test
     fun derbyPaysTheWinner() {
         repeat(100) { seed ->
-            val asked = Rules.challenge(derbyGame(0), "RMA", 1)
+            val asked = Rules.challenge(derbyGame(), "RMA", 1)
             assertEquals(1, asked.actor)
             val g = Rules.reply(asked, "HON", Random(seed))
             val derby = g.derby!!
@@ -534,21 +493,6 @@ class GameTest {
             assertTrue(match.millis in 15_000L..42_000L)
             assertTrue(!g.players[1].derbyBonus)
         }
-    }
-
-    @Test
-    fun derbyLoserCanAskForVar() {
-        val asked = Rules.challenge(derbyGame(1), "RMA", 1)
-        val g = (0..200).map { Rules.reply(asked, "HON", Random(it)) }.first { it.phase == Phase.VAR }
-        assertEquals(1, g.actor)
-        assertEquals(million(200), g.players.sumOf { it.money })
-        val again = Rules.useVar(g, Random(3))
-        val match = again.derby!!.match!!
-        assertEquals(0, again.players[1].vars)
-        // A visszavont gól után aranygól dönt, ezért 40 millió a díj
-        assertEquals(listOf(Beat.OFF, Beat.GOLDEN), match.scenes.takeLast(2).map { it.beat })
-        assertEquals(2, match.scenes.size - match.from)
-        assertEquals(million(240), again.players.sumOf { it.money })
     }
 
     @Test
@@ -568,11 +512,11 @@ class GameTest {
     }
 
     @Test
-    fun everyRoundHasANewStarter() {
+    fun orderNeverChanges() {
         var g = Rules.start(Game(players = players(4), settings = Settings(45, quest = true)), Random(4))
         val order = mutableListOf<Int>()
         repeat(12) { order += g.turn; g = Rules.skip(g) }
-        assertEquals(listOf(0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1), order)
+        assertEquals(List(12) { it % 4 }, order)
     }
 
     @Test
@@ -622,7 +566,7 @@ class GameTest {
             val codes = listOf("HON", "FTC")
             val next = Rules.reply(Rules.challenge(g, codes[by], 1 - by), codes[1 - by], Random(it))
             assertEquals(5, next.round)
-            assertEquals(1, next.turn)
+            assertEquals(0, next.turn)
             assertTrue(next.clash == null)
         }
         assertEquals(setOf(0, 1), seen)
@@ -662,7 +606,7 @@ class GameTest {
 
     @Test
     fun threeWinsInARowPayExtra() {
-        val g = derbyGame(0).let { d -> d.copy(players = d.players.map { it.copy(streak = 2) }) }
+        val g = derbyGame().let { d -> d.copy(players = d.players.map { it.copy(streak = 2) }) }
         val end = Rules.reply(Rules.challenge(g, "RMA", 1), "HON", Random(1))
         val golden = if (end.derby!!.match!!.golden) 10 else 0
         assertEquals(million(200 + 30 + 50 + golden), end.players.sumOf { it.money })
@@ -673,7 +617,7 @@ class GameTest {
     fun finishingTheQuestWinsAtOnce() {
         val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT", "VAS", "UTE")
         val stats = Stats(wins = mapOf("HON" to 30), derbyWins = 30)
-        val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.MAGYAR), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.OLASZ), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
             .copy(
                 settings = Settings(45, quest = true), owners = clubs.associateWith { 1 },
                 staff = mapOf("RMA" to listOf(0, 1, 2), "INT" to listOf(0, 1))
@@ -714,7 +658,6 @@ class GameTest {
             val income = LongArray(6)
             val owned = LongArray(6)
             val spent = LongArray(6)
-            var inner = 0; var innerN = 0; var gold = 0; var goldN = 0
             var matches = 0; var starCount = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
             var temples = 0; var firstTemple = 0; var withTemple = 0; var topTicket = 0L; var big = 0; var sells = 0; var templeWins = 0; var ups = 0; var chances = 0
             val reached = IntArray(15)
@@ -726,10 +669,6 @@ class GameTest {
                 while (game.phase != Phase.OVER && game.round < 250) {
                     val old = game
                     game = Bot.step(game, BotLevel.HARD, random)
-                    game.players.forEachIndexed { i, p ->
-                        if (p.unlocked && !old.players[i].unlocked) { inner += game.round; innerN++ }
-                        if (p.goldOpen && !old.players[i].goldOpen) { gold += game.round; goldN++ }
-                    }
                     if (game.clashSeq != old.clashSeq) draws++
                     if (old.phase == Phase.SELL) sells++
                     if (old.phase != Phase.UPGRADE && game.phase == Phase.UPGRADE) chances++
@@ -765,7 +704,7 @@ class GameTest {
                 }
             }
             val people = total * count
-            println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 sztar/fo ${starCount * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
+            println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 sztar/fo ${starCount * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
             println("MERES $rounds/$count/$start megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
             lengths.sort()
             println("HOSSZ $rounds/$count nemert veget ${lengths.count { it == 999 } * 1000 / total}/1000 negyed ${lengths[total / 4]} fele ${lengths[total / 2]} 90% ${lengths[total * 9 / 10]} 98% ${lengths[total * 98 / 100]}")
@@ -777,19 +716,6 @@ class GameTest {
                 if (start == 500) println("KULDETES $rounds/$count $q ${(won[q] ?: 0) * 100 * count / n} " + parts.getValue(q).joinToString("/") { "${it * 100 / n}" } + "%")
             }
         }
-    }
-
-    @Test
-    fun varStopsTheMoveUntilDecision() {
-        val start = game(Phase.ROLL, Player("a", "A", 0, money = million(100)), Player("b", "B", 1, money = million(100), vars = 1))
-        val rolled = Rules.roll(start, Random(5))
-        assertEquals(Phase.VAR, rolled.phase)
-        assertEquals(0, rolled.players[0].pos)
-        val target = rolled.target
-        val passed = Rules.passVar(rolled, Random(5))
-        assertEquals(target, Board.field(passed.move!!.path.last()))
-        assertEquals(1, passed.players[1].vars)
-        assertEquals(0, Rules.useVar(rolled, Random(6)).players[1].vars)
     }
 
     @Test

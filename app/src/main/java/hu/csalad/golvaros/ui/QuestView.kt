@@ -1,6 +1,18 @@
 package hu.csalad.golvaros.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
+import androidx.compose.ui.input.pointer.pointerInput
+import hu.csalad.golvaros.game.Quest
+import hu.csalad.golvaros.game.QuestPick
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -67,7 +79,6 @@ fun QuestDialog(vm: GameViewModel, game: Game, index: Int, onClose: () -> Unit) 
                         }
                     }
                 }
-                EntryInfo(game, index)
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text("Rendben") } }
@@ -96,6 +107,43 @@ fun QuestTasks(game: Game, index: Int, bars: Boolean) {
                 progress = { (progress.toFloat() / target).coerceIn(0f, 1f) },
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp), color = if (done) Done else Color(0xFFF0CC6A)
             )
+        }
+    }
+}
+
+/** Titkos küldetés választása a játék elején; a kijelölt lap kinyílik, és külön kell véglegesíteni. */
+@Composable
+fun QuestPicker(vm: GameViewModel, game: Game) {
+    val me = vm.me ?: return
+    var chosen by remember { mutableStateOf<Quest?>(null) }
+    Box(Modifier.fillMaxSize().background(Color(0xF20B0907)).pointerInput(Unit) { detectTapGestures { } }) {
+        Column(Modifier.fillMaxSize().safeDrawingPadding().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            GoldText("Válassz küldetést!", 26.sp)
+            Text(
+                if (game.settings.pick == QuestPick.FIVE) "Ezt az öt lapot csak te kaptad. Egyet tarts meg, a többiek nem látják."
+                else "Mind a 20 közül választhatsz. A többiek nem látják, melyiket viszed.",
+                color = Color.White, fontSize = 13.sp, lineHeight = 18.sp, textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(10.dp))
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                me.offers.forEach { quest ->
+                    val open = quest == chosen
+                    Surface(
+                        Modifier.fillMaxWidth().clickable { chosen = quest },
+                        color = if (open) Color(0xFF3A2F14) else Color(0xFF17130C), contentColor = Color.White,
+                        shape = RoundedCornerShape(16.dp), border = BorderStroke(if (open) 3.dp else 1.dp, Color(0xFFF0CC6A))
+                    ) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(quest.title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color(0xFFFFE594))
+                            quest.tasks.forEach { Text("• ${it.describe(game)}", fontSize = 13.sp, lineHeight = 19.sp) }
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            GoldButton({ chosen?.let { vm.choose(it) } }, Modifier.fillMaxWidth(), !vm.busy && chosen != null) {
+                Text(chosen?.let { "Ezt választom: ${it.title}" } ?: "Koppints egy lapra", fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

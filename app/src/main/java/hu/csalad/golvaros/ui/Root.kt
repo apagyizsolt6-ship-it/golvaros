@@ -56,6 +56,7 @@ import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.pawnNames
+import hu.csalad.golvaros.game.QuestPick
 import hu.csalad.golvaros.game.questRounds
 import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.net.Room
@@ -299,6 +300,21 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
+                if (game.settings.quest) {
+                    Text("Hogyan kaptok küldetést?", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        QuestPick.entries.forEach { pick ->
+                            Choice(game.settings.pick == pick, {
+                                vm.edit { it.copy(settings = it.settings.copy(pick = pick)) }
+                            }, Modifier.weight(1f), !vm.busy) {
+                                Text(pick.label, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 16.sp, textAlign = TextAlign.Center)
+                                Text(pick.text, fontSize = 11.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                }
                 Text(if (game.settings.quest) "Milyen hosszúak legyenek a küldetések?" else "A játék hossza", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 (if (game.settings.quest) questRounds.chunked(3) else roundChoices.chunked(2)).forEach { row ->
@@ -314,7 +330,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                 }
                 if (game.settings.quest) {
-                    Text("Nincs körkorlát: addig tart, amíg valaki teljesíti a küldetését. Közös döntéssel hamarabb is befejezhetitek. Minden második kör végén rangadó, és minden kört más kezd.", fontSize = 13.sp)
+                    Text("Nincs körkorlát: addig tart, amíg valaki teljesíti a küldetését. Közös döntéssel hamarabb is befejezhetitek. Minden második kör végén rangadó.", fontSize = 13.sp)
                 } else if (game.settings.rounds > SEASON) {
                     Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }
@@ -344,7 +360,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
-            val goal = if (game.settings.quest) "Nagy Küldetés, ${questRounds.firstOrNull { it.first == game.settings.rounds }?.second?.lowercase() ?: "normál"} feladatokkal"
+            val goal = if (game.settings.quest) "Nagy Küldetés, ${questRounds.firstOrNull { it.first == game.settings.rounds }?.second?.lowercase() ?: "normál"} feladatokkal, ${game.settings.pick.label.lowercase()}"
             else "Birodalom, ${game.settings.rounds} kör"
             Text("$goal, ${game.settings.dice} kockával", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
@@ -384,8 +400,7 @@ fun BotPicker(selected: BotLevel?, enabled: Boolean, onPick: (BotLevel) -> Unit)
 
 @Composable
 fun SettingsEditor(settings: Settings, enabled: Boolean, onChange: (Settings) -> Unit) {
-    SwitchRow("Időzítő (60 másodperc)", settings.timer, enabled) { onChange(settings.copy(timer = it)) }
-    SwitchRow("A gép helyettesíti a hiányzót", settings.substitute, enabled) {
+    SwitchRow("Ha valaki 60 másodpercig nincs jelen, a gép lép helyette", settings.substitute, enabled) {
         onChange(settings.copy(substitute = it))
     }
     Spacer(Modifier.height(8.dp))

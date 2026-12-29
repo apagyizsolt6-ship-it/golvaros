@@ -63,7 +63,7 @@ private fun center(cell: Int): Offset = Board.xy(cell).let { Offset(it.first, it
 private val spread = listOf(Offset(-9f, 3f), Offset(9f, 3f), Offset(-9f, -7f), Offset(9f, -7f))
 
 @Composable
-fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit) {
+fun BoardView(game: Game, me: Int = -1, modifier: Modifier = Modifier, onField: (Int) -> Unit) {
     val tap by rememberUpdatedState(onField)
     val measurer = rememberTextMeasurer(64)
     BoxWithConstraints(modifier.aspectRatio(Board.WIDTH / Board.HEIGHT)) {
@@ -83,10 +83,18 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             val u = size.width / Board.WIDTH
             allCells.forEach { cell ->
                 val code = Board.field(cell).code
+                val club = Board.clubs[code]
+                if (club != null && me in game.players.indices && game.owners[code] != me && game.wanted(me, club)) {
+                    // Csak a saját telefonon: ez a klub kell a küldetéshez
+                    val at = center(cell) * u + Offset(-14.5f, 14.5f) * u
+                    drawCircle(Color.Black, 8.6f * u, at)
+                    drawCircle(Color(0xFF1FA84A), 7.4f * u, at)
+                    drawPath(starPath(at, 6f * u, 2.6f * u), Color.White)
+                }
                 val owner = game.owners[code] ?: game.trophies[code] ?: return@forEach
                 val ring = Board.radius(cell)
                 val c = center(cell) * u
-                drawCircle(Color.Black, (ring + 1.5f) * u, c, style = Stroke(2f * u))
+                drawCircle(if (game.players[owner].look.dark) Color(0xFFF0E9D6) else Color.Black, (ring + 1.5f) * u, c, style = Stroke(2f * u))
                 translate(c.x - 23.5f * u, c.y - 23.5f * u) {
                     drawCircle(
                         game.players[owner].look.brush(47f * u), (ring - 0.5f) * u, Offset(23.5f * u, 23.5f * u),
@@ -96,15 +104,7 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
                 if (code in game.stars) {
                     // Sztár a klubnál: arany csillag a mező alján
                     val at = c + Offset(0f, 21f) * u
-                    val star = Path().apply {
-                        repeat(10) { i ->
-                            val r = (if (i % 2 == 0) 9f else 4f) * u
-                            val angle = i * PI.toFloat() / 5
-                            val point = at + Offset(sin(angle) * r, -cos(angle) * r)
-                            if (i == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y)
-                        }
-                        close()
-                    }
+                    val star = starPath(at, 9f * u, 4f * u)
                     drawPath(star, Color(0xFFFFE594))
                     drawPath(star, Color.Black, style = Stroke(1.2f * u))
                 }
@@ -142,6 +142,16 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
             Pawn(game, index, cell, shift, unit)
         }
     }
+}
+
+private fun starPath(at: Offset, long: Float, short: Float) = Path().apply {
+    repeat(10) { i ->
+        val r = if (i % 2 == 0) long else short
+        val angle = i * PI.toFloat() / 5
+        val point = at + Offset(sin(angle) * r, -cos(angle) * r)
+        if (i == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y)
+    }
+    close()
 }
 
 @Composable
