@@ -187,7 +187,7 @@ szint_5: Az új arénában gyúlnak a fények! / Épült és szépült: {k}!
 szint_6: Megérkeztek az első székek! / Épült és szépült: {k}!
 szint_7: Már a lelátó fele készen van! / Épült és szépült: {k}!
 szint_8: Minden szék a helyén van! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
-szint_9: Megnyíltak a páholyok! / Épült és szépült: {k}!
+szint_9: Itt vannak a luxuspáholyok! / Épült és szépült: {k}!
 szint_10: Jöhet az eső, itt a tető! / Épült és szépült: {k}!
 szint_11: Ez már nem stadion, hanem templom! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
 szint_12: Egy egész város épült az aréna köré! / Épült és szépült: {k}!
