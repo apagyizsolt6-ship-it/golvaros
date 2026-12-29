@@ -18,6 +18,7 @@ import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.EDITION
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Quest
+import hu.csalad.golvaros.game.RACE_EVERY
 import hu.csalad.golvaros.game.Player
 import hu.csalad.golvaros.game.Rules
 import hu.csalad.golvaros.game.pawnNames
@@ -36,7 +37,7 @@ import kotlin.random.Random
 const val TURN_MILLIS = 60_000L
 private const val BEAT_MILLIS = 25_000L
 
-enum class Banner { START, TURN, CRAZY, NEAR, TASK, DONE }
+enum class Banner { START, TURN, CRAZY, RACE, NEAR, TASK, DONE }
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
@@ -279,7 +280,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             Banner.TASK.takeIf { old != null && fresh.game.playing && fresh.game.phase != Phase.REVEAL && fresh.game.tasksDone(myIndex) > tasksBefore },
             Banner.NEAR.takeIf { old != null && fresh.game.players.count { it.near } > old.game.players.count { it.near } },
             Banner.DONE.takeIf { old != null && fresh.game.phase == Phase.REVEAL && old.game.phase != Phase.REVEAL },
-            Banner.CRAZY.takeIf { old != null && fresh.game.crazy != null && old.game.round != fresh.game.round }
+            Banner.CRAZY.takeIf { old != null && fresh.game.crazy != null && old.game.round != fresh.game.round },
+            Banner.RACE.takeIf { old != null && fresh.game.race != null && old.game.round != fresh.game.round && fresh.game.round % RACE_EVERY == 0 }
         )
         if (old != null) narrate(old, fresh)
         val swapped = old != null && fresh.game.playing && fresh.game.players.getOrNull(myIndex)?.swapped == true && old.game.players.getOrNull(myIndex)?.swapped == false

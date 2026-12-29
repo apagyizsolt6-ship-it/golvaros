@@ -69,6 +69,9 @@ import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Trade
 import hu.csalad.golvaros.game.Group
 import hu.csalad.golvaros.game.Kind
+import hu.csalad.golvaros.game.HUE_LIMIT
+import hu.csalad.golvaros.game.RACE_REWARD
+import hu.csalad.golvaros.game.Race
 import hu.csalad.golvaros.game.MAX_GOLD
 import hu.csalad.golvaros.game.Crazy
 import hu.csalad.golvaros.game.FINAL_REWARD
@@ -173,7 +176,7 @@ fun GameScreen(vm: GameViewModel, room: Room) {
             }
         }
         Box(Modifier.weight(1f).padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
-            BoardView(game, vm.myIndex) { cell -> field = cell }
+            BoardView(game) { cell -> field = cell }
         }
         if (game.phase == Phase.OVER && arrived == seq) {
             Results(vm, game)
@@ -195,7 +198,7 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     if (game.phase == Phase.OVER && game.settings.quest && arrived == seq) {
         Confetti(game.players[game.ranking().first()].look.main, 9_000)
     }
-    vm.banner?.let { BannerOverlay(it, game.crazy) }
+    vm.banner?.let { BannerOverlay(it, game.crazy, game.race) }
     if (vm.choosing && game.phase == Phase.CHOOSE) QuestPicker(vm, game)
     if (game.pausedBy != null && game.playing) PauseOverlay(vm, game) { vm.close() }
 
@@ -282,6 +285,9 @@ private fun Controls(
         game.crazy?.let {
             Text("${it.title}: ${it.text}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFFED6FA3))
         }
+        game.race?.let {
+            Text("🏁 Városi verseny: aki először ${it.text}, $RACE_REWARD M-t kap!", fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7FD8FF))
+        }
         val lines = when {
             vm.talk != Talk.OFF && vm.caption.isNotEmpty() -> listOf(vm.caption)
             ready -> game.log.takeLast(2)
@@ -352,7 +358,7 @@ private fun Controls(
                     }
                 }
                 rival?.let { chosen ->
-                    ClubPicker("Melyik klubod játssza a Nagydöntőt?", game, game.turn, { rival = null }) { code ->
+                    ClubPicker("Melyik klubod játssza a Nagydöntőt?", game, game.turn, { rival = null }, final = true) { code ->
                         rival = null
                         vm.act { Rules.grand(it, chosen, Random.Default, code) }
                     }
@@ -394,10 +400,12 @@ private fun NeedNote(game: Game, player: Int, club: Field) {
     val quest = game.players[player].quest
     if (quest != null) {
         val needed = game.needs(player, club)
-        val tickets = quest.tasks.any { it.kind == Kind.TICKETS && !it.done(game, player) }
+        val tickets = quest.tasks.any { it.kind in setOf(Kind.TICKETS, Kind.BEST, Kind.PAYERS) && !it.done(game, player) }
+        val same = game.sameHue(player, club)
         Text(
             when {
                 needed -> "✅ Kell a küldetésedhez!"
+                same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésedbe. Biztosan megveszed?"
                 tickets -> "⚠️ Ezt a klubot nem keresi a küldetésed, de a jegye bevételt hoz."
                 else -> "⚠️ Ez nem kell a küldetésedhez. Biztosan megveszed?"
             },
@@ -654,7 +662,7 @@ private fun DerbyButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
     Text(
         when {
             clash == null -> "Rangadó! Kit hívsz ki?"
-            else -> "A kör rangadója! ${clash.group?.colour.orEmpty().replaceFirstChar { it.uppercase() }} mezőn állsz, ezért ilyen színű klubbal játszol. Az ellenfél a saját mezője színéből választ. Kit hívsz ki?"
+            else -> "A kör rangadója! Bármelyik klubod jöhet, ami még nem játszott a körforgóban. Kit hívsz ki?"
         },
         fontSize = 13.sp
     )
@@ -675,19 +683,31 @@ private fun DerbyButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
 }
 
 @Composable
-private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Unit, onPick: (String) -> Unit) {
+private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Unit, final: Boolean = false, onPick: (String) -> Unit) {
+    val resting = if (final) emptyList() else game.resting(player)
     AlertDialog(
         onDismissRequest = onClose,
         title = { Text(title, fontSize = 18.sp) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                game.derbyClubs(player).sortedByDescending { game.power(it) }.forEach { club ->
+                if (final) Text("A Nagydöntőre bárkit vihetsz, a körforgó itt nem számít.", fontSize = 13.sp, lineHeight = 18.sp)
+                (if (final) game.clubsOf(player) else game.derbyClubs(player)).sortedByDescending { game.power(it) }.forEach { club ->
                     LineButton({ onPick(club.code) }, Modifier.fillMaxWidth()) {
                         Column(Modifier.weight(1f)) {
                             Text(club.name, fontWeight = FontWeight.Bold)
                             game.starName(club.code)?.let { Text("★ $it: ${starState(game, club.code).lowercase()}", fontSize = 12.sp) }
                         }
                         Text("Erő +${game.derbyPower(club, player)}")
+                    }
+                }
+                if (resting.isNotEmpty()) {
+                    val left = game.derbyClubs(player).size
+                    Text("😴 Már játszott, akkor jöhet újra, ha a többi $left is sorra került:", fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFB8B0A0))
+                    resting.sortedByDescending { game.power(it) }.forEach { club ->
+                        LineButton({}, Modifier.fillMaxWidth(), enabled = false) {
+                            Text(club.name, Modifier.weight(1f))
+                            Text("Erő +${game.derbyPower(club, player)}")
+                        }
                     }
                 }
             }
@@ -915,7 +935,7 @@ private fun PauseOverlay(vm: GameViewModel, game: Game, onLeave: () -> Unit) {
 
 /** Nem fogja meg az érintéseket, így közben is lehet nyomni a gombokat. */
 @Composable
-private fun BannerOverlay(banner: Banner, crazy: Crazy?) {
+private fun BannerOverlay(banner: Banner, crazy: Crazy?, race: Race?) {
     val pulse = rememberInfiniteTransition(label = "villanás")
     val alpha by pulse.animateFloat(
         0.35f, 1f, infiniteRepeatable(tween(300), RepeatMode.Reverse), label = "villanás"
@@ -927,6 +947,7 @@ private fun BannerOverlay(banner: Banner, crazy: Crazy?) {
         Banner.TASK -> "Egy feladatod kész!" to Color(0xFF7EE08F)
         Banner.DONE -> "Teljesült egy küldetés!" to Color(0xFFFFE594)
         Banner.CRAZY -> "Őrült kör: ${crazy?.title.orEmpty()}!" to Color(0xFFED6FA3)
+        Banner.RACE -> "🏁 Városi verseny! Aki először ${race?.text.orEmpty()}, $RACE_REWARD M-t kap!" to Color(0xFF7FD8FF)
     }
     Box(
         Modifier.fillMaxSize().border(8.dp, color.copy(alpha = alpha)),
@@ -936,7 +957,7 @@ private fun BannerOverlay(banner: Banner, crazy: Crazy?) {
             color = Color(0xF017130D), shape = RoundedCornerShape(20.dp), border = BorderStroke(2.dp, color)
         ) {
             GoldText(
-                label, if (banner == Banner.START || banner == Banner.TURN) 28.sp else 20.sp,
+                label, if (banner == Banner.RACE) 17.sp else if (banner == Banner.START || banner == Banner.TURN) 28.sp else 20.sp,
                 Modifier.padding(horizontal = 26.dp, vertical = 18.dp)
             )
         }
@@ -955,13 +976,13 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
             if (group == null) {
                 Text(field.info + holder)
             } else Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Surface(color = group.color, contentColor = Color.White, shape = RoundedCornerShape(8.dp)) {
-                    Text(group.label, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), fontWeight = FontWeight.Bold)
+                Surface(color = field.hue!!.color, contentColor = Color.White, shape = RoundedCornerShape(8.dp)) {
+                    Text("${group.label}, ${field.hue.label}", Modifier.padding(horizontal = 10.dp, vertical = 4.dp), fontWeight = FontWeight.Bold)
                 }
                 val owner = game.owners[field.code]
                 Text(if (owner == null) "Szabad klub" else "Tulajdonos: ${game.players[owner].name}")
                 if (owner != me && me in game.players.indices && game.needs(me, field)) Text("✅ Kell a küldetésedhez!", color = Good, fontWeight = FontWeight.Bold)
-                if (owner == me && game.misses(me, field)) Text("⭐ Számít a küldetésedben", color = Good, fontWeight = FontWeight.Bold)
+                if (owner == me && game.misses(me, field)) Text("✅ Számít a küldetésedben", color = Good, fontWeight = FontWeight.Bold)
                 Board.rivals.firstOrNull { it.first == field.code || it.second == field.code }?.let { (a, b) ->
                     Line("🔥 Ősi riválisa", Board.clubs.getValue(if (a == field.code) b else a).name)
                 }

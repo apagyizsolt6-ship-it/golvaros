@@ -1,10 +1,9 @@
-- Új, folyamatos útvonal: külső kör, középső kör, Aranykör, majd megint a külső. Nincs többé kapu és belépő
-- 50 klub: 12 új csapat, köztük a Diósgyőr, a Videoton, a Tottenham és a Leverkusen
-- 20 titkos küldetés, és választhattok is: gépi osztás, szabad választás vagy öt lapból egy
-- A játék szól, ha egy klub kell vagy nem kell a küldetésedhez, és csillaggal jelöli a táblán a keresett klubokat
-- Örökrangadó: az ősi riválisok meccse 60 milliót ér
-- Díjkiosztó a játék végén
-- A Nagydöntőnél mindenki megáll. Egy játékosnak legfeljebb 3 aranyklubja lehet
-- Új mezők: Építőnap és Aranyeső. A keréken dupla jegybevétel és ingyen igazolás is van
-- 14 új bábuszín a klubok színeivel
-- Kikerült a videóbíró, a visszaszámláló és a séta. A játékosok sorrendje végig ugyanaz
+- 800 millióval indultok
+- 20 vadonatúj küldetés: egyik sem kér adott színt, országot vagy klubot, viszont mind az egész táblán szétszórva játszható
+- 14 szín a táblán, egy színből legfeljebb 4 klub. A küldetésedbe egy színből 2 klub számít, a harmadiknál a játék szól
+- Küldetés gomb: „Következő jó lépésed” tipp és Útiterv a három körről, csak a saját telefonodon
+- Részjutalom: minden először teljesített feladat 30 milliót ér
+- Rangadó: szabad a vásár, nincs színmegkötés
+- Körforgó: amíg minden klubod sorra nem került, ugyanaz a klub nem játszhat még egyszer. A pihenő klubokat 😴 jelöli. A Nagydöntő kivétel
+- Városi verseny minden 5. körben: a leggyorsabb 50 milliót kap
+- Az 1.11-gyel kezdett játékot fejezzétek be frissítés előtt, a régi szobák az új verzióban nem nyílnak meg

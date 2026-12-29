@@ -227,18 +227,22 @@ class Commentary private constructor(
         if (new.players.count { it.near } > old.players.count { it.near }) say(time.end + 300, "kozel", true, true)
         if (new.round != old.round && new.playing) {
             new.crazy?.let { say(time.end, "orult_${it.name}", true, true) }
+            new.race?.let { if (news.any { n -> "Városi verseny indul" in n }) say(time.end + 100, "verseny_${it.name}", true, true) }
             if (news.any { "Névadó szponzor" in it }) say(time.end + 200, "szponzor", true)
             if (new.settings.quest) Unit
             else if (new.round == new.settings.rounds) say(time.end + 200, "utolso", true)
             else if (new.round == new.settings.rounds / 2 + 1) say(time.end + 200, "felido")
         }
+        news.firstNotNullOfOrNull { Regex("Városi verseny: (.+) megnyerte").find(it)?.groupValues?.get(1) }
+            ?.let { say(time.end + 50, "verseny_nyert", true, false, "n" to it) }
+        if (new.playing && news.any { it.startsWith("Részjutalom") }) say(time.end + 150, "reszjutalom", true)
         if (news.any { "lekéste a buszt" in it }) say(time.end + 200, "busz")
     }
 
     private fun clash() {
         val clash = time.clash ?: return
         say(time.clashStart + 100, "sorsolas")
-        say(time.clashStart + CLASH_STOPS + 200, "kihivo", true, false, name(clash.by), "g" to clash.group?.colour.orEmpty())
+        say(time.clashStart + CLASH_STOPS + 200, "kihivo", true, false, name(clash.by))
     }
 
     private fun ending() {
