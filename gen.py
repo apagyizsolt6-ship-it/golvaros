@@ -8,7 +8,7 @@ for l in open('mondatok.txt',encoding='utf-8'):
     if not l or l[0]=='#': continue
     if l[0]=='@' and '=' in l: a,b=l[1:].split('=');(SK.__setitem__(a[1:],b) if a[0]=='!' else KI.__setitem__(a,b));continue
     parts+= [p.strip() for p in l.split(': ',1)[1].split(' / ')]
-art=lambda w:('az ' if w[0].lower() in 'aáeéiíoóöőuúüű' or w=='MTK' else 'a ')
+art=lambda w:('az ' if w[0].lower() in 'aáeéiíoóöőuúüű' or w=='MTK' or w[:3] in('RB ','Erb') else 'a ')
 ONES=['','egy','kettő','három','négy','öt','hat','hét','nyolc','kilenc'];T1=['','tizen','huszon','harminc','negyven','ötven','hatvan','hetven','nyolcvan','kilencven'];T0=['','tíz','húsz']+T1[3:]
 def num(n):
     h=('' if n<100 else 'száz' if n<200 else ONES[n//100]+'száz'); n%=100

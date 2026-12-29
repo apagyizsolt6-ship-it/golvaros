@@ -43,15 +43,15 @@
 @LIV=Liverpúl
 @DIÓ=Diósgyőr
 @VID=Videoton
-@BRU=Klub Brüzs
+@BRU=Klub Brügge
 @OLY=Olimpiakosz
 @LYO=Lion
-@RBL=Erbé Lájpcig
+@RBL=Erbé Lájpcsig
 @SGE=Ájntraht Frankfurt
 @ATH=Atletik Bilbaó
 @TOT=Tottenhem
 @AVL=Eszton Villa
-@NEW=Nyúkászl
+@NEW=Nyúkászöl
 @B04=Léverkúzen
 
 @!Matanovic=Matánovics
