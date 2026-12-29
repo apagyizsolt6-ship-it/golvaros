@@ -1,0 +1,384 @@
+# A közvetítés mondatai: esemény: rész / rész
+# {n} {o} játékos, {k} klub, {ak} klub névelővel, {m} összeg, {g} szín, {s} állás. Egy részben legfeljebb egy ilyen lehet.
+# Imre felvételei részenként készülnek (assets/imre), a fájlnév a kiírt szöveg CRC32 kódja.
+# A @gol helyén a gólkiáltások egyike szól.
+
+@HON=Honvéd
+@KVA=Kisvárda
+@VAS=Vasas
+@NYI=Nyíregyháza
+@MTK=emtéká
+@ZTE=Zalaegerszeg
+@PAK=Paks
+@PUS=Puskás Akadémia
+@DEB=Debrecen
+@ETO=Győr
+@UTE=Újpest
+@FTC=Ferencváros
+@AJA=Ajax
+@CEL=Szeltik
+@FEN=Fenerbahcse
+@FEY=Fejenórd
+@GAL=Galataszaráj
+@BEN=Benfika
+@MAR=Marszej
+@POR=Portó
+@PSV=péeszvé Ejndhoven
+@SCP=Szporting Lisszabon
+@ROM=Róma
+@NAP=Nápoli
+@MIL=Milán
+@JUV=Juventusz
+@CHE=Cselszi
+@BVB=Boruszia Dortmund
+@ATM=Atlétikó Madrid
+@INT=Inter
+@ARS=Arzenál
+@MUN=Mancseszter Junájtid
+@RMA=Reál Madrid
+@BAR=Barszelóna
+@FCB=Bájern München
+@PSG=Pári Szen Zsermen
+@MCI=Mancseszter Sziti
+@LIV=Liverpúl
+
+@!Matanovic=Matánovics
+@!Urblík=Urblik
+@!Kvasina=Kvászina
+@!Machado=Masádó
+@!Amato=Amató
+@!Zachariassen=Zakariásszen
+@!Corbu=Korbu
+@!Matko=Matkó
+@!Kulenovic=Kulenovics
+@!Djukanovic=Gyukánovics
+@!Németh=Német
+@!Horváth=Horvát
+@!Arokodare=Arokodáre
+@!Brandt=Brant
+@!Nygren=Nügren
+@!Asensio=Ászenszió
+@!Hadj Moussa=Hács Mussza
+@!Osimhen=Oszimen
+@!Torreira=Torrejra
+@!Pavlidis=Pavlídisz
+@!Aursnes=Aursznesz
+@!Gouiri=Guíri
+@!Højbjerg=Hojbjerg
+@!William Gomes=Viliam Gómes
+@!Diogo Costa=Diógó Koszta
+@!Mijnans=Mejnansz
+@!Luis Suárez=Luisz Szuárez
+@!Catamo=Katámó
+@!Malen=Málen
+@!Højlund=Hojlund
+@!McTominay=Mektominéj
+@!Pulisic=Puliszik
+@!Rabiot=Rabió
+@!Kolo Muani=Koló Muáni
+@!Yıldız=Jildiz
+@!João Pedro=Zsuau Pedró
+@!Palmer=Pálmer
+@!Guirassy=Giraszi
+@!Nmecha=Nmesa
+@!Julián Alvarez=Húlián Álvarez
+@!Baena=Baéna
+@!Lautaro Martínez=Lautáró Martínez
+@!Saka=Száka
+@!Rice=Rájsz
+@!Šeško=Seskó
+@!Bruno Fernandes=Brúnó Fernándes
+@!Mbappé=Embapé
+@!Bellingham=Belingem
+@!Yamal=Jamál
+@!Pedri=Pedri
+@!Kane=Kéjn
+@!Olise=Olíze
+@!Vitinha=Vitinya
+@!Haaland=Háland
+@!Cherki=Serki
+@!Isak=Iszak
+
+kezdes: Üdvözlöm Önöket a közvetítőállásból! / Aki ma kezd, az {n}!
+kezdes: Itt a várva várt nagy nap! / Aki ma kezd, az {n}!
+kezdes: Elkészült a gyep, megtelt a lelátó! / Aki ma kezd, az {n}!
+
+var_tabla: Állj, megállt a játék! / Aki dönthet, az {n}!
+var_tabla: Egy pillanat, itt a videóbíró! / Aki dönthet, az {n}!
+
+dupla: Ez dupla! Ez pörgetést ér!
+dupla: Az igen, dupla! Jöhet a kerék!
+dupla: Ez aztán a dobás, dupla!
+
+start: Ötvenmillió a házból!
+start: Egy kör megvan, itt az ötvenmillió!
+start: Újabb kör, újabb ötvenmillió!
+
+jegy: Aki jegyet vesz, az {n}! / Az ára {m} millió!
+jegy: Itt a pénztár, és itt van {n}! / Az ára {m} millió!
+jegy: Aki most fizet, az {n}! / Összesen {m} millió!
+jegy: Elkelt egy páholyjegy! / Összesen {m} millió!
+jegy: Aki a bevételt kapja, az {o}! / Az ára {m} millió!
+jegy: Aki most örül, az {o}! / Összesen {m} millió!
+jegy: Büfé, sál, jegy! / Összesen {m} millió!
+jegy: Itt bizony fizetni kell! / Az ára {m} millió!
+
+elado: Itt egy eladó klub! / A neve: {k}!
+elado: Aki most alkudozik, az {n}! / A neve: {k}!
+elado: Ez a klub gazdát keres! / A neve: {k}!
+elado: A csekkfüzet elő! Aki most dönt, az {n}! / A neve: {k}!
+elado: Eladó, de vajon meddig? / A neve: {k}!
+elado: Aki a tárgyalóasztalnál ül, az {n}! / A neve: {k}!
+
+hazai: Otthon, édes otthon!
+hazai: Ez hazai pálya, itt ingyen a büfé!
+hazai: A saját lelátóján szotyizik!
+hazai: Hazaért, és vállon veregeti az edzőt!
+kihagy: Ez most kimarad!
+kihagy: A pénztárca zárva marad!
+
+nyer_penz: Ez szép summa! / Összesen {m} millió!
+nyer_penz: A zsebek megteltek! / Összesen {m} millió!
+nyer_penz: Aki most mosolyog, az {n}! / Összesen {m} millió!
+nyer_penz: Dől a pénz! / Összesen {m} millió!
+nyer_penz: A könyvelő is tapsol! / Összesen {m} millió!
+
+videobiro: Egy videóbíró a zsebben! Ez még jól jöhet!
+videobiro: Itt egy videóbíró, ezt érdemes elrakni!
+ado: Jaj, a luxusadó! Oda a pénz tizede!
+ado: Az adóhivatal is szurkol, csak másnak!
+igazolas_mezo: Átigazolási piac! Itt be lehet vásárolni!
+igazolas_mezo: A menedzserek telefonjai izzanak!
+igazolas_otthon: Aki hazai pályán erősít, az {n}!
+igazolas_otthon: Az elnök úr új játékost nézett ki!
+igazolas_ablak: Átigazolási időszak! Aki igazolhat, az {n}!
+igazolas_ablak: Itt az átigazolási időszak!
+rangado_mezo: Ez rangadómező! Aki ellenfelet választ, az {n}!
+rangado_mezo: Itt meccs lesz! Aki ellenfelet választ, az {n}!
+dontohivas: Uraim, ez a Nagydöntő! Százmillió a tét!
+dontohivas: Hölgyeim és uraim, itt a Nagydöntő!
+trofea_mezo: Itt csillog a trófea! Elviszi valaki?
+trofea_mezo: Aki a vitrin előtt áll, az {n}!
+kartya_TELT_HAZ: Sporthír! Telt ház! A következő bevétel dupla!
+kartya_BEAZAS: Sporthír! Beázott az öltöző, tízmillió a javítás!
+kartya_SZTAR: Sporthír! Egy sztár ül a lelátón, mindenki fizet!
+kartya_BUSZ: Sporthír! Elment a csapatbusz, egy kör kimarad!
+kartya_GOL: Sporthír! Utolsó perces gól, erősebb lesz a csapat!
+
+kartya_SERULES: Sporthír! Egy sztárt hordágyon visznek le!
+vetel: Aki megvette, az {n}! / Az új klubja: {k}!
+vetel: Itt az aláírás! / Az új klubja: {k}!
+vetel: Aki új sálat vett, az {n}! / Az új klubja: {k}!
+vetel: Elkelt, itt a kézfogás! / Az új klubja: {k}!
+vetel: Egyre nagyobb a birodalom! / Az új klubja: {k}!
+vetel: Aki az új elnök, az {n}! / Az új klubja: {k}!
+arena: Elkészült az aréna! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+arena: Ó, micsoda stadion! / Épült és szépült: {k}!
+arena: Az új arénában gyúlnak a fények! / Épült és szépült: {k}!
+epites: Itt vannak a daruk! / Épült és szépült: {k}!
+epites: Aki most építkezik, az {n}! / Épült és szépült: {k}!
+epites: A betonkeverő sosem alszik! / Épült és szépült: {k}!
+epites: Ettől drágább lesz a jegy! / Épült és szépült: {k}!
+epites: Az új lelátó már áll! / Épült és szépült: {k}!
+epites: Aki a sisakot viseli, az {n}! / Épült és szépült: {k}!
+elad: Ez kényszereladás! Fájó búcsú egy klubtól!
+elad: Elfogyott a pénz, egy klubnak mennie kell!
+kolcson: Üres a kassza! Aki kölcsönt kér, az {n}!
+kolcson: A bank ötvenmilliót ad, de vissza is kéri!
+ajanlat: Ajánlat érkezett! Aki most dönt, az {o}!
+ajanlat: A páholyban alkudoznak! Aki most dönt, az {o}!
+csere: Egyeztek! Megvan a csere!
+csere: Elkelt! Új gazdát kapott a klub!
+kosar: Ez kosár! Elutasították!
+kosar: Az ajánlat a kukában landolt!
+igazolt: Új igazolás! Erősödik a keret!
+igazolt: Az orvosi vizsgálat megvolt, aláírta!
+igazolt: Itt az új fiú, friss mezben!
+sztar: Ez aztán a sztárigazolás! / A mai sztár neve: {j}! / Az új klubja: {k}!
+sztar: Óriási bejelentés! / A mai sztár neve: {j}!
+sztar: Ezrek várják a repülőtéren! / A mai sztár neve: {j}! / Az új klubja: {k}!
+trofea: Ez trófea! Aki magasba emeli, az {n}!
+trofea: Itt az új kupa! Aki magasba emeli, az {n}!
+kuldetescsere: Aki új taktikát kért, az {n}!
+kuldetescsere: Áttervezés! Új küldetés érkezett!
+
+kihivas: Aki kihív valakit, az {n}! / Az ellenfele {o}! / A választott csapat: {k}!
+kihivas: Aki odadobta a kesztyűt, az {n}! / Az ellenfele {o}! / A választott csapat: {k}!
+kihivas: Megvan a párosítás! / Az ellenfele {o}! / A választott csapat: {k}!
+
+meccs: @sip / Az egyik oldalon {ak}! / A másik oldalon {ak2}! / Elindult a labda!
+meccs: Kivonultak a csapatok! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
+dontomeccs: Ez a Nagydöntő! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
+meccs_var: Állj! Jön a videóbíró!
+meccs_var: Egy pillanat, újra megnézik!
+
+tamad: Itt támad {ak}!
+tamad: Itt támad {ak}!
+tamad: Itt támad {ak}!
+tamad: Az állás most {s}!
+tamad: Az állás most {s}!
+tamad: Egyre nagyobb a nyomás!
+tamad: Elindul a szélen, és gyorsul!
+tamad: Ez most veszélyes lesz!
+tamad: Óriási a hangulat a lelátón!
+tamad: A lelátó egy emberként énekel!
+tamad: Indul az ellentámadás!
+tamad: Ez egy remek passz volt!
+tamad: Átveszi, megfordul, és lő!
+tamad: Itt a szöglet, mindenki a kapu előtt!
+tamad: Az edző már a pálya szélén ugrál!
+tamad: Itt van a nagy helyzet!
+tamad: A védők csak néznek!
+tamad: Elhúz a védő mellett!
+tamad: Átjátssza a védőt, és még egyet!
+tamad: Ezt figyeljék, kérem!
+tamad: Az én nagyapám is izgul otthon!
+tamad: A kapus idegesen toporog!
+tamad: Ívelik be a labdát!
+tamad: A szurkolók már állnak!
+
+gol: @gol / Itt örül {ak}!
+gol: @gol / Itt örül {ak}!
+gol: @gol / Itt örül {ak}!
+gol: @gol / Itt örül {ak}!
+gol: @gol / Ezt a nagymamám is bevágta volna!
+gol: @gol / Ez a sarokba ment, védhetetlen!
+gol: @gol / Ollózva! Ilyet nem látni minden nap!
+gol: @gol / A kapus csak nézte!
+gol: @gol / Ez akkora bomba volt, hogy remeg a háló!
+gol: @gol / Ez fejes volt, a javából!
+gol: @gol / Állva tapsol az egész stadion!
+gol: @gol / Ez a gól a múzeumba való!
+gol: @gol / Átlőtte a kapus kesztyűjén!
+gol: @gol / Ilyen gólért jár ki az ember a meccsre!
+gol: @gol / Elrepült a pók is a sarokból!
+gol: @gol / Az edző már a kispadon táncol!
+gol: @gol / A hálót lehet varrni!
+gol: @gol / Ezt tanítani kell!
+gol: @gol / A szomszéd is erre ébredt!
+gol: @gol / Óriási az öröm!
+
+gol_sztar: @gol / Aki a gólt lőtte, az {j}!
+gol_sztar: @gol / A mai sztár neve: {j}!
+gol_sztar: @gol / Ezért fizették ki! / Aki a gólt lőtte, az {j}!
+
+melle: Ez mellé ment!
+melle: Ó, centik hiányoztak!
+melle: Ez elszállt a kapu fölött!
+melle: Ez a labda a parkolóban landolt!
+melle: Ezt ki kellett volna használni!
+melle: Eltalálta a kamerást!
+melle: Hű, ez közel volt!
+melle: A madarak is lebuktak!
+melle: Ezt a nagymamám nem hagyta volna ki!
+melle: Ez inkább rögbi volt!
+melle: Ó, hogy ezt hogy rontotta el?
+melle: A labdát keresik a harmadik emeleten!
+melle: Ajaj, ezt visszanézni sem jó!
+melle: Az oldalháló rezgett csak!
+melle: Elcsúszott, de szépen!
+melle: Ez a lövés a büfét találta el!
+melle: Egy hajszálon múlt!
+melle: Oda a nagy helyzet!
+melle: Az új cipő a hibás, biztosan!
+
+vedes: Óriási védés!
+vedes: Ez aztán a kapus! Micsoda macska!
+vedes: Ezt hogy fogta meg?
+vedes: Ott van a kapus, és véd!
+vedes: Egy kézzel, a levegőben!
+vedes: A kapus ma falat épített!
+vedes: Az ujja hegyével, de kivédte!
+vedes: Ez bravúr volt!
+vedes: A kapus ma repülni tanít!
+vedes: Itt ma nehéz gólt lőni!
+vedes: Úgy tapad rá a labda, mint a rágó!
+vedes: Elkapta, és még mosolyog is!
+vedes: A kesztyű már füstöl!
+vedes: Ezért kapja a fizetését!
+vedes: Az utolsó pillanatban tolta ki!
+vedes: A kapus mamája most nagyon büszke!
+vedes: Állj! Itt nem jut át senki!
+vedes: Akkorát ugrott, mint egy tigris!
+
+kapufa: Ez kapufa!
+kapufa: Ez kapufa! Még mindig remeg!
+kapufa: Ó, a léc mentett!
+kapufa: A kapus megpuszilja a kapufát!
+kapufa: Ez a vasat találta el!
+kapufa: Akkorát csattant, hogy itt is hallani!
+kapufa: Egy centi, és bent van!
+kapufa: A kapufa ma a legjobb védő!
+kapufa: Az oszlop állja a sarat!
+kapufa: Ezt a kapufát is le kéne igazolni!
+kapufa: Ó, ez fájt a lelátónak!
+
+sarga: Ez sárga lap!
+sarga: Ez szabálytalan volt, jár a sárga!
+sarga: Elfogyott a bíró türelme! Sárga lap!
+sarga: Ártatlanul néz, de ez sárga!
+sarga: Ő szerinte hozzá sem ért!
+sarga: Ez kemény belépő volt!
+sarga: A bíró már írja is a nevét!
+sarga: Ez inkább birkózás volt!
+sarga: Egy lap a gyűjteménybe!
+sarga: Ezért otthon is szobafogság járna!
+sarga: Akkorát esett, hogy díjat érdemel!
+sarga: A mez is elszakadt!
+
+les: Ez les volt! A gól nem ér!
+les: A gólt visszavonták! Újra döntetlen!
+les: Ezt nem hiszem el, elvették a gólt!
+aranygol: @gol / Ez aranygól! Ezzel vége!
+aranygol: Itt a hosszabbítás! / @gol / Ez aranygól! Ezzel vége!
+
+aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki a gólt lőtte, az {j}!
+vege_var: Állj, még nincs vége! / Aki dönthet, az {n}!
+vege: @sip / És nyert {ak}! / A végeredmény: {s}! / Aki most ünnepel, az {n}!
+vege: @sip / Ennyi volt! / És nyert {ak}! / Aki most ünnepel, az {n}!
+vege: @sip / A végeredmény: {s}! / És nyert {ak}!
+sorozat: Ez a harmadik győzelem egymás után! Ötvenmillió ráadás!
+sorozat: Itt a mesterhármas, ötvenmillió a jutalom!
+
+kerek: A kerék forog, mindenki azt nézi!
+kerek: Itt a Szerencsekerék!
+kerek: Aki a kereket forgatja, az {n}!
+kerek_M50: Ötvenmillió!
+kerek_M100: Ez a főnyeremény! Százmillió!
+kerek_TAX: Ajaj! Elúszott húszmillió!
+kerek_BUILD: Építkezés! Egy fejlesztés most ingyen van!
+kerek_AGAIN: Újra dobhat, itt a ráadás!
+kerek_WALK: Egy séta! Oda megy, ahova akar!
+kerek_SWAP: Itt a helycsere! Két játékos helyet cserél!
+kerek_VAR: Egy videóbíró a nyeremény!
+
+kozepso: Megnyílt a középső kör! / Aki feljuthat, az {n}!
+kozepso: Ez feljutás! / Aki feljuthat, az {n}!
+arany_nyilt: Az Aranykör kapuja megnyílt! / Aki feljuthat, az {n}!
+arany_be: Az Aranykörbe lépett {n}!
+arany_be: Itt minden csillog! Ez az Aranykör!
+fel: Aki beljebb lép, az {n}!
+le: Aki kijjebb lép, az {n}!
+kozel: Állj! Valaki közel jár a küldetéséhez!
+kozel: Egyre feszültebb! Valakinek már csak egy feladat hiányzik!
+kozel: A kispadokon riadó! Valaki mindjárt kész!
+orult_AKCIO: Ez Őrült kör! Akciónap, minden szabad klub féláron!
+orult_TELT_HAZ: Ez Őrült kör! Ma minden jegy dupla!
+orult_DERBI: Ez Őrült kör! Ma mindenki játszik egy rangadót!
+orult_KEREK: Ez Őrült kör! Ma mindenki pörget!
+utolso: Az utolsó kör jön! Most vagy soha!
+utolso: Itt az utolsó kör! Mindent bele!
+felido: Itt a félidő! Aki szomjas, most igyon!
+busz: Elment a csapatbusz, valaki integet utána!
+
+sorsolas: A kör rangadója jön! Mindenki dob!
+sorsolas: Itt a sorsolás! Izgul mindenki!
+sorsolas: A kockák már pörögnek! Ki lesz a kihívó?
+kihivo: Aki kihív valakit, az {n}! / Ez a szín most {g}!
+kihivo: Aki ellenfelet választ, az {n}! / Ez a szín most {g}!
+
+felfedes: Állj! Valaki teljesítette a küldetését!
+felfedes: Ez a vége! Megvan a győztes, de ki az?
+bajnok: Aki az új bajnok, az {n}! / Állva tapsol az egész stadion!
+bajnok: Ez óriási meccs volt! / Aki az új bajnok, az {n}!
+proba: Üdvözlöm Önöket a közvetítőállásból! / @gol / Ezt a nagymamám is bevágta volna!
