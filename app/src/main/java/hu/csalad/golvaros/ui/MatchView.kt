@@ -54,6 +54,7 @@ import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.FINAL_REWARD
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
+import hu.csalad.golvaros.game.starsOf
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -144,9 +145,9 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             }, 24.sp
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Team(home.name, a.name, game.derbyPower(home, derby.by), a.look.main, Modifier.weight(1f))
+            Team(home.name, a.name, game.derbyPower(home, derby.by), derby.star?.let { starsOf(home.code)[it] }, a.look.main, Modifier.weight(1f))
             GoldText("${match.score(true, upTo)} : ${match.score(false, upTo)}", 38.sp, Modifier.padding(horizontal = 8.dp))
-            Team(away.name, b.name, game.derbyPower(away, derby.rival), b.look.main, Modifier.weight(1f))
+            Team(away.name, b.name, game.derbyPower(away, derby.rival), derby.rivalStar?.let { starsOf(away.code)[it] }, b.look.main, Modifier.weight(1f))
         }
         Canvas(
             Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(14.dp))
@@ -169,7 +170,11 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             over -> "Győztes: ${if (match.homeWon) home.name else away.name}" to prize.orEmpty()
             current == null -> (if (match.from == 0) "Kezdődik a meccs!" else "Videóbíró!") to "Hajrá!"
             !landed && current.beat != Beat.OFF -> "Támadás…" to "${current.min}. perc"
-            else -> current.beat.caption to "${current.min}. perc, ${if (current.home) home.name else away.name}"
+            else -> {
+                val club = if (current.home) home else away
+                val scorer = (if (current.home) derby.star else derby.rivalStar)?.takeIf { current.star }
+                current.beat.caption to "${current.min}. perc, " + (scorer?.let { "★ ${starsOf(club.code)[it]}" } ?: club.name)
+            }
         }
         Column(Modifier.heightIn(min = 74.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             GoldText(title, 24.sp)
@@ -193,7 +198,7 @@ private fun Overlay(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun Team(club: String, player: String, power: Int, color: Color, modifier: Modifier) {
+private fun Team(club: String, player: String, power: Int, star: String?, color: Color, modifier: Modifier) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             club, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 18.sp,
@@ -203,6 +208,10 @@ private fun Team(club: String, player: String, power: Int, color: Color, modifie
             Spacer(Modifier.width(44.dp).height(5.dp))
         }
         Text("$player, erő $power", color = Color.White, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (star != null) Text(
+            "★ $star", color = Color(0xFFFFE594), fontWeight = FontWeight.Bold, fontSize = 13.sp,
+            maxLines = 1, overflow = TextOverflow.Ellipsis
+        )
     }
 }
 

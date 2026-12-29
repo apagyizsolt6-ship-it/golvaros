@@ -42,6 +42,63 @@
 @MCI=Mancseszter Sziti
 @LIV=Liverpúl
 
+@!Matanovic=Matánovics
+@!Urblík=Urblik
+@!Kvasina=Kvászina
+@!Machado=Masádó
+@!Amato=Amató
+@!Zachariassen=Zakariásszen
+@!Corbu=Korbu
+@!Matko=Matkó
+@!Kulenovic=Kulenovics
+@!Djukanovic=Gyukánovics
+@!Németh=Német
+@!Horváth=Horvát
+@!Arokodare=Arokodáre
+@!Brandt=Brant
+@!Nygren=Nügren
+@!Asensio=Ászenszió
+@!Hadj Moussa=Hács Mussza
+@!Osimhen=Oszimen
+@!Torreira=Torrejra
+@!Pavlidis=Pavlídisz
+@!Aursnes=Aursznesz
+@!Gouiri=Guíri
+@!Højbjerg=Hojbjerg
+@!William Gomes=Viliam Gómes
+@!Diogo Costa=Diógó Koszta
+@!Mijnans=Mejnansz
+@!Luis Suárez=Luisz Szuárez
+@!Catamo=Katámó
+@!Malen=Málen
+@!Højlund=Hojlund
+@!McTominay=Mektominéj
+@!Pulisic=Puliszik
+@!Rabiot=Rabió
+@!Kolo Muani=Koló Muáni
+@!Yıldız=Jildiz
+@!João Pedro=Zsuau Pedró
+@!Palmer=Pálmer
+@!Guirassy=Giraszi
+@!Nmecha=Nmesa
+@!Julián Alvarez=Húlián Álvarez
+@!Baena=Baéna
+@!Lautaro Martínez=Lautáró Martínez
+@!Saka=Száka
+@!Rice=Rájsz
+@!Šeško=Seskó
+@!Bruno Fernandes=Brúnó Fernándes
+@!Mbappé=Embapé
+@!Bellingham=Belingem
+@!Yamal=Jamál
+@!Pedri=Pedri
+@!Kane=Kéjn
+@!Olise=Olíze
+@!Vitinha=Vitinya
+@!Haaland=Háland
+@!Cherki=Serki
+@!Isak=Iszak
+
 kezdes: Üdvözlöm Önöket a közvetítőállásból! / Aki ma kezd, az {n}!
 kezdes: Itt a várva várt nagy nap! / Aki ma kezd, az {n}!
 kezdes: Elkészült a gyep, megtelt a lelátó! / Aki ma kezd, az {n}!
@@ -108,6 +165,7 @@ kartya_SZTAR: Sporthír! Egy sztár ül a lelátón, mindenki fizet!
 kartya_BUSZ: Sporthír! Elment a csapatbusz, egy kör kimarad!
 kartya_GOL: Sporthír! Utolsó perces gól, erősebb lesz a csapat!
 
+kartya_SERULES: Sporthír! Egy sztárt hordágyon visznek le!
 vetel: Aki megvette, az {n}! / Az új klubja: {k}!
 vetel: Itt az aláírás! / Az új klubja: {k}!
 vetel: Aki új sálat vett, az {n}! / Az új klubja: {k}!
@@ -136,6 +194,9 @@ kosar: Az ajánlat a kukában landolt!
 igazolt: Új igazolás! Erősödik a keret!
 igazolt: Az orvosi vizsgálat megvolt, aláírta!
 igazolt: Itt az új fiú, friss mezben!
+sztar: Ez aztán a sztárigazolás! / A mai sztár neve: {j}! / Az új klubja: {k}!
+sztar: Óriási bejelentés! / A mai sztár neve: {j}!
+sztar: Ezrek várják a repülőtéren! / A mai sztár neve: {j}! / Az új klubja: {k}!
 trofea: Ez trófea! Aki magasba emeli, az {n}!
 trofea: Itt az új kupa! Aki magasba emeli, az {n}!
 kuldetescsere: Aki új taktikát kért, az {n}!
@@ -196,6 +257,10 @@ gol: @gol / A hálót lehet varrni!
 gol: @gol / Ezt tanítani kell!
 gol: @gol / A szomszéd is erre ébredt!
 gol: @gol / Óriási az öröm!
+
+gol_sztar: @gol / Aki a gólt lőtte, az {j}!
+gol_sztar: @gol / A mai sztár neve: {j}!
+gol_sztar: @gol / Ezért fizették ki! / Aki a gólt lőtte, az {j}!
 
 melle: Ez mellé ment!
 melle: Ó, centik hiányoztak!
@@ -267,6 +332,7 @@ les: Ezt nem hiszem el, elvették a gólt!
 aranygol: @gol / Ez aranygól! Ezzel vége!
 aranygol: Itt a hosszabbítás! / @gol / Ez aranygól! Ezzel vége!
 
+aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki a gólt lőtte, az {j}!
 vege_var: Állj, még nincs vége! / Aki dönthet, az {n}!
 vege: @sip / És nyert {ak}! / A végeredmény: {s}! / Aki most ünnepel, az {n}!
 vege: @sip / Ennyi volt! / És nyert {ak}! / Aki most ünnepel, az {n}!

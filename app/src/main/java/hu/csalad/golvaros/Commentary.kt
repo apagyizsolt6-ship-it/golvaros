@@ -9,6 +9,7 @@ import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Prize
+import hu.csalad.golvaros.game.starsOf
 import kotlin.random.Random
 
 /** A gólkiáltások és a síp helye egy mondat részei között. */
@@ -139,6 +140,9 @@ class Commentary private constructor(
             if (news.any { "Megvan a csere" in it }) say(0, "csere", true) else say(0, "kosar")
         }
         if (old.phase == Phase.TRANSFER && news.any { "igazolt:" in it }) say(0, "igazolt")
+        for ((code, star) in new.stars) if (old.stars[code] != star) {
+            say(0, "sztar", true, true, "j" to starsOf(code)[star], club(Board.clubs.getValue(code)))
+        }
         if (new.phase == Phase.TRANSFER && new.windowDone && !old.windowDone) say(at, "igazolas_ablak", false, false, name(new.turn))
         for (code in new.trophies.keys - old.trophies.keys) say(at, "trofea", true, true, name(new.trophies.getValue(code)))
         if (news.any { "küldetést cserélt" in it }) say(0, "kuldetescsere", false, false, me)
@@ -156,6 +160,7 @@ class Commentary private constructor(
         val home = Board.clubs.getValue(d.club)
         val away = Board.clubs.getValue(d.rivalClub ?: return)
         fun side(isHome: Boolean) = "ak" to Phrases.withArticle((if (isHome) home else away).name)
+        fun star(isHome: Boolean) = "j" to starsOf((if (isHome) home else away).code)[(if (isHome) d.star else d.rivalStar) ?: 0]
         val start = time.matchStart
         if (match.from == 0) say(
             start + 100, if (d.prize == FINAL_REWARD) "dontomeccs" else "meccs", true, false,
@@ -170,8 +175,8 @@ class Commentary private constructor(
                 say(at + 100, "tamad", false, false, team, "s" to score(match, i))
             }
             when (scene.beat) {
-                Beat.GOAL -> say(end, "gol", true, true, team)
-                Beat.GOLDEN -> say(end, "aranygol", true, true)
+                Beat.GOAL -> if (scene.star) say(end, "gol_sztar", true, true, star(scene.home)) else say(end, "gol", true, true, team)
+                Beat.GOLDEN -> if (scene.star) say(end, "aranygol_sztar", true, true, star(scene.home)) else say(end, "aranygol", true, true)
                 Beat.OFF -> say(at + 500, "les", true, true)
                 Beat.CHANCE -> say(end, "melle")
                 Beat.SAVE -> say(end, "vedes")

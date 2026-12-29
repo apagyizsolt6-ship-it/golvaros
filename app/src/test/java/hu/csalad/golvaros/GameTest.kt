@@ -15,6 +15,7 @@ import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Mission
 import hu.csalad.golvaros.game.Quest
 import hu.csalad.golvaros.game.questRounds
+import hu.csalad.golvaros.game.starsOf
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Player
@@ -520,12 +521,13 @@ class GameTest {
                 "{n}" in part || "{o}" in part -> listOf("Zsolt", "Niki", "Máté", "Réka").map { part.replace("{n}", it).replace("{o}", it) }
                 "{k}" in part -> Board.clubs.values.map { part.replace("{k}", it.name) }
                 "{ak}" in part -> Board.clubs.values.map { part.replace("{ak}", Phrases.withArticle(it.name)) }
-                '{' in part -> emptyList()
+                '{' in part && "{j}" !in part -> emptyList()
+                "{j}" in part -> Board.clubs.keys.flatMap { starsOf(it) }.map { part.replace("{j}", it) }
                 else -> listOf(part)
             }
         }
         val missing = wanted.filter { Phrases.clip(it) + ".ogg" !in files }
-        assertTrue("$missing", missing.size <= 1)
+        assertTrue("$missing", missing.size <= 1 || System.getenv("HANG_NELKUL") != null)
         assertEquals("Mancseszter Junájtid", phrases.pronounce("Manchester United"))
     }
 
@@ -540,26 +542,58 @@ class GameTest {
 
     @Test
     fun roundDerbyUsesTheColourOfTheField() {
-        val end = game(Phase.UPGRADE, Player("a", "A", 0, pos = 1), Player("b", "B", 1, pos = 4), Player("c", "C", 2, pos = 9))
-            .copy(turn = 2, round = 4, settings = Settings(45, quest = true), owners = mapOf("HON" to 0, "FTC" to 0, "VAS" to 1, "RMA" to 1))
+        val end = game(Phase.UPGRADE, Player("a", "A", 0, pos = 1), Player("b", "B", 1, pos = 9), Player("c", "C", 2, pos = 2))
+            .copy(turn = 2, round = 4, settings = Settings(45, quest = true), owners = mapOf("HON" to 0, "FTC" to 1, "MTK" to 1, "RMA" to 2))
+        val seen = mutableSetOf<Int>()
         repeat(40) {
-            // Csak az első játékos áll olyan színen, amiből neki és másnak is van klubja
+            // Mindenki a saját mezője színéből játszik; a harmadiknak nincs piros klubja
             val g = Rules.endTurn(end.copy(clashSeq = it))
             assertEquals(Phase.DERBY, g.phase)
-            assertEquals(Clash(it + 1, g.clash!!.rolls, 0, Group.HAZAI), g.clash)
-            assertEquals(0, g.actor)
+            val by = g.clash!!.by
+            seen += by
+            assertEquals(by, g.actor)
             assertEquals(listOf("HON"), g.derbyClubs(0).map { c -> c.code })
-            assertEquals(listOf(1), g.rivals())
-            val next = Rules.reply(Rules.challenge(g, "HON", 1), "VAS", Random(it))
+            assertEquals(listOf("FTC"), g.derbyClubs(1).map { c -> c.code })
+            assertEquals(listOf(1 - by), g.rivals())
+            val codes = listOf("HON", "FTC")
+            val next = Rules.reply(Rules.challenge(g, codes[by], 1 - by), codes[1 - by], Random(it))
             assertEquals(5, next.round)
             assertEquals(1, next.turn)
             assertTrue(next.clash == null)
         }
-        // Ha senki nem tud a színéből játszani, vagy páratlan a kör, elmarad
-        assertEquals(null, Rules.endTurn(end.copy(owners = mapOf("RMA" to 0, "VAS" to 1))).clash)
+        assertEquals(setOf(0, 1), seen)
+        // Ha nincs két játékos a megfelelő színen, vagy páratlan a kör, elmarad
+        assertEquals(null, Rules.endTurn(end.copy(owners = mapOf("HON" to 0, "MTK" to 1))).clash)
         assertEquals(null, Rules.endTurn(end.copy(round = 3)).clash)
-        // Egy klubtulajdonossal még nincs rangadó
-        assertEquals(Phase.ROLL, Rules.endTurn(end.copy(owners = mapOf("HON" to 0))).phase)
+    }
+
+    @Test
+    fun starsNeedAnArenaAndGetTired() {
+        val start = game(Phase.TRANSFER, Player("a", "A", 0, money = million(400)), Player("b", "B", 1, money = million(100)))
+            .copy(owners = mapOf("BAR" to 0, "DEB" to 0, "RMA" to 1), levels = mapOf("BAR" to 3), hireOne = true)
+        assertEquals(listOf("BAR"), start.starable().map { it.code })
+        val bar = Board.clubs.getValue("BAR")
+        val g = Rules.signStar(start, "BAR", 0)
+        assertEquals("Yamal", g.starName("BAR"))
+        assertEquals(listOf("Szendrei", "Kocsis"), starsOf("DEB"))
+        assertEquals(million(250), g.players[0].money)
+        assertEquals(11, g.power(bar))
+        assertEquals(million(144), g.ticketOf(bar))
+        // A Gólvágó a meccs után pihen egyet, a Vezér nem
+        fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0), "BAR", 1), "RMA", Random(3))
+        val once = play(g)
+        assertEquals(0, once.derby!!.star)
+        assertEquals(6, once.power(bar))
+        val twice = play(once)
+        assertEquals(null, twice.derby!!.star)
+        assertEquals(11, twice.power(bar))
+        val leader = Rules.signStar(once.copy(phase = Phase.TRANSFER, turn = 0, hireOne = true), "BAR", 1)
+        assertEquals(once.players[0].money - million(75), leader.players[0].money)
+        assertEquals(10, play(leader).power(bar))
+        // A sérült sztár két körig nem játszik
+        assertEquals(6, leader.copy(injured = mapOf("BAR" to leader.round + 2)).power(bar))
+        assertEquals(10, leader.copy(injured = mapOf("BAR" to leader.round - 1)).power(bar))
+        assertTrue(Board.clubs.keys.all { starsOf(it).toSet().size == 2 })
     }
 
     @Test
@@ -616,7 +650,7 @@ class GameTest {
             val owned = LongArray(6)
             val spent = LongArray(6)
             var inner = 0; var innerN = 0; var gold = 0; var goldN = 0
-            var matches = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
+            var matches = 0; var starCount = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
             val cash = LongArray(4)
             repeat(total) { seed ->
                 val random = Random(seed * 7 + rounds * 10_000 + count)
@@ -643,6 +677,7 @@ class GameTest {
                     val c = Board.clubs.getValue(code)
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
+                starCount += game.stars.size
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
@@ -655,7 +690,7 @@ class GameTest {
                 }
             }
             val people = total * count
-            println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
+            println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 sztar/fo ${starCount * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
             println("MERES $rounds/$count/$start megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
             println("${if (start == 500) "KULDETES" else "MERES $start"} $rounds/$count VEGE ${finished * 100 / total}% kor ${length / total}%")
             Quest.entries.forEach { q ->

@@ -4,12 +4,12 @@ import kotlinx.serialization.Serializable
 import kotlin.math.abs
 import kotlin.random.Random
 
-/** Egy jelenet a rangadón. OFF: a videóbíró visszavonja a csapat utolsó gólját. */
+/** Egy jelenet a rangadón; a gólt a klub sztárja is lőheti. OFF: a videóbíró visszavonja a csapat utolsó gólját. */
 @Serializable
 enum class Beat { CHANCE, SAVE, POST, CARD, GOAL, OFF, GOLDEN }
 
 @Serializable
-data class Scene(val min: Int, val beat: Beat, val home: Boolean)
+data class Scene(val min: Int, val beat: Beat, val home: Boolean, val star: Boolean = false)
 
 /**
  * Egy rangadó teljes lejátszása. A szabályok előre kisorsolják, a telefonok csak eljátsszák,
@@ -58,9 +58,27 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
             return if (difference >= 0) better else 1 - better
         }
 
-        fun play(seq: Int, difference: Int, random: Random): Match {
-            val homeWins = random.nextDouble() < chance(difference)
+        /** Az aranygól esélye: a Gólvágó csapata legalább 65%. */
+        private fun goldenChance(difference: Int, home: Int?, away: Int?): Double {
+            val base = chance(difference)
+            return when {
+                home == SCORER && away != SCORER -> maxOf(base, GOLDEN_CHANCE)
+                away == SCORER && home != SCORER -> minOf(base, 1 - GOLDEN_CHANCE)
+                else -> base
+            }
+        }
+
+        /** Lőheti-e a sztár: a Gólvágó gyakrabban. */
+        private fun byStar(star: Int?, random: Random): Boolean = when (star) {
+            SCORER -> random.nextInt(10) < 6
+            LEADER -> random.nextInt(10) < 3
+            else -> false
+        }
+
+        fun play(seq: Int, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null): Match {
             val golden = random.nextInt(5) == 0
+            val homeWins = random.nextDouble() <
+                (if (golden) goldenChance(difference, homeStar, awayStar) else chance(difference))
             val (won, lost) = if (golden) listOf(0 to 0, 1 to 1, 1 to 1, 2 to 2).random(random)
             else listOf(1 to 0, 2 to 0, 2 to 1, 2 to 1, 3 to 1, 3 to 2, 4 to 1).random(random)
             val beats = mutableListOf<Pair<Beat, Boolean>>()
@@ -70,17 +88,24 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
                 beats += listOf(Beat.CHANCE, Beat.SAVE, Beat.POST, Beat.CARD).random(random) to random.nextBoolean()
             }
             val minutes = (3..89).shuffled(random).take(beats.size).sorted()
-            val scenes = beats.shuffled(random).mapIndexed { i, (beat, home) -> Scene(minutes[i], beat, home) }
-            return Match(seq, if (golden) scenes + Scene(random.nextInt(91, 116), Beat.GOLDEN, homeWins) else scenes)
+            val scenes = beats.shuffled(random).mapIndexed { i, (beat, home) ->
+                Scene(minutes[i], beat, home, beat == Beat.GOAL && byStar(if (home) homeStar else awayStar, random))
+            }
+            val winner = if (homeWins) homeStar else awayStar
+            return Match(
+                seq,
+                if (golden) scenes + Scene(random.nextInt(91, 116), Beat.GOLDEN, homeWins, winner == SCORER) else scenes
+            )
         }
 
         /** Videóbíró: a győztes utolsó gólja nem ér, a döntetlent aranygól dönti el. */
-        fun review(match: Match, difference: Int, random: Random): Match {
+        fun review(match: Match, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null): Match {
+            val homeWins = random.nextDouble() < goldenChance(difference, homeStar, awayStar)
             val time = match.scenes.last().min.coerceAtLeast(90)
             return Match(
                 match.seq + 1,
                 match.scenes + Scene(time, Beat.OFF, match.homeWon) +
-                    Scene(time + random.nextInt(1, 10), Beat.GOLDEN, random.nextDouble() < chance(difference)),
+                    Scene(time + random.nextInt(1, 10), Beat.GOLDEN, homeWins, (if (homeWins) homeStar else awayStar) == SCORER),
                 from = match.scenes.size
             )
         }

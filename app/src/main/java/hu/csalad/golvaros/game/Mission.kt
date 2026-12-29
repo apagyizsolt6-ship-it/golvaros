@@ -24,7 +24,9 @@ data class Stats(
     val wins: Map<String, Int> = emptyMap(),
     val finals: Map<String, Int> = emptyMap(),
     /** Lejátszott Nagydöntők klubonként, a kihívott oldalán is. */
-    val played: Map<String, Int> = emptyMap()
+    val played: Map<String, Int> = emptyMap(),
+    /** Győzelmek pályán lévő sztárral. */
+    val starWins: Int = 0
 )
 
 /**

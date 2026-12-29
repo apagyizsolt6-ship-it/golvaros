@@ -1,5 +1,9 @@
 package hu.csalad.golvaros.ui
 
+import kotlin.math.sin
+import kotlin.math.cos
+import kotlin.math.PI
+import androidx.compose.ui.graphics.Path
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.tween
@@ -84,6 +88,21 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
                         game.players[owner].look.brush(47f * u), (ring - 0.5f) * u, Offset(23.5f * u, 23.5f * u),
                         style = Stroke(4f * u)
                     )
+                }
+                if (code in game.stars) {
+                    // Sztár a klubnál: arany csillag a mező alján
+                    val at = c + Offset(0f, 21f) * u
+                    val star = Path().apply {
+                        repeat(10) { i ->
+                            val r = (if (i % 2 == 0) 9f else 4f) * u
+                            val angle = i * PI.toFloat() / 5
+                            val point = at + Offset(sin(angle) * r, -cos(angle) * r)
+                            if (i == 0) moveTo(point.x, point.y) else lineTo(point.x, point.y)
+                        }
+                        close()
+                    }
+                    drawPath(star, Color(0xFFFFE594))
+                    drawPath(star, Color.Black, style = Stroke(1.2f * u))
                 }
                 val level = game.level(code)
                 repeat(level) { i ->

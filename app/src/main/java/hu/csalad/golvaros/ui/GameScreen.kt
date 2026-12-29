@@ -82,7 +82,12 @@ import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.staffNames
-import hu.csalad.golvaros.game.ticket
+import hu.csalad.golvaros.game.starNames
+import hu.csalad.golvaros.game.Field
+import hu.csalad.golvaros.game.MAX_LEVEL
+import hu.csalad.golvaros.game.starPowers
+import hu.csalad.golvaros.game.starPrice
+import hu.csalad.golvaros.game.starsOf
 import hu.csalad.golvaros.game.upgradePrice
 import hu.csalad.golvaros.net.Room
 import kotlinx.coroutines.delay
@@ -416,7 +421,7 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                         Column(Modifier.weight(1f)) {
                             Text("${club.name}: ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
                             Text(
-                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(ticket(club, level))} → ${money(ticket(club, level + 1))}",
+                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
                                 fontSize = 12.sp
                             )
                         }
@@ -571,11 +576,11 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    (if (game.hireOne) "Egy játékost igazolhatsz 3 M-ért, +1 erő." else "Vétel: 3 M, +1 erő. Eladás: 2 M.") +
+                    (if (game.hireOne) "Egy játékost vagy egy sztárt igazolhatsz. Játékos: 3 M, +1 erő." else "Vétel: 3 M, +1 erő. Eladás: 2 M.") +
                         " A pénzed: ${money(game.current.money)}",
                     fontSize = 13.sp
                 )
-                (if (game.hireOne) game.hireable() else game.clubsOf(game.turn)).sortedByDescending { game.power(it) }.forEach { club ->
+                (if (game.hireOne) (game.hireable() + game.starable()).distinct() else game.clubsOf(game.turn)).sortedByDescending { game.power(it) }.forEach { club ->
                     Text("${club.name}, erő +${game.power(club)}", fontWeight = FontWeight.Bold)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         staffNames.forEachIndexed { role, name ->
@@ -595,11 +600,38 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                             }
                         }
                     }
+                    if (game.level(club.code) == MAX_LEVEL) {
+                        StarChoice(vm, game, club, enabled)
+                    } else Text("Sztárt csak arénával igazolhat.", fontSize = 11.sp)
                 }
             }
         },
         confirmButton = { TextButton(onClick = { open = false; vm.act(Rules::done) }, enabled = enabled) { Text("Kész") } }
     )
+}
+
+/** A klub két sztárja; a másik választásakor a mostaniért a bank a fél árát adja. */
+@Composable
+private fun StarChoice(vm: GameViewModel, game: Game, club: Field, enabled: Boolean) {
+    val now = game.stars[club.code]
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        starsOf(club.code).forEachIndexed { star, name ->
+            Choice(
+                now == star, { if (now != star) vm.act { Rules.signStar(it, club.code, star) } }, Modifier.weight(1f),
+                enabled && now != star && club in game.starable()
+            ) {
+                Text("★ $name", fontSize = 13.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text("${starNames[star]}, +${starPowers[star]} erő", fontSize = 11.sp)
+                Text(if (now == star) starState(game, club.code) else money(game.starCost(club)), fontSize = 11.sp)
+            }
+        }
+    }
+}
+
+private fun starState(game: Game, code: String): String = when {
+    game.isInjured(code) -> "Sérült a ${game.injured[code]}. körig"
+    code in game.tired -> "Egy meccset pihen"
+    else -> "Játékra kész"
 }
 
 @Composable
@@ -609,7 +641,7 @@ private fun DerbyButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
     Text(
         when {
             clash == null -> "Rangadó! Kit hívsz ki?"
-            else -> "A kör rangadója! ${clash.group?.colour.orEmpty().replaceFirstChar { it.uppercase() }} mezőn állsz, ezért csak ilyen színű klubok játszhatnak. Kit hívsz ki?"
+            else -> "A kör rangadója! ${clash.group?.colour.orEmpty().replaceFirstChar { it.uppercase() }} mezőn állsz, ezért ilyen színű klubbal játszol. Az ellenfél a saját mezője színéből választ. Kit hívsz ki?"
         },
         fontSize = 13.sp
     )
@@ -638,7 +670,10 @@ private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Un
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 game.derbyClubs(player).sortedByDescending { game.power(it) }.forEach { club ->
                     LineButton({ onPick(club.code) }, Modifier.fillMaxWidth()) {
-                        Text(club.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                        Column(Modifier.weight(1f)) {
+                            Text(club.name, fontWeight = FontWeight.Bold)
+                            game.starName(club.code)?.let { Text("★ $it: ${starState(game, club.code).lowercase()}", fontSize = 12.sp) }
+                        }
                         Text("Erő +${game.derbyPower(club, player)}")
                     }
                 }
@@ -931,12 +966,18 @@ private fun FieldDialog(game: Game, cell: Int, onClose: () -> Unit) {
                 Line("Fejlesztés szintenként", money(upgradePrice(field)))
                 levelNames.forEachIndexed { level, name ->
                     val now = owner != null && game.level(field.code) == level
-                    Line("Jegy: $name" + if (now) " (most)" else "", money(ticket(field, level)), now)
+                    Line("Jegy: $name" + if (now) " (most)" else "", money(game.ticketOf(field, level)), now)
                 }
                 if (gate != null) Text("Kapu: innen ide lehet átmenni: $gate.")
                 Line("Erő", "+${game.power(field)}")
                 val staff = game.staffOf(field.code)
                 if (staff.isNotEmpty()) Line("Igazolt", staff.sorted().joinToString { staffNames[it] })
+                Text("Sztárok (arénával, ${money(starPrice(field))})", fontWeight = FontWeight.Bold)
+                starsOf(field.code).forEachIndexed { star, name ->
+                    val here = game.stars[field.code] == star
+                    Line("${starNames[star]}, +${starPowers[star]}", (if (here) "★ " else "") + name, here)
+                }
+                if (field.code in game.stars) Text("${starState(game, field.code)}. A jegy másfélszeres.", fontSize = 13.sp)
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text("Bezárás") } }

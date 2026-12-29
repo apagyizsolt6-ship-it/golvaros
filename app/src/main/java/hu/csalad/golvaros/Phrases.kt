@@ -14,13 +14,17 @@ class Phrases(lines: List<String>) {
 
     /** A külföldi neveket kiejtés szerint kapja a telefon felolvasója; a hosszabb név az első. */
     private val names: List<Pair<String, String>> = Board.clubs.values
-        .mapNotNull { club -> spoken[club.code]?.let { club.name to it } }.sortedByDescending { it.first.length }
+        .mapNotNull { club -> spoken[club.code]?.let { club.name to it } }
+        .plus(spoken.filterKeys { it.startsWith("!") }.map { (name, said) -> name.drop(1) to said })
+        .sortedByDescending { it.first.length }
 
     val events: Map<String, List<List<String>>> = lines.map { it.trim() }
         .filter { it.isNotEmpty() && it[0] != '#' && it[0] != '@' }
         .groupBy({ it.substringBefore(": ") }, { line -> line.substringAfter(": ").split(" / ").map { it.trim() } })
 
-    fun pronounce(text: String): String = names.fold(text) { t, (name, said) -> t.replace(name, said) }
+    fun pronounce(text: String): String = names.fold(text) { t, (name, said) ->
+        t.replace(Regex("(?<!\\p{L})" + Regex.escape(name) + "(?!\\p{L})"), Regex.escapeReplacement(said))
+    }
 
     companion object {
         fun clip(part: String): String =

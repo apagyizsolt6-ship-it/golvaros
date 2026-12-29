@@ -13,7 +13,7 @@ const val SWAP_PRICE = 50
 /** Ennyi kész feladatnál szól a játék, hogy valaki közel jár. */
 const val NEAR = 3
 
-enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, COLORS, POWER, FULL, GOLD_MIX }
+enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, STARS, STAR_WINS, COLORS, POWER, FULL, GOLD_MIX }
 
 /**
  * Egy küldetés egyik feladata. A célszámok sorban a rövid, a normál és a hosszú játékhoz tartoznak;
@@ -64,6 +64,8 @@ class Task(
             Kind.FINAL -> sum(stats.finals)
             Kind.SQUADS -> own.count { game.staffOf(it.code).size == staffNames.size }
             Kind.HIRES -> stats.hired
+            Kind.STARS -> own.count { it.code in game.stars }
+            Kind.STAR_WINS -> stats.starWins
             Kind.TICKETS -> stats.tickets / 2
             Kind.BEST -> stats.bestTicket / 2
             Kind.TROPHIES -> game.trophiesOf(index).size
@@ -71,7 +73,7 @@ class Task(
             // A megnyert Nagydöntő is trófeának számít
             Kind.CUPS -> game.trophiesOf(index).size + sum(stats.finals)
             Kind.COLORS -> own.map { it.group }.distinct().size
-            Kind.POWER -> own.maxOfOrNull { game.power(it) } ?: 0
+            Kind.POWER -> own.maxOfOrNull { game.basePower(it) } ?: 0
             // Aréna (3 szint) és teljes keret (3 játékos) ugyanannál a klubnál
             Kind.FULL -> own.maxOfOrNull { game.level(it.code) + game.staffOf(it.code).size } ?: 0
             Kind.GOLD_MIX -> own.count { it.group == Group.ARANY }.coerceAtMost(target(game) - 1) +
@@ -176,6 +178,13 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         Task(Kind.ARENAS, "Legyen # arénád", 3, 4, 5),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is annak számít)", 2, 2, 2)
+    ),
+    SZTAR(
+        "Sztárparádé",
+        Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
+        Task(Kind.STARS, "Legyen # klubodnak sztárja", 3, 3, 3),
+        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 1, 2, 3),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 120, 180)
     );
 
     fun doneCount(game: Game, index: Int): Int = tasks.count { it.done(game, index) }
