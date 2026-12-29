@@ -28,9 +28,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: 'ki-*', path: ki, merge-multiple: true }
       - run: |
-          rm -rf hang proba imre && mkdir imre
+          mkdir -p imre
           for f in ki/*.wav; do ffmpeg -v error -y -i "$f" -af "equalizer=f=140:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=3" -c:a libvorbis -q:a 2 "imre/$(basename "$f" .wav).ogg" < /dev/null; done
-          cat ki/log_*.txt | sort > imre_log.txt
+          cat ki/log_*.txt imre_log.txt | sort -r | awk -F'|' '!v[$2]++' > uj.txt && mv uj.txt imre_log.txt
           du -sh imre
           git config user.name hang && git config user.email hang@users.noreply.github.com
-          git add -A imre imre_log.txt hang && git commit -qm "Imre felvételei" && git push -q
+          git add -A imre imre_log.txt && git commit -qm "Imre felvételei" && git push -q

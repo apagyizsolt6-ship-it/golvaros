@@ -10,9 +10,13 @@ def rd(p):
 def load(p):
     a,s=rd(p); n=int(len(a)*16000/s); return np.interp(np.linspace(0,len(a)-1,n),np.arange(len(a)),a).astype(np.float32)
 norm=lambda t:re.sub(r'(.)\1+',r'\1',re.sub(r'[^\w]','',t.lower()))
-SET=[(1.0,.667,.8),(1.05,.5,.6),(1.15,.4,.5),(1.0,.4,.4),(1.15,.15,.2),(1.1,.667,.6),(1.25,.4,.4),(.95,.5,.6)]
+SET=[(1.1,.3,.4),(1.2,.6,.7),(1.0,.667,.8),(1.05,.5,.6),(1.15,.4,.5),(1.0,.4,.4),(1.15,.15,.2),(1.1,.667,.6),(1.25,.4,.4),(.95,.5,.6)]
 os.makedirs('ki',exist_ok=True); log=[]
-for k,(h,(d,s)) in enumerate(sorted(out.items())):
+OLD={l.split('|')[1]:float(l.split('|')[0]) for l in open('imre_log.txt',encoding='utf-8')}
+NUM=lambda d:'állás' in d or 'eredmény' in d or 'millió' in d
+todo=[(h,x) for h,x in sorted(out.items()) if OLD.get(h,0)<(.6 if NUM(x[0]) else .86)]
+print(len(todo))
+for k,(h,(d,s)) in enumerate(todo):
     if k%N!=SH: continue
     must=[w for w in('zsolt','niki','máté','réka') if w in d.lower()]; best=None
     for i,(a,b,c) in enumerate(SET):
