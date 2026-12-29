@@ -3,17 +3,20 @@
 1.00|ff231a05|A választott csapat: Ajax!|A választott csapat Ajax.
 1.00|ff0b6d36|Az ára 1 millió!|Az ára egy milió.
 1.00|fe65f858|Az ára 282 millió!|Az ára 282 millió.
+1.00|fe187e0c|Az ára 211,5 millió!|Az ára 2,111,5 millió.
 1.00|fe16bba5|Az ára 225 millió!|Az ára 225 millió.
 1.00|fdf2433c|Itt vannak a luxuspáholyok!|Itt vannak a luxus páholyok.
 1.00|fda410ef|Az új klubja: PSV Eindhoven!|Az új klubja, PSV Eindhoven.
 1.00|fd94cae5|Az ára 246 millió!|Az ára 246 millió.
 1.00|fd8b3dd0|Ilyen gólért jár ki az ember a meccsre!|Ilyen gólért jár ki az ember a meccsre.
 1.00|fd6b043b|Az ára 447 millió!|Az ára 447 millió.
+1.00|fd5fff0d|Összesen 260 millió!|Összesen 260 millió.
 1.00|fceb5c89|Otthon, édes otthon!|Otthon édes otthon!
 1.00|fcae5f15|Az ára 514 millió!|Az ára 514 millió.
 1.00|fca17a7c|Aki ezt építette, az Niki!|Aki ezt építette, az Niki.
 1.00|fc7f5e62|Az új elnök neve Máté!|Az új elnök neve Máté.
 1.00|fc59eeea|Aki most örül, az Niki!|Aki most örül, az Nikki.
+1.00|fc5191cb|Az ára 315 millió!|Az ára 315 millió.
 1.00|fc2a152a|Az ára 177 millió!|Az ára 177 millió.
 1.00|fbfebd0b|Az ára 3 millió!|Az ára három milió.
 1.00|fba9ed69|Itt támad az Újpest!|Itt támad az új pest.
@@ -28,6 +31,7 @@
 1.00|f9226a33|Aki feljuthat, az Réka!|Aki feljuthat az Réka.
 1.00|f91dfed5|Az én nagyapám is izgul otthon!|Az én nagyapám is izgul otthon.
 1.00|f8b4de39|Épült és szépült: Fenerbahçe!|Éppült és szépült Fenerbahcse!
+1.00|f8b2d315|Az ára 310,5 millió!|Az ára 310,5 millió.
 1.00|f8aaf5ee|Az ára 28 millió!|Az ára 28 millió.
 1.00|f87cb180|És nyert a Vasas!|És nyert a vasas!
 1.00|f862b37e|Az ára 88,5 millió!|Az áran nyolc van nyolc és fél milió.
@@ -43,11 +47,14 @@
 1.00|f5c7c654|Az ára 89 millió!|Az ára 89 millió.
 1.00|f5c1b550|Az ára 173 millió!|Az ára 173 millió.
 1.00|f5ac09a2|Az új klubja: Juventus!|Az új klubja Juventus.
+1.00|f545ff6f|Az ára 510 millió!|Az ára 510 millió.
 1.00|f542de9b|Az új klubja: Paks!|Az új klubja, paks!
+1.00|f4fb20a0|Az ára 621 millió!|Az ára 621 millió.
 1.00|f4b3c120|Az állás most egy egy!|Az állás most egy-egy.
 1.00|f4a0ef2a|És nyert a Győr!|És nyert a győr!
 1.00|f47f6a9f|Az ára 242 millió!|Az ára 242 millió.
 1.00|f4726b1b|Ezért otthon is szobafogság járna!|Ezért otthon is szobafogság járna.
+1.00|f381221b|Aki betalált, az Tolisso!|Aki betalált, az Toliszó.
 1.00|f37b881f|Az ára 284 millió!|Az ára 284 millió.
 1.00|f32a9c41|Ott van a kapus, és véd!|Ott van a kapus és véd.
 1.00|f2cd90cc|Az ára 370 millió!|Az ára 370 millió.
@@ -64,7 +71,10 @@
 1.00|f0939e43|A lelátó egy emberként énekel!|A lelátó egy emberként énekel.
 1.00|f08c21f7|A neve: PSV Eindhoven!|A neve PSV Eindhoven.
 1.00|f08abaa2|Az ára 240 millió!|Az ára 240 millió.
+1.00|f075747c|Az ára 441 millió!|Az ára 441 millió.
 1.00|f02cfa1b|Itt a szöglet, mindenki a kapu előtt!|Itt a szöglet, mindenki a kapu előtt.
+1.00|effb26da|Az ára 85 millió!|Az ára 85 millió.
+1.00|efe8555a|És nyert a Tottenham!|és nyert a Tottenham.
 1.00|efa9af71|Aki betalált, az Durán!|Aki betalált, az durán!
 1.00|ef886527|Az ára 22 millió!|Az ára 22 millió.
 1.00|ef05c2c2|Aki betalált, az Machado!|Aki betalált, az masádó.
@@ -76,6 +86,7 @@
 1.00|ed2c539f|Ezt hogy fogta meg?|Ezt hogy fogta meg?
 1.00|ecdc2dc2|Az ára 9 millió!|Az ára 9 millió.
 1.00|ec7f0f29|Aki most alkudozik, az Réka!|Aki most alkudozik az réka?
+1.00|ec768fd1|Az ára 337,5 millió!|Az ára 337,5 millió.
 1.00|ec1e83a0|Aki most építkezik, az Máté!|Aki most építkezik, az Máté.
 1.00|ec0a1467|Az ára 41 millió!|Az ára 41 millió.
 1.00|ebecda6a|Ez Őrült kör! Ma mindenki pörget!|Ez őrült kör, ma mindenki pörget.
@@ -89,7 +100,9 @@
 1.00|ea6c3dd1|Aki betalált, az Koszta!|Aki betalált, az koszta.
 1.00|ea5bc450|Az állás most három kettő!|Az állás most három kettő.
 1.00|e9a44750|Itt örül a PSV Eindhoven!|Itt törül a PSV Eindhoven.
+1.00|e97d659e|Itt örül az Athletic Bilbao!|Itt törül az Athletic Bilbao.
 1.00|e952e58d|Ajánlat érkezett! Most Réka dönt!|Ajánlat érkezett. Most rék a dönt!
+1.00|e94945ca|És nyert az Olimpiakosz!|És nyert az olimpiakosz!
 1.00|e9476891|Az ára 288 millió!|Az ára 288 millió.
 1.00|e8ffc45a|Az ára 43 millió!|Az ára 43 millió.
 1.00|e8c83a34|Az ára 142,5 millió!|Az ára 142,5 millió.
@@ -115,6 +128,7 @@
 1.00|e2e5569d|Az ára 83 millió!|Az ára 83 millió.
 1.00|e2961560|Az ára 24 millió!|Az ára 24 millió.
 1.00|e2201c7e|A kereket most Máté forgatja!|A kereket most Máté forgatja.
+1.00|e1ea2e40|A másik oldalon a Diósgyőr!|A másik oldalon a Diós Győr.
 1.00|e19ccf4b|Itt támad a Napoli!|Itt támad a Napoli!
 1.00|e1146420|Az ára 47 millió!|Az ára 47 millió.
 1.00|e1050ec2|Elhúz a védő mellett!|Elhúz a védő mellett!
@@ -128,6 +142,7 @@
 1.00|de917193|Aki kijjebb lép, az Réka!|Aki kijeblép, az Réka.
 1.00|de8da5df|Az új klubja: Inter!|az új klubja Inter.
 1.00|de76fe44|Az ára 199,5 millió!|Az ára 199,5 millió.
+1.00|de39c082|Az ára 450 millió!|Az ára 450 millió.
 1.00|de20d1c7|A választott csapat: Borussia Dortmund!|A választott csapat Borussia Dortmund.
 1.00|dd92d258|Összesen 18 millió!|Összesen 18 millió.
 1.00|dd447f1c|Az ára 232 millió!|Az ára 232 millió.
@@ -149,24 +164,33 @@
 1.00|da2d59c3|Aki új taktikát kért, az Réka!|Aki új taktikát kért, az Réka.
 1.00|d9d7d576|Aki ellenfelet választ, az Réka!|Aki ellenfelett választ, az Réka.
 1.00|d9c2ecdc|Az ára 297 millió!|az ára 297 millió.
+1.00|d9b1af21|Az ára 230 millió!|az ÁRA 230 millió.
 1.00|d91e10b5|Az ára 70,5 millió!|Az ára 70,5 millió.
+1.00|d8b706fb|Összesen 180 millió!|Összesen 180 millió.
+1.00|d8775ead|Az ára 220,5 millió!|Az ára 220,5 millió.
 1.00|d874f40f|Az ára 363 millió!|Az ára 363 millió.
 1.00|d80f70ee|Az ára 101 millió!|Az ára száz egy millió.
 1.00|d79d9f03|Itt örül a Porto!|Itt örül a portó.
+1.00|d72dae26|Az ára 255 millió!|Az ára 255 millió.
 1.00|d6e8f508|Az ára 306 millió!|Az ára háromszáz hat millió.
 1.00|d6e64110|Az ára 39 millió!|Az ára 39 millió.
 1.00|d6b02ff6|Itt a Szerencsekerék!|Itt a szerencse kerék!
 1.00|d6ada9f9|Ez rangadómező! Aki ellenfelet választ, az Zsolt!|Ez rangadó mező. Aki ellenfelett választ, az Zsolt.
 1.00|d69371e9|Az ára 164 millió!|Az ára 164 millió.
+1.00|d66cbf37|Az ára 765 millió!|Az ára 765 millió.
+1.00|d66c2307|A másik oldalon az Athletic Bilbao!|A másik oldalon az Athletic Bilbao.
 1.00|d6173bd6|Az ára 507 millió!|Az ÁRA 507 milió.
 1.00|d60050c1|Óriási védés!|Óriási védés!
 1.00|d5b8853e|Állj, megállt a játék!|Állj, megállt a játék!
 1.00|d533b75f|És nyert a Porto!|És nyert a portó!
 1.00|d51100a9|Az ára 107 millió!|Az ára 107 millió.
 1.00|d4a1726d|A neve: Atlético Madrid!|a neve Atlético Madrid.
+1.00|d464ea8e|Összesen 210 millió!|Összesen 210 millió.
 1.00|d4344848|A mai sztár neve: Kulenovic!|A maisztár neve Kulenovics.
 1.00|d431cc3c|A vevő Máté!|A vevő máté!
 1.00|d3d87e1b|Az ára 257 millió!|Az ára 257 millió.
+1.00|d3d4d055|Aki betalált, az Maddison!|Aki betalált, az Madison.
+1.00|d32f77d9|Az ára 693 millió!|Az ára 693 millió.
 1.00|d312b8c8|Itt támad a Győr!|Itt támad a győr!
 1.00|d2ad943c|Összesen 140 millió!|Összesen 140 millió.
 1.00|d29a8a05|Az ára 253,5 millió!|Az ára 253,5 millió.
@@ -181,18 +205,22 @@
 1.00|d0ce4342|A neve: Liverpool!|A neve Liverpool.
 1.00|d0a5c185|Az ára 435 millió!|Az ára 435 millió.
 1.00|d0a4b63a|A kereket most Niki forgatja!|A kereket most Niki forgatja.
+1.00|d08e92f9|Az ára 127,5 millió!|Az ára 127,5 millió.
 1.00|d0621067|Üres a kassza! Aki kölcsönt kér, az Zsolt!|Üres a kassza! Aki kölcsönt kér, az zsolt!
+1.00|d05a0f5b|Az ára 234 millió!|Az ára 234 millió.
 1.00|d0294ca6|Az ára 293 millió!|Az ára 293 millió.
 1.00|d0013298|Aki betalált, az Herc!|Aki betalált, az herc.
 1.00|cf58d0de|Az ára 56 millió!|Az ára 56 millió.
 1.00|cf5664c6|Az ára 369 millió!|Az ára 369 millió.
 1.00|cf263e35|Az egyik oldalon a Ferencváros!|Az egyik oldalon a Ferencváros.
+1.00|cec146db|A másik oldalon a Tottenham!|A másik oldalon a Tottenham.
 1.00|ce940ba2|A mez is elszakadt!|A mez is elszakadt.
 1.00|ce4592ac|Összesen 10 millió!|Összesen 10 millió.
 1.00|cdee8076|Az ára 458 millió!|Az ára 458 millió.
 1.00|cd9ea4cf|Közös döntés született! Vége a játéknak!|Közös döntés született! Vége a játéknak!
 1.00|cd8df080|Ártatlanul néz, de ez sárga!|Ártatlanul néz, de ez sárga.
 1.00|cd604dbf|Itt örül a Napoli!|Itt törül a Napoli.
+1.00|ccf80ce5|Aki a középső körbe lép, az Máté!|Aki a középső körbe lép, az Máté.
 1.00|ccdaa19e|Az ára 35 millió!|Az ára 35 millió.
 1.00|ccaf9167|Az ára 168 millió!|Az ára 168 millió.
 1.00|cca9e263|Az ára 92 millió!|Az ára 92 millió.
@@ -203,6 +231,7 @@
 1.00|cba0222c|A másik oldalon az MTK!|A másik oldalon az MTK.
 1.00|cb40db23|Óriási az öröm!|Óriási az öröm!
 1.00|cab04291|Összesen 12 millió!|Összesen 12 millió.
+1.00|ca66efd5|Az ára 238 millió!|Az ára 238 millió.
 1.00|ca270f7d|Itt támad a Nyíregyháza!|Itt támad a nyíregyháza.
 1.00|ca243041|Újra dobhat, itt a ráadás!|Újra dobhat, itt a ráadás.
 1.00|ca1568de|Épült és szépült: MTK!|Éppült és szépült, MTK.
@@ -212,16 +241,19 @@
 1.00|c8f6c96f|Az egyik oldalon a Napoli!|Az egyik oldalon a Napoli.
 1.00|c8f2d829|Az új bajnok Réka!|Az új bajnok réka.
 1.00|c8e4cdf7|Az ára 858 millió!|Az ára 858 millió.
+1.00|c8dc8c54|A választott csapat: Videoton!|A választott csapat Videoton.
 1.00|c85c325e|Az ára 90 millió!|A zára 90 millió.
 1.00|c82f71a3|Az ára 37 millió!|Az ára 37 millió.
 1.00|c821c5bb|Az ára 308 millió!|Az ára 308 millió.
 1.00|c7fe4ae1|A másik oldalon a Kisvárda!|A másik oldalon a kis várda.
 1.00|c7f412b1|Az ára 498 millió!|Az ára 498 millió.
 1.00|c7df1b3a|Itt örül az Inter!|Itt törül az inter.
+1.00|c7da0c25|A választott csapat: Olimpiakosz!|A választott csapat olimpiakosz.
 1.00|c7d9729d|Az állás most kettő kettő!|Az állás most kettő-kettő.
 1.00|c6ee89bd|Aki a vitrin előtt áll, az Réka!|Aki a vitrin előtt áll, az Réka.
 1.00|c6b370a4|Az ára 52 millió!|Az ára 52 millió.
 1.00|c662a939|Aki ma kezd, az Niki!|Aki ma kezd, az Niki.
+1.00|c65ed6c1|Az ára 274,5 millió!|Az ára 274,5 millió.
 1.00|c65b71a3|Épült és szépült: Borussia Dortmund!|Épült és szépült, Borussia Dortmund.
 1.00|c6534bfb|Az egyik oldalon a Liverpool!|Az egyik oldalon a Liverpool.
 1.00|c5fe3659|Az ára 379,5 millió!|Az ára 379,5 millió.
@@ -232,6 +264,7 @@
 1.00|c51219ba|Örül a Milan!|Örül a Milán!
 1.00|c4857354|Aki betalált, az Arokodare!|aki betalált az arokodáre.
 1.00|c44ace3d|Az ára 100,5 millió!|Az ára száz és fél millió.
+1.00|c4120b2d|Épült és szépült: Tottenham!|Éppült és szépült, tottenhem!
 1.00|c40de710|Az ára 699 millió!|Az ára 699 millió.
 1.00|c3deeecd|Ez inkább rögbi volt!|Ez inkább rögbi volt.
 1.00|c3a43bfc|A bevétel gazdája Réka!|A bevételgazdája réka!
@@ -253,6 +286,7 @@
 1.00|bf57bff2|És nyert a Juventus!|És nyert a Juventus!
 1.00|bf4ed300|Az ára 58,5 millió!|Az ára 58,5 millió.
 1.00|bf4e888e|A választott csapat: Barcelona!|A Választott Csapat, Barcelona.
+1.00|bf35be9b|Az ára 178,5 millió!|Az ára 178,5 milió.
 1.00|bf123eee|Összesen 40 millió!|Összesen 40 millió.
 1.00|bed2e916|Épült és szépült: Milan!|Épült és szépült Milán!
 1.00|be837df4|Itt támad a Paris Saint-Germain!|Itt támad a Paris Saint-Germain.
@@ -283,6 +317,8 @@
 1.00|b6fbf47d|Úgy tapad rá a labda, mint a rágó!|Úgy tapad rá a labda, mint a rágó.
 1.00|b6c24861|Itt örül a Juventus!|Itt örül a Juventus.
 1.00|b6824044|A neve: Marseille!|A neve, Marseille!
+1.00|b63473f8|És nyert az Aston Villa!|És nyert az Aston Villa!
+1.00|b53eaa24|Épült és szépült: Diósgyőr!|Éppült és szépült Diós Győr.
 1.00|b508ac29|Összesen 80 millió!|Összesen 80 millió.
 1.00|b5006554|A neve: Puskás Akadémia!|A neve Puskás Akadémia
 1.00|b4f18737|Az új klubja: Bayern München!|Az új klubja, Bayern München.
@@ -293,6 +329,7 @@
 1.00|b3d41ccd|Az ára 103,5 millió!|Az ára 103,5 millió.
 1.00|b3897ea2|Aki most örül, az Máté!|Aki most örül, az Máté.
 1.00|b3743b0b|Ez a gól a múzeumba való!|Ez a gól a múzeumba való.
+1.00|b3367a77|Aki újra a külső körben jár, az Máté!|Aki újra külső körben jár, az Máté.
 1.00|b2f894f6|Kivonultak a csapatok!|Kivonultak a csapatok!
 1.00|b2955506|Örül a Chelsea!|Örül a Chelsea!
 1.00|b22a887a|Itt örül a Paks!|Itt örül a paks.
@@ -305,6 +342,7 @@
 1.00|afe98c5d|Az ára 223,5 millió!|Az ára 223,5 millió.
 1.00|afbffe48|És nyert a Napoli!|És nyert a Nápoli!
 1.00|af91a21e|Az ára 201 millió!|Az ára kettő száz egy millió.
+1.00|af29d40b|Összesen 280 millió!|Összesen 280 millió.
 1.00|af282f23|Itt örül az Ajax!|Itt örül az ajax.
 1.00|aee9dd3a|Örül a Juventus!|Örül a Juventus!
 1.00|aede3059|Az egyik oldalon a PSV Eindhoven!|Az egyik oldalon a PSV Eindhoven.
@@ -312,14 +350,19 @@
 1.00|ae8350ec|Aki az új bajnok, az Zsolt!|Aki az új bajnok az Zsolt.
 1.00|ae80c245|Az ára 73,5 millió!|Az ára 73,5 millió.
 1.00|ae2f7dd1|Az ára 130 millió!|Az ára 130 millió.
+1.00|adfd94a1|Az ára 157,5 millió!|Az ára 157,5 millió.
 1.00|adad0c91|Az ára 153 millió!|Az ára 153 millió.
 1.00|ad86077f|És nyert az Ajax!|És nyert az Ajax!
 1.00|ad627395|Ez most veszélyes lesz!|Ez most veszélyes lesz.
+1.00|ace26135|Az ára 196,5 millió!|az ára 196,5 millió.
 1.00|acc57e1a|Összesen 48 millió!|Összesen 48 millió.
 1.00|ac9ce086|Aki hazai pályán erősít, az Réka!|Aki hazai pályán erősít, az réka.
 1.00|ac824a26|A másik oldalon a Manchester United!|A másik oldalon a Manchester United.
+1.00|ac13d35e|Az ára 262 millió!|Az ÁRA 262 Milió
 1.00|abfc7fdb|A szurkolók már állnak!|A szurkolók már állnak!
 1.00|abde9579|A választott csapat: Manchester City!|A választott csapat Manchester City.
+1.00|aba61985|Aki betalált, az Maza!|Aki betalált, az máza.
+1.00|ab9bbcfd|Az ára 402 millió!|Az ára 402 millió.
 1.00|ab6e1616|Egy centi, és bent van!|Egy centi és bent van.
 1.00|ab47a509|Aki a vitrin előtt áll, az Máté!|Aki a vitrin előtt áll, az Máté.
 1.00|aadaadec|Az ára 132 millió!|Az ára 132 millió.
@@ -334,8 +377,10 @@
 1.00|a9243292|Ollózva! Ilyet nem látni minden nap!|Olózva. Ilyet nem látni mindennap.
 1.00|a923584d|Az ára 333 millió!|Az ára 333 millió.
 1.00|a913805b|Új sálat vett Zsolt!|Új sállat vett zsolt!
+1.00|a910375a|És nyert az Athletic Bilbao!|és nyert az Athletic Bilbao!
 1.00|a8fe7b84|Összesen 2 millió!|Összesen két millió.
 1.00|a8913d81|Az egyik oldalon a Chelsea!|Az egyik oldalon a Chelsea.
+1.00|a862495c|Az ára 603 millió!|Az ára 603 millió.
 1.00|a7ee876d|Aki ellenfelet választ, az Máté!|Aki ellenfelet választ, az Máté.
 1.00|a7c4ddab|Az ára 134 millió!|Az ára 134 millió.
 1.00|a7bf594a|Az ára 356 millió!|Az ára 356 millió.
@@ -350,11 +395,13 @@
 1.00|a5f87324|Az ára 266 millió!|Az ára 266 millió.
 1.00|a5e00bc3|Összesen 4 millió!|Összesen 4 millió!
 1.00|a5887dbe|Örül a Puskás Akadémia!|Örül a Puskás Akadémia
+1.00|a53346cc|Összesen 240 millió!|összesen 240 millió.
 1.00|a500a8cd|És nyert az Inter!|és nyert az inter.
 1.00|a4c2e6d4|Az ára 534 millió!|Az ára 534 millió.
 1.00|a4660571|Aki betalált, az Pavlidis!|Aki betalált, az Pavlidis.
 1.00|a3fa387e|Összesen 110 millió!|Összesen 110 millió.
 1.00|a3b547a9|Az ára 555 millió!|Az ára 555 millió.
+1.00|a34a8977|Az ára 354 millió!|Az ára 354 millió.
 1.00|a33a55a7|A védők csak néznek!|A védők csak néznek.
 1.00|a3310d96|Az ára 136 millió!|Az ára 136 millió.
 1.00|a28fd259|Az ára 207 millió!|Az ára 207 millió.
@@ -377,11 +424,13 @@
 1.00|9deab6f3|A neve: Barcelona!|A neve Barcelona.
 1.00|9d5db825|Az ára 11 millió!|Az ára 11 millió.
 1.00|9d4f262f|Az ára 184,5 millió!|Az ára 184,5 millió.
+1.00|9d3e4b58|Aki újra a külső körben jár, az Zsolt!|aki újra a külső körben jár a zsolt.
 1.00|9caa8d12|A kereket most Réka forgatja!|A kereket most tréka forgatja.
 1.00|9ca6289c|Aki betalált, az Koné!|Aki betalált, az Koné.
 1.00|9c8c9e34|Épült és szépült: PSV Eindhoven!|Éppült és szépült, PSV Eindhoven.
 1.00|9c50d3bb|Az ára 145,5 millió!|Az ára 145,5 millió.
 1.00|9c46ca03|Ez a vasat találta el!|Ez a vasat találta el.
+1.00|9c2a3491|A neve: Olimpiakosz!|A neve olimpiakosz.
 1.00|9c154bb7|Az ellenfele Máté!|Az ellenfele, Máté!
 1.00|9b8ea529|Aki betalált, az Kocsis!|Aki betalált, az kocsis.
 1.00|9b652893|A neve: Honvéd!|A neve honvéd!
@@ -418,6 +467,7 @@
 1.00|93b489db|Az ára 129 millió!|az ára 129 millió.
 1.00|93b1b5d7|Aki betalált, az Pető!|Aki betalált, az pető.
 1.00|934045ad|Ezt ki kellett volna használni!|Ezt ki kellett volna használni?
+1.00|931c4762|Az ára 382,5 millió!|Az ára 382,5 millió.
 1.00|930466a3|A kezdő játékos: Niki!|A kezdőjátékos Niki.
 1.00|92dcfb50|Összesen 32 millió!|összesen 32 millió.
 1.00|928d0e7a|Egy kézzel, a levegőben!|Egy kézzel a levegőben.
@@ -429,6 +479,7 @@
 1.00|916330fc|Hazai pályán erősíthet Réka!|Hazai pályán erősíthet réka.
 1.00|90c5fa80|Aki a kereket forgatja, az Niki!|Aki a kereket forgatja, az Niki.
 1.00|90c07ddc|Odadobta a kesztyűt Réka!|Odadobta a kesztyű tréka.
+1.00|904b5cb1|Aki betalált, az Orbán!|aki betalált az Orbán.
 1.00|9043c862|Az ára 17 millió!|Az ára tizenhét millió.
 1.00|9036f82e|Örül a Manchester United!|Örül a Manchester United!
 1.00|8fd80e69|Itt örül a Kisvárda!|Itt törül a kis várda!
@@ -438,22 +489,30 @@
 1.00|8effc828|Az ára 144 millió!|Az ára 144 millió.
 1.00|8ef70f34|Az ára 381 millió!|Az ára 381 millió.
 1.00|8e9c182d|A másik oldalon a Benfica!|A másik oldalon a Benfica.
+1.00|8e900049|A neve: Athletic Bilbao!|A neve Atletik Bilbaó.
 1.00|8e8af8d1|Az ára 19 millió!|Az ára 19 millió.
+1.00|8e4f7921|Összesen 300 millió!|Összesen 300 millió.
 1.00|8e414485|Az ára 876 millió!|az ára 876 millió.
 1.00|8e39e21f|Ünnepelhet Máté!|Ünnepelhet, Máté!
 1.00|8e27e902|Az egyik oldalon a Roma!|Az egyik oldalon a róma.
 1.00|8d7db968|Az ára 127 millió!|Az ára 127 millió.
 1.00|8d753451|Itt örül a Borussia Dortmund!|Itt örül a Borussia Dortmund.
 1.00|8d0efa95|Az ára 180 millió!|Az ára 180 millió.
+1.00|8d063d89|Az ára 345 millió!|Az ára 345 millió.
 1.00|8cf94ec4|Aki dönthet, az Máté!|Aki dönthet, az Máté.
 1.00|8cc366a7|Az ára 216 millió!|Az ÁRA 2.116 millió.
 1.00|8c999eeb|És nyert a Puskás Akadémia!|És nyert a Puskás Akadémia!
+1.00|8c472c98|Az ára 675 millió!|Az ára 675 millió.
+1.00|8c08534f|Összesen 230 millió!|Összesen 230 millió.
 1.00|8be9d99b|Az ára 46,5 millió!|Az ára 46,5 millió.
 1.00|8bd55de2|És nyert a Celtic!|És nyert a szeltik!
 1.00|8b92b400|Az ára 166,5 millió!|Az ára 166,5 millió.
 1.00|8b77be4a|Az egyik oldalon a Barcelona!|Az egyik oldalon a Barcelonna.
+1.00|8afd11d7|Az ára 582 millió!|A zára 582 millió.
+1.00|8af5d6cb|Az ára 747 millió!|Az ára 747 millió.
 1.00|8aefda4b|Az építtető Máté!|Az építető Máté.
 1.00|8ae9f8f0|A másik oldalon a Nyíregyháza!|A másik oldalon a nyíregyháza.
+1.00|8ac12dfd|Összesen 160 millió!|összesen 160 millió.
 1.00|8ac0f7b8|A választott csapat: Juventus!|A választott csapat Juventus.
 1.00|8abd1e6e|Az ára 433,5 millió!|Az ára 433,5 millió.
 1.00|8a9bacac|Üres a kassza! Kölcsönt vesz fel Máté!|Üres a kassza, kölcsönt vesz fel Máté!
@@ -463,6 +522,7 @@
 1.00|8a0a1815|Az ára 146 millió!|Az ára 146 millió.
 1.00|89fd59ac|Az ára 78 millió!|Az ára 78 millió.
 1.00|89fb2aa8|Az ára 182 millió!|Az ára 182 millió.
+1.00|89949d8d|Itt támad a Tottenham!|Itt támad a Tottenham.
 1.00|89886955|Az ára 125 millió!|Az ára 125 millió.
 1.00|88cf0720|Itt örül az Újpest!|Itt örül az új pest!
 1.00|8884be14|Itt támad a Borussia Dortmund!|Itt támad a borusi a Dortmund.
@@ -472,22 +532,28 @@
 1.00|87321d06|Örül a Roma!|Örül a róma.
 1.00|871f8750|Az új klubja: Újpest!|Az új klubja a új pest!
 1.00|87146852|Az ára 140 millió!|Az ára 140 millió.
+1.00|86e70253|Itt örül a Tottenham!|Itt örül a Tottenham.
 1.00|86e3a1b1|A másik oldalon a Bayern München!|A másik oldalon a Bayern München.
+1.00|86453f84|Az új klubja: Eintracht Frankfurt!|Az új klubja a Eintracht Frankfurt.
 1.00|85a8f3bb|Aki most fizet, az Máté!|Aki most fizet, az Máté.
 1.00|8556df5c|Örül a Ferencváros!|Örül a Ferencváros!
+1.00|8528c6dd|Az ára 212 millió!|az ára kettő száz tizenkét millió.
 1.00|84e55aef|Az ára 184 millió!|Az ára 184 millió.
 1.00|84caef12|Aki betalált, az Djukanovic!|Aki betalált, az Gyukánovics.
+1.00|84c9ff18|Az új klubja: Tottenham!|Az új klubja Tottenham.
 1.00|84961912|Az ára 123 millió!|Az ára 123 millió.
 1.00|84462bfb|A kockák már pörögnek! Ki lesz a kihívó?|A kockák már pörögnek. Ki lesz a kihívó?
 1.00|840d49ca|Elkészült az aréna!|Elkészült az aréna.
 1.00|83efb128|Az új klubja: Milan!|Az új klubja Milán.
 1.00|83e97f73|Az ára 387 millió!|Az ára 387 millió.
 1.00|83e1b86f|Az ára 142 millió!|Az ára 142 millió.
+1.00|83dda82e|Itt örül az Olimpiakosz!|Itt örül az olimpiakosz.
 1.00|8316b1ad|Az ára 586 millió!|Az ára 586 millió.
 1.00|825f67a0|Az ára 273 millió!|Az ára 273 Milió.
 1.00|82234d46|Ezt figyeljék, kérem!|Ezt figyeljék, kérem!
 1.00|821e652e|Ezért fizették ki!|Ezért fizették ki.
 1.00|8202364c|Az ára 31,5 millió!|Az ára 31,5 millió.
+1.00|8200d9bf|Aki a középső körbe lép, az Niki!|Aki a középső körbe lép, az Niki.
 1.00|81ec261c|A választott csapat: Újpest!|A választott csapat Újpest.
 1.00|81dd16e0|Az ára 210 millió!|az ÁRA 210 millió.
 1.00|81ad68dd|A neve: Ajax!|A neve Ajax
@@ -497,9 +563,11 @@
 1.00|8130a303|Aki most mosolyog, az Réka!|Aki most mosolyog az réka.
 1.00|80bee0c4|A neve: Manchester United!|A neve Manchester United.
 1.00|80a0be0b|Aki betalált, az Matko!|Aki betalált, az Matko.
+1.00|806d432b|Az ára 265,5 millió!|Az ára 265,5 millió.
 1.00|8063c92f|Az ára 121 millió!|Az ára 121 millió.
 1.00|80108ad2|Az ára 186 millió!|Az ára 186 millió.
 1.00|7fa97ddd|Aki betalált, az Csontos!|Aki betalált, az csontos.
+1.00|7f852c9e|Aki betalált, az Schick!|Aki betalált, az sik.
 1.00|7f81a35c|Az ára 16 millió!|Az ára 16 millió.
 1.00|7f4a1f08|Az ára 879 millió!|az ára 879 millió.
 1.00|7f09b0f9|Aki az új bajnok, az Máté!|Aki az új bajnok, az Máté.
@@ -514,10 +582,12 @@
 1.00|7c0c5735|Aki betalált, az Hős!|Aki betalált, az hős.
 1.00|7c03d21c|Az ára 75 millió!|Az ára hetvenöt milió.
 1.00|7be43beb|Az új bajnok Niki!|Az új bajnok Nikki.
+1.00|7b74b4e5|És nyert a Diósgyőr!|És nyert a diós győr!
 1.00|7b747361|Az ára 14 millió!|Az ára 14 millió.
 1.00|7b014398|Az ára 149 millió!|Az ára 149 millió.
 1.00|7a44eecc|Aki dönthet, az Réka!|Aki dönthet, az Réka.
 1.00|79fad23f|Aki betalált, az Pepi!|Aki betalált, az Pepi.
+1.00|79d46a9c|A választott csapat: Tottenham!|A választott csapat Tottenham.
 1.00|79b9a728|Az ára 678 millió!|Az ára 678 millió.
 1.00|79b8c277|Aki betalált, az Valente!|Aki betalált, az valente.
 1.00|799803ae|Összesen 96 millió!|összesen 96 millió.
@@ -527,6 +597,7 @@
 1.00|78f60221|Az ára 77 millió!|Az ára hetvenhét millió.
 1.00|785a5bf8|Aki a bevételt kapja, az Niki!|Aki a bevételt kapja, az Niki.
 1.00|78345a97|Az ára 349,5 millió!|Az ára 349,5 millió.
+1.00|780778e7|Az ára 549 millió!|Az ára 549 millió.
 1.00|77452a4a|Aki betalált, az Zachariassen!|Aki betalált, az a kariászen.
 1.00|766a0326|Az ára 12 millió!|Az ára 12 millió.
 1.00|76567a6a|Aki a sisakot viseli, az Zsolt!|Aki a sisakot viseli, az Zsolt.
@@ -551,13 +622,16 @@
 1.00|7076cd71|Aki a bevételt kapja, az Máté!|Aki a bevételt kapja, az Máté.
 1.00|70716157|Aki új sálat vett, az Réka!|Aki újsállat vett, az Réka.
 1.00|701020bf|Az ára 67,5 millió!|Az ára 67,5 millió.
+1.00|6fda26f0|Az ára 342 millió!|Az ára háromszáz negyvenkét millió.
 1.00|6fcedeac|Az Aranykörbe lépett Réka!|Az aranykör belé, Petréka.
 1.00|6fa1a211|Az ára 120 millió!|Az ára 120 millió.
 1.00|6f25e82e|Az ára 543 millió!|Az ára 543 millió.
+1.00|6ef448e2|A neve: Videoton!|A neve Videoton.
 1.00|6eeab1b0|A végeredmény: kettő három!|A végeredmény kettőhárom.
 1.00|6ee1c7dd|A neve: Vasas!|A neve vasas.
 1.00|6ee0b300|Az ára 410 millió!|A Zára 410 Milió
 1.00|6eaa80dd|Ennyi volt!|Ennyi volt.
+1.00|6ea70bcb|Összesen 290 millió!|összesen 290 millió.
 1.00|6e403572|Épült és szépült: Manchester United!|Éppült és szépült Manchester United.
 1.00|6d9d0c9e|Az ára 272 millió!|az ÁRA 272 millió.
 1.00|6d3f93ac|Az ára 37,5 millió!|Az ára 37,5 millió.
@@ -581,21 +655,26 @@
 1.00|6968dca3|Az ára 270 millió!|Az ára 270 millió.
 1.00|695e3ba2|Ötvenmillió!|Ötven millió.
 1.00|693bebbd|Az új klubja: Marseille!|Az új klubja Marseille.
+1.00|68f841ac|Ingyen igazolás! Jöhet az új játékos!|Ingyen igazolás! Jöhet az új játékos!
 1.00|68dec470|Az ára 384 millió!|Az ára 384 millió.
 1.00|68d6036c|Az ára 141 millió!|Az ára 141 millió.
 1.00|68ca321e|Aki az új elnök, az Máté!|Aki az új elnök, az Máté.
+1.00|68688fc1|Az ára 873 millió!|Az ára 873 millió.
 1.00|68446c33|Ez a labda a parkolóban landolt!|Ez a labda a parkolóban landolt.
 1.00|67d3f76f|Az állás most egy nulla!|Az állás most egy nula.
 1.00|6734127c|A neve: Bayern München!|A neve Bayern München.
 1.00|671169c4|Ez a szín most piros!|Ez a szín most piros.
+1.00|670b137a|Az ára 414 millió!|Az ára 414 millió.
 1.00|66cdb290|Az ára 85,5 millió!|Az ára 85,5 millió.
 1.00|664a026b|Az ára 124 millió!|Az ára 124 millió.
 1.00|663f3292|Az ára 79 millió!|Az ára 79 millió.
 1.00|66394196|Az ára 183 millió!|Az ára 183 millió.
+1.00|65de1c82|És nyert az Eintracht Frankfurt!|és nyert az Eintracht Frankfurt.
 1.00|65c8732b|Az ára 147 millió!|Az ára 147 millió.
 1.00|64f2e6db|Az ára 615 millió!|Az ára 615 millió.
 1.00|64d47c7b|Az ára 40,5 millió!|Az ára negyven és fél milió.
 1.00|64c5610a|Aki betalált, az Barella!|Aki betalált, az Barrella.
+1.00|64bd990c|Összesen 250 millió!|Összesen 250 millió.
 1.00|64af11e0|Az ára 160,5 millió!|Az ára 160,5 Milió.
 1.00|6476ace4|Az ára 276 millió!|Az ára 276 millió.
 1.00|6473d94d|Eltalálta a kamerást!|Eltalált a kamerást!
@@ -605,6 +684,8 @@
 1.00|642f957c|A neve: Fenerbahçe!|A neve Fenerbahcse.
 1.00|63fec347|Az ára 416 millió!|Az ára 416 millió.
 1.00|63f0049b|Aki ezt építette, az Máté!|Aki ezt építette, az Máté.
+1.00|63a58f5a|Itt támad a Diósgyőr!|Itt támad a diós győr!
+1.00|63582b37|Az egyik oldalon az Eintracht Frankfurt!|Az egyik oldalon az Eintracht Frankfurt.
 1.00|62cc91ab|Az ára 181 millió!|Az ára 181 millió.
 1.00|62c456b7|Az ára 344 millió!|Az ára 344 millió.
 1.00|62bfd256|Az ára 126 millió!|Az ára 126 millió.
@@ -624,6 +705,7 @@
 1.00|5e4c54d7|Összesen 24 millió!|Összesen 24 millió.
 1.00|5e1d946f|Aki betalált, az Kulenovic!|Aki betalált, az Kulenovics.
 1.00|5e169d31|Átigazolási piac! Itt be lehet vásárolni!|Átigazolási piac. Itt be lehet vásárolni.
+1.00|5d09e06f|Aki betalált, az Tresoldi!|Aki betalált, az Trezoldi.
 1.00|5cc69b48|Aki betalált, az McTominay!|Aki betalált, az McTominay.
 1.00|5cae9000|Az ára 399 millió!|Az ára 399 millió.
 1.00|5c92d4b6|Az ára 25,5 millió!|Az ára 25,5 millió.
@@ -636,6 +718,7 @@
 1.00|5babcbb2|Az építtető Niki!|Az építető, Niki!
 1.00|5ba6428f|Aki a vitrin előtt áll, az Zsolt!|Aki a vitrin előtt áll, az Zsolt.
 1.00|5ba4c698|Az ára 60 millió!|Az ára 60 millió.
+1.00|5b7054e1|A neve: Tottenham!|A neve Tottenhem.
 1.00|5b6de56e|Ez most kimarad!|Ez most kimarad!
 1.00|5b624def|Aki a gólt lőtte, az Luis Suárez!|Aki a Gólt lőtte, az Luis Suárez.
 1.00|5b0accb0|Egyre feszültebb! Valakinek már csak egy feladat hiányzik!|Egyre feszült ebb, valakinek már csak egy feladat hiányzik.
@@ -654,11 +737,14 @@
 1.00|55b239b8|Az ára 759 millió!|Az ára 759 millió.
 1.00|55793b61|Az ára 52,5 millió!|Az ára 52,5 millió.
 1.00|554df766|Az ára 158 millió!|Az ára 158 millió.
+1.00|5546cb77|Itt örül az Eintracht Frankfurt!|Itt örül az Eintracht Frankfurt.
+1.00|550256fa|Az ára 172,5 millió!|Az ára 172,5 millió.
 1.00|54e362d3|A mai sztár neve: Pető!|A maisztár neve Pető.
 1.00|54ddfb01|Ez szabálytalan volt, jár a sárga!|Ez szabálytalan volt, jár a sárga.
 1.00|54c81a01|Akkorát csattant, hogy itt is hallani!|Akkor átcsattant, hogy itt is halani.
 1.00|54a50b90|Itt örül a Milan!|Itt örül a Milán.
 1.00|5447b970|Üdvözlöm Önöket a közvetítőállásból!|Üdvözlöm önöket a közvetítő állásból!
+1.00|542dfc94|Az ára 427,5 millió!|Az ára 427,5 millió.
 1.00|54107579|Az ára 202,5 millió!|Az ára 202,5 millió.
 1.00|538489d4|Az ára 208 millió!|Az ára 208 millió.
 1.00|533c2f64|Aki kihív valakit, az Máté!|Aki kihív valakit, az Máté.
@@ -672,6 +758,7 @@
 1.00|51bce31f|Az ára 307,5 millió!|Az ára 307,5 millió.
 1.00|51584a82|Elment a csapatbusz, valaki integet utána!|Elment a csapatbusz, valaki integet utána.
 1.00|5038b384|És nyert az Atlético Madrid!|és nyert az Atlético Madrid.
+1.00|5033ff9d|Itt az Építőnap! Egy szint most ajándék!|Itt az építőnap, egy szint most ajándék.
 1.00|4fdf1927|Itt támad a Fenerbahçe!|Itt támad a Fenerbahcse.
 1.00|4fac1c8e|Épült és szépült: Liverpool!|Éppült és szépült Liverpool!
 1.00|4f7117e8|Az ára 154 millió!|Az ára 154 millió.
@@ -680,25 +767,35 @@
 1.00|4eaa844a|Aki betalált, az Isak!|Aki betalált, az iszak!
 1.00|4ea9f5dc|És nyert a PSV Eindhoven!|és nyert a PSV Eindhoven.
 1.00|4e4b8218|Az ára 606 millió!|Az ára 606 millió.
+1.00|4e4617d3|Aki betalált, az Molnár!|Aki betalált, az Molnár.
 1.00|4e3006f9|Az ára 464 millió!|Az ára 464 millió.
+1.00|4ded5c58|Az egyik oldalon a Tottenham!|Az egyik oldalon a Tottenham.
 1.00|4dcd4193|Itt támad a PSV Eindhoven!|Itt támad a PSV Eindhoven.
+1.00|4d868c8f|Összesen 220 millió!|összesen 220 millió.
 1.00|4d4db967|Az ára 206 millió!|Az ára 206 millió.
+1.00|4d3ef0bf|Aki betalált, az Jackson!|Aki betalált, az Jackson.
 1.00|4d196ffe|A választott csapat: Napoli!|A választott csapat Napoli.
 1.00|4cb98c09|Indul az ellentámadás!|Indul az ellentámadás!
 1.00|4c87c212|A neve: Debrecen!|A neve Debrecen.
 1.00|4c802555|Az ára 190 millió!|Az ára 190 millió.
 1.00|4c4f2797|Aki a bevételt kapja, az Réka!|Aki a bevételt kapja, az Réka.
 1.00|4c3bc756|Az ellenfele Réka!|Az ellenfeleréka.
+1.00|4c1bf7ae|Aki betalált, az Borvető!|Aki betalált, az borvető.
+1.00|4b8c00c9|Az ára 393 millió!|Az ára 393 millió.
 1.00|4b84c7d5|Az ára 156 millió!|Az ára 156 millió.
 1.00|4b6e6a09|A kapus csak nézte!|A kapus csak nézte.
+1.00|4b65dec0|Az egyik oldalon az Olimpiakosz!|Az egyik oldalon az olimpiakosz.
+1.00|4b4ff23d|Összesen 170 millió!|Összesen 170 millió.
 1.00|4ae408fc|Ez mellé ment!|Ez mellé ment.
 1.00|4ac5d6c4|Az ára 466 millió!|Az ára 466 millió.
 1.00|4a3a181a|Az ára 267 millió!|Az ára 267 millió.
+1.00|4a39fd15|Az ára 256,5 millió!|Az Ára 256,5 milió.
 1.00|4a2260fd|Összesen 5 millió!|Összesen 5 millió!
 1.00|4947a784|Az ára 405 millió!|Az ára 405 millió.
 1.00|48e08105|A választott csapat: Milan!|A választott csapat Milán.
 1.00|48c7b4b7|Ívelik be a labdát!|Ívelik be a labdát!
 1.00|487fd87a|Ezt tanítani kell!|Ez tanítani kell.
+1.00|487d3274|Az ára 357 millió!|Az ára 357 millió.
 1.00|4875f568|Az ára 192 millió!|Az ára 192 millió.
 1.00|4873866c|Az ára 68 millió!|Az ára 68 millió.
 1.00|4806b695|Az ára 135 millió!|Az ára 135 millió.
@@ -718,6 +815,7 @@
 1.00|459de2d9|A másik oldalon az Atlético Madrid!|A másik oldalon az Atlético Madrid.
 1.00|457f5178|A másik oldalon a Liverpool!|A másik oldalon a Liverpool.
 1.00|456b852f|Az ára 194 millió!|Az ára 194 millió.
+1.00|45634233|Az ára 351 millió!|Az ára 351 millió.
 1.00|4550e04a|A bíró már írja is a nevét!|A bíró már írja is a nevét.
 1.00|4518c6d2|Az ára 133 millió!|Az ára 133 millió.
 1.00|4503de01|Átigazolási időszak! Aki igazolhat, az Zsolt!|Átigazolásidőszak. Aki igazolhat, az Zsolt.
@@ -734,11 +832,14 @@
 1.00|43851086|A választott csapat: Puskás Akadémia!|A választott csapat Puskás Akadémia.
 1.00|435c0823|Aki betalált, az Jurek!|Aki betalált, az Jurek.
 1.00|432e76be|Az ára 462 millió!|Az ára 462 millió.
+1.00|42eb2d90|Az ára 531 millió!|Az ára 531 millió.
 1.00|42c03141|Az ára 151,5 millió!|Az ára 151,5 millió.
 1.00|42909d18|Aki most alkudozik, az Niki!|Aki most alkudozik, az Niki.
+1.00|426f67af|Az ára 152 millió!|Az ára 152 millió.
 1.00|422fd091|Aki betalált, az Amato!|aki betalált az amató.
 1.00|4225347d|Ó, hogy ezt hogy rontotta el?|Ó, hogy ezt hogy rontotta el!
 1.00|4214e34e|Az ára 330 millió!|Az ára 330 millió.
+1.00|41ed16ef|Az ára 131 millió!|Az ára 131 millió.
 1.00|41758db3|Aki most ünnepel, az Réka!|Aki most ünnepel, az réka.
 1.00|41695cd0|Az ára 552 millió!|Az ára 552 millió.
 1.00|40bad7cd|Épült és szépült: Manchester City!|Éppült és szépült Manchester City
@@ -747,15 +848,19 @@
 1.00|3feb2798|Az ára 292 millió!|Az Ára-292 millió.
 1.00|3fb33719|Az ára 121,5 millió!|Az ára 121,5 millió.
 1.00|3eb65594|Elindult a labda!|Elindult a labda.
+1.00|3e5d3f4b|Az ára 366 millió!|Az ára 366 millió.
 1.00|3e538b53|Az ára 59 millió!|Az ára 59 millió.
 1.00|3e26bbaa|Az ára 104 millió!|Az ára 104 millió.
 1.00|3dea7d85|Épült és szépült: Porto!|Épült és szépült Porto!
 1.00|3dda2671|Aki ma kezd, az Zsolt!|Aki ma kezd a zsolt.
+1.00|3d1a4647|Az ára 855 millió!|Az ára 855 millió.
 1.00|3d00fdbb|Az egyik oldalon a Bayern München!|Az egyik oldalon a Bayern München.
+1.00|3cd120cd|Összesen 270 millió!|összesen 270 millió.
 1.00|3c1a1525|Az ára 256 millió!|Az ára 256 millió.
 1.00|3b7faafa|A csekkfüzet elő! Aki most dönt, az Máté!|A csek füzet elő. Aki most dönt az máté?
 1.00|3b6db458|Az ára 237 millió!|Az ára 237 millió.
 1.00|3b5650bd|Aki ezt építette, az Zsolt!|Aki ezt építette, az Zsolt.
+1.00|3b1f0648|Itt támad az Olimpiakosz!|Itt támad az olimpiakosz.
 1.00|3b1ef7a5|Az ára 290 millió!|Az ÁRA 290 millió.
 1.00|3aee8364|Ez aztán a kapus! Micsoda macska!|Ez aztán a kapus. Micsoda macska!
 1.00|3ad36b97|Az ára 106 millió!|Az ára 106 millió.
@@ -781,9 +886,13 @@
 1.00|3641456e|Aki a kereket forgatja, az Máté!|Aki a kereket forgatja, az Máté.
 1.00|363a907e|Aki betalált, az Horváth!|Aki betalált, az Horváth.
 1.00|3623b555|Az ára 76,5 millió!|Az ára 76,5 millió.
+1.00|36022945|Az egyik oldalon az Athletic Bilbao!|Az egyik oldalon az Athletic Bilbao.
 1.00|360087e2|Az ára 296 millió!|Az ára 296 millió.
+1.00|35f1b55f|Az ára 252 millió!|Az ára 252 millió.
+1.00|357002ea|Aki betalált, az Burkardt!|Aki betalált, az burkárt!
 1.00|3561f0fc|Ez kényszereladás! Fájó búcsú egy klubtól!|Ez kényszerreladás. Fájó búcsú egy klubtól.
 1.00|355bd812|Ez már nem stadion, hanem templom!|Ez már nem stadion, hanem templom.
+1.00|3511785c|Dupla bevétel! A következő jegy kétszer annyit ér!|Dupla bevétel, a következő jegy kétszer annyit ér.
 1.00|350e7b81|Az ára 453 millió!|Az ára 453 millió.
 1.00|3506bc9d|Az ára 696 millió!|Az ára 696 millió.
 1.00|34cb20af|Az ára 500 millió!|Az ára 500 millió.
@@ -796,9 +905,11 @@
 1.00|335b52bb|Üres a kassza! Kölcsönt vesz fel Zsolt!|Üres a kassza! Kölcsönt vesz fel Zsolt!
 1.00|3338cbed|Az ára 102 millió!|Az ára 102 millió.
 1.00|33331b6e|Itt egy eladó klub!|Itt egy eladóklub.
+1.00|32f557df|Az ára 294 millió!|Az ára 294 millió.
 1.00|329bc332|A mai sztár neve: Torreira!|A maisztár neve Toreira.
 1.00|32861422|Az ára 233 millió!|Az ára 233 millió.
 1.00|32445e9d|Itt az átigazolási időszak!|Itt az átigazolás időszak!
+1.00|320a9901|Az ára 495 millió!|Az ára 495 millió.
 1.00|31ec4301|Az állás most kettő három!|Az állás most kettőhárom.
 1.00|31d42bb4|Aki hazai pályán erősít, az Zsolt!|Aki hazai pályán erősít, az Zsolt.
 1.00|317f2e86|Ez bravúr volt!|Ez Bravúr volt.
@@ -807,6 +918,7 @@
 1.00|31046562|Az ára 250 millió!|Az ára kettő százötven millió.
 1.00|30c13e4c|Az ára 303 millió!|Az ára 303 millió.
 1.00|304d3611|Ajánlat érkezett! Most Niki dönt!|Ajánlat érkezett. Most niki dönt!
+1.00|2fc9de38|Az ára 373,5 millió!|Az ára 373,5 millió.
 1.00|2f4b1d9b|Itt van a nagy helyzet!|Itt van a nagy helyzet!
 1.00|2f3f5183|Ez dupla! Ez pörgetést ér!|Ez dupla, ez pörgetést ér.
 1.00|2f1c71f5|A választott csapat: Chelsea!|A választott csapat Chelsea.
@@ -826,14 +938,18 @@
 1.00|2bf2cc57|A hálót lehet varrni!|A hálót lehet varni.
 1.00|2b776bdd|Az ára 106,5 millió!|Az ára 106,5 millió.
 1.00|2af36ada|Az ára 30 millió!|Az ára 30 millió.
+1.00|2ae3eda2|A másik oldalon az Olimpiakosz!|A másik oldalon az olimpiakosz.
 1.00|2a9c701f|Aki betalált, az Guirassy!|Aki betalált, az Giraszi.
 1.00|2a802927|Az ára 97 millió!|Az ára 97 millió.
 1.00|2a34289c|Átveszi, megfordul, és lő!|Átveszi, megfordul és lő.
 1.00|2a0b0606|Új sálat vett Máté!|Új sállat vett Máté!
+1.00|29afb4d9|A választott csapat: Newcastle!|A választott csapat Newcastle.
 1.00|2972b748|És nyert a Barcelona!|És nyert a Barcelona!
 1.00|29711b9a|Az ára 53 millió!|Az ára 53 millió.
 1.00|29160cef|Minden szék a helyén van!|Minden szék a helyén van.
+1.00|28edf8d9|Aki újra a külső körben jár, az Niki!|Aki újra a külső körben jár, az Niki.
 1.00|28c9b751|Az ára 298 millió!|Az ára 298 millió.
+1.00|28c13612|Itt támad az Eintracht Frankfurt!|Itt támad az Eintracht Frankfurt.
 1.00|28a5a415|A neve: Borussia Dortmund!|A neve Borussia Dortmund.
 1.00|28807338|Ünnepelhet Niki!|Ünnepelhetni ki!
 1.00|28760416|Az új klubja: Manchester City!|Az új klubja Manchester City.
@@ -844,6 +960,7 @@
 1.00|27e1befa|Itt támad a Roma!|Itt támad a róma.
 1.00|27df74aa|A másik oldalon az Ajax!|A másik oldalon az Ajax.
 1.00|279e5960|Az ára 91 millió!|Az ára 91 millió.
+1.00|277346e0|A neve: Diósgyőr!|A neved Diós Győr
 1.00|27233fcf|Aki megvette, az Niki!|Aki megvette, az Niki.
 1.00|26f058ef|Összesen 70 millió!|összesen 70 millió.
 1.00|26e84794|Az új klubja: Puskás Akadémia!|Az új klubja Puskás Akadémia
@@ -869,6 +986,7 @@
 1.00|222ceb48|Az ára 459 millió!|Az ára 459 millió.
 1.00|220588d2|Összesen 72 millió!|Összesen 72 milió.
 1.00|21e1d2ee|Az ára 55,5 millió!|Az ára 55,5 millió.
+1.00|219abf75|Az ára 175,5 millió!|Az ára 175,5 millió.
 1.00|21447dce|Az új klubja: Győr!|Az új klubja a Győr.
 1.00|210ddfd6|Odadobta a kesztyűt Niki!|Odadobta a kesztyűt, Niki!
 1.00|20fe277a|Az ára 94,5 millió!|Az ára 94,5 millió.
@@ -876,13 +994,18 @@
 1.00|209ffac5|Itt támad a Manchester United!|Itt támad a Manchester United.
 1.00|209abbe0|Az ára 57 millió!|Az ára 57 millió.
 1.00|20940ff8|Az ára 368 millió!|Az ára 368 millió.
+1.00|1fffe096|Aki betalált, az Berenguer!|Aki betalált, az Berenger.
 1.00|1fd06146|Az ára 118,5 millió!|Az ára 118,5 millió.
 1.00|1f0466bc|Ez aztán a sztárigazolás!|Ez aztán a sztárigazolás.
+1.00|1ef60e53|Az ára 170 millió!|az ára 170 millió.
 1.00|1edcd475|Épült és szépült: Paris Saint-Germain!|Éppült és szépült Paris Saint-Germain.
 1.00|1eb27ff4|Az egyik oldalon a Benfica!|Az egyik oldalon a Benfica.
 1.00|1e8d8ab2|Az ára 312 millió!|Az ára 312 millió.
+1.00|1e72446c|Az ára 513 millió!|Az ára 513 millió.
 1.00|1e287695|Egy egész város épült az aréna köré!|Egy egész város épült az aréna köré.
+1.00|1e1e6872|Aki betalált, az Retsos!|Aki betalált, az recosz.
 1.00|1e09c08d|Az ára 771 millió!|Az ÁRA-771 millió.
+1.00|1df0352c|Az ára 570 millió!|Az ára 570 millió.
 1.00|1dd7764f|Az ára 6 millió!|Az ára hat millió.
 1.00|1dcc0906|Összesen 192 millió!|összesen 192 millió.
 1.00|1cf565fe|Örül az Inter!|Örül az inter!
@@ -893,6 +1016,7 @@
 1.00|1c7925f0|Épült és szépült: Győr!|Éppült és szépült, Győr!
 1.00|1c786831|Aki most mosolyog, az Zsolt!|Aki most mosolyog a zsolt!
 1.00|1c551922|Ez rangadómező! Ellenfelet választ Réka!|Ez rangadó mező. Ellenfelett választ, Réka.
+1.00|1c356e02|Az ára 423 millió!|Az ára 423 millió.
 1.00|1bbd01a1|Az ára 243 millió!|az ára 243 millió.
 1.00|1b9dad37|Aki az új elnök, az Niki!|Aki az új elnök, az Niki.
 1.00|1b53b47a|Az állás most egy három!|Az állás most egy három.
@@ -906,17 +1030,20 @@
 1.00|19d55fa0|Ez óriási meccs volt!|Ez óriási meccs volt!
 1.00|1981af2e|Az ára 111 millió!|Az ára 111 millió.
 1.00|195c3243|Megérkeztek az első székek!|Megérkeztek az első székek!
+1.00|1939d93b|Összesen 190 millió!|Összesen 190 millió.
 1.00|1922a672|Az ára 4 millió!|Az ára 4 millió.
 1.00|1905e511|Az ára 572 millió!|Az ára 572 millió.
 1.00|18a4aeb1|Az edző már a kispadon táncol!|Az edző már a kis padon táncol.
 1.00|1855d29b|A másik oldalon a Honvéd!|A másik oldalon a honvéd.
 1.00|18537b71|Átigazolási időszak! Aki igazolhat, az Niki!|Átigazolás időszak. Aki igazolhat, az Niki.
 1.00|1852ad08|Az új lelátó már áll!|Az új lellátó már áll.
+1.00|1850cbbc|Az új klubja: Olimpiakosz!|Az új klubja Olimpiakosz!
 1.00|183f70e1|Az ára 220 millió!|Az ÁRA 220 millió.
 1.00|181e242b|A mai sztár neve: Barella!|A mai isztár neve, barela.
 1.00|17689ed0|Az ára 29 millió!|Az ára 29 millió.
 1.00|171dae29|Az ára 174 millió!|Az ára 174 millió.
 1.00|165cbf38|Az ára 444 millió!|Az ára 444 millió.
+1.00|15ea354e|Összesen 200 millió!|Összesen 200 millió.
 1.00|158295f2|A választott csapat: Inter!|A választott csapat, Inter.
 1.00|157ff7b9|A neve: Újpest!|A neve Újpest.
 1.00|15281724|Aki betalált, az Németh!|Aki betalált, az Német.
@@ -925,9 +1052,11 @@
 1.00|14caaa43|Uraim, ez a Nagydöntő! Százmillió a tét!|Uraim, ez a nagy döntő! SZÁZ MILLIÓ ATTÉT!
 1.00|149fdf69|Az ára 117 millió!|az ára száz tizenhét millió.
 1.00|143cd635|Az ára 2 millió!|Az ára két millió.
+1.00|1418e8f2|Az egyik oldalon az Aston Villa!|Az egyik oldalon az Aston Villa.
 1.00|13ee9683|Ez a klub gazdát keres!|Ez a klub gazdát keres!
 1.00|13e87e14|Az ára 176 millió!|Az ára 176 millió.
 1.00|138c81b2|Aki új taktikát kért, az Niki!|Aki új taktikát kért, az Niki.
+1.00|137da504|A választott csapat: Leverkusen!|A választott csapat Léverkúzen.
 1.00|1356c204|Az új klubja: Manchester United!|Az új klubja Manchester United.
 1.00|1352fc41|Aki betalált, az Dembélé!|Aki betalált, az Dembélé.
 1.00|134aae8b|Az ára 43,5 millió!|Az ára negyvenhárom és fél milió.
@@ -937,11 +1066,13 @@
 1.00|12ac7aeb|Ez rangadómező! Aki ellenfelet választ, az Máté!|Ez rangadó mezző. Aki ellenfelett választ, az Máté.
 1.00|12794138|Aki a kereket forgatja, az Réka!|Aki a kereket forgatja, az réka!
 1.00|12555b1f|Az ára 82,5 millió!|Az ára 82,5 millió.
+1.00|121e697e|Az ára 436,5 millió!|Az ára 436,5 millió.
 1.00|11d4d09b|Az ára 224 millió!|az ára 224 millió.
 1.00|113c5faa|És nyert a Borussia Dortmund!|És nyert a Borussia Dortmund!
 1.00|1125dbec|Az ára 217,5 millió!|Az ára 217,5 millió.
 1.00|10d0f510|Itt örül a Puskás Akadémia!|Itt Örül a Puskás Akadémia.
 1.00|10ab0f75|Megvan a párosítás!|Megvan a párosítás!
+1.00|106a0f54|Az ára 115 millió!|az ára 115 millió.
 1.00|101f3fad|Az ára 48 millió!|Az ára 48 millió.
 1.00|0ff6f936|A választott csapat: Honvéd!|A választott csapat Honvéd.
 1.00|0f77e8bb|Az új klubja: Liverpool!|Az új klubja Liverpool.
@@ -962,15 +1093,25 @@
 1.00|0cba9af8|Az ellenfele Niki!|Az ellenfelenik ki.
 1.00|0c9f9168|Az ára 249 millió!|az ára 249 millió.
 1.00|0c7dc4dc|És nyert a Manchester City!|És nyert a Manchester City!
+1.00|0c0a68ff|Az ára 247,5 millió!|Az ára 247,5 millió.
 1.00|0c09bea6|Itt vannak a daruk!|Itt vannak a daruk.
+1.00|0be83015|Az ára 228 millió!|Az ára 228 millió.
 1.00|0be80cfb|Az új elnök neve Zsolt!|Az új elnök neve zsolt.
+1.00|0bbeee6d|A választott csapat: Eintracht Frankfurt!|A választott csapat Eintracht Frankfurt.
 1.00|0b17fecb|Az ára 429 millió!|Az ára 429 millió.
+1.00|0b0b8aa4|A neve: Newcastle!|A neve Newcastle.
+1.00|0aa0c5e6|Az ára 346,5 millió!|Az ára 346,5 millió.
+1.00|0a56efda|Az ára 119 millió!|az ára száz tizenkilenc millió.
 1.00|0a23df23|Az ára 44 millió!|Az ára 44 millió.
+1.00|09e5ef5f|A választott csapat: Diósgyőr!|A választott csapat Diós Győr.
+1.00|09af1a7b|Az ára 318 millió!|Az ára 318 millió.
 1.00|09a1ae63|Az ára 27 millió!|Az ára 27 millió.
 1.00|096186cb|Aki betalált, az Pulisic!|Aki betalált, az pulisszik.
+1.00|095f57fb|Itt támad a Lyon!|Itt támadalion!
 1.00|0950d4a5|Az ára 519 millió!|az ÁRA 519 millió.
 1.00|0905587a|Az új klubja: Honvéd!|Az új klubja Honvéd!
 1.00|085ba4c9|A másik oldalon a Barcelona!|A másik oldalon a Barcelona.
+1.00|083e2502|Aki betalált, az Vanaken!|Aki betalált, az van áken.
 1.00|07a4231b|A színe lila!|A SZÍNELILA!
 1.00|079e48db|Itt örül a Ferencváros!|Itt örül a Ferencváros.
 1.00|078ef24f|Az ára 64,5 millió!|Az ára 64,5 millió.
@@ -986,8 +1127,10 @@
 1.00|051d0b11|Üres a kassza! Aki kölcsönt kér, az Máté!|Üres a kassza! Aki kölcsönt kér, az Máté!
 1.00|050a488d|Aki odadobta a kesztyűt, az Zsolt!|Aki odadobta a kesztyűt, az Zsolt.
 1.00|04bfde24|Az ára 21 millió!|Az ára 21 millió.
+1.00|04a69a06|A másik oldalon az Eintracht Frankfurt!|A másik oldalon az Eintracht Frankfurt.
 1.00|04990ef7|A másik oldalon a Borussia Dortmund!|A másik oldalon a Borussia Dortmund.
 1.00|046e9476|És nyert a Galatasaray!|és nyert a galattaszaráj.
+1.00|04688d31|És most következzen a díjkiosztó!|És most következen a díj kiosztó.
 1.00|043e46ae|A kihívó Máté!|Akki hívó, Máté!
 1.00|0412c9a0|Az egyik oldalon az Arsenal!|Az egyik oldalon az arzenál.
 1.00|03d7a4be|A menedzserek telefonjai izzanak!|a menedzserek telefonjai zanak.
@@ -997,20 +1140,26 @@
 1.00|031e46fc|Az ára 8 millió!|Az ára 8 millió.
 1.00|02ffd255|Az ára 148,5 millió!|Az ára 148,5 millió.
 1.00|02f78e0b|Ez a szín most zöld!|Ez a szín most zöld!
+1.00|02c10316|Itt örül a Diósgyőr!|Itt örül a Diós Győr!
 1.00|0288e93f|Épült és szépült: Barcelona!|Éppült és szépült, Barcelona.
 1.00|0284bf08|A kapus mamája most nagyon büszke!|A kapus mamája most nagyon büszke.
 1.00|022a8a2e|Itt támad a Liverpool!|Itt támad a Liverpool.
+1.00|018384e9|Aki betalált, az Nico Williams!|Aki betalált, az Nico Williams.
 1.00|016523ec|Ez a vége! Megvan a győztes, de ki az?|Ez a vége! Megvan a győztes, de ki az?
 1.00|012a64a5|Ez a szín most arany!|Ez a szín most arany.
 1.00|010e8100|Az egyik oldalon a Puskás Akadémia!|az egyik oldalon a Puskás Akadémia.
 1.00|00fd71f2|Aki most fizet, az Zsolt!|Aki most fizet, az Zsolt.
 1.00|00d725bb|Az új klubja: Porto!|Az új klubja Porto
 1.00|00b1e24a|A másik oldalon a Paris Saint-Germain!|A másik oldalon a Paris Saint-Germain.
+1.00|00b17fd4|Épült és szépült: Olimpiakosz!|Éppült és szépült olimpiakosz!
+1.00|0076806a|Aki újra a külső körben jár, az Réka!|Aki újra a külső körben jár, az Réka.
 1.00|004a0e19|Az ára 23 millió!|Az ára 23 millió.
 1.00|00453f70|A végeredmény: nulla nulla!|A végeredmény nulla-nulla.
 1.00|00394de4|Az ára 84 millió!|Az ára 84 millió.
+0.99|f395c579|Ez örökrangadó! Dupla pénz a győztesnek!|Ez örökrangadó! Dupla pénze a győztesnek!
 0.99|d84b1533|Átigazolási időszak! Aki igazolhat, az Réka!|Ártigazolásidőszak Aki igazolhat, az réka
 0.99|43acf04c|A páholyban alkudoznak! Aki most dönt, az Máté!|A páholyban alkudoznak. Aki most tönt, az Máté.
+0.99|1823fdac|Itt vannak a titkos küldetések! Válasszon mindenki egyet!|Itt vannak a titkos küldetések. Válaszom mindenki egyet!
 0.99|128d2251|Sporthír! Elment a csapatbusz, egy kör kimarad!|Sport hír! Elment a csapat busz, egy kört kimarad!
 0.99|082734c8|A páholyban alkudoznak! Aki most dönt, az Zsolt!|a páholyban alkudoznak. Aki most önt, az Zsolt!
 0.98|fff8e309|Itt az új kupa! Aki magasba emeli, az Máté!|Itt az új kupa. Aki magasba emelik, az Máté.
@@ -1032,6 +1181,7 @@
 0.98|e282d0d5|A csekkfüzet elő, itt van Réka!|A cseckfüzet elő, itt van Réka!
 0.98|e277e64f|A másik oldalon a Zalaegerszeg!|A másik oldalon az a legerszeg.
 0.98|e0556a51|Az új klubja: Fenerbahçe!|Az új klubja Fenerbacse
+0.98|defd046d|A választott csapat: Athletic Bilbao!|A választott csapat, Athletic Bilbo.
 0.98|dd03e756|Aki a gólt lőtte, az Matanovic!|Aki a gót lőtte, az Matánovics.
 0.98|dcb42080|A csekkfüzet elő! Aki most dönt, az Zsolt!|A csekfüzet elő. Aki most tönt, az zsolt.
 0.98|d6ef476f|A mai sztár neve: McTominay!|A mai istár neve, McTominay.
@@ -1040,6 +1190,7 @@
 0.98|cbe0289a|A sisakot most Niki viseli!|A sisakot most Niki visszeli.
 0.98|cbd81596|A választott csapat: Porto!|A válaszott csapat Porto.
 0.98|c980523a|Itt támad az Atlético Madrid!|Itt támadt az atlétikó Madrid.
+0.98|c7905dbe|Aki betalált, az Németh Dániel!|Aki betalált, az Német Tániel.
 0.98|c777ad14|Ezt a kapufát is le kéne igazolni!|Ezt a kapfát is le kéne igazolni.
 0.98|c6ebb83d|Itt az új kupa! Aki magasba emeli, az Niki!|Itt az új kupa. Aki magasba emelik az Niki.
 0.98|c6d79fb9|Üres a kassza! Aki kölcsönt kér, az Niki!|Üres a kasszá, aki kölcsönt kér, az Niki.
@@ -1049,12 +1200,16 @@
 0.98|b7970d78|Aki a gólt lőtte, az Diogo Costa!|Aki a gót lőtte, az Dió gókoszta.
 0.98|b437313e|Ezrek várják a repülőtéren!|Ezek várják a repülőtéren!
 0.98|b23faffc|A másik oldalon a Fenerbahçe!|A másik oldalon a fenerbacse.
+0.98|afa6e07f|Épült és szépült: Leverkusen!|Épült és szépült Lévek kúzen!
 0.98|a7ffa04b|Itt az új kupa! Aki magasba emeli, az Réka!|Itt az új kupa, aki magasba emelik az réka.
 0.98|a72a714d|Aki a gólt lőtte, az Szamosi!|Aki a gót lőtte, az szamosi.
 0.98|a60a6c72|Az Aranykör kapuja megnyílt!|Az aranykök kapuja megnyílt.
+0.98|a40da926|Aki a középső körbe lép, az Réka!|Aki a középső körben lép, az Réka.
 0.98|a32158ec|Aki a gólt lőtte, az Guirassy!|Aki a Gólt lőtte, az Girassi.
 0.98|a2485d8b|A másik oldalon a Galatasaray!|A másik oldalon a Galatasaráj.
 0.98|a026cbef|A jegyet most Máté fizeti!|A jegyet most Máték fizeti.
+0.98|98a73a17|A választott csapat: Aston Villa!|A választott csapat, Eston Villa.
+0.98|95d8d0c0|Az egyik oldalon a Diósgyőr!|Az egyik oldalon a Diós Győ.
 0.98|9311fcdc|Aki betalált, az Szendrei!|aki betalált a szendrei.
 0.98|91a4da33|Odadobta a kesztyűt Máté!|Hoda dobta a kesztyűt, Máté!
 0.98|8eee7c2b|Aki a gólt lőtte, az Djukanovic!|Aki a gót lőtte, az Gyukánovics.
@@ -1072,11 +1227,13 @@
 0.98|78fb85c6|Aki a gólt lőtte, az McTominay!|Aki a gót lőtte, az McTominay.
 0.98|775c6b63|Az ujja hegyével, de kivédte!|Az ujjahegyével de kivétte.
 0.98|77280ffa|A neve: Sporting CP!|A neve Sporting Liszabon.
+0.98|759edb90|A másik oldalon az Aston Villa!|A másik oldalon az Eston Villa.
 0.98|731725ff|A mai sztár neve: Matanovic!|A maisztán neve Matánovics.
 0.98|66dc6f2c|A választott csapat: Arsenal!|A választott csapat Arzená.
 0.98|6631868a|Az ára 346 millió!|Az ára háromszáz negyve hat milió.
 0.98|64c75310|A csekkfüzet elő, itt van Niki!|A cseckfüzet elő, itt van Niki.
 0.98|610cc80e|Ajánlat érkezett! Aki most dönt, az Niki!|Ajánlat érkezett. Aki most tönt, az Niki.
+0.98|5fcc49e6|Épült és szépült: Aston Villa!|Épült és szépült Eston Villa.
 0.98|5cd883a1|Itt támad a Sporting CP!|Itt támad a Sporting lisszabon.
 0.98|5b9650e2|Ajánlat érkezett! Aki most dönt, az Máté!|Ajánlat érkezett! Aki most tönt, az Máté!
 0.98|5a85369f|A saját lelátóján szotyizik!|A saját lelátóján szot izik.
@@ -1097,7 +1254,10 @@
 0.98|3ee0a97b|Itt örül a Paris Saint-Germain!|Ki törül a Paris Saint-Germain?
 0.98|3e9edee3|Aki betalált, az Julián Alvarez!|Aki betalált, az Húlián Ávarez.
 0.98|3ab76b79|Itt az új kupa! Aki magasba emeli, az Zsolt!|Itt az új kupa, aki magasba emelik az zsolt.
+0.98|39a9ba3a|Aki betalált, az Joelinton!|Aki betalált, az Jolinton.
+0.98|39456214|Aki a középső körbe lép, az Zsolt!|Aki a középcső körbe lép, a zsolt.
 0.98|376fe2cf|Aki a gólt lőtte, az Dembélé!|Aki a gót lőtte, az Dembélé.
+0.98|359946d9|Épült és szépült: Athletic Bilbao!|Épült és szépült Atletik Bielbaó
 0.98|33165f47|Egy videóbíró a nyeremény!|Egy videóbíró a nyeremén.
 0.98|309d6b48|Áttervezés! Új küldetés érkezett!|Átervezés, új küdetés érkezett!
 0.98|2ddb2d82|Aki a gólt lőtte, az Pavlidis!|Aki a gót lőtte, az Pavlidis.
@@ -1137,6 +1297,8 @@
 0.97|e6ca7335|Aki betalált, az Palmer!|Aki betalált, az Pámer.
 0.97|e33a4090|Aki betalált, az Asensio!|aki betalált az Assessio.
 0.97|ddafac6f|Az egyik oldalon az Atlético Madrid!|Az egyik oldalon, az Atletico Madrid.
+0.97|dca09e1c|Itt örül az Aston Villa!|Itt törül az Eston Villa.
+0.97|d9ef43c8|Itt támad a Newcastle!|Itt támad a nyúkász!
 0.97|d6a5bc6b|Alkudozik, és számol Máté!|Akkudozik és számol, Máté!
 0.97|d4ef245e|Aki jegyet vesz, az Niki!|Aki egyetvesz, az Niki.
 0.97|ce45b2e2|Aki a gólt lőtte, az Malen!|Aki a gót lőtte, az Málen.
@@ -1150,6 +1312,7 @@
 0.97|c5d8ce45|Aki feljuthat, az Niki!|Aki feljutható, az Niki.
 0.97|c5d014d8|Itt meccs lesz! Aki ellenfelet választ, az Máté!|Itt meccse lesz. Aki ellenfelelt választ, az Máté.
 0.97|c4997069|Ez kosár! Elutasították!|Ez kosá. Elutasították.
+0.97|c2f5499e|Aki betalált, az Barnes!|Aki betalált, az Bász.
 0.97|bfdb1efc|Ez rangadómező! Aki ellenfelet választ, az Niki!|Ez ragvadó mező. Aki ellenfelet választ, az Niki.
 0.97|bf5b9b85|Itt a várva várt nagy nap!|Itt a várva vár nagy nap!
 0.97|b80399b5|A mai sztár neve: Olise!|A maisztán neve, Olíze.
@@ -1177,6 +1340,7 @@
 0.97|86b65551|Sporthír! Egy sztár ül a lelátón, mindenki fizet!|Sporthír. Egy sztár ül a leláton, mindenki fizet.
 0.97|82794346|Aki a gólt lőtte, az Koszta!|Aki a gót lőtte, az koszta.
 0.97|80ab91b7|Itt támad a Kisvárda!|Itt támad a kisváda.
+0.97|7e5a14ce|Aki betalált, az McGinn!|Aki betalált, az Mekin.
 0.97|7b2b04bd|Aki a gólt lőtte, az Németh!|aki a gót lőtte, az német.
 0.97|7789d73e|Aki kijjebb lép, az Máté!|Aki kiebb lép, az Máté.
 0.97|73569435|Aki jegyet vesz, az Réka!|Aki egyetvesz, az réka!
@@ -1185,7 +1349,10 @@
 0.97|6992f921|Aki betalált, az Saka!|aki betalált a száka.
 0.97|6689bb04|A mai sztár neve: Guirassy!|A maisztán neve, Giraszi.
 0.97|66320507|Aki a gólt lőtte, az Hős!|Aki a gót lőtte, az hős.
+0.97|6462307a|Itt támad az Aston Villa!|Itt támad az Eston Villa.
 0.97|63c4800d|Aki a gólt lőtte, az Pepi!|Aki a gót lőtte, az Pepi.
+0.97|61ecfebe|És nyert a Leverkusen!|és nyert a Lévek kúzen!
+0.97|5e8ba2ca|Aki betalált, az Zsótér!|Aki betalált, az ótér.
 0.97|5bc2b1b6|Aki a gólt lőtte, az Urblík!|Aki a gólt lőtte az urbik.
 0.97|5b7cda05|Aki a gólt lőtte, az Pető!|Aki a gót lőtte, az Pető.
 0.97|57c09040|Aki a gólt lőtte, az Corbu!|Aki a gót lőtte, az Korbu.
@@ -1194,6 +1361,7 @@
 0.97|5494d678|Aki a gólt lőtte, az Isak!|Aki a gót lőtte, az iszak.
 0.97|513f843b|Az adóhivatal is szurkol, csak másnak!|Az adó hivatal és szurkol csak másnak.
 0.97|50205b62|Aki betalált, az Szalai!|aki betalált a szalai.
+0.97|4f145e0c|Építőnap! Ma ingyen dolgoznak a munkások!|Ébítőnap Ma ingyen dolgoznak a munkások.
 0.97|4d2be7a2|A másik oldalon a Paks!|A másik oldalon a pakos.
 0.97|4c78130a|Aki most ünnepel, az Máté!|Aki most ünnept el, az Máté!
 0.97|4be562cb|Ez rangadómező! Aki ellenfelet választ, az Réka!|Ez ramgadó mező. Aki ellenfelett választ, az Réka.
@@ -1202,6 +1370,7 @@
 0.97|48911606|Aki jegyet vesz, az Máté!|Aki egyet vesz, az Máté.
 0.97|486dd1d9|Aki a gólt lőtte, az Matko!|Aki a gót lőtte, az Matko.
 0.97|484dca0a|Aki a gólt lőtte, az Šeško!|Aki a gólt lőtte a seskó?
+0.97|472dfd8e|Az új klubja: Aston Villa!|Az új klubja, Eston Villa.
 0.97|4661569e|Aki a gólt lőtte, az Brandt!|Aki a gót lőtte, az Brandt.
 0.97|45f84adc|Aki új sálat vett, az Niki!|Aki újsált, vett az Niki!
 0.97|4461d259|Aki a gólt lőtte, az Gouiri!|Aki a Gólt lőtte, az Guiri.
@@ -1217,22 +1386,26 @@
 0.97|2211935e|Aki betalált, az Nmecha!|Aki betalált, az Mesa.
 0.97|1c99a459|Itt támad az Arsenal!|Itt támad az arszenáll!
 0.97|1999532b|Ez akkora bomba volt, hogy remeg a háló!|Ez a korabomba volt, hogy lemeg a háló.
+0.97|1859494d|Itt örül a Leverkusen!|Itt örült a léverkúzen.
 0.97|17110eba|Aki a gólt lőtte, az Pedri!|Aki a gót lőtte, az Pedri.
 0.97|134c3086|Aki betalált, az Yamal!|Aki betalált, azja má!
 0.97|0ac67293|Aki a gólt lőtte, az Barella!|Aki a gót lőtte, az Barrella.
 0.97|09d2ed9e|Az ára 80 millió!|Az ára nyolcva millió.
+0.97|06d8429d|Aki betalált, az Nuamah!|aki betalált az nuváma.
 0.97|0484bd59|Aki a gólt lőtte, az Mbappé!|aki a gót lőtte az Mbappé.
 0.97|0471f9b2|Aki betalált, az Yıldız!|Aki betalált, az Ildiz.
 0.97|03eeb3e5|Aki a gólt lőtte, az Kanté!|A ki a gót lőtte az kanté.
 0.97|011bd341|Aki betalált, az Baena!|Aki betalált, az bajéna.
 0.97|01030b0d|Ez aranygól! Ezzel vége!|Ez aranygból. Ezzel vége.
 0.96|ff7f708f|Aki betalált, az Lautaro Martínez!|Aki betalált, az Lautaro Martinez.
+0.96|fb72641b|A másik oldalon a Leverkusen!|A másik oldalon a lever kuzen.
 0.96|ebb38e03|Állva tapsol az egész stadion!|Állva taksol az egész stadion!
 0.96|e898a1e3|Aki betalált, az Diogo Costa!|Aki betalált, az dióvókoszta.
 0.96|dfcde7cb|A választott csapat: Nyíregyháza!|A választott csapat nyíl egy háza.
 0.96|d4dc9c9b|Az ára 291 millió!|Az Ára 2.191 millió.
 0.96|cd2921bb|Ez a főnyeremény! Százmillió!|Ez a főnyelemény. Száz milió!
 0.96|c7aec960|Itt a félidő! Aki szomjas, most igyon!|Itt a félidő. Aki szomjas, most igyan.
+0.96|c35702a3|A neve: Aston Villa!|A neve Eston Villa.
 0.96|c1a7d64c|Az egyik oldalon a Real Madrid!|Az egyik oldalon a rámadrid.
 0.96|bd403ecd|Az egyik oldalon a Debrecen!|az egyik oldalon a deprecen.
 0.96|bb5a8e3c|A mai sztár neve: Lautaro Martínez!|A maisztár neve Loutáró Martínez.
@@ -1240,6 +1413,7 @@
 0.96|aa4ef42f|Óriási a hangulat a lelátón!|Óriási a hangulata lelától!
 0.96|a19b10f2|Itt csillog a trófea! Elviszi valaki?|Itt csillog a trófej, elviszi valaki.
 0.96|9f7658f7|A kapus megpuszilja a kapufát!|A kapus megpuszi éj a kapufát.
+0.96|9f33b43d|Az egyik oldalon a Videoton!|Az egyik oldalon a Videlton.
 0.96|99e358bd|Ezt nem hiszem el, elvették a gólt!|Ezt nem hiszem el, elvették a górt.
 0.96|97b4b51f|Örül a Marseille!|Örül a Marsej!
 0.96|969af262|Sporthír! Telt ház! A következő bevétel dupla!|Sportír, Tethász, a következő bevétel dupla.
@@ -1273,12 +1447,15 @@
 0.95|e4a187f9|Állj! Valaki teljesítette a küldetését!|Ej, valaki teljesítette a küldetését!
 0.95|ddef8556|A tárgyalóasztalnál most Réka ül!|A tárgyaló asztalán most réka ül.
 0.95|da971bce|Itt meccs lesz! Ellenfelet választ Niki!|Itt meccse lesz. Ellenfelhet válasszni ki.
+0.95|d80141b3|Aki most aláírt, az Maza!|Aki most aláért, az máza.
 0.95|d7f7139a|Itt a pénztár, és itt van Niki!|Itt a pénztán, és itt van Niki.
 0.95|c9bd1042|Az oldalháló rezgett csak!|Az oldalháó reszgett csak!
 0.95|be3f49ea|Aki a gólt lőtte, az Bellingham!|Aki a gót lőtte, az belinnem.
 0.95|be219100|Alkudozik, és számol Zsolt!|Akkudozik és számozsolt!
+0.95|b34f21a4|Épült és szépült: Videoton!|Éppült és szépült videóton!
 0.95|a36a78d6|Épült és szépült: Újpest!|Épp ült és szép ült, új best!
 0.95|a138357a|A másik oldalon a Sporting CP!|A másik oldalon a Sporting lészabon.
+0.95|a0990003|Az egyik oldalon a Lyon!|Az egyik oldalon a Leon.
 0.95|a01f48fd|Az egyik oldalon a Marseille!|Az egyik oldalon a Marszáj.
 0.95|9f45f046|Aki betalált, az Mijnans!|Aki betalált, az Menasz.
 0.95|913cab54|Épült és szépült: Debrecen!|Éppült és szépült, de becsen.
@@ -1293,12 +1470,15 @@
 0.95|6715d288|Ez rangadómező! Ellenfelet választ Niki!|Ez rangvadó mező. Ellenfelett válsz, Niki.
 0.95|66e01657|Épült és szépült: Real Madrid!|Éppült és szépült, Remadrid.
 0.95|619cb0a7|Állj! Valaki közel jár a küldetéséhez!|Ej, valaki közel jár a küldetéséhez!
+0.95|60acf02a|A másik oldalon a Videoton!|A másik oldalon a videóton.
 0.95|5fbaa25b|Itt a pénztár, és itt van Máté!|Itt a pénztán, és itt van Máté.
 0.95|5bc5ab39|Aki betalált, az Catamo!|Aki betalált, az Katámo.
 0.95|5abeedae|Aki a tárgyalóasztalnál ül, az Niki!|Aki a tágyaró asztalnál ül, az Niki.
 0.95|57fab995|Ez szép summa!|Eszép summa!
 0.95|577802e2|Elégedetten mosolyog Máté!|Elégedetten mosolyod, Máté!
+0.95|5319be18|A választott csapat: Lyon!|A választott csapat Leon.
 0.95|4cf484a4|Az egyik oldalon a Sporting CP!|Az egyik oldalon a Sporting lésszabon.
+0.95|4c710288|Aki most aláírt, az Maddison!|Aki most aláért, az Madison.
 0.95|42df7ada|A másik oldalon a Debrecen!|A másik oldalon a deblecen.
 0.95|42824652|Aki kihív valakit, az Zsolt!|Aki ki valakit az zsolt.
 0.95|42531d0a|Az új klubja: Barcelona!|Az új klubé a Barcelona.
@@ -1307,6 +1487,7 @@
 0.95|35c1a22f|Aki betalált, az Urblík!|Aki betalált, az Úrblik.
 0.95|34f36fed|A színe arany!|A színe aran.
 0.95|31e42fbb|Aki betalált, az Højlund!|Aki betalált, az hojlunt.
+0.95|2e085313|Aki betalált, az Van de Ven!|Aki betalálta, az van de fenn.
 0.95|2d191567|Épült és szépült: Feyenoord!|Éppült és szépült fejenord!
 0.95|27ca5891|A másik oldalon a Feyenoord!|A másik oldalon a fejenord.
 0.95|25542c58|Aki a gólt lőtte, az Aursnes!|A kiagót lőtte az Ausnes.
@@ -1316,22 +1497,30 @@
 0.95|21dd4e27|És nyert a Zalaegerszeg!|És nyert az a legesszeg!
 0.95|1b53b008|Aki betalált, az Hadj Moussa!|Aki betalált, az Hács Mossza.
 0.95|1aacd42f|Aki a gólt lőtte, az Szendrei!|A kiagót lőtte a szendrei.
+0.95|18a03359|Itt támad az Athletic Bilbao!|Itt támad az Atletik Bélbaó.
 0.95|1765f1b0|Megnyílt a középső kör!|Megnyílt a középsük kör.
 0.95|119b4664|A mai sztár neve: Bellingham!|A maisztár neve, Bellingen.
 0.95|11727ef7|Aki betalált, az Vitinha!|Aki betalált, az vittinja.
 0.95|0d9a2f3f|Épült és szépült: Chelsea!|Épp-ütt és szép-ütt, Chelsea!
 0.95|0a8e69e4|A sisakot most Réka viseli!|A sisakot most tréka viselé.
 0.95|02865c2c|Aki a gólt lőtte, az Bruno Fernandes!|Aki a Gólt lőtte, az Bruno Fernándezs.
+0.94|fd4bc41e|És nyert a Videoton!|És nyert a videóton!
 0.94|f93edd8a|Itt a helycsere! Két játékos helyet cserél!|Itt a hely csele. Két játékos helyet cselél.
 0.94|f90c38d6|Aki most aláírt, az Asensio!|aki most aláért az Álszenszió.
 0.94|f7a04087|Épít, építkezik Máté!|Épit építkezik, Máté!
 0.94|f702d593|Az új elnök neve Niki!|Az új elnök ne menik ki!
 0.94|f38b0da5|Itt támad a Zalaegerszeg!|Itt támad az a legesszeg!
 0.94|e8c32c4e|Épült és szépült: Galatasaray!|Éppült és szépült, Galata-Szarály!
+0.94|e702eb2d|Aki most aláírt, az Berenguer!|Aki most talál ért, az Berenger.
 0.94|e1073ef0|Aki a gólt lőtte, az Rice!|Aki a gót lőtte, az rász.
 0.94|dc3d54ec|Épült és szépült: Bayern München!|Éppült és szépült, Bayern Münzen.
 0.94|daccbb81|Ez Őrült kör! Ma minden jegy dupla!|Ez őrült kör. Ma minden égy dupla.
+0.94|d857f6cd|Épült és szépült: Lyon!|Éppült és szépült, Leon.
+0.94|d5d1474d|Aki most aláírt, az Nico Williams!|Aki most talál ért, az Nico Williams.
 0.94|cb93b1f1|A könyvelő is tapsol!|A könyvelő is taksol.
+0.94|c2ac32b2|Aki most aláírt, az Tresoldi!|Aki most talál ért, az Trezoldi.
+0.94|c154b181|Aki most aláírt, az Joelinton!|Aki most talál ért, az Joel Linton.
+0.94|b7b0724e|Az új klubja: Videoton!|Az új klubja, Viderton!
 0.94|ae80b87e|Itt örül a Real Madrid!|Itt örül a rá madrid!
 0.94|a7acffdf|Aki most aláírt, az Lautaro Martínez!|Aki most talál érte, az lautáró Martínez.
 0.94|a6e09fd4|Aki most aláírt, az Kulenovic!|Aki most talál ért, az Kulenovics.
@@ -1341,8 +1530,10 @@
 0.94|9d7d966c|Aki most aláírt, az Kvasina!|Aki most talál ért, az kvászina.
 0.94|9c2433e7|A mai sztár neve: Kocsis!|A mai stár neve, kocsi!
 0.94|981e5232|A vitrinbe új kupa kerül! Magasba emeli Niki!|A vitrínbe új kupa kerül, magasba emeléni ki.
+0.94|8f409a9b|Az egyik oldalon a Leverkusen!|Az egyik oldalannal éve kúzen.
 0.94|8b27ab20|Aki most aláírt, az Højbjerg!|Aki most talál ért, az hojbjerg.
 0.94|8a4dae6f|És nyert a Real Madrid!|És nyert a remadrid!
+0.94|85f32691|A másik oldalon a Lyon!|A másik oldalon a Leon.
 0.94|7f514eb1|Aki betalált, az Olise!|Aki betalált, az Olize.
 0.94|77666f19|A neve: Nyíregyháza!|A neve nyíl egy háza.
 0.94|73acab13|Aki a gólt lőtte, az Saka!|Aki a gót lőtte, a száka.
@@ -1361,6 +1552,7 @@
 0.94|444cad38|Eggyel beljebb lép Réka!|Egyre beljebb lépréka!
 0.94|3bc3d7ac|Aki most aláírt, az Pavlidis!|Aki most talál ért, az Pavlidis.
 0.94|2eec4d25|A vitrin előtt áll Máté!|A vitin előtt támáté.
+0.94|2ca87e34|Itt örül a RB Leipzig!|Itt örül a Ebbé Lájcig!
 0.94|2c679f11|Az új klubja: Celtic!|Az új klubja szelték!
 0.94|25bb0590|A mai sztár neve: Nmecha!|A mai isztán neve MESA.
 0.94|1d2bf223|A végeredmény: egy négy!|A végeredmé egy négy.
@@ -1370,22 +1562,27 @@
 0.94|08367def|A vitrin előtt áll Réka!|A vitinelőtáréka
 0.94|080d3cbb|Az új klubja: Napoli!|Az új klubé a Napoli.
 0.94|0688dd30|Aki betalált, az Malen!|Aki betalált, az málem.
+0.94|060cb8a0|Aki betalált, az Koch!|Aki betalált, azkor.
 0.94|046cae26|Aki a gólt lőtte, az Kolo Muani!|Aki a Gólt lőtte, az Kolomuelni.
 0.94|01c3f263|Aki most aláírt, az Matanovic!|Aki most talál ért, az Matánovics.
 0.93|fa7b5d12|A neve: Real Madrid!|A neve Rámadrid.
 0.93|f666526e|Aki most aláírt, az Rabiot!|Aki most talál ért, az rabió.
 0.93|f533ba84|Aki most aláírt, az Machado!|Aki most talál ért, az masádó.
+0.93|f4de338d|Itt örül a Videoton!|Itt örül a videóton!
+0.93|f2b25366|Aki most aláírt, az Retsos!|Aki most talál ért, az recosz.
 0.93|f0229826|Az új klubja: Galatasaray!|Az új klubja, Galatasarály.
 0.93|ebf8ef36|Aki most aláírt, az Haaland!|Aki most talál ért, az Háland.
 0.93|e90aee15|Itt örül a Celtic!|Itt örül a szeltük!
 0.93|e6a49743|Egy kör megvan, itt az ötvenmillió!|Egy könyv megvan, itt az ötven milió.
 0.93|e3b0acc0|Örül a Sporting CP!|Örül a Sporting lésszabon!
 0.93|e0b86dda|Aki a gólt lőtte, az Arokodare!|Aki a gót lőtte, az a rokodára.
+0.93|dcf9fb5d|Épült és szépült: Eintracht Frankfurt!|Éppült és szépült Eintrát-Frankfurt.
 0.93|d881781d|Aki most aláírt, az Djukanovic!|Aki most talál érte, az Gyukánovics.
 0.93|d6adb97d|Itt örül a Debrecen!|Itt Örül a deblecen!
 0.93|ced2e180|Aki most aláírt, az Baena!|Aki most talál ért, az Baena.
 0.93|c4e9ce27|Aki betalált, az Bruno Fernandes!|Aki betalált, az Bruno Fernández.
 0.93|c2d8131d|Aki most aláírt, az Brandt!|Aki most talál ért, az Brandt.
+0.93|c12e7017|Aki most aláírt, az Zsótér!|Aki most talál ért, az Zsótér.
 0.93|bd380750|A mai sztár neve: Diogo Costa!|A ma instán neve Diogo Costa.
 0.93|b28376b8|Itt meccs lesz! Aki ellenfelet választ, az Niki!|Itt match lesz. Aki ellenfelett választ, az Niki.
 0.93|ae139989|Üres a kassza! Kölcsönt vesz fel Réka!|Üdös a kassza! Kölcsönt vesz fel réka!
@@ -1393,10 +1590,12 @@
 0.93|a5cb5334|Itt támad a Debrecen!|Itt támad a deblecen.
 0.93|a3dd1713|A mai sztár neve: Bruno Fernandes!|A maisztár neve Bruno Fernández.
 0.93|a3934b03|Egy séta! Oda megy, ahova akar!|Egy sétál. Oda megy a hova akar.
+0.93|9eba989e|A másik oldalon a Newcastle!|A másik oldalon a nyukkász.
 0.93|90fa47fd|És nyert a Bayern München!|És nyert a Bayern Münzen!
 0.93|8e271055|Aki betalált, az Szoboszlai!|aki betalált a szoboszlaj.
 0.93|8de6e250|Aki most aláírt, az Amato!|Aki most talál ért, az amató.
 0.93|8c953ae2|Aki most aláírt, az Jurek!|aki most talál ért az Jurek.
+0.93|87b8d9c4|Itt támad a Videoton!|Itt támad a videóton!
 0.93|80879434|Egy pillanat, itt a videóbíró!|Egy pillanat itt a videó bió.
 0.93|7f716d6e|Aki a gólt lőtte, az Vitinha!|Aki a gót lőtte, az vitinja.
 0.93|7ef3194c|Aki most aláírt, az Barella!|Aki most talál ért, az Barrella.
@@ -1409,22 +1608,30 @@
 0.93|64668928|Itt támad a Marseille!|Itt támad a Marszáj!
 0.93|638eba31|Aki most aláírt, az Valente!|Aki most talál ért, az valente.
 0.93|5e844964|Egyeztek! Megvan a csere!|Egyesztek! Megvan a csele!
+0.93|5d559502|Az új klubja: Athletic Bilbao!|Az új klubja, Atletik Bébaó.
+0.93|570888f9|Aki most aláírt, az Jackson!|Aki most talál ért, az Jackson.
+0.93|54706f95|Aki most aláírt, az Molnár!|Aki most a áért, az Molnár.
 0.93|532dfcd2|Aki a tárgyalóasztalnál ül, az Zsolt!|Aki a tárgyal osztalná ül, az Zsolt.
 0.93|50c4cd53|Aki most aláírt, az Corbu!|Aki most talál ért, az Korbu.
 0.93|4f698cca|Aki most aláírt, az Matko!|Aki most talál ért, az Matkó.
 0.93|4bdf04c1|Aki most aláírt, az Nygren!|Aki most talál ért, az nüggren.
 0.93|44736057|Ez trófea! Aki magasba emeli, az Niki!|Esztrófa! Aki magasba emelégi, az Niki!
+0.93|3deb0cbb|A neve: Leverkusen!|A neve Léverküzen.
+0.93|3d9a1fa8|Az új klubja: Lyon!|Az új klubja Leon.
 0.93|3a59bf2a|Itt meccs lesz! Aki ellenfelet választ, az Réka!|Itt match lesz. A ki ellen felett választ az Réka.
+0.93|1d96821d|Az egyik oldalon a Newcastle!|Az egyik oldalon a nyukkász.
 0.93|1324f6a9|Az új klubja: Roma!|Az új klubi a Róma.
 0.93|124051f7|A díszpáholyban suttognak! Most Réka dönt!|a díszpáhajban suttognak. Most réka dönt!
 0.93|0f1e6f62|Aki most aláírt, az Németh!|Aki most talál ért, az Német.
 0.93|0c1a0e64|Ez a szín most sárga!|Ez a színmos sárga.
 0.92|fad299dc|Itt örül a Vasas!|Itt törül a vasás.
+0.92|f955ffa8|Az új klubja: Leverkusen!|Az új klubja Lévek Kuzen.
 0.92|f1f8b619|Örül a Liverpool!|Ödül a liverpúl.
 0.92|edc6ab1f|A mai sztár neve: Koszta!|a mai sztármevek kozta.
 0.92|e160e5fb|A mai sztár neve: Palmer!|A maiszter neve Pámer.
 0.92|dc850247|Aki most aláírt, az Yamal!|aki most aláért az jamá.
 0.92|db815f54|Aki a gólt lőtte, az Yamal!|Aki a gót lőtte, azja már!
+0.92|d5134eec|Aki most aláírt, az Luis Suárez!|Aki most talál érte, az Luis Suárez.
 0.92|cf664142|Aki a gólt lőtte, az Nygren!|aki a gót lőtte, az nüggrem.
 0.92|ce862c26|Örül a Debrecen!|Örül a deblecen!
 0.92|b79c2163|Aki a gólt lőtte, az Olise!|Aki a gót lőtte, az Olyze.
@@ -1443,9 +1650,11 @@
 0.92|5fa8eb50|Itt támad a Galatasaray!|Itt támad a Galatasarály!
 0.92|5c6f3df7|A mai sztár neve: Catamo!|A maisztán neve, Katámo.
 0.92|5a959cb2|A mai sztár neve: Šeško!|A maisztármeve, Seszkó
+0.92|4a2a5610|Aki betalált, az Nkunku!|Aki betalált, azunk unko.
 0.92|3c7878ef|Aki most aláírt, az Arokodare!|aki most talál érte az arokodáre.
 0.92|33d0d5ae|Aki a gólt lőtte, az Catamo!|Aki a gót lőtte, az Katámo.
 0.92|322090d1|Örül a Celtic!|Örül a szelték!
+0.92|23335bd0|Három aranyklubja már van! Vigaszdíj, húszmillió!|Három aranykubja már van. Vigaszti húsz millió!
 0.92|20a38267|Itt örül a Galatasaray!|Itt örül a Galatasarály!
 0.92|1efa8089|Itt az új fiú, friss mezben!|Itt az új fiú, Frézs Mezben.
 0.92|14196601|És nyert a Fenerbahçe!|És nyert a Fenelbacse!
@@ -1455,22 +1664,29 @@
 0.92|0a1ab0d5|Ez trófea! Aki magasba emeli, az Réka!|Esztrófál, aki magasba emelik az réka.
 0.92|04cc9dd9|Az ára 86 millió!|Az Árany 86 millió.
 0.91|f698e056|Aki most aláírt, az Julián Alvarez!|Aki most talál érte, az Húlián Ávarez.
+0.91|f13405b8|A választott csapat: Club Brugge!|A választott csapat, klub is!
 0.91|f106c5a2|Állj! Itt nem jut át senki!|Ej, itt nem jut át senki.
 0.91|ebaff7fa|Aki most aláírt, az Dembélé!|Aki most talál érte, az Dem Bélé.
 0.91|eb8ee535|Sporthír! Beázott az öltöző, tízmillió a javítás!|Sporthir, beázott az öltöző 10 millió ajavítás.
 0.91|e8504ddc|Aki most aláírt, az Bellingham!|Aki most talál ért, az Belinge.
 0.91|e7978dfa|Aki most aláírt, az Bognár!|Aki most talál érte, az Bognár.
+0.91|e3cdb5f3|Az új klubja: Diósgyőr!|Az új klubja Dióskőr.
+0.91|d4b2215d|Az új klubja: Newcastle!|Az új klubé a nyúkász.
+0.91|d3be2573|Aki most aláírt, az Borvető!|Aki most talál érte, az borvető.
 0.91|ca3f60aa|Aki a gólt lőtte, az Herc!|aki a bót lőtte az herc.
 0.91|c7a6c04a|Az állás most négy kettő!|Az állás most még kettő.
 0.91|c44e2fbd|Ajánlat érkezett! Most Máté dönt!|Ajánlat érkezett! Mostmát érdemt!
 0.91|b539a2c2|Aki most aláírt, az Guirassy!|Aki most talál érte, az Giraszi.
 0.91|ae41fd66|Aki most aláírt, az Højlund!|Aki most talál érte, az hojlund.
+0.91|aad5d037|Aki most aláírt, az Burkardt!|aki most talál érte az burkárt.
 0.91|a99f42a3|Aki most aláírt, az Horváth!|Aki most talál érte, az Horváth.
 0.91|a4e64212|Az egyik oldalon a Feyenoord!|Az egyik oldalon a fejen old.
 0.91|927fddc5|Örül a Honvéd!|Ödül a honvéd!
+0.91|9118b652|Az egyik oldalon a Club Brugge!|Az egyik oldalon a klub bős.
 0.91|8e50d0c8|A kesztyű már füstöl!|A KESZTŐ MÁRFÜSTÖL!
 0.91|8ac3b717|Büfé, sál, jegy!|Büffé Sávjegy!
 0.91|857d0795|A mai sztár neve: Amato!|A mai szármeve a mató.
+0.91|791ea9f1|Aki betalált, az Jota Silva!|Aki betalált, az Zsotász írva.
 0.91|7458670b|A neve: Galatasaray!|A neve Galatasarály.
 0.91|6edd4a1f|A mai sztár neve: Luis Suárez!|A maisztár meme, Luis Suárez.
 0.91|5fc5928c|Itt ma nehéz gólt lőni!|Itt ma nehéz kótlőni.
@@ -1481,24 +1697,35 @@
 0.91|201e3194|Eggyel kijjebb lép Máté!|Egyet kiebb lép, Máté!
 0.91|16edd9b5|Eggyel beljebb lép Niki!|Egyre beleblépni ki!
 0.91|164a337b|Örül a Napoli!|Örül a Nápolé!
+0.91|12085d44|Aki most aláírt, az Vanaken!|Aki most talál érte, az van náken.
+0.91|0f96630b|Aki most aláírt, az Németh Dániel!|Aki most talál ért, az Németh Tániel.
 0.91|0cb42e01|Aki most aláírt, az Szendrei!|aki most talál ért a szendrei.
 0.91|0a664821|Aki most aláírt, az Palmer!|Aki most talál érte, az Palmer.
 0.91|052d5094|A vitrin előtt áll Niki!|A vikin előtt állni ki!
 0.90|f6b5294e|A díszpáholyban suttognak! Most Niki dönt!|a díszpáhajban suttognak. Most nik időnt!
 0.90|f40f3175|Aki kihív valakit, az Niki!|Aki ki, valakit vaszni ki.
 0.90|f0b73646|Örül a Fenerbahçe!|Örül a fenelbacse!
+0.90|ea747989|Aki most aláírt, az Nuamah!|Aki most talál érte, az Nuáma.
 0.90|e873ce6a|A mai sztár neve: Pavlidis!|A mai stármemve, Pavlidis.
 0.90|dd9d5c92|Aki most aláírt, az Cherki!|Aki most talál érte, az serki.
 0.90|d8c1dedb|Állj! Jön a videóbíró!|Ej, jön a videó, Bíró!
+0.90|d69cdc16|Itt örül a Newcastle!|Ittörül a nyukkász.
 0.90|cebda84a|Aki most aláírt, az Nmecha!|Aki most talál ért, az Mesa.
+0.90|cda4c8d1|Az új klubja: RB Leipzig!|Az új klubja ebélájcik.
 0.90|c941eff1|Aki most aláírt, az Malen!|Aki most aláért, az málem.
+0.90|bf938b1f|És nyert a Newcastle!|és nyert a nyukász.
+0.90|be8146ff|Az ára 301,5 millió!|Az ára 301 és 0,5 millió.
 0.90|b8590748|Aki a gólt lőtte, az Højlund!|A kiagólt lőtte az hojlont.
 0.90|b5166214|A kihívó Réka!|A kívó Réka!
+0.90|98df3ac6|A neve: Eintracht Frankfurt!|A neve Eintrott Frankfurt.
 0.90|98c0b764|A kihívó Niki!|a kívóniki.
 0.90|889e34f4|Aki most aláírt, az Rice!|Aki most talál ért, az rász.
 0.90|8836b69a|Az ára 214 millió!|Az ára 2-től 114 millió.
 0.90|8757f666|Aki most aláírt, az Kanté!|Aki most talál érte, az Kanté.
+0.90|8134b157|Itt támad a Club Brugge!|Itt támad a klubbrős.
 0.90|8106d15b|Aki a gólt lőtte, az Machado!|Aki a gót lőtte, az Masado.
+0.90|7ce767a5|Aki most aláírt, az Orbán!|Aki most talál érte, az Orbán.
+0.90|7cd4078c|A másik oldalon a Club Brugge!|A másik oldalon a klub bűs.
 0.90|73daa09b|Aki betalált, az Højbjerg!|Aki betalált, az Hojbjelk.
 0.90|7212a187|Ez sárga lap!|Eszárgalap!
 0.90|70b1d686|Aki most aláírt, az Mbappé!|Aki most talál érte az MBAP-é?
@@ -1512,6 +1739,8 @@
 0.90|3d0ddc7c|Aki most aláírt, az Isak!|aki most talál érte az iszak.
 0.90|3c78a1d5|Aki most aláírt, az Šeško!|aki most talál ért a seskó.
 0.90|3796fef2|Állj, még nincs vége!|Ej, még nincs vége.
+0.90|2e59728a|Aki most aláírt, az Barnes!|Aki most talál ért, az bász.
+0.90|278c927d|A választott csapat: RB Leipzig!|A választott csapat MB Lájcig.
 0.90|2761562b|Aki betalált, az João Pedro!|Aki betalált, az új Pedro.
 0.90|101553a9|Aki most aláírt, az Pedri!|Aki most talál érte, az Pedri.
 0.90|03059465|Aki most aláírt, az Durán!|Aki most talál érte, az Durán.
@@ -1523,13 +1752,17 @@
 0.89|b5f227f5|A mai sztár neve: Szamosi!|A mai isten neve, szamosi!
 0.89|b4d2b3b2|A vevő Niki!|A verőniki.
 0.89|a780eb5b|Ez trófea! Magasba emeli Niki!|Ez trófá. Magasba emeléni ki!
+0.89|9b57d706|Épült és szépült: RB Leipzig!|Éppült és szépült, Erbél Ákcik.
+0.89|9329178a|Aki most aláírt, az Schick!|Aki most talál érte, az sik!
 0.89|8d15d251|A mai sztár neve: Haaland!|A mai stámeve halland.
+0.89|779add9b|Itt az örökrangadó! Ősi riválisok, hatvanmillió a tét!|Itt az Örök Rangadó, őssi riválisok 60 millió adtét.
 0.89|6e4e09be|Itt örül a Nyíregyháza!|Itt örül a nyél egy háza.
 0.89|5f42adf4|Aki a gólt lőtte, az Dárdai!|Aki a gót lőtte, az Dátai.
 0.89|546b474e|Aki a gólt lőtte, az Koné!|Aki a gót lőttel, az kone.
 0.89|4d9afb4c|A mai sztár neve: Dárdai!|A mai stár nevet, dárta-i!
 0.89|4cc77a23|A mai sztár neve: William Gomes!|A maiszt a neve William Gómes.
 0.89|383525f5|Aki a gólt lőtte, az Szalai!|aki a gót lőtte a szalaj.
+0.89|2d97ccc0|A neve: Lyon!|A neve, Leon.
 0.89|2d10b593|A mai sztár neve: Osimhen!|A mai istámeve osz imen.
 0.89|1d60ffb4|A mai sztár neve: Rabiot!|A mai sztármeve Rabiú.
 0.89|0fab0f03|Aki most aláírt, az Hős!|aki most talál érte az hős.
@@ -1546,8 +1779,11 @@
 0.88|bc8c6076|Aki most aláírt, az Szalai!|Aki most talál érte a szalai.
 0.88|b27b4aab|A neve: Feyenoord!|A neve Fejnord.
 0.88|af3bc611|A bank ötvenmilliót ad, de vissza is kéri!|A bank 50 milliót ad, de vissza is kéri.
+0.88|92f62fda|Aki most aláírt, az McGinn!|Aki most talál érte, az Mekin.
 0.88|840edf27|A mai sztár neve: Jurek!|A ma isten neve, Jurek!
+0.88|793dc501|Itt támad a Leverkusen!|Itt támad a Lever Kuzem.
 0.88|786efab0|Aki a gólt lőtte, az João Pedro!|Aki a gót lőtte, a Zsúpedró.
+0.88|7243c41c|Aki most aláírt, az Van de Ven!|Aki most talál érte, az van de fenn.
 0.88|5203aa10|Aki most aláírt, az Kolo Muani!|Aki most talál érte, az Kolomuáni.
 0.88|47f69d2a|Egy hajszálon múlt!|Egy hajszálom volt.
 0.88|47f2690f|A mai sztár neve: Matko!|A ma isten neve Matkó.
@@ -1563,7 +1799,9 @@
 0.87|f9f37cbc|A mai sztár neve: Højbjerg!|A mai isteneve hojbjeg.
 0.87|f24fbe89|A neve: Arsenal!|A neve ozenáll.
 0.87|ec86495f|Ez helycsere! Két bábu helyet cserél!|Ezhelyek csele, két bábohelyek cserél.
+0.87|e6640a80|Itt a Kupaeste, és vele ötvenmillió!|Itt a kupástá és bele ötven milió.
 0.87|de48ab89|Egy csel, még egy csel!|Egy se, még egy se!
+0.87|daf2ce71|És nyert a Club Brugge!|És nyert a klubbűs!
 0.87|ce6537e0|Aki a tárgyalóasztalnál ül, az Réka!|Aki a tártya osztalná ül, az Réka.
 0.87|9fe105b1|A mai sztár neve: Asensio!|A mai szem neve, Asensio.
 0.87|997b2066|A mai sztár neve: Dembélé!|A mai stár neve, den Béli.
@@ -1600,23 +1838,35 @@
 0.85|df0437c7|A mai sztár neve: Szendrei!|A mai stár neve, Szent Ré.
 0.85|deda92f6|A mai sztár neve: Kane!|A maisztár neve, Kim.
 0.85|d77b3f0f|Ünnepelhet Réka!|Jönepehet, Réka!
+0.85|b9491f8a|És nyert a Lyon!|És nyert a lényom.
 0.85|b782002d|Aki most aláírt, az João Pedro!|Aki most talál ért, az Jó Pedro.
 0.85|934dbff0|Örül a Feyenoord!|Örül a fejen old!
 0.85|645711e4|Üzlet! Új gazdánál a klub!|Üzlet, úgy gazdálna a klub!
+0.85|25553efe|Aki most aláírt, az Jota Silva!|Aki most találját, az Zsotász hílva.
 0.85|108f37fe|Épült és szépült: Paks!|Épp ötöszépült, paks.
+0.84|e9b75a5d|Aki most aláírt, az Tolisso!|Aki most aláért, aztól veszó.
 0.84|e12bdaf4|Aki most aláírt, az Torreira!|aki most talál ért a sztorérra.
+0.84|a6866d04|Aki most aláírt, az Nkunku!|Aki most talál érte, azunk unko.
+0.84|75abe096|Aki most aláírt, az Koch!|Aki most talál érte, azkor.
 0.84|61543534|Örül a Paks!|Érdül a paks.
-0.83|d5134eec|Aki most aláírt, az Luis Suárez!|aki most aláért az új szuárez.
+0.83|cf835362|A másik oldalon a RB Leipzig!|A másik oldalon a RB látszik.
+0.83|bbb1ade2|Az egyik oldalon a RB Leipzig!|Az egyik oldalona R.B. látszik.
+0.82|7af24949|Itt örül a Lyon!|Itt érül a liom.
 0.82|585f2896|A mai sztár neve: Corbu!|A mai isten neve korbú.
 0.82|419b70bf|Aki a gólt lőtte, az Kane!|Aki a gót lőtte, az Kim.
 0.81|74874664|Aú! Oda húszmillió!|Ó, ott a húsz millió.
+0.80|9469d568|Épült és szépült: Newcastle!|Épp ötösszépült nyukász.
 0.80|817ab09d|A mai sztár neve: Bognár!|A ma isteneve búnár.
 0.80|578acdac|A mai sztár neve: Szalai!|A ma is tanámevert szalai.
 0.80|4882b4c2|Itt a mesterhármas, ötvenmillió a jutalom!|Itt a Mester 3-as 50 millió ajutalom.
 0.80|2bde3a00|A mai sztár neve: Gouiri!|A ma is tan neve, Guili.
+0.80|091a3bc2|A neve: RB Leipzig!|A neve Erbél Árcsik.
 0.79|5bf4ff98|A mai sztár neve: Koné!|A ma istármévek koni!
+0.79|4dccf278|Itt támad a RB Leipzig!|Itt támad a R.B. Lácsik.
 0.78|df1f38a9|Ujjheggyel, de kivédte!|Hogy egy eldeg kivétel!
+0.78|aac43d0c|A neve: Club Brugge!|A neve kubis!
 0.78|67b9d55c|Örül a Győr!|Erül a nyőr!
+0.78|551dc9c7|És nyert a RB Leipzig!|És nyerted Bélácsik!
 0.78|37f46012|Megnyíltak a páholyok!|Menjetek a páholyok!
 0.78|2ba78ce2|A mai sztár neve: Szoboszlai!|A mai estámevet szoboszolj!
 0.78|188eb66c|A mai sztár neve: Pedri!|Oma is tanámeve pedri.
@@ -1626,6 +1876,7 @@
 0.76|4d71661b|A végeredmény: egy nulla!|A végedetmény ennújla.
 0.76|3e9f3d09|Örül az Ajax!|Örül a zajokz.
 0.75|0445d630|Aláírták!|Aláértek!
+0.74|fe3fd860|Itt örül a Club Brugge!|Itt örül a tubus.
 0.74|378c7ae0|A mai sztár neve: Aursnes!|A mai stármévet ólsz nesz.
 0.74|29debec7|A mai sztár neve: Brandt!|A mai isterméve, brönt!
 0.73|ba249252|A végeredmény: egy kettő!|A végeredmény 1-2.
@@ -1639,6 +1890,7 @@
 0.71|60091edb|A végeredmény: nulla kettő!|A végeredmény 0,2.
 0.71|501fab48|A végeredmény: nulla négy!|A végeredmény 0,4.
 0.71|4c11a3ce|A végeredmény: egy három!|A végeredmény 1-3.
+0.71|2ebec221|Az új klubja: Club Brugge!|Az új klubi aktúbus.
 0.71|18ae6d01|A végeredmény: három egy!|A végeredmény 3-1
 0.69|c8879dbb|Átigazolási időszak! Most igazolhat Zsolt!|Átigazolási időszak. Most igazolhat solt!
 0.69|b55d36e1|A végeredmény: három kettő!|A végeredmény 3-2.
@@ -1653,6 +1905,7 @@
 0.67|55ba131b|Az új bajnok Zsolt!|Az új bajnoksolt.
 0.67|4fec7ab5|Az állás most három egy!|Az állás most 3-1.
 0.67|420edbef|A tárgyalóasztalnál most Máté ül!|A tárgyaló asztalnál most már tégül.
+0.67|365f7649|Épült és szépült: Club Brugge!|Épp ötösszépült, tovább üs!
 0.67|12809bb5|Új taktikát kért Zsolt!|Új taktikát kértsolt!
 0.67|0f29c834|Épít, építkezik Zsolt!|Éppít, éppítkezik Solt!
 0.66|285ea926|A kihívó Zsolt!|a kihívósolt.
