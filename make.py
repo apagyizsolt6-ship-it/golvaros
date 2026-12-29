@@ -1,21 +1,30 @@
-import wave,re,os,shutil
+import wave,re,os,sys,difflib,subprocess
 import numpy as np
+from gen import out
 from piper import PiperVoice, SynthesisConfig
 from faster_whisper import WhisperModel
-v=PiperVoice.load('hu_HU-imre-medium.onnx'); m=WhisperModel('medium',compute_type='int8')
+SH,N=int(sys.argv[1]),int(sys.argv[2])
+v=PiperVoice.load('hu_HU-imre-medium.onnx'); m=WhisperModel('medium',compute_type='int8',cpu_threads=4)
 def rd(p):
     w=wave.open(p); return np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768,w.getframerate()
 def load(p):
     a,s=rd(p); n=int(len(a)*16000/s); return np.interp(np.linspace(0,len(a)-1,n),np.arange(len(a)),a).astype(np.float32)
-T=['Ez gól!','Ez góól!','Ez góóól!','És ez gól!','Igen, ez gól!','Ez az, gól!','Ez gól, ez gól, ez gól!','Ez hatalmas gól!','Ez gyönyörű gól!','Ez óriási gól!','Az gól!','Bent van a labda, ez gól!']
-SET=[(1.0,.667,.8),(1.3,.5,.6),(1.6,.5,.6),(2.0,.5,.6),(2.0,.2,.2),(2.6,.4,.4)]
-for d in('proba','hang'): shutil.rmtree(d,ignore_errors=True)
-os.makedirs('hang'); out=[]
-for k,t in enumerate(T):
+norm=lambda t:re.sub(r'(.)\1+',r'\1',re.sub(r'[^\w]','',t.lower()))
+SET=[(1.0,.667,.8),(1.05,.5,.6),(1.15,.4,.5),(1.0,.4,.4),(1.15,.15,.2),(1.1,.667,.6),(1.25,.4,.4),(.95,.5,.6)]
+os.makedirs('ki',exist_ok=True); log=[]
+for k,(h,(d,s)) in enumerate(sorted(out.items())):
+    if k%N!=SH: continue
+    must=[w for w in('zsolt','niki','máté','réka') if w in d.lower()]; best=None
     for i,(a,b,c) in enumerate(SET):
-        p=f'hang/{k:02d}_{i}.wav'
-        with wave.open(p,'wb') as f: v.synthesize_wav(t,f,syn_config=SynthesisConfig(length_scale=a,noise_scale=b,noise_w_scale=c))
-        s=list(m.transcribe(load(p),language='hu',beam_size=5,word_timestamps=True)[0])
-        x=' '.join(q.text.strip() for q in s); w=[(z.word.strip(),round(float(z.start),2),round(float(z.end),2),round(float(z.probability),2)) for q in s for z in (q.words or []) if 'gól' in z.word.lower()]
-        out.append(f'{k:02d}_{i} {"OK" if w else "--"} {len(rd(p)[0])/22050:.2f}s | {t} | {x} | {w}')
-open('hang/atirat.txt','w',encoding='utf-8').write('\n'.join(out)+'\n')
+        p=f'{h}_{i}.wav'
+        with wave.open(p,'wb') as f: v.synthesize_wav(s,f,syn_config=SynthesisConfig(length_scale=a,noise_scale=b,noise_w_scale=c))
+        x=' '.join(q.text.strip() for q in m.transcribe(load(p),language='hu',beam_size=3)[0]); y=norm(x)
+        r=max(difflib.SequenceMatcher(None,norm(t),y).ratio() for t in(d,s))
+        if must and not all(w in y for w in must): r-=.3
+        if best is None or r>best[0]: best=(r,p,x)
+        if r>=.97: break
+    a,sr=rd(best[1]); e=np.where(np.abs(a)>.012)[0]; a=a[max(0,e[0]-600):e[-1]+1500]
+    q=np.sqrt(np.mean(a[np.abs(a)>.02]**2)); a=np.clip(a/q*.15,-.97,.97)
+    with wave.open(f'ki/{h}.wav','wb') as f: f.setnchannels(1);f.setsampwidth(2);f.setframerate(sr);f.writeframes((a*32767).astype(np.int16).tobytes())
+    log.append(f'{best[0]:.2f}|{h}|{d}|{best[2]}'); print(log[-1],flush=True)
+open(f'ki/log_{SH}.txt','w',encoding='utf-8').write('\n'.join(log)+'\n')
