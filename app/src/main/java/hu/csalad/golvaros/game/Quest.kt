@@ -13,7 +13,7 @@ const val SWAP_PRICE = 50
 /** Ennyi kész feladatnál szól a játék, hogy valaki közel jár. */
 const val NEAR = 3
 
-enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, STARS, STAR_WINS, COLORS, POWER, FULL, GOLD_MIX }
+enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, STARS, STAR_WINS, COLORS, POWER, FULL, GOLD_MIX, SEATS, TEMPLES }
 
 /**
  * Egy küldetés egyik feladata. A célszámok sorban a rövid, a normál és a hosszú játékhoz tartoznak;
@@ -59,7 +59,9 @@ class Task(
         }
         return when (kind) {
             Kind.CLUBS -> own.size
-            Kind.ARENAS -> own.count { game.level(it.code) == MAX_LEVEL }
+            Kind.ARENAS -> own.count { game.level(it.code) >= ARENA }
+            Kind.SEATS -> own.sumOf { seats(it.code, game.level(it.code)) } / 1_000
+            Kind.TEMPLES -> own.count { game.level(it.code) == TEMPLE }
             Kind.WINS -> sum(stats.wins)
             Kind.FINAL -> sum(stats.finals)
             Kind.SQUADS -> own.count { game.staffOf(it.code).size == staffNames.size }
@@ -75,7 +77,7 @@ class Task(
             Kind.COLORS -> own.map { it.group }.distinct().size
             Kind.POWER -> own.maxOfOrNull { game.basePower(it) } ?: 0
             // Aréna (3 szint) és teljes keret (3 játékos) ugyanannál a klubnál
-            Kind.FULL -> own.maxOfOrNull { game.level(it.code) + game.staffOf(it.code).size } ?: 0
+            Kind.FULL -> own.maxOfOrNull { minOf(ARENA, game.level(it.code)) + game.staffOf(it.code).size } ?: 0
             Kind.GOLD_MIX -> own.count { it.group == Group.ARANY }.coerceAtMost(target(game) - 1) +
                 game.trophiesOf(index).size.coerceAtMost(1)
         }
@@ -185,6 +187,13 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         Task(Kind.STARS, "Legyen # klubodnak sztárja", 3, 3, 3),
         Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 1, 2, 3),
         Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 120, 180)
+    ),
+    TABOR(
+        "Százezres tábor",
+        Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
+        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 100, 100, 100),
+        Task(Kind.TEMPLES, "Építs # Focitemplomot", 1, 1, 1),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 5)
     );
 
     fun doneCount(game: Game, index: Int): Int = tasks.count { it.done(game, index) }

@@ -28,6 +28,7 @@ import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.game.ticket
 import hu.csalad.golvaros.game.upgradePrice
+import hu.csalad.golvaros.game.seats
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -61,6 +62,9 @@ class GameTest {
         assertEquals("–0,5 M", money(-1))
         assertEquals(15, upgradePrice(Board.clubs.getValue("JUV")))
         assertEquals(million(96), ticket(Board.clubs.getValue("RMA"), 3))
+        assertEquals(listOf(108, 123, 153, 173, 197).map(::million), (4..8).map { ticket(Board.clubs.getValue("RMA"), it) })
+        assertEquals(million(35), ticket(Board.clubs.getValue("FTC"), 8))
+        assertEquals(listOf(0, 3_700, 11_000, 22_043), (4..7).map { seats("FTC", it) })
     }
 
     @Test
@@ -425,6 +429,26 @@ class GameTest {
     }
 
     @Test
+    fun onlyTheColourOfTheFieldCanBeBuilt() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(900), pos = 17), Player("b", "B", 1))
+            .copy(owners = mapOf("AJA" to 0, "CEL" to 0, "RMA" to 0), levels = mapOf("AJA" to 3))
+        assertEquals("AJA", g.field.code)
+        assertEquals(setOf("AJA", "CEL"), g.upgradable().map { it.code }.toSet())
+        assertEquals(1, Rules.upgrade(g, "CEL").turn)
+        // Az aréna belsejében két lépés jár, de a második is csak arénában
+        val once = Rules.upgrade(g, "AJA")
+        assertEquals(Phase.UPGRADE, once.phase)
+        assertEquals(listOf("AJA"), once.upgradable().map { it.code })
+        val twice = Rules.upgrade(once, "AJA")
+        assertEquals(5, twice.level("AJA"))
+        assertEquals(1, twice.turn)
+        assertEquals(million(890), twice.players[0].money)
+        val temple = g.copy(levels = mapOf("AJA" to 8), turn = 1, round = 5)
+        assertEquals(5, temple.power(Board.clubs.getValue("AJA")))
+        assertEquals(million(910), Rules.endTurn(temple).players[0].money)
+    }
+
+    @Test
     fun oneDieMovesOneToSix() {
         repeat(60) { seed ->
             val g = Rules.roll(
@@ -651,6 +675,8 @@ class GameTest {
             val spent = LongArray(6)
             var inner = 0; var innerN = 0; var gold = 0; var goldN = 0
             var matches = 0; var starCount = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
+            var temples = 0; var firstTemple = 0; var withTemple = 0; var topTicket = 0L; var big = 0; var sells = 0; var templeWins = 0; var ups = 0; var chances = 0
+            val reached = IntArray(9)
             val cash = LongArray(4)
             repeat(total) { seed ->
                 val random = Random(seed * 7 + rounds * 10_000 + count)
@@ -664,6 +690,10 @@ class GameTest {
                         if (p.goldOpen && !old.players[i].goldOpen) { gold += game.round; goldN++ }
                     }
                     if (game.clashSeq != old.clashSeq) draws++
+                    if (old.phase == Phase.SELL) sells++
+                    if (old.phase != Phase.UPGRADE && game.phase == Phase.UPGRADE) chances++
+                    if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 8 && game.levels.values.count { it == 8 } == 1) { firstTemple += game.round; withTemple++ } } }
+                    game.players.forEachIndexed { i, p -> if (p.stats.tickets - old.players[i].stats.tickets >= million(100)) big++ }
                     if (old.phase == Phase.DERBY_REPLY && game.derby?.match != null) {
                         val d = game.derby!!
                         val diff = old.power(Board.clubs.getValue(d.club)) - old.power(Board.clubs.getValue(d.rivalClub!!))
@@ -678,6 +708,9 @@ class GameTest {
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
                 starCount += game.stars.size
+                temples += game.levels.values.count { it == 8 }
+                topTicket += game.players.maxOf { it.stats.bestTicket }
+                if (withTemple >= 0 && game.templesOf(game.ranking().first()).isNotEmpty()) templeWins++
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
@@ -692,6 +725,7 @@ class GameTest {
             val people = total * count
             println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 sztar/fo ${starCount * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
             println("MERES $rounds/$count/$start megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
+            println("MERES $rounds/$count/$start epites templom/jatek ${temples * 10 / total}/10, van templom ${withTemple * 100 / total}% elso ${firstTemple / maxOf(1, withTemple)}. kor, gyoztesnek van ${templeWins * 100 / total}%, legnagyobb jegy ${topTicket / 2 / total} M, 100M+ jegy ${big * 10 / total}/10, eladas ${sells * 10 / total}/10, fejlesztes/fo ${ups * 10 / people}/10, lehetoseg/fo ${chances * 10 / people}/10, szintek ${reached.drop(1).map { it * 10 / total }}")
             println("${if (start == 500) "KULDETES" else "MERES $start"} $rounds/$count VEGE ${finished * 100 / total}% kor ${length / total}%")
             Quest.entries.forEach { q ->
                 val n = dealt.getValue(q)

@@ -58,12 +58,15 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
             return if (difference >= 0) better else 1 - better
         }
 
-        /** Az aranygól esélye: a Gólvágó csapata legalább 65%. */
-        private fun goldenChance(difference: Int, home: Int?, away: Int?): Double {
+        /** Az aranygól esélye: a Gólvágó csapata legalább 65%, a szektoros aréna csapata legalább 70%. */
+        private fun goldenChance(difference: Int, home: Int?, away: Int?, homeFans: Boolean, awayFans: Boolean): Double {
             val base = chance(difference)
+            fun edge(star: Int?, fans: Boolean) = if (fans) FANS_CHANCE else if (star == SCORER) GOLDEN_CHANCE else 0.0
+            val ours = edge(home, homeFans)
+            val theirs = edge(away, awayFans)
             return when {
-                home == SCORER && away != SCORER -> maxOf(base, GOLDEN_CHANCE)
-                away == SCORER && home != SCORER -> minOf(base, 1 - GOLDEN_CHANCE)
+                ours > theirs -> maxOf(base, ours)
+                theirs > ours -> minOf(base, 1 - theirs)
                 else -> base
             }
         }
@@ -75,10 +78,13 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
             else -> false
         }
 
-        fun play(seq: Int, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null): Match {
+        fun play(
+            seq: Int, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null,
+            homeFans: Boolean = false, awayFans: Boolean = false
+        ): Match {
             val golden = random.nextInt(5) == 0
             val homeWins = random.nextDouble() <
-                (if (golden) goldenChance(difference, homeStar, awayStar) else chance(difference))
+                (if (golden) goldenChance(difference, homeStar, awayStar, homeFans, awayFans) else chance(difference))
             val (won, lost) = if (golden) listOf(0 to 0, 1 to 1, 1 to 1, 2 to 2).random(random)
             else listOf(1 to 0, 2 to 0, 2 to 1, 2 to 1, 3 to 1, 3 to 2, 4 to 1).random(random)
             val beats = mutableListOf<Pair<Beat, Boolean>>()
@@ -99,8 +105,11 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
         }
 
         /** Videóbíró: a győztes utolsó gólja nem ér, a döntetlent aranygól dönti el. */
-        fun review(match: Match, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null): Match {
-            val homeWins = random.nextDouble() < goldenChance(difference, homeStar, awayStar)
+        fun review(
+            match: Match, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null,
+            homeFans: Boolean = false, awayFans: Boolean = false
+        ): Match {
+            val homeWins = random.nextDouble() < goldenChance(difference, homeStar, awayStar, homeFans, awayFans)
             val time = match.scenes.last().min.coerceAtLeast(90)
             return Match(
                 match.seq + 1,

@@ -84,7 +84,7 @@ import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.staffNames
 import hu.csalad.golvaros.game.starNames
 import hu.csalad.golvaros.game.Field
-import hu.csalad.golvaros.game.MAX_LEVEL
+import hu.csalad.golvaros.game.ARENA
 import hu.csalad.golvaros.game.starPowers
 import hu.csalad.golvaros.game.starPrice
 import hu.csalad.golvaros.game.starsOf
@@ -421,7 +421,7 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                         Column(Modifier.weight(1f)) {
                             Text("${club.name}: ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
                             Text(
-                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
+                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club, level + 1))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
                                 fontSize = 12.sp
                             )
                         }
@@ -600,7 +600,7 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                             }
                         }
                     }
-                    if (game.level(club.code) == MAX_LEVEL) {
+                    if (game.level(club.code) >= ARENA) {
                         StarChoice(vm, game, club, enabled)
                     } else Text("Sztárt csak arénával igazolhat.", fontSize = 11.sp)
                 }
