@@ -194,9 +194,9 @@ kosar: Az ajánlat a kukában landolt!
 igazolt: Új igazolás! Erősödik a keret!
 igazolt: Az orvosi vizsgálat megvolt, aláírta!
 igazolt: Itt az új fiú, friss mezben!
-sztar: Ez aztán a sztárigazolás! / A mai sztár neve: {j}! / Az új klubja: {k}!
-sztar: Óriási bejelentés! / A mai sztár neve: {j}!
-sztar: Ezrek várják a repülőtéren! / A mai sztár neve: {j}! / Az új klubja: {k}!
+sztar: Ez aztán a sztárigazolás! / Aki most aláírt, az {j}! / Az új klubja: {k}!
+sztar: Óriási bejelentés! / Aki most aláírt, az {j}!
+sztar: Ezrek várják a repülőtéren! / Aki most aláírt, az {j}! / Az új klubja: {k}!
 trofea: Ez trófea! Aki magasba emeli, az {n}!
 trofea: Itt az új kupa! Aki magasba emeli, az {n}!
 kuldetescsere: Aki új taktikát kért, az {n}!
@@ -258,9 +258,8 @@ gol: @gol / Ezt tanítani kell!
 gol: @gol / A szomszéd is erre ébredt!
 gol: @gol / Óriási az öröm!
 
-gol_sztar: @gol / Aki a gólt lőtte, az {j}!
-gol_sztar: @gol / A mai sztár neve: {j}!
-gol_sztar: @gol / Ezért fizették ki! / Aki a gólt lőtte, az {j}!
+gol_sztar: @gol / Aki betalált, az {j}!
+gol_sztar: @gol / Ezért fizették ki! / Aki betalált, az {j}!
 
 melle: Ez mellé ment!
 melle: Ó, centik hiányoztak!
@@ -332,7 +331,7 @@ les: Ezt nem hiszem el, elvették a gólt!
 aranygol: @gol / Ez aranygól! Ezzel vége!
 aranygol: Itt a hosszabbítás! / @gol / Ez aranygól! Ezzel vége!
 
-aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki a gólt lőtte, az {j}!
+aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki betalált, az {j}!
 vege_var: Állj, még nincs vége! / Aki dönthet, az {n}!
 vege: @sip / És nyert {ak}! / A végeredmény: {s}! / Aki most ünnepel, az {n}!
 vege: @sip / Ennyi volt! / És nyert {ak}! / Aki most ünnepel, az {n}!

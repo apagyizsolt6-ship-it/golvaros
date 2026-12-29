@@ -1,8 +1,8 @@
-- Új kommentátor: Imre, magyar férfihang, minden telefonon ugyanúgy. A női hang is választható
-- Több mint 250 mondat, a meccsek közben is folyamatos közvetítés, elnyújtott gólkiáltások
-- A külföldi klubok nevét kiejtés szerint mondja, és név szerint szól Zsolthoz, Nikihez, Mátéhoz és Rékához
-- Rangadó minden második kör végén. A kihívó csak olyat hívhat ki, akinek van klubja a mezője színéből
-- Az erősebb csapat gyakrabban nyer, ezért többet ér az igazolás
-- Igazolni lehet a saját klubodra lépve, és mindenkinek az 5., 15., 25. … körben
-- Áthangolt küldetések, kevesebb rangadó-győzelemmel
-- Küldetéses módban minden kört más játékos kezd
+- Sztárigazolás: ha egy klubodnak arénája van, leigazolhatod a sztárját. Mind a 38 klubnál két sztár közül választhatsz
+- Gólvágó: +5 erő, döntetlennél nagyobb eséllyel lövi az aranygólt, de egy rangadó után egyet pihen
+- Vezér: +4 erő, és minden meccsen játszhat
+- A sztáros klub jegye másfélszer annyiba kerül, a tábláján arany csillag látszik
+- Imre név szerint bemondja, ha a sztár lőtte a gólt
+- Új Sporthír: megsérült a sztár. Új küldetés: Sztárparádé
+- A kör rangadóján mindenki a saját mezője színéből választ klubot, így lehet például zöld–piros rangadó
+- Újrahangolt küldetések

@@ -527,7 +527,7 @@ class GameTest {
             }
         }
         val missing = wanted.filter { Phrases.clip(it) + ".ogg" !in files }
-        assertTrue("$missing", missing.size <= 1 || System.getenv("HANG_NELKUL") != null)
+        assertTrue("$missing", missing.size <= 1)
         assertEquals("Mancseszter Junájtid", phrases.pronounce("Manchester United"))
     }
 
