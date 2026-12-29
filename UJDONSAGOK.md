@@ -1,8 +1,10 @@
-- Sztárigazolás: ha egy klubodnak arénája van, leigazolhatod a sztárját. Mind a 38 klubnál két sztár közül választhatsz
-- Gólvágó: +5 erő, döntetlennél nagyobb eséllyel lövi az aranygólt, de egy rangadó után egyet pihen
-- Vezér: +4 erő, és minden meccsen játszhat
-- A sztáros klub jegye másfélszer annyiba kerül, a tábláján arany csillag látszik
-- Imre név szerint bemondja, ha a sztár lőtte a gólt
-- Új Sporthír: megsérült a sztár. Új küldetés: Sztárparádé
-- A kör rangadóján mindenki a saját mezője színéből választ klubot, így lehet például zöld–piros rangadó
-- Újrahangolt küldetések
+- 15 fejlesztési szint 5 fejezetben: a füves pályától a szektorokon, székeken, páholyokon és a Focitemplomon át a Galaktikus Arénáig
+- Minden telefonon látszik, ahogy a klubod stadionja felépül. Koppints egy klubra, és bármikor megnézheted
+- A rangadót a hazai csapat stadionjában játsszátok, abban az állapotban, ahol éppen tart
+- Egy körben két szintet is léphetsz
+- A valódi férőhely beleszámít a jegyárba: minden megkezdett 5000 szék +1 millió
+- A Focitemplomnak minden 5. körben fizet a névadó szponzor
+- A Nagy Küldetésben nincs többé körkorlát: addig tart, amíg valaki teljesíti a küldetését. Közös döntéssel hamarabb is befejezhetitek
+- Új titkos küldetés: Százezres tábor
+- A videóbíró gombjánál odaírja a játék, mi fog történni
+- Imre bemondja az új szinteket és minden jegyárat

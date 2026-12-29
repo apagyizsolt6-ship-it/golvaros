@@ -190,10 +190,10 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     ),
     TABOR(
         "Százezres tábor",
-        Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 80, 100, 120),
+        Task(Kind.CLUBS, "Legyen # klubod", 4, 5, 6),
+        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 70, 100, 120),
         Task(Kind.TEMPLES, "Építs # Focitemplomot", 1, 1, 1),
-        Task(Kind.WINS, "Nyerj # rangadót", 2, 4, 5)
+        Task(Kind.WINS, "Nyerj # rangadót", 2, 3, 4)
     );
 
     fun doneCount(game: Game, index: Int): Int = tasks.count { it.done(game, index) }
