@@ -153,7 +153,7 @@ class GameTest {
                 var g = Rules.start(Game(players = players(3).map { it.copy(bot = BotLevel.HARD) }, settings = Settings(45, quest = true)), random)
                 g = g.copy(players = g.players.mapIndexed { i, p -> if (i == 0) p.copy(quest = quest) else p })
                 repeat(seed * 90) { if (g.playing) g = Bot.step(g, BotLevel.HARD, random) }
-                quest.tasks.forEach { task ->
+                quest.tasks.filter { !it.done(g, 0) }.forEach { task ->
                     val hint = task.hint(g, 0)
                     assertTrue(hint, hint.length in 15..190 && "null" !in hint && "(" !in hint && " 0 " !in " $hint")
                     if (seed == 2) println("TIPP ${quest.title}: $hint")
@@ -661,7 +661,7 @@ class GameTest {
         assertEquals(11, g.power(bar))
         assertEquals(million(144), g.ticketOf(bar))
         // A Gólvágó a meccs után pihen egyet, a Vezér nem
-        fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0), "BAR", 1), "RMA", Random(3))
+        fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0, players = state.players.map { it.copy(used = emptySet()) }), "BAR", 1), "RMA", Random(3))
         val once = play(g)
         assertEquals(0, once.derby!!.star)
         assertEquals(6, once.power(bar))

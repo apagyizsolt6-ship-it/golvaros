@@ -1368,7 +1368,7 @@ object Bot {
         val own = game.clubsOf(game.turn)
         val (limit, count) = when {
             Kind.STAR_GALAXY in tasks -> GALACTIC to 1
-            Kind.TEMPLE_HUES in tasks || Kind.CITIES in tasks || Kind.SPONSOR in tasks -> CITY to 3
+            Kind.TEMPLE_HUES in tasks || Kind.CITIES in tasks || Kind.SPONSOR in tasks -> CITY to 4
             Kind.SEATS in tasks || Kind.FULL_HUES in tasks -> FULL_SEATS to 5
             Kind.LEVELS in tasks -> FULL_SEATS to 7
             Kind.BEST in tasks -> TEMPLE to 2
