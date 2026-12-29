@@ -54,6 +54,7 @@ import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.FINAL_REWARD
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
+import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.starsOf
 import kotlinx.coroutines.delay
 import kotlin.math.PI
@@ -149,7 +150,9 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             GoldText("${match.score(true, upTo)} : ${match.score(false, upTo)}", 38.sp, Modifier.padding(horizontal = 8.dp))
             Team(away.name, b.name, game.derbyPower(away, derby.rival), derby.rivalStar?.let { starsOf(away.code)[it] }, b.look.main, Modifier.weight(1f))
         }
-        Canvas(
+        val field = Modifier.fillMaxWidth().aspectRatio(1.32f).clip(RoundedCornerShape(14.dp))
+        if (!StadiumPage.broken) MatchStadium(game, derby, match, a.look.main, b.look.main, field)
+        else Canvas(
             Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(14.dp))
         ) {
             pitch()
@@ -165,6 +168,8 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             }
             if (flash) confetti(clock, if (current?.home == true) a.look.main else b.look.main)
         }
+        val level = game.level(home.code)
+        Text("${home.name}: ${levelNames[level]}", color = levelColor(level), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         val (title, sub) = when {
             over && prize == null -> "Még nincs vége!" to "Jöhet a videóbíró?"
             over -> "Győztes: ${if (match.homeWon) home.name else away.name}" to prize.orEmpty()
@@ -185,7 +190,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
 
 /** Sötét háttér, ami elnyeli az érintéseket. */
 @Composable
-private fun Overlay(content: @Composable () -> Unit) {
+fun Overlay(content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxSize().background(Color(0xE6000000)).pointerInput(Unit) { detectTapGestures { } },
         contentAlignment = Alignment.Center

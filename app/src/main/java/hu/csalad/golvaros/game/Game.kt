@@ -184,11 +184,14 @@ data class Player(
     /** A játék már jelezte, hogy valaki közel jár. */
     val near: Boolean = false,
     /** Egymás utáni rangadó-győzelmek. */
-    val streak: Int = 0
+    val streak: Int = 0,
+    /** Szeretné, ha a küldetéses játék most érne véget. */
+    val enough: Boolean = false
 )
 
 @Serializable
 data class Settings(
+    /** A Birodalom módban ennyi körig tart; a küldetéses módban nincs körkorlát, csak a feladatok hossza függ tőle. */
     val rounds: Int = 30,
     /** Egy vagy két kockával lépnek. */
     val dice: Int = 2,
@@ -200,6 +203,10 @@ data class Settings(
     /** Annak a játékosnak az azonosítója, akinek a telefonja kommentál; null, ha mindenkié. */
     val speaker: String? = null
 )
+
+/** A legutóbbi fejlesztés, ebből játssza le minden telefon az építkezést. */
+@Serializable
+data class Build(val seq: Int, val player: Int, val code: String, val level: Int)
 
 @Serializable
 data class Move(val seq: Int, val player: Int, val path: List<Int>, val rolled: Boolean = true)
@@ -235,8 +242,9 @@ data class Game(
     /** A kerék ajándékai erre a körre: újabb dobás, ingyen fejlesztés. */
     val again: Boolean = false,
     val freeUpgrade: Boolean = false,
-    /** Ebben a körben már épített egyet az aréna belsejében, onnan még egy szintet léphet. */
+    /** Ebben a körben már lépett egy szintet, még egyet léphet. */
     val built: Boolean = false,
+    val build: Build? = null,
     val crazy: Crazy? = null,
     /** Derbinapon a soron lévő már játszott. */
     val derbyDone: Boolean = false,
@@ -385,8 +393,8 @@ data class Game(
         val a = players[first]
         if (winner == first) return "Elsőként teljesítette a küldetését: ${a.quest?.title}."
         val mine = tasksDone(first)
-        return if (mine > tasksDone(second)) "Letelt az idő, és ${a.name} jutott a legtovább: $mine kész feladat."
-        else "Letelt az idő. Feladatokban egál, de ${a.name} birodalma ér többet."
+        return if (mine > tasksDone(second)) "Közösen befejeztétek, és ${a.name} jutott a legtovább: $mine kész feladat."
+        else "Közösen befejeztétek. Feladatokban egál, de ${a.name} birodalma ér többet."
     }
 
     /** Hány feladattal van kész a küldetéséből. */
@@ -950,15 +958,28 @@ object Rules {
         check(game.canUpgrade(club))
         val level = game.level(code) + 1
         val g = game.me { it.copy(money = it.money - game.upgradeCost(club)) }
-                .copy(freeUpgrade = false, levels = game.levels + (code to level))
+                .copy(freeUpgrade = false, levels = game.levels + (code to level),
+                    build = Build((game.build?.seq ?: 0) + 1, game.turn, code, level))
                 .stat(game.turn) {
                     it.copy(upgrades = it.upgrades + 1, arenas = it.arenas + (if (level == ARENA) 1 else 0))
                 }
                 .say("${game.current.name} fejlesztett: ${club.name} – ${levelNames[level]}.")
-        // Az aréna belsejében egy körben két szintet is léphet
+        // Egy körben két szintet is léphet
         val more = g.unlock().copy(built = true)
         return if (!game.built && !game.freeUpgrade && champion(more) == null && more.upgradable().isNotEmpty()) more
         else next(g)
+    }
+
+    /**
+     * A küldetéses játéknak nincs körkorlátja, ezért közös döntéssel is véget érhet: ha minden ember kéri,
+     * az nyer, aki a legtöbb feladattal kész.
+     */
+    fun enough(game: Game, id: String, wants: Boolean): Game {
+        if (!game.settings.quest || !game.playing || game.winner != null) return game
+        val g = game.copy(players = game.players.map { if (it.id == id) it.copy(enough = wants) else it })
+        if (g.players.any { it.bot == null && !it.enough }) return g
+        val over = g.copy(phase = Phase.OVER, pausedBy = null)
+        return over.say("Közös döntéssel vége! A győztes: ${over.players[over.ranking().first()].name}.")
     }
 
     fun endTurn(game: Game): Game {
@@ -1024,11 +1045,7 @@ object Rules {
             if (last && g.settings.quest && g.clash == null && g.round % CLASH_EVERY == 0) startClash(g)?.let { return it }
             g = g.copy(clash = null, derbyDone = false, windowDone = false)
             val round = if (last) g.round + 1 else g.round
-            if (round > g.settings.rounds) {
-                if (g.settings.quest) {
-                    val over = g.copy(phase = Phase.OVER)
-                    return over.say("Letelt az idő! A győztes: ${over.players[over.ranking().first()].name}.")
-                }
+            if (round > g.settings.rounds && !g.settings.quest) {
                 val results = g.missionResults()
                 val over = g.copy(
                     phase = Phase.OVER,

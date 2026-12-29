@@ -1,18 +1,30 @@
 package hu.csalad.golvaros.game
 
-/** A fejlesztési szintek; az aréna után a belsejét lehet kiépíteni. */
+/** A 15 fejlesztési szint, fejezetenként három; egy körben két szintet lehet lépni. */
 val levelNames = listOf(
     "Füves pálya", "Lelátó", "Kisstadion", "Stadion", "Szektorok", "Aréna", "Első székek", "Fél lelátó", "Teljes lelátó",
     "VIP-páholyok", "Nyitható tető", "Focitemplom", "Stadionváros", "Fénypalota", "Galaktikus Aréna"
 )
+val chapterNames = listOf("A kezdetek", "A stadion", "A szurkolók", "A luxus", "A legenda")
+
+/** Aranygólnál előny. */
 const val SECTORS = 4
+/** Innentől igazolható sztár, és ettől számít arénának. */
 const val ARENA = 5
+/** A sztár nem sérülhet meg. */
 const val FIRST_SEATS = 6
 const val HALF_FULL = 7
+/** +1 erő. */
 const val FULL_SEATS = 8
+const val VIP = 9
+/** Nem árt a beázás. */
 const val ROOF = 10
+/** Még +1 erő és szponzorpénz. */
 const val TEMPLE = 11
+/** Dupla szponzorpénz. */
 const val CITY = 12
+const val PALACE = 13
+/** Még +1 erő. */
 const val GALACTIC = 14
 const val MAX_LEVEL = GALACTIC
 
@@ -63,3 +75,24 @@ fun builtPrice(club: Field, level: Int): Int = (1..level).sumOf { upgradePrice(c
 fun ticket(club: Field, level: Int): Int = million(
     club.group!!.ticket * ticketTimes[level] + (seats(club.code, level) + SEATS_PER_MILLION - 1) / SEATS_PER_MILLION
 )
+
+/** A nagy jutalmú szintek, fejezetenként az utolsó; ezek kapnak hosszabb animációt. */
+fun isMilestone(level: Int): Boolean = level >= ARENA && level % 3 == 2
+
+/** Mit ad a szint a jegyáron felül. */
+fun perk(level: Int): String = when (level) {
+    0 -> "Megvetted a klubot!"
+    1 -> "Dupla jegyár"
+    2 -> "Három oldalon lelátó"
+    3 -> "Kigyúltak a reflektorok"
+    SECTORS -> "Aranygólnál 70% eséllyel te lövöd"
+    ARENA -> "Jöhet a sztárigazolás!"
+    FIRST_SEATS -> "A sztárod nem sérülhet meg"
+    HALF_FULL -> "Jönnek a szurkolók"
+    FULL_SEATS -> "+1 erő minden rangadón"
+    VIP, PALACE -> "Nagyobb jegyárugrás"
+    ROOF -> "Nem ázik be többé az öltöző"
+    TEMPLE -> "+1 erő és szponzorpénz minden $NAMING_EVERY. körben"
+    CITY -> "Dupla szponzorpénz"
+    else -> "Még +1 erő, a csillagok között!"
+}
