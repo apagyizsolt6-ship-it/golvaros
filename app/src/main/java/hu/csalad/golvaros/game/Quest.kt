@@ -286,14 +286,14 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Jegykirály", "Ahol a többiek sűrűn járnak, ott építkezz először.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 58, 100, 165),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 54, 90, 150),
         Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3, 3, 3)
     ),
     FOGAS(
         "Nagy Fogás", "A sztár másfélszerezi, a telt ház duplázza a jegyet.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 24, 42, 60),
+        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 22, 40, 58),
         Task(Kind.TICKET_RINGS, "Legyen jegybevételed # különböző körről", 2, 2, 3)
     ),
     MILLIARD(
@@ -362,7 +362,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     SZOMSZED(
         "Szomszédvár", "Bárhol jó a táblán. Figyeld, melyik klubod mellett szabad még a szomszéd!",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 4, 7),
+        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
         Task(Kind.PAIRS, "Legyen # szomszédpárod: két egymás melletti klub", 1, 2, 2),
         Task(Kind.PAIR_ARENA, "Legyen legalább 1 aréna egy szomszédpárodban", 1, 1, 1)
     );
