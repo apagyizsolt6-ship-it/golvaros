@@ -16,7 +16,7 @@ Itt a következő fejezet: Előkészületek!
 Az egyik játékos szobát nyit, a többiek a szobakóddal csatlakoznak.
 Az üres helyekre gépi játékos is ülhet.
 A szoba nyitója kiválasztja a játékmódot és a játék hosszát.
-A Nagy Küldetés legfeljebb harminc, negyvenöt vagy hatvan körig tart.
+A Nagy Küldetésnél rövid, normál vagy hosszú feladatok közül lehet választani.
 A Birodalom harminc, ötven, száz vagy százötven körös lehet.
 Azt is ő dönti el, hogy egy vagy két kockával játszotok, és hogy melyik telefon legyen a kommentátor.
 Ezután mindenki bábut és színt választ.
@@ -32,7 +32,7 @@ Másodszor: dobsz, és a bábud az óramutató járása szerint lép.
 Harmadszor: végrehajtod a mezőt, ahova érkeztél.
 Klubot vehetsz, jegyet fizetsz, vagy egy különleges mező szabálya jön.
 Negyedszer: ha két kockával duplát, vagy egy kockával hatost dobtál, pörgethetsz a Szerencsekeréken.
-Ötödször: egy klubodat egy szinttel fejlesztheted.
+Ötödször: fejleszthetsz, körönként legfeljebb két szintet.
 Egy kör akkor telik le, amikor mindenki egyszer sorra került.
 #4|Nagy Küldetés
 Itt a következő fejezet: Nagy Küldetés!
@@ -44,11 +44,12 @@ A rangadó-győzelmek és a jegybevétel viszont megmaradnak.
 Ha valaki három feladattal kész, a játék riadót fúj: valaki közel jár!
 Azt persze nem árulja el, hogy ki az.
 Ha nem tetszik a küldetésed, a tizedik körig egyszer másikat kérhetsz, ötven millióért.
-Ha letelnek a körök, az nyer, akinek a legtöbb feladata kész.
-Egyenlőségnél a birodalom értéke dönt.
-#5|A tizenhárom küldetés
-Itt a következő fejezet: A tizenhárom küldetés!
-Tizenhárom küldetéskártya van.
+Ebben a módban nincs körkorlát, addig játszotok, amíg valaki el nem készül.
+Ha hamarabb abbahagynátok, a menüben mindenki kérheti a befejezést.
+Ilyenkor az nyer, akinek a legtöbb feladata kész, egyenlőségnél pedig a birodalom értéke dönt.
+#5|A tizennégy küldetés
+Itt a következő fejezet: A tizennégy küldetés!
+Tizennégy küldetéskártya van.
 A Magyar Álom gazdája magyar klubokkal hódít.
 A Derbikirály rangadókat nyer sorozatban.
 A Stadionmágnás arénákat épít.
@@ -60,7 +61,8 @@ A Kék Birodalom a kihívókat gyűjti.
 Az Edzőzseni teljes kereteket nevel.
 Az Örök Rivális a Fradival vagy az Újpesttel megy a Nagydöntőig.
 A Trófeavadász a serlegeket hajtja.
-A Sztárparádé gazdája pedig sztárokat gyűjt.
+A Sztárparádé gazdája sztárokat gyűjt.
+A Százezres tábor pedig hatalmas lelátókat épít.
 A pontos számokat a Küldetés gomb mutatja, mert a játék hosszától és a játékosok számától függenek.
 #6|A kör rangadója
 Itt a következő fejezet: A kör rangadója!
@@ -88,18 +90,32 @@ Ilyen például a Real Madrid és a Barcelona.
 Minél drágább egy klub, annál drágább a jegy is.
 #8|Stadionfejlesztés
 Itt a következő fejezet: Stadionfejlesztés!
-Minden klub füves pályával indul.
-Háromszor fejlesztheted: először lelátó, aztán stadion, végül aréna lesz belőle.
-Egy fejlesztés ára a klub árának a fele.
-A jegy ára viszont minden szinten megduplázódik.
-Az arénában tehát nyolcszor annyit fizetnek, mint a füves pályán.
-Egy aranyklub arénájába kilencvenhat millióba kerül a belépő!
-Körönként egyetlen klubot fejleszthetsz, egyetlen szinttel.
+Minden klub füves pályával indul, és tizenöt szintig juthat.
+A szintek öt fejezetben követik egymást.
+Az első fejezet a kezdetek: füves pálya, lelátó és kisstadion.
+A második fejezetben felépül a stadion, elkészülnek a szektorok, és a végén ott áll az aréna.
+A szektoroktól kezdve hetven százalék eséllyel te lövöd az aranygólt.
+Az aréna pedig megnyitja az utat a sztárigazolás előtt.
+A harmadik fejezet a szurkolóké: első székek, fél lelátó, teljes lelátó.
+Ha az első székek a helyükön vannak, a sztárod már nem sérülhet meg.
+A teljes lelátó egy ponttal erősebbé teszi a csapatodat.
+A negyedik fejezet a luxus: páholyok, nyitható tető és a Focitemplom.
+A tető megvéd a beázástól.
+A Focitemplom még egy pont erőt ad, és minden ötödik körben fizet neked a névadó szponzor.
+Az ötödik fejezet a legenda: stadionváros, fénypalota, és végül a Galaktikus Aréna.
+Ez az utolsó egyenesen a csillagok közé repül!
+Az első hét fejlesztés egyenként a klub árának a felébe kerül, utána egyre drágábbak.
+Minden szinttel nő a jegy ára.
+Sőt, a székek is számítanak: minden megkezdett ötezer szék egy millióval drágítja a jegyet.
+Minden stadion a valódi férőhelyével szerepel a játékban.
+Egy körben összesen két szintet léphetsz, ha van rá pénzed.
+Minden építkezés látszik minden telefonon.
+Ha rákoppintasz egy klubra, bármikor megnézheted a stadionját.
 #9|A külső és a középső kör
 Itt a következő fejezet: A külső és a középső kör!
 A tábla három körből áll, és mindenki a legkülsőn kezd.
 A középső körbe csak akkor mehetsz be, ha megvan a belépőd.
-Ehhez öt klub kell, és rajtuk összesen öt fejlesztés.
+Ehhez öt klub kell, és rajtuk összesen nyolc fejlesztés.
 Amint megvan, a játék szól, és a középső kör végleg megnyílik előtted.
 A két kört négy kapu köti össze.
 Ha a bábud kapuhoz ér, a játék megkérdezi, átmész-e.
@@ -143,7 +159,7 @@ A Kerék mezőn pörgetsz, a Hír mezőn pedig kártyát húzol.
 Itt a következő fejezet: Szerencsekerék!
 A keréken nyolc mező van.
 Nyerhetsz ötven vagy száz milliót.
-Az Építkezésnél ebben a körben ingyen fejleszthetsz egy klubot.
+Az Építkezésnél ebben a körben ingyen léphetsz egy szintet valamelyik klubodnál.
 Az Újra mezőnél még egyszer te jössz.
 A Sétánál a saját körödben szinte bármelyik mezőre odaléphetsz.
 A Cserénél helyet cserélsz egy kisorsolt játékossal.
@@ -161,7 +177,7 @@ A Kerékpartin pedig mindenki pörget egyet.
 Itt a következő fejezet: Sporthír-kártyák!
 Hat kártya van a pakliban.
 Telt ház: a következő jegybevételed dupla.
-Beázott az öltöző: fizess tíz milliót a banknak.
+Beázott az öltöző: fizess tíz milliót a banknak, kivéve, ha valamelyik klubodnak már van teteje.
 Sztár a lelátón: minden játékostól öt milliót kapsz.
 Lekésett csapatbusz: a következő körből kimaradsz.
 Utolsó perces gól: a következő rangadódon két ponttal erősebb a csapatod.
@@ -178,7 +194,8 @@ A Nagy Küldetés módban a rangadót nyerő klubhoz ingyen csatlakozik egy ját
 Itt a következő fejezet: Így zajlik a rangadó!
 Választasz egy saját klubot, és kihívsz egy ellenfelet.
 Ő is választ egy klubot, és már kezdődik is a meccs!
-Minden telefonon ugyanaz a közvetítés látszik, gólokkal, védésekkel és kapufákkal.
+A meccset a kihívó stadionjában látjátok, pontosan olyan állapotban, ahol az építkezés tart.
+Minden telefonon ugyanaz a közvetítés megy, gólokkal, védésekkel és kapufákkal.
 Egyforma erőnél ötven-ötven az esély.
 Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.
 A győztes harminc milliót kap, a vesztes nem fizet.
@@ -197,7 +214,7 @@ A Barcelonánál például Yamal a Gólvágó, és Pedri a Vezér.
 A Liverpool Vezére pedig Szoboszlai!
 Egy sztár ára negyven és százötven millió között van, a klub színétől függően.
 A sztáros klubnál a jegy másfélszer annyiba kerül.
-Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat!
+Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat, de az első székektől kezdve ez már nem fenyeget!
 #19|A kommentátor
 Itt a következő fejezet: A kommentátor!
 A játékot Imre közvetíti, de a telefon női hangját is választhatod.
@@ -250,7 +267,7 @@ Ezt a szoba nyitója ki is kapcsolhatja.
 Ha a gép helyetted nyer, a győzelem akkor is a tiéd!
 #25|A játék vége
 Itt a következő fejezet: A játék vége!
-A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát.
+A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát, vagy ha mindenki kéri a befejezést.
 Ekkor felfordul minden küldetéskártya, és hull a konfetti.
 A Birodalom módban az utolsó kör után mindenki összeadja a vagyonát.
 Számít a megmaradt pénz, a klubok ára és minden fejlesztés.
