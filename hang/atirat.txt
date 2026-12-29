@@ -1,105 +1,16 @@
-01|0|0.91|Szeleltettel köszöntöm önöket Óvárosban! A pályán maltsólt Miki, Máté és Réka!
-01|1|0.93|Szeleltettel köszöntöm önöket óvárosban. A pályáma Solt, Miki, Máté és Réka.
-01|2|0.88|Szeretettel köszöntöm önöket óvárosban! A pályáma sót Miki Mátéseika
-01|3|0.92|Szeretettel köszöntöm önöket óvárosban! A pályáma sót Miki, Mát és Réka!
-01|4|0.94|Szeretettel köszöntöm önöket óvárosban! A pályán ma Sót, Miki, Mát és Réka.
-01|5|0.84|Szeleltettel köszöntöm önöket óvárosban! A pályámal sót Miki, Mát és Réka!
-01|LEGJOBB|0.94|t/01_4.wav
-02|0|0.93|A sorssalás szerint Réka, kezdjél a játékot!
-02|1|0.96|A sorsolás szerint Réka kezdje a játékot.
-02|2|0.99|A sorsolás szerint Rékal kezdi a játékot.
-02|3|0.96|A sorsolás szerint Réka kezdje a játékot.
-02|4|1.00|A sorsolás szerint Réka kezdi a játékot.
-02|5|0.95|A sorsolás szerint Rékal kezdje a játékot.
-02|LEGJOBB|1.00|t/02_4.wav
-03|0|0.91|Sót megvette! Új KUBIA, Manchester United!
-03|1|0.94|Show-t megverte, új klubja Manchester United.
-03|2|0.95|Show-t megvette, új klubja Manchester United.
-03|3|0.95|Sót megvette! Új klubja Manchester United!
-03|4|0.95|Sót megvette! Új klubja Manchester United!
-03|5|0.94|Sót megverte! Új klubja Manchester United!
-03|LEGJOBB|0.95|t/03_2.wav
-04|0|0.79|Máté jégdet vesz 32 millió. Mit kimosajok?
-04|1|0.88|Máté jegyet vesz 32 millió. Miki mosajok!
-04|2|0.78|Mátély jelent vesz 32 millió. Mi kimosajok?
-04|3|0.85|Mátéjéget vesz 32 millió. Niki mosajok!
-04|4|0.96|Mátéj jegyet vesz 32 millió. Niki mosolyok!
-04|5|0.89|Mátélyi egyet vesz 32 millió. Niki Mosajog!
-04|LEGJOBB|0.96|t/04_4.wav
-05|0|0.99|Jön a rangadó! Niki a kihívó, az ellenfél Máté! Szín, sára!
-05|1|0.91|Ilyen a rangado, niki a kihívó, az ellenfél Máté. Szín, csága!
-05|2|0.90|Ilyen Arangado! Niki a kihívó, az ellenfél Máté! Szín, Csága!
-05|3|0.92|Jön a rangadó! Miki a kihívó, Az ellenfél Máté! Cén, Csára!
-05|4|0.87|Ilyen arangado! Niki a kihívó, Az ellenférmáté! Szín, Csága!
-05|5|0.93|Jön a rangadó! Miki, a kihívó, az ellenfél Máté. Csím, Csága!
-05|LEGJOBB|0.99|t/05_0.wav
-06|0|0.92|Csipszol, Reel Madrid, Juventus, elindult a labda!
-06|1|0.80|Csítszor, Réáma de Lid, Juventus. Elindult a labdba!
-06|2|0.86|Sipcol, réamadrid, juventus, elindult a labda!
-06|3|0.91|Csípszol, Réamadrid, Juventus. Elindult a labda!
-06|4|0.84|Csipcol, Réamadrid, Juventus. Elindult a labdba!
-06|5|0.76|Csipcol, Réáma Dalid, Juventus, elindult a labda!
-06|LEGJOBB|0.92|t/06_0.wav
-07|0|0.86|Hatalmas védés, mit csinál a Reflex?
-07|1|0.86|Hatalmas védés! Mit csinál a reflex?
-07|2|0.86|Hatalmas védés, mit csinál a Reflex?
-07|3|0.89|Hatalmas védés! Mit csinálod a reflex?
-07|4|0.86|Hatalmas védés! Mit csinál a Reflex?
-07|5|0.86|Hatalmas védés! Mit csinál a reflex?
-07|LEGJOBB|0.89|t/07_3.wav
-08|0|0.91|Kapuva! Még mindig rezek!
-08|1|0.81|Kapokra! Még mindig lezek!
-08|2|0.87|Kápuva! Még mindig rezek!
-08|3|0.85|Kapóval! Még mindig rezek!
-08|4|0.85|Kapóval! Még mindig rezek!
-08|5|0.87|Kapuha! Még mindig lezek!
-08|LEGJOBB|0.91|t/08_0.wav
-09|0|0.83|Tól! Leámadod! Felrobbant a lelátó!
-09|1|0.96|Tól! Rea madrid! Felrobbant a lelátó!
-09|2|0.91|Toh, Real Madrid, felrobbant a lelátó!
-09|3|0.78|Cool! Hé, Amadrid! Ferold bant a lelátó!
-09|4|0.78|Pól! Hé, Amadrid! Felrobban tal elátó!
-09|5|0.91|Tól! Réemadrid, felrobbant a lelátó!
-09|LEGJOBB|0.96|t/09_1.wav
-10|0|0.87|To all! Juventus! Egyenlített Máthét csatata!
-10|1|0.91|Go all, Juventus! Egyenített Máthét csapata!
-10|2|0.93|Paul, Juventus, egyenlített Máté csapata.
-10|3|0.92|Tól, Juventus, egyenlétet má tét csapata!
-10|4|0.92|Paul! Juventus! Egyenlített Mátét csapata!
-10|5|0.96|Tól, Juventus! Egyenlített Mátét csapata!
-10|LEGJOBB|0.96|t/10_5.wav
-11|0|1.00|Ezt a nagymamám is bevágta volna.
-11|1|1.00|Ezt a nagymamám is bevágta volna.
-11|2|1.00|Ezt a nagymamám is bevágta volna.
-11|3|1.00|Ezt a nagymamám is bevágta volna.
-11|4|0.97|Ezt a nagymamam is bevágta volna.
-11|5|1.00|Ezt a nagymamám is bevágta volna.
-11|LEGJOBB|1.00|t/11_0.wav
-12|0|0.89|Aranygól? Mége. Miki mennyerte alangadót?
-12|1|0.81|Olyan jól. Mige, Miki megnyerte a rangadót.
-12|2|0.95|Aranygól! Mige! Niki megnyerte a rangadót!
-12|3|0.87|Aranyvól? Igen. Niki megnyerte a ramladót.
-12|4|0.92|Aranygól! Mige! Miki megnyerte a rangadót!
-12|5|0.91|Aranygól, Mige, Miki megnyerste a rangadót!
-12|LEGJOBB|0.95|t/12_2.wav
-13|0|0.91|Kitem, valaki közel jár a küldetéséhez.
-13|1|0.91|Tikenem, valaki közel jár a küldetéséhez.
-13|2|0.96|Fikelem, valaki közel jár a küldetéséhez.
-13|3|0.93|Figyelem, valaki közelj el a küldetéséhez!
-13|4|0.93|Figyelem, valaki közelj el a küldetéséhez!
-13|5|0.96|Fikelem, valaki közel jár a küldetéséhez!
-13|LEGJOBB|0.96|t/13_2.wav
-14|0|0.90|Vajon műntjen, Liverpool, Arzenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasarály.
-14|1|0.93|Vajon Munchen, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasarály.
-14|2|0.98|Bayern München, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasarály.
-14|3|1.00|Bayern München, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasaray
-14|4|0.98|Bayern München, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasarály.
-14|5|0.94|Wayne Munchen, Liverpool, Arsenal, Paris Saint-Germain, Borussia Dortmund, Feyenoord, Galatasarály.
-14|LEGJOBB|1.00|t/14_3.wav
-15|0|0.83|Bóvárosbajnak a EIKA! Gratulálunk!
-15|1|0.88|Kulvárosbajnok a léka! Gratulálunk!
-15|2|0.89|Góvárosbajnok a réka! Zsatulálunk!
-15|3|0.91|Búlvárosbajnok a réka! Gratulálunk!
-15|4|0.92|Bóvárosbajnok a réka! Gratulálunk!
-15|5|0.92|Góvárosbajnak a réka! Gratulálunk!
-15|LEGJOBB|0.92|t/15_4.wav
+00 jó 0/8 | False 0.94 Üdvözlöm Önöket, Ittóváros.
+01 jó 7/8 | True 1.00 a mai játékosok Niki, Máté, Réka és Persze Zsolt.
+02 jó 0/8 | False 0.93 Ma este sót kezdi a játékot!
+03 jó 7/8 | True 0.99 A Vevőzsolt új klubja Manchester United.
+04 jó 7/8 | True 1.00 Most Niki Dobb és Máté fizet 32 milliót.
+05 jó 0/8 | False 0.97 A kihívó most Niki az ellenfél zsort.
+06 jó 7/8 | True 0.99 a két csapat, Real Madrid és a Juventus. Elindult a labdba.
+07 jó 5/8 | True 1.00 Óriási védés!
+08 jó 0/8 | False 0.94 Ez kaptufa, még mindig remek.
+09 jó 6/8 | True 1.00 Ez gól.
+10 jó 8/8 | True 1.00 Ez gól. Egyenlített a Juventus.
+11 jó 5/8 | True 1.00 Ezt a nagymamám is bevágta volna.
+12 jó 0/8 | False 0.86 Ez aranygól, Nercsót csapata.
+13 jó 0/8 | False 0.98 Uraim, ez a nagy döntő.
+14 jó 7/8 | True 0.97 Az új bajnak, Réka! Neki gratulálunk!
+15 jó 1/8 | True 0.97 Az új bajnak zsolt! Neki gratulálunk!
