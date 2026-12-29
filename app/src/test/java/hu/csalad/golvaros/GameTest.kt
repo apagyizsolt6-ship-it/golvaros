@@ -508,7 +508,7 @@ class GameTest {
             assertEquals(listOf(1), g.rivals())
             val next = Rules.reply(Rules.challenge(g, "HON", 1), "VAS", Random(it))
             assertEquals(5, next.round)
-            assertEquals(0, next.turn)
+            assertEquals(1, next.turn)
             assertTrue(next.clash == null)
         }
         // Ha senki nem tud a színéből játszani, vagy páratlan a kör, elmarad
@@ -560,7 +560,7 @@ class GameTest {
     /** Kiírja, melyik nagy küldetéssel milyen gyakran nyernek; ebből vannak beállítva a célszámok. */
     @Test
     fun questsAreBalanced() {
-        for ((rounds, _) in questRounds) for (count in 2..4) {
+        for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 500) } } + Triple(45, 4, 300) + Triple(45, 4, 200)) {
             val won = mutableMapOf<Quest, Int>()
             val dealt = mutableMapOf<Quest, Int>()
             val parts = mutableMapOf<Quest, IntArray>()
@@ -572,11 +572,11 @@ class GameTest {
             val owned = LongArray(6)
             val spent = LongArray(6)
             var inner = 0; var innerN = 0; var gold = 0; var goldN = 0
-            var matches = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
+            var matches = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
             val cash = LongArray(4)
             repeat(total) { seed ->
                 val random = Random(seed * 7 + rounds * 10_000 + count)
-                val people = List(count) { Player("p$it", "J$it", it, bot = BotLevel.HARD) }
+                val people = List(count) { Player("p$it", "J$it", it, bot = BotLevel.HARD, money = million(start)) }
                 var game = Rules.start(Game(players = people, settings = Settings(rounds, 1 + seed % 2, quest = true)), random)
                 while (game.phase != Phase.OVER) {
                     val old = game
@@ -599,7 +599,7 @@ class GameTest {
                     val c = Board.clubs.getValue(code)
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
-                game.players.forEach { hired += it.stats.hired; cash[0] += it.money.toLong() }
+                game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
                 game.players.forEachIndexed { i, p ->
@@ -611,13 +611,13 @@ class GameTest {
                 }
             }
             val people = total * count
-            println("MERES $rounds/$count hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 penz ${cash[0] / 2 / people}")
-            println("MERES $rounds/$count megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
-            println("KULDETES $rounds/$count VEGE ${finished * 100 / total}% kor ${length / total}%")
+            println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
+            println("MERES $rounds/$count/$start megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
+            println("${if (start == 500) "KULDETES" else "MERES $start"} $rounds/$count VEGE ${finished * 100 / total}% kor ${length / total}%")
             Quest.entries.forEach { q ->
                 val n = dealt.getValue(q)
                 // 100 az átlagos győzelmi arány
-                println("KULDETES $rounds/$count $q ${(won[q] ?: 0) * 100 * count / n} " + parts.getValue(q).joinToString("/") { "${it * 100 / n}" } + "%")
+                if (start == 500) println("KULDETES $rounds/$count $q ${(won[q] ?: 0) * 100 * count / n} " + parts.getValue(q).joinToString("/") { "${it * 100 / n}" } + "%")
             }
         }
     }

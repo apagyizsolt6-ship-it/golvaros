@@ -267,6 +267,9 @@ data class Game(
             Phase.REVEAL -> winner ?: turn
             else -> turn
         }
+    /** Aki az adott kört kezdi: a küldetéses módban körönként a következő játékos. */
+    fun starter(round: Int): Int = if (settings.quest) (round - 1) % players.size else 0
+
     /** Aki a rangadón kihív: a kör rangadóján a sorsolás győztese. */
     val challenger: Int get() = clash?.by ?: turn
     val playing: Boolean get() = phase != Phase.LOBBY && phase != Phase.OVER
@@ -953,7 +956,7 @@ object Rules {
     private fun onward(game: Game): Game {
         var g = game
         while (true) {
-            val last = g.turn == g.players.lastIndex
+            val last = (g.turn + 1) % g.players.size == g.starter(g.round)
             if (last && g.settings.quest && g.clash == null && g.round % CLASH_EVERY == 0) startClash(g)?.let { return it }
             g = g.copy(clash = null, derbyDone = false, windowDone = false)
             val round = if (last) g.round + 1 else g.round
@@ -978,7 +981,7 @@ object Rules {
                     .say("Felzárkóztatás: ${g.players[behind].name} +$CATCH_UP M.")
             }
             if (last && g.round % SEASON == 0 && !g.settings.quest) g = closeSeason(g)
-            g = g.copy(phase = Phase.ROLL, turn = if (last) 0 else g.turn + 1, round = round)
+            g = g.copy(phase = Phase.ROLL, turn = if (last) g.starter(round) else (g.turn + 1) % g.players.size, round = round)
             if (last) {
                 val crazy = if (round % CRAZY_EVERY == 0) Crazy.entries.random(g.luck()) else null
                 g = g.copy(crazy = crazy)
