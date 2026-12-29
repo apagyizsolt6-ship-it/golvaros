@@ -1,10 +1,10 @@
-- 15 fejlesztési szint 5 fejezetben: a füves pályától a szektorokon, székeken, páholyokon és a Focitemplomon át a Galaktikus Arénáig
-- Minden telefonon látszik, ahogy a klubod stadionja felépül. Koppints egy klubra, és bármikor megnézheted
-- A rangadót a hazai csapat stadionjában játsszátok, abban az állapotban, ahol éppen tart
-- Egy körben két szintet is léphetsz
-- A valódi férőhely beleszámít a jegyárba: minden megkezdett 5000 szék +1 millió
-- A Focitemplomnak minden 5. körben fizet a névadó szponzor
-- A Nagy Küldetésben nincs többé körkorlát: addig tart, amíg valaki teljesíti a küldetését. Közös döntéssel hamarabb is befejezhetitek
-- Új titkos küldetés: Százezres tábor
-- A videóbíró gombjánál odaírja a játék, mi fog történni
-- Imre bemondja az új szinteket és minden jegyárat
+- Új, folyamatos útvonal: külső kör, középső kör, Aranykör, majd megint a külső. Nincs többé kapu és belépő
+- 50 klub: 12 új csapat, köztük a Diósgyőr, a Videoton, a Tottenham és a Leverkusen
+- 20 titkos küldetés, és választhattok is: gépi osztás, szabad választás vagy öt lapból egy
+- A játék szól, ha egy klub kell vagy nem kell a küldetésedhez, és csillaggal jelöli a táblán a keresett klubokat
+- Örökrangadó: az ősi riválisok meccse 60 milliót ér
+- Díjkiosztó a játék végén
+- A Nagydöntőnél mindenki megáll. Egy játékosnak legfeljebb 3 aranyklubja lehet
+- Új mezők: Építőnap és Aranyeső. A keréken dupla jegybevétel és ingyen igazolás is van
+- 14 új bábuszín a klubok színeivel
+- Kikerült a videóbíró, a visszaszámláló és a séta. A játékosok sorrendje végig ugyanaz
