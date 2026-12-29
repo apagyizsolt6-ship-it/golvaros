@@ -429,11 +429,11 @@ class GameTest {
     }
 
     @Test
-    fun onlyTheColourOfTheFieldCanBeBuilt() {
+    fun insideTheArenaTwoStepsAreAllowed() {
         val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(900), pos = 17), Player("b", "B", 1))
             .copy(owners = mapOf("AJA" to 0, "CEL" to 0, "RMA" to 0), levels = mapOf("AJA" to 3))
         assertEquals("AJA", g.field.code)
-        assertEquals(setOf("AJA", "CEL"), g.upgradable().map { it.code }.toSet())
+        assertEquals(setOf("AJA", "CEL", "RMA"), g.upgradable().map { it.code }.toSet())
         assertEquals(1, Rules.upgrade(g, "CEL").turn)
         // Az aréna belsejében két lépés jár, de a második is csak arénában
         val once = Rules.upgrade(g, "AJA")

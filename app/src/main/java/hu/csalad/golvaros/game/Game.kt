@@ -439,9 +439,8 @@ data class Game(
         size > 0 || current.money >= million(3)
     }
 
-    /** Csak a mező színéből lehet fejleszteni; a kerék ingyen fejlesztése bármelyik klubra jó. */
     fun canUpgrade(club: Field): Boolean =
-        owners[club.code] == turn && level(club.code) < MAX_LEVEL && (freeUpgrade || club.group == standsOn(turn)) &&
+        owners[club.code] == turn && level(club.code) < MAX_LEVEL &&
             (!built || level(club.code) >= ARENA) && current.money >= upgradeCost(club)
 
     fun upgradable(): List<Field> = clubsOf(turn).filter { canUpgrade(it) }
