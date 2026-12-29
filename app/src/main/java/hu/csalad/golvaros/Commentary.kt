@@ -9,6 +9,7 @@ import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Prize
+import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.starsOf
 import kotlin.random.Random
 
@@ -94,7 +95,7 @@ class Commentary private constructor(
         val ticket = ticketOf(me.second)
         when {
             ticket != null && owner != null -> {
-                val big = (ticket.toIntOrNull() ?: 0) >= 48
+                val big = (ticket.substringBefore(',').toIntOrNull() ?: 0) >= 60
                 say(at, "jegy", big, big, me, other(owner), "m" to ticket)
             }
             new.phase == Phase.BUY -> say(at, "elado", false, false, me, club(field))
@@ -116,7 +117,7 @@ class Commentary private constructor(
                     ?.let { say(at, "nyer_penz", field.code == "KINCS", false, me, "m" to it) }
             "VB" -> say(at, "videobiro")
             "ADÓ" -> say(at, "ado")
-            "HÍR" -> new.card?.let { say(at, "kartya_${it.name}", true) }
+            "HÍR" -> new.card?.let { say(at, if (news.any { n -> "megvédte a tető" in n }) "teto_ved" else "kartya_${it.name}", true) }
             "IGAZ" -> if (new.phase == Phase.TRANSFER) say(at, "igazolas_mezo")
             "RNG" -> if (new.phase == Phase.DERBY) say(at, "rangado_mezo", true, false, me)
             "DÖNTŐ" -> if (new.phase == Phase.GRAND) say(at, "dontohivas", true, true)
@@ -131,7 +132,10 @@ class Commentary private constructor(
             say(at, "vetel", true, false, name(owner), club(Board.clubs.getValue(code)))
         }
         for ((code, level) in new.levels) if (level > old.level(code) && old.owners[code] == new.owners[code]) {
-            say(at, if (level == 3) "arena" else "epites", level == 3, false, name(new.owners.getValue(code)), club(Board.clubs.getValue(code)))
+            say(
+                time.buildStart + 200, "szint_$level".takeIf { it in phrases.events } ?: "epites", isMilestone(level), isMilestone(level),
+                name(new.owners.getValue(code)), club(Board.clubs.getValue(code))
+            )
         }
         if (old.phase == Phase.SELL && news.any { "eladta:" in it }) say(at, "elad", true)
         if (new.players[old.turn].debts > old.players[old.turn].debts) say(at, "kolcson", true, false, me)
@@ -218,7 +222,9 @@ class Commentary private constructor(
         if (new.players.count { it.near } > old.players.count { it.near }) say(time.end + 300, "kozel", true, true)
         if (new.round != old.round && new.playing) {
             new.crazy?.let { say(time.end, "orult_${it.name}", true, true) }
-            if (new.round == new.settings.rounds) say(time.end + 200, "utolso", true)
+            if (news.any { "Névadó szponzor" in it }) say(time.end + 200, "szponzor", true)
+            if (new.settings.quest) Unit
+            else if (new.round == new.settings.rounds) say(time.end + 200, "utolso", true)
             else if (new.round == new.settings.rounds / 2 + 1) say(time.end + 200, "felido")
         }
         if (news.any { "lekéste a buszt" in it }) say(time.end + 200, "busz")
@@ -233,6 +239,7 @@ class Commentary private constructor(
     private fun ending() {
         if (new.phase == Phase.REVEAL && old.phase != Phase.REVEAL) say(time.end + 200, "felfedes", true, true)
         if (new.phase == Phase.OVER && old.phase != Phase.OVER) {
+            if (new.winner == null && new.settings.quest) say(time.end + 100, "kozos_vege", true)
             say(time.end + 400, "bajnok", true, true, name(new.ranking().first()))
         }
     }

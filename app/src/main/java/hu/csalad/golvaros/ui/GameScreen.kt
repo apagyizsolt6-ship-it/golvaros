@@ -7,6 +7,9 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -78,13 +81,18 @@ import hu.csalad.golvaros.game.goldClubs
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Rules
+import hu.csalad.golvaros.game.Build
+import hu.csalad.golvaros.game.MAX_LEVEL
+import hu.csalad.golvaros.game.capacity
+import hu.csalad.golvaros.game.perk
 import hu.csalad.golvaros.game.levelNames
+import hu.csalad.golvaros.buildMillis
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.staffNames
 import hu.csalad.golvaros.game.starNames
 import hu.csalad.golvaros.game.Field
-import hu.csalad.golvaros.game.MAX_LEVEL
+import hu.csalad.golvaros.game.ARENA
 import hu.csalad.golvaros.game.starPowers
 import hu.csalad.golvaros.game.starPrice
 import hu.csalad.golvaros.game.starsOf
@@ -109,21 +117,27 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     }
 
     // A gombok csak akkor jelennek meg, amikor a bábu már megérkezett
-    val seq = game.rollSeq + (game.move?.seq ?: 0) + (game.wheel?.seq ?: 0) + game.matchSeq + game.clashSeq
+    val seq = game.rollSeq + (game.move?.seq ?: 0) + (game.wheel?.seq ?: 0) + game.matchSeq + game.clashSeq + (game.build?.seq ?: 0)
     var arrived by remember { mutableIntStateOf(seq) }
     // Az utoljára lejátszott állás; a pénz is ezt mutatja, hogy ne árulja el előre a meccs végét
     var settled by remember { mutableStateOf(game) }
     var spinning by remember { mutableStateOf<Wheel?>(null) }
     var kicking by remember { mutableStateOf<Derby?>(null) }
     var drawing by remember { mutableStateOf<Clash?>(null) }
+    var building by remember { mutableStateOf<Build?>(null) }
+    val context = LocalContext.current
+    // A stadionrajzoló előre betölt, hogy az első építkezés is azonnal induljon
+    LaunchedEffect(Unit) { StadiumPage.view(context) }
     LaunchedEffect(seq) {
         spinning = null
         kicking = null
         drawing = null
+        building = null
         if (seq != arrived) {
             val time = Timeline(settled, game)
             delay(time.matchStart)
             time.match?.let {
+                field = null
                 kicking = game.derby
                 delay(it.millis)
                 kicking = null
@@ -132,6 +146,12 @@ fun GameScreen(vm: GameViewModel, room: Room) {
                 spinning = it
                 delay(WHEEL_MILLIS)
                 spinning = null
+            }
+            time.build?.let {
+                field = null
+                building = it
+                delay(buildMillis(it.level))
+                building = null
             }
             time.clash?.let {
                 drawing = it
@@ -188,6 +208,7 @@ fun GameScreen(vm: GameViewModel, room: Room) {
         // Az erőket a meccs előtti állásból mutatja, a győztes ugyanis közben új játékost kap
         MatchOverlay(settled, derby, match, prize)
     }
+    building?.let { BuildOverlay(settled, game, it) }
     drawing?.let { ClashOverlay(game, it) }
     if (game.phase == Phase.OVER && game.settings.quest && arrived == seq) {
         Confetti(game.players[game.ranking().first()].look.main, 9_000)
@@ -208,7 +229,9 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     }
 
     field?.let { cell -> FieldDialog(game, cell) { field = null } }
-    player?.let { index -> PlayerDialog(game, index) { player = null } }
+    player?.let { index ->
+        PlayerDialog(game, index, onClub = { code -> player = null; field = Board.cellOf(code) }) { player = null }
+    }
     if (menu) MenuDialog(vm, room, onLeave = { menu = false; leaving = true }) { menu = false }
     if (leaving) AlertDialog(
         onDismissRequest = { leaving = false },
@@ -283,6 +306,11 @@ private fun Controls(
             ready -> game.log.takeLast(2)
             else -> listOf("Mozgás a pályán…")
         }
+        val tired = game.players.filter { it.enough }
+        if (tired.isNotEmpty() && game.playing && vm.me?.enough == false) Text(
+            "${tired.joinToString { it.name }} befejezné a játékot. Ha te is: Menü, Fejezzük be.",
+            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFE594)
+        )
         Column(Modifier.heightIn(min = 38.dp)) {
             lines.forEach { Text(it, fontSize = 13.sp, lineHeight = 18.sp) }
         }
@@ -409,7 +437,11 @@ private fun TwoButtons(yes: String, onYes: () -> Unit, no: String, onNo: () -> U
 @Composable
 private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
     var open by remember(game.turn, game.round) { mutableStateOf(false) }
-    TwoButtons(if (game.freeUpgrade) "Ingyen fejlesztek!" else "Fejlesztek", { open = true }, "Kör vége", { vm.act(Rules::endTurn) }, enabled)
+    if (game.built) {
+        Text("Ebben a körben még egy szintet léphetsz.", fontSize = 13.sp)
+        Spacer(Modifier.height(6.dp))
+    }
+    TwoButtons(if (game.freeUpgrade) "Ingyen fejlesztek!" else if (game.built) "Még egy szint" else "Fejlesztek", { open = true }, "Kör vége", { vm.act(Rules::endTurn) }, enabled)
     if (open) AlertDialog(
         onDismissRequest = { open = false },
         title = { Text("Melyik klubot fejleszted?") },
@@ -419,11 +451,12 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                     val level = game.level(club.code)
                     LineButton({ open = false; vm.act { Rules.upgrade(it, club.code) } }, Modifier.fillMaxWidth(), enabled) {
                         Column(Modifier.weight(1f)) {
-                            Text("${club.name}: ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
+                            Text("${club.name}: ${level + 2}. ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
                             Text(
-                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
+                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club, level + 1))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
                                 fontSize = 12.sp
                             )
+                            Text(perk(level + 1), fontSize = 12.sp, lineHeight = 16.sp, color = levelColor(level + 1))
                         }
                     }
                 }
@@ -556,12 +589,12 @@ private fun TradeAnswer(vm: GameViewModel, game: Game, enabled: Boolean) {
 
 @Composable
 private fun VarButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
-    val question = if (game.review?.derby == true) "Egy góllal kikapsz. Visszavonatod az ellenfél utolsó gólját? Utána aranygól dönt."
-    else "${game.current.name} ide lépne: ${game.target.name}."
+    val question = if (game.review?.derby == true) "Egy góllal kikapsz. Ha szólsz a videóbírónak, az ellenfél utolsó gólja nem ér, döntetlen lesz, és aranygól dönt."
+    else "${game.current.name} ide lépne: ${game.target.name}. Ha szólsz a videóbírónak, újra kell dobnia, és a második dobás már végleges. Egy videóbírót elhasználsz vele."
     Text(question, fontSize = 13.sp)
     Spacer(Modifier.height(6.dp))
     TwoButtons(
-        if (game.review?.derby == true) "Videóbíró!" else "Videóbíró: újra!", { vm.act { Rules.useVar(it, Random.Default) } },
+        if (game.review?.derby == true) "Vonják vissza a gólt!" else "Dobjon újra!", { vm.act { Rules.useVar(it, Random.Default) } },
         "Maradjon", { vm.act { Rules.passVar(it, Random.Default) } }, enabled
     )
 }
@@ -600,9 +633,9 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                             }
                         }
                     }
-                    if (game.level(club.code) == MAX_LEVEL) {
+                    if (game.level(club.code) >= ARENA) {
                         StarChoice(vm, game, club, enabled)
-                    } else Text("Sztárt csak arénával igazolhat.", fontSize = 11.sp)
+                    } else Text("Sztárt a 6. szinttől, arénával igazolhat.", fontSize = 11.sp)
                 }
             }
         },
@@ -956,17 +989,32 @@ private fun FieldDialog(game: Game, cell: Int, onClose: () -> Unit) {
             val group = field.group
             if (group == null) {
                 Text(field.info + holder + if (gate != null) "\n\nKapu: innen ide lehet átmenni: $gate." else "")
-            } else Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            } else Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Surface(color = group.color, contentColor = Color.White, shape = RoundedCornerShape(8.dp)) {
                     Text(group.label, Modifier.padding(horizontal = 10.dp, vertical = 4.dp), fontWeight = FontWeight.Bold)
                 }
                 val owner = game.owners[field.code]
                 Text(if (owner == null) "Szabad klub" else "Tulajdonos: ${game.players[owner].name}")
                 Line(if (game.crazy == Crazy.AKCIO) "Ár (Akciónap)" else "Ár", money(game.price(field)))
-                Line("Fejlesztés szintenként", money(upgradePrice(field)))
-                levelNames.forEachIndexed { level, name ->
-                    val now = owner != null && game.level(field.code) == level
-                    Line("Jegy: $name" + if (now) " (most)" else "", money(game.ticketOf(field, level)), now)
+                val level = game.level(field.code)
+                if (owner != null) {
+                    val scene = remember(field.code, level) { StadiumScene.view(field.code, level) }
+                    StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(1.15f).clip(RoundedCornerShape(14.dp)))
+                    LevelDots(level, Modifier.align(Alignment.CenterHorizontally))
+                    Text("${level + 1}. szint: ${levelNames[level]}", fontWeight = FontWeight.Bold, color = levelColor(level))
+                    Line("Jegy most", money(game.ticketOf(field, level)), true)
+                    if (level < MAX_LEVEL) {
+                        Line("Következő: ${levelNames[level + 1]}", money(upgradePrice(field, level + 1)))
+                        Line("Jegy ott", money(game.ticketOf(field, level + 1)))
+                        Text(perk(level + 1), fontSize = 12.sp, lineHeight = 16.sp, color = levelColor(level + 1))
+                    }
+                }
+                Line("Férőhely", "%,d".format(capacity(field.code)).replace(',', ' '))
+                var all by remember { mutableStateOf(false) }
+                TextButton(onClick = { all = !all }) { Text(if (all) "Szintek elrejtése" else "Mind a 15 szint") }
+                if (all) levelNames.forEachIndexed { i, name ->
+                    val cost = if (i == 0) game.price(field) else upgradePrice(field, i)
+                    Line("${i + 1}. $name", "${money(cost)} · jegy ${money(game.ticketOf(field, i))}", owner != null && level == i)
                 }
                 if (gate != null) Text("Kapu: innen ide lehet átmenni: $gate.")
                 Line("Erő", "+${game.power(field)}")
@@ -994,7 +1042,7 @@ private fun Line(label: String, value: String, bold: Boolean = false) {
 }
 
 @Composable
-private fun PlayerDialog(game: Game, index: Int, onClose: () -> Unit) {
+private fun PlayerDialog(game: Game, index: Int, onClub: (String) -> Unit, onClose: () -> Unit) {
     val p = game.players[index]
     AlertDialog(
         onDismissRequest = onClose,
@@ -1012,7 +1060,17 @@ private fun PlayerDialog(game: Game, index: Int, onClose: () -> Unit) {
                 Spacer(Modifier.height(6.dp))
                 val clubs = game.clubsOf(index).sortedByDescending { game.value(it) }
                 if (clubs.isEmpty()) Text("Még nincs klubja.")
-                clubs.forEach { Line(it.name, levelNames[game.level(it.code)]) }
+                else Text("Koppints egy klubra, és megnézheted a stadionját.", fontSize = 12.sp)
+                clubs.forEach { club ->
+                    val level = game.level(club.code)
+                    Row(
+                        Modifier.fillMaxWidth().clickable { onClub(club.code) }.padding(vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(club.name, Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                        Text("${level + 1}. ${levelNames[level]}", color = levelColor(level), fontWeight = FontWeight.Bold)
+                    }
+                }
             }
         },
         confirmButton = { TextButton(onClick = onClose) { Text("Bezárás") } }
@@ -1032,6 +1090,17 @@ private fun MenuDialog(vm: GameViewModel, room: Room, onLeave: () -> Unit, onClo
                 }
                 LineButton({ vm.pause(); onClose() }, Modifier.fillMaxWidth(), !vm.busy) {
                     Text("Szünet és mentés")
+                }
+                if (vm.isEnoughOffered) {
+                    val wants = vm.me?.enough == true
+                    val people = room.game.players.filter { it.bot == null }
+                    LineButton({ vm.enough(!wants); onClose() }, Modifier.fillMaxWidth(), !vm.busy) {
+                        Text(if (wants) "Mégis játsszunk tovább" else "Fejezzük be a játékot")
+                    }
+                    Text(
+                        "Akkor ér véget, ha mindenki kéri (${people.count { it.enough }} / ${people.size}). Az nyer, aki a legtöbb feladattal kész.",
+                        fontSize = 12.sp, lineHeight = 17.sp
+                    )
                 }
                 SignalSwitches(vm)
                 Column { TalkSettings(vm) }

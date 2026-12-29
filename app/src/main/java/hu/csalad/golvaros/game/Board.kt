@@ -120,6 +120,11 @@ object Board {
 
     val clubs: Map<String, Field> = (outer + inner + gold).filter { it.group != null }.associateBy { it.code }
 
+    /** A klub mezőjének táblaszintű kódja. */
+    fun cellOf(code: String): Int = listOf(OUTER, INNER, GOLD).firstNotNullOf { r ->
+        ring(r).indexOfFirst { it.code == code }.takeIf { it >= 0 }?.let { cell(r, it) }
+    }
+
     val innerClubs: Set<String> = inner.filter { it.group != null }.map { it.code }.toSet()
     val trophies: List<Field> = gold.filter { it.code == "T1" || it.code == "T2" }
 

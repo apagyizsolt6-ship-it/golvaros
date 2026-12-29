@@ -36,7 +36,10 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -62,6 +65,7 @@ private val spread = listOf(Offset(-9f, 3f), Offset(9f, 3f), Offset(-9f, -7f), O
 @Composable
 fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit) {
     val tap by rememberUpdatedState(onField)
+    val measurer = rememberTextMeasurer(64)
     BoxWithConstraints(modifier.aspectRatio(Board.WIDTH / Board.HEIGHT)) {
         // Egy táblaegység mérete
         val unit: Dp = maxWidth / Board.WIDTH
@@ -105,16 +109,22 @@ fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit)
                     drawPath(star, Color.Black, style = Stroke(1.2f * u))
                 }
                 val level = game.level(code)
-                repeat(level) { i ->
-                    val dot = c + Offset((i - (level - 1) / 2f) * 9f, -21f) * u
-                    drawCircle(Color.Black, 4.6f * u, dot)
-                    drawCircle(Color(0xFFFFE594), 3.4f * u, dot)
+                if (level > 0) {
+                    // A szint száma a fejezet színében, a mező tetején
+                    val text = measurer.measure(
+                        "${level + 1}", TextStyle(Color(0xFF14110B), (11f * u).toSp(), FontWeight.Bold, fontFamily = Poppins)
+                    )
+                    val w = (if (level >= 9) 20f else 15f) * u
+                    val at = c + Offset(0f, -21f) * u - Offset(w / 2, 7.5f * u)
+                    drawRoundRect(Color.Black, at - Offset(1.4f, 1.4f) * u, Size(w + 2.8f * u, 17.8f * u), CornerRadius(8f * u))
+                    drawRoundRect(levelColor(level), at, Size(w, 15f * u), CornerRadius(7f * u))
+                    drawText(text, topLeft = at + Offset((w - text.size.width) / 2, (15f * u - text.size.height) / 2))
                 }
             }
         }
 
         Text(
-            "${game.round}. kör\n/ ${game.settings.rounds}",
+            "${game.round}. kör" + if (game.settings.quest) "" else "\n/ ${game.settings.rounds}",
             Modifier.align(Alignment.TopCenter).offset(y = unit * 214f),
             color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 15.sp,
             textAlign = TextAlign.Center

@@ -331,6 +331,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    val isEnoughOffered: Boolean get() = room?.game?.let { it.settings.quest && it.playing && it.winner == null } == true
+
+    fun enough(wants: Boolean) = edit { game -> uid?.let { Rules.enough(game, it, wants) } ?: game }
+
     fun pause() = edit { it.copy(pausedBy = me?.name ?: "Valaki") }
 
     fun resume() = edit { it.copy(pausedBy = null) }

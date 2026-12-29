@@ -299,7 +299,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Text(if (game.settings.quest) "Legfeljebb ennyi kör" else "A játék hossza", fontWeight = FontWeight.Bold)
+                Text(if (game.settings.quest) "Milyen hosszúak legyenek a küldetések?" else "A játék hossza", fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 (if (game.settings.quest) questRounds.chunked(3) else roundChoices.chunked(2)).forEach { row ->
                     Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -308,13 +308,13 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                                 vm.edit { it.copy(settings = it.settings.copy(rounds = rounds)) }
                             }, Modifier.weight(1f), !vm.busy) {
                                 Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                Text("$rounds kör", fontSize = 13.sp)
+                                Text(if (game.settings.quest) questTime(rounds) else "$rounds kör", fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
                             }
                         }
                     }
                 }
                 if (game.settings.quest) {
-                    Text("Minden második kör végén rangadó, és minden kört más kezd. Ha előbb teljesül egy küldetés, hamarabb vége.", fontSize = 13.sp)
+                    Text("Nincs körkorlát: addig tart, amíg valaki teljesíti a küldetését. Közös döntéssel hamarabb is befejezhetitek. Minden második kör végén rangadó, és minden kört más kezd.", fontSize = 13.sp)
                 } else if (game.settings.rounds > SEASON) {
                     Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }
@@ -344,8 +344,9 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
-            val goal = if (game.settings.quest) "Nagy Küldetés, legfeljebb" else "Birodalom,"
-            Text("$goal ${game.settings.rounds} kör, ${game.settings.dice} kockával", color = LocalLook.current.text)
+            val goal = if (game.settings.quest) "Nagy Küldetés, ${questRounds.firstOrNull { it.first == game.settings.rounds }?.second?.lowercase() ?: "normál"} feladatokkal"
+            else "Birodalom, ${game.settings.rounds} kör"
+            Text("$goal, ${game.settings.dice} kockával", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
                 color = LocalLook.current.text)
         }
@@ -406,4 +407,11 @@ private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChang
         Spacer(Modifier.width(8.dp))
         Switch(checked, onChange, enabled = enabled)
     }
+}
+
+/** Négy fővel, gépi próbameccseken mért átlagos hossz. */
+private fun questTime(rounds: Int): String = when (rounds) {
+    30 -> "kb. 20 kör"
+    45 -> "kb. 25 kör"
+    else -> "kb. 30 kör"
 }

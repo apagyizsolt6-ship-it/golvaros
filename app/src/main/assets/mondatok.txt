@@ -116,11 +116,11 @@ start: Újabb kör, újabb ötvenmillió!
 
 jegy: Aki jegyet vesz, az {n}! / Az ára {m} millió!
 jegy: Itt a pénztár, és itt van {n}! / Az ára {m} millió!
-jegy: Aki most fizet, az {n}! / Összesen {m} millió!
-jegy: Elkelt egy páholyjegy! / Összesen {m} millió!
+jegy: Aki most fizet, az {n}! / Az ára {m} millió!
+jegy: Elkelt egy páholyjegy! / Az ára {m} millió!
 jegy: Aki a bevételt kapja, az {o}! / Az ára {m} millió!
-jegy: Aki most örül, az {o}! / Összesen {m} millió!
-jegy: Büfé, sál, jegy! / Összesen {m} millió!
+jegy: Aki most örül, az {o}! / Az ára {m} millió!
+jegy: Büfé, sál, jegy! / Az ára {m} millió!
 jegy: Itt bizony fizetni kell! / Az ára {m} millió!
 
 elado: Itt egy eladó klub! / A neve: {k}!
@@ -172,15 +172,31 @@ vetel: Aki új sálat vett, az {n}! / Az új klubja: {k}!
 vetel: Elkelt, itt a kézfogás! / Az új klubja: {k}!
 vetel: Egyre nagyobb a birodalom! / Az új klubja: {k}!
 vetel: Aki az új elnök, az {n}! / Az új klubja: {k}!
-arena: Elkészült az aréna! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
-arena: Ó, micsoda stadion! / Épült és szépült: {k}!
-arena: Az új arénában gyúlnak a fények! / Épült és szépült: {k}!
 epites: Itt vannak a daruk! / Épült és szépült: {k}!
 epites: Aki most építkezik, az {n}! / Épült és szépült: {k}!
 epites: A betonkeverő sosem alszik! / Épült és szépült: {k}!
 epites: Ettől drágább lesz a jegy! / Épült és szépült: {k}!
 epites: Az új lelátó már áll! / Épült és szépült: {k}!
 epites: Aki a sisakot viseli, az {n}! / Épült és szépült: {k}!
+szint_2: Három oldalon már áll a lelátó! / Épült és szépült: {k}!
+szint_3: Kigyúltak a reflektorok! / Épült és szépült: {k}!
+szint_4: Készen állnak a szektorok! / Épült és szépült: {k}!
+szint_5: Elkészült az aréna! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_5: Ó, micsoda stadion! / Épült és szépült: {k}!
+szint_5: Az új arénában gyúlnak a fények! / Épült és szépült: {k}!
+szint_6: Megérkeztek az első székek! / Épült és szépült: {k}!
+szint_7: Már a lelátó fele készen van! / Épült és szépült: {k}!
+szint_8: Minden szék a helyén van! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_9: Itt vannak a luxuspáholyok! / Épült és szépült: {k}!
+szint_10: Jöhet az eső, itt a tető! / Épült és szépült: {k}!
+szint_11: Ez már nem stadion, hanem templom! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_12: Egy egész város épült az aréna köré! / Épült és szépült: {k}!
+szint_13: Itt a fénypalota! Napszemüveget fel! / Épült és szépült: {k}!
+szint_14: Kilövés! Az aréna a csillagok közé repül! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szponzor: Fizet a névadó szponzor!
+szponzor: Pénzeső a legszebb stadionokra!
+teto_ved: Sporthír! Szakad az eső, de megvéd a tető!
+kozos_vege: Közös döntés született! Vége a játéknak!
 elad: Ez kényszereladás! Fájó búcsú egy klubtól!
 elad: Elfogyott a pénz, egy klubnak mennie kell!
 kolcson: Üres a kassza! Aki kölcsönt kér, az {n}!

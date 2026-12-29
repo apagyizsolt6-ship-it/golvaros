@@ -3,7 +3,7 @@ package hu.csalad.golvaros.game
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
-/** A küldetéses játék választható hosszai, körökben. */
+/** A küldetések választható hossza; a szám csak azonosít, körkorlát nincs. */
 val questRounds = listOf(30 to "Rövid", 45 to "Normál", 60 to "Hosszú")
 
 /** Eddig a körig lehet egyszer küldetést cserélni, ennyi millióért. */
@@ -13,7 +13,7 @@ const val SWAP_PRICE = 50
 /** Ennyi kész feladatnál szól a játék, hogy valaki közel jár. */
 const val NEAR = 3
 
-enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, STARS, STAR_WINS, COLORS, POWER, FULL, GOLD_MIX }
+enum class Kind { CLUBS, ARENAS, WINS, FINAL, SQUADS, HIRES, TICKETS, BEST, TROPHIES, CUPS, PLAYED, STARS, STAR_WINS, COLORS, POWER, FULL, GOLD_MIX, SEATS, TEMPLES }
 
 /**
  * Egy küldetés egyik feladata. A célszámok sorban a rövid, a normál és a hosszú játékhoz tartoznak;
@@ -59,7 +59,9 @@ class Task(
         }
         return when (kind) {
             Kind.CLUBS -> own.size
-            Kind.ARENAS -> own.count { game.level(it.code) == MAX_LEVEL }
+            Kind.ARENAS -> own.count { game.level(it.code) >= ARENA }
+            Kind.SEATS -> own.sumOf { seats(it.code, game.level(it.code)) } / 1_000
+            Kind.TEMPLES -> own.count { game.level(it.code) >= TEMPLE }
             Kind.WINS -> sum(stats.wins)
             Kind.FINAL -> sum(stats.finals)
             Kind.SQUADS -> own.count { game.staffOf(it.code).size == staffNames.size }
@@ -74,8 +76,8 @@ class Task(
             Kind.CUPS -> game.trophiesOf(index).size + sum(stats.finals)
             Kind.COLORS -> own.map { it.group }.distinct().size
             Kind.POWER -> own.maxOfOrNull { game.basePower(it) } ?: 0
-            // Aréna (3 szint) és teljes keret (3 játékos) ugyanannál a klubnál
-            Kind.FULL -> own.maxOfOrNull { game.level(it.code) + game.staffOf(it.code).size } ?: 0
+            // Aréna (5 fejlesztés) és teljes keret (3 játékos) ugyanannál a klubnál
+            Kind.FULL -> own.maxOfOrNull { minOf(ARENA, game.level(it.code)) + game.staffOf(it.code).size } ?: 0
             Kind.GOLD_MIX -> own.count { it.group == Group.ARANY }.coerceAtMost(target(game) - 1) +
                 game.trophiesOf(index).size.coerceAtMost(1)
         }
@@ -153,8 +155,8 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     ),
     KEK(
         "Kék Birodalom",
-        Task(Kind.CLUBS, "Legyen # kihívó (kék) klubod", 6, 8, 9, blue),
-        Task(Kind.ARENAS, "Legyen # kihívó arénád", 5, 7, 8, blue),
+        Task(Kind.CLUBS, "Legyen # kihívó (kék) klubod", 5, 7, 8, blue),
+        Task(Kind.ARENAS, "Legyen # kihívó arénád", 4, 6, 7, blue),
         Task(Kind.WINS, "Nyerj # rangadót", 4, 7, 9),
         Task(Kind.CLUBS, "Legyen # aranyklubod", 2, 2, 2, golden)
     ),
@@ -168,7 +170,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
-        Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
+        Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 8, 8, 8, eternal),
         Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 4, eternal),
         Task(Kind.PLAYED, "Játssz vele Nagydöntőt", 1, 1, 1, eternal)
     ),
@@ -185,6 +187,13 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         Task(Kind.STARS, "Legyen # klubodnak sztárja", 3, 3, 3),
         Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 1, 2, 3),
         Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 120, 180)
+    ),
+    TABOR(
+        "Százezres tábor",
+        Task(Kind.CLUBS, "Legyen # klubod", 4, 5, 6),
+        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 70, 100, 120),
+        Task(Kind.TEMPLES, "Építs # Focitemplomot", 1, 1, 1),
+        Task(Kind.WINS, "Nyerj # rangadót", 2, 3, 4)
     );
 
     fun doneCount(game: Game, index: Int): Int = tasks.count { it.done(game, index) }
