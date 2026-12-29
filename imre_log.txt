@@ -1677,4 +1677,3 @@
 0.58|2d553ae4|A kezdő játékos: Zsolt!|A kezdőjátékos sort!
 0.57|69f41919|A sisakot most Zsolt viseli!|A sisakot most sólt vicseni.
 0.56|bc8a35d5|Eggyel kijjebb lép Zsolt!|Egyre kiebb lépcsolt.
-
