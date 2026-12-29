@@ -1,16 +1,72 @@
-00 jó 0/8 | False 0.94 Üdvözlöm Önöket, Ittóváros.
-01 jó 7/8 | True 1.00 a mai játékosok Niki, Máté, Réka és Persze Zsolt.
-02 jó 0/8 | False 0.93 Ma este sót kezdi a játékot!
-03 jó 7/8 | True 0.99 A Vevőzsolt új klubja Manchester United.
-04 jó 7/8 | True 1.00 Most Niki Dobb és Máté fizet 32 milliót.
-05 jó 0/8 | False 0.97 A kihívó most Niki az ellenfél zsort.
-06 jó 7/8 | True 0.99 a két csapat, Real Madrid és a Juventus. Elindult a labdba.
-07 jó 5/8 | True 1.00 Óriási védés!
-08 jó 0/8 | False 0.94 Ez kaptufa, még mindig remek.
-09 jó 6/8 | True 1.00 Ez gól.
-10 jó 8/8 | True 1.00 Ez gól. Egyenlített a Juventus.
-11 jó 5/8 | True 1.00 Ezt a nagymamám is bevágta volna.
-12 jó 0/8 | False 0.86 Ez aranygól, Nercsót csapata.
-13 jó 0/8 | False 0.98 Uraim, ez a nagy döntő.
-14 jó 7/8 | True 0.97 Az új bajnak, Réka! Neki gratulálunk!
-15 jó 1/8 | True 0.97 Az új bajnak zsolt! Neki gratulálunk!
+00_0 OK 1.07s | Ez gól! | Ez gól. | [('gól.', 0.54, 0.78, 0.65)]
+00_1 OK 1.35s | Ez gól! | Ez gól! | [('gól!', 0.64, 0.92, 0.7)]
+00_2 -- 1.58s | Ez gól! | Ez gór! | []
+00_3 -- 1.95s | Ez gól! | Ez a kóvára! | []
+00_4 OK 1.99s | Ez gól! | Ez gól! | [('gól!', 0.92, 1.32, 0.75)]
+00_5 -- 2.43s | Ez gól! | Ez guol! | []
+01_0 -- 1.14s | Ez góól! | Ez gurul! | []
+01_1 OK 1.45s | Ez góól! | Ez gól! | [('gól!', 0.64, 1.0, 0.69)]
+01_2 -- 1.83s | Ez góól! | Ez Góor! | []
+01_3 -- 2.21s | Ez góól! | Ez góor. | []
+01_4 -- 2.15s | Ez góól! | Ez Góor! | []
+01_5 -- 2.82s | Ez góól! | Ez gó! | []
+02_0 -- 1.30s | Ez góóól! | Ez gulyó or. | []
+02_1 -- 1.64s | Ez góóól! | Ez gór! | []
+02_2 -- 1.95s | Ez góóól! | Ez a góor! | []
+02_3 -- 2.32s | Ez góóól! | Ez Góorl! | []
+02_4 -- 2.35s | Ez góóól! | Ez guó! | []
+02_5 -- 3.04s | Ez góóól! | Ez a kóóóóóóó! | []
+03_0 OK 1.24s | És ez gól! | És ez gól. | [('gól.', 0.64, 0.94, 0.35)]
+03_1 -- 1.45s | És ez gól! | És ez Gór. | []
+03_2 OK 1.78s | És ez gól! | És ez a gól. | [('gól.', 1.16, 1.34, 0.5)]
+03_3 OK 2.24s | És ez gól! | És ez gól. | [('gól.', 1.22, 1.62, 0.51)]
+03_4 -- 2.23s | És ez gól! | És ez gór. | []
+03_5 OK 2.89s | És ez gól! | és sezgól. | [('sezgól.', 1.06, 2.08, 0.52)]
+04_0 -- 1.37s | Igen, ez gól! | Igen, ez volt. | []
+04_1 -- 1.78s | Igen, ez gól! | Igen, ez gó. | []
+04_2 -- 2.12s | Igen, ez gól! | Igen, ez a kor. | []
+04_3 OK 2.60s | Igen, ez gól! | Igen, ez gól. | [('gól.', 1.64, 2.0, 0.69)]
+04_4 -- 2.64s | Igen, ez gól! | Igen, ez a góra. | []
+04_5 OK 3.31s | Igen, ez gól! | Igen, ez a gól. | [('gól.', 2.26, 2.5, 0.63)]
+05_0 OK 1.28s | Ez az, gól! | Ez az a gól! | [('gól!', 0.8, 0.96, 0.64)]
+05_1 OK 1.66s | Ez az, gól! | EZ A ZEGÓL! | [('ZEGÓL!', 0.72, 1.34, 0.63)]
+05_2 -- 1.90s | Ez az, gól! | Ez az Gór! | []
+05_3 -- 2.28s | Ez az, gól! | Ez az úr! | []
+05_4 OK 2.31s | Ez az, gól! | Ez az Góla! | [('Góla!', 1.14, 1.78, 0.41)]
+05_5 -- 3.00s | Ez az, gól! | Ennél száraz kúrva. | []
+06_0 -- 2.33s | Ez gól, ez gól, ez gól! | Ez gór, ez gór, ez gór. | []
+06_1 -- 2.94s | Ez gól, ez gól, ez gól! | Ez a gó! Ez a gó! Ez a gó! | []
+06_2 -- 3.55s | Ez gól, ez gól, ez gól! | Ez a kó! Ez a kó! Ez a kó! | []
+06_3 OK 4.31s | Ez gól, ez gól, ez gól! | Ez a gól! Ez a gól! Ez a gól! | [('gól!', 1.12, 1.38, 0.58), ('gól!', 2.2, 2.6, 1.0), ('gól!', 3.48, 3.74, 1.0)]
+06_4 OK 4.30s | Ez gól, ez gól, ez gól! | Ez a góla! Ez a góla! Ez a góla! | [('góla!', 1.14, 1.54, 0.54), ('góla!', 2.2, 2.76, 1.0), ('góla!', 3.4, 3.8, 1.0)]
+06_5 OK 5.33s | Ez gól, ez gól, ez gól! | Ez a gól, ez a gól, ez a gól. | [('gól,', 1.4, 1.68, 0.4), ('gól,', 2.72, 3.36, 1.0), ('gól.', 4.22, 4.54, 1.0)]
+07_0 -- 1.46s | Ez hatalmas gól! | Ez hatalmas kól. | []
+07_1 -- 1.75s | Ez hatalmas gól! | Ez hatalmas kól. | []
+07_2 -- 2.08s | Ez hatalmas gól! | Ez hatalmas skóra! | []
+07_3 -- 2.71s | Ez hatalmas gól! | Ez hatalmas skól! | []
+07_4 -- 2.62s | Ez hatalmas gól! | Ez hatalmas spól! | []
+07_5 -- 3.38s | Ez hatalmas gól! | Ez hatalmas skól! | []
+08_0 -- 1.49s | Ez gyönyörű gól! | Ez gyönyörű por. | []
+08_1 -- 1.86s | Ez gyönyörű gól! | Ez gyönyörű bor! | []
+08_2 -- 2.22s | Ez gyönyörű gól! | Ez gyönyörűból! | []
+08_3 -- 2.69s | Ez gyönyörű gól! | Ez gyönyörűból! | []
+08_4 -- 2.69s | Ez gyönyörű gól! | Ez gyönyörűból! | []
+08_5 -- 3.40s | Ez gyönyörű gól! | Ez gyönyörűból! | []
+09_0 -- 1.57s | Ez óriási gól! | Ez óriásikor! | []
+09_1 -- 1.82s | Ez óriási gól! | Ez óriásikor! | []
+09_2 -- 2.28s | Ez óriási gól! | Ez óriásikor! | []
+09_3 -- 2.77s | Ez óriási gól! | Ez óriássikor! | []
+09_4 -- 2.72s | Ez óriási gól! | Ez óriásikor! | []
+09_5 -- 3.65s | Ez óriási gól! | Ez óriásikor! | []
+10_0 OK 1.08s | Az gól! | Az a gól. | [('gól.', 0.62, 0.74, 0.59)]
+10_1 -- 1.28s | Az gól! | Az a góra! | []
+10_2 -- 1.57s | Az gól! | Az igóra! | []
+10_3 -- 1.95s | Az gól! | Az igó! | []
+10_4 -- 1.88s | Az gól! | Az igor! | []
+10_5 -- 2.40s | Az gól! | Az igor! | []
+11_0 -- 1.85s | Bent van a labda, ez gól! | Bent van a labda, ez a gór. | []
+11_1 OK 2.22s | Bent van a labda, ez gól! | Bent van a ladda, ez a gól! | [('gól!', 1.68, 1.84, 0.53)]
+11_2 OK 2.65s | Bent van a labda, ez gól! | Bent van a ladda, ez gól. | [('gól.', 1.86, 2.18, 0.59)]
+11_3 OK 3.19s | Bent van a labda, ez gól! | Bent van a ladda, ez gól. | [('gól.', 2.24, 2.64, 0.69)]
+11_4 OK 3.09s | Bent van a labda, ez gól! | Bent van a ladda, ez a gól! | [('gól!', 2.36, 2.54, 0.71)]
+11_5 OK 3.98s | Bent van a labda, ez gól! | Bernd van a laddak, ez gól. | [('gól.', 2.78, 3.26, 0.61)]
