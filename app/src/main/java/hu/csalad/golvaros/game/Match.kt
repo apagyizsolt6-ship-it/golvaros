@@ -34,12 +34,16 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
 
     companion object {
         const val INTRO = 3_600L
-        const val ENDING = 3_600L
+        const val ENDING = 3_800L
+
+        /** A támadás felépítése a jelenet elején; utána dől el, mi lesz belőle. */
+        const val BUILD_UP = 1_500L
 
         fun millis(beat: Beat): Long = when (beat) {
-            Beat.GOAL, Beat.GOLDEN -> 3_600L
+            Beat.GOAL, Beat.GOLDEN -> 5_400L
             Beat.OFF -> 4_000L
-            else -> 2_400L
+            Beat.CARD -> 2_800L
+            else -> 3_600L
         }
 
         /** A hazai csapat győzelmi esélye az erőkülönbségből. */
@@ -62,7 +66,7 @@ data class Match(val seq: Int, val scenes: List<Scene>, val from: Int = 0) {
             val beats = mutableListOf<Pair<Beat, Boolean>>()
             repeat(won) { beats += Beat.GOAL to homeWins }
             repeat(lost) { beats += Beat.GOAL to !homeWins }
-            repeat(maxOf(2, 6 - beats.size)) {
+            repeat(maxOf(2, 5 - beats.size)) {
                 beats += listOf(Beat.CHANCE, Beat.SAVE, Beat.POST, Beat.CARD).random(random) to random.nextBoolean()
             }
             val minutes = (3..89).shuffled(random).take(beats.size).sorted()

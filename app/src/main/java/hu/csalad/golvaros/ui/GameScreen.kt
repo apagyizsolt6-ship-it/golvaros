@@ -563,15 +563,19 @@ private fun VarButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
 
 @Composable
 private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
-    var open by remember { mutableStateOf(true) }
-    TwoButtons("Igazolok", { open = true }, "Kör vége", { vm.act(Rules::done) }, enabled)
+    var open by remember(game.hireClub, game.windowDone) { mutableStateOf(true) }
+    TwoButtons("Igazolok", { open = true }, if (game.hireOne) "Most nem" else "Kör vége", { vm.act(Rules::done) }, enabled)
     if (open) AlertDialog(
         onDismissRequest = { open = false },
-        title = { Text("Átigazolás") },
+        title = { Text(if (game.hireClub != null) "Hazai pályán vagy!" else if (game.hireOne) "Átigazolási időszak" else "Átigazolás") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Vétel: 3 M, +1 erő. Eladás: 2 M. A pénzed: ${money(game.current.money)}", fontSize = 13.sp)
-                game.clubsOf(game.turn).sortedByDescending { game.power(it) }.forEach { club ->
+                Text(
+                    (if (game.hireOne) "Egy játékost igazolhatsz 3 M-ért, +1 erő." else "Vétel: 3 M, +1 erő. Eladás: 2 M.") +
+                        " A pénzed: ${money(game.current.money)}",
+                    fontSize = 13.sp
+                )
+                (if (game.hireOne) game.hireable() else game.clubsOf(game.turn)).sortedByDescending { game.power(it) }.forEach { club ->
                     Text("${club.name}, erő +${game.power(club)}", fontWeight = FontWeight.Bold)
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         staffNames.forEachIndexed { role, name ->
@@ -584,10 +588,10 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                                     }
                                 },
                                 Modifier.weight(1f),
-                                enabled && (has || game.current.money >= million(3))
+                                enabled && (if (has) !game.hireOne else game.current.money >= million(3))
                             ) {
                                 Text(name, fontSize = 13.sp)
-                                Text(if (has) "Eladom" else "Veszem", fontSize = 11.sp)
+                                Text(if (!has) "Veszem" else if (game.hireOne) "Megvan" else "Eladom", fontSize = 11.sp)
                             }
                         }
                     }
@@ -605,8 +609,7 @@ private fun DerbyButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
     Text(
         when {
             clash == null -> "Rangadó! Kit hívsz ki?"
-            clash.group == null -> "A kör rangadója! Bármelyik klubbal játszhatsz. Kit hívsz ki?"
-            else -> "A kör rangadója! Csak ${clash.group.colour} klubok játszhatnak. Kit hívsz ki?"
+            else -> "A kör rangadója! ${clash.group?.colour.orEmpty().replaceFirstChar { it.uppercase() }} mezőn állsz, ezért csak ilyen színű klubok játszhatnak. Kit hívsz ki?"
         },
         fontSize = 13.sp
     )

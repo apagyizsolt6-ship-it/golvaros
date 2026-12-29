@@ -78,14 +78,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         private set
     var talk by mutableStateOf(Talk.entries.firstOrNull { it.name == prefs.getString("talk", null) } ?: Talk.MUCH)
         private set
-    var depth by mutableStateOf(Depth.entries.firstOrNull { it.name == prefs.getString("depth", null) } ?: Depth.AUTO)
+    var narrator by mutableStateOf(Narrator.entries.firstOrNull { it.name == prefs.getString("narrator", null) } ?: Narrator.IMRE)
         private set
     var voice by mutableStateOf(prefs.getInt("voice", 0))
         private set
-    private val commentator: Commentator = Commentator(application) { state ->
+    private val phrases = Phrases(application.assets.open("mondatok.txt").bufferedReader().use { it.readLines() })
+    private val commentator: Commentator = Commentator(application, phrases) { state ->
         voiceState = state
         if (state == VoiceState.READY) applyVoice()
-    }
+    }.also { it.narrator = narrator }
     val voiceCount: Int get() = commentator.voiceCount
 
     /** A kommentátor legutóbbi mondata, feliratként. */
@@ -156,10 +157,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         if (value == Talk.OFF) commentator.hush()
     }
 
-    fun useDepth(value: Depth) {
-        depth = value
-        prefs.edit().putString("depth", value.name).apply()
-        applyVoice()
+    fun useNarrator(value: Narrator) {
+        narrator = value
+        prefs.edit().putString("narrator", value.name).apply()
+        commentator.narrator = value
         tryVoice()
     }
 
@@ -170,16 +171,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         tryVoice()
     }
 
-    private fun applyVoice() = commentator.use(voice, depth)
+    private fun applyVoice() = commentator.useVoice(voice)
 
     fun tryVoice() {
         commentator.hush()
-        commentator.say("Jó napot kívánok Gólvárosból! Góóól! Micsoda meccs!", key = true, excited = false)
+        commentator.say(Commentary.sample(phrases))
     }
 
     /** Elmondja, mi történt; hangosan csak a kijelölt telefon beszél, a felirat mindenhol megjelenik. */
     private fun narrate(old: Room, fresh: Room) {
-        val lines = Commentary.script(old.game, fresh.game, fresh.rev * 7919 + fresh.code.hashCode())
+        val lines = Commentary.script(phrases, old.game, fresh.game, fresh.rev * 7919 + fresh.code.hashCode())
         if (lines.isEmpty() || talk == Talk.OFF) return
         val start = now()
         talkJob = viewModelScope.launch {
@@ -188,7 +189,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 val speaker = (room ?: return@launch).game.settings.speaker
                 caption = line.text
                 if ((speaker == null || speaker == uid) && (line.key || talk == Talk.MUCH)) {
-                    commentator.say(line.text, line.key, line.excited)
+                    commentator.say(line)
                 }
             }
         }

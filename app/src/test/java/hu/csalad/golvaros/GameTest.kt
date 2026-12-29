@@ -68,6 +68,7 @@ class GameTest {
         val cards = mutableSetOf<Card>()
         val prizes = mutableSetOf<Prize>()
         val crazies = mutableSetOf<Crazy>()
+        val phrases = Phrases(java.io.File("src/main/assets/mondatok.txt").readLines())
         val spoken = mutableSetOf<String>()
         var inner = 0
         repeat(600) { seed ->
@@ -89,10 +90,10 @@ class GameTest {
                 val before = game
                 game = Bot.step(game, game.players[game.actor].bot!!, random)
                 // A közvetítés minden helyzetben értelmes, és nem lóg túl az animáción
-                val lines = Commentary.script(before, game, steps.toLong())
+                val lines = Commentary.script(phrases, before, game, steps.toLong())
                 val end = Timeline(before, game).end
                 lines.forEach { line ->
-                    assertTrue(line.text, line.text.isNotBlank() && !Regex("\\bnull\\b").containsMatchIn(line.text) && line.at in -200..end + 500)
+                    assertTrue(line.text, line.text.isNotBlank() && '{' !in line.text && !Regex("\\bnull\\b").containsMatchIn(line.text) && line.at in -200..end + 500)
                     spoken += line.text
                 }
                 assertTrue(game.players.all { it.money >= 0 })
@@ -465,7 +466,7 @@ class GameTest {
             val prize = if (match.golden) 140 else 130
             assertEquals(million(if (home > away) prize else 100), g.players[0].money)
             assertEquals(million(if (home > away) 100 else prize), g.players[1].money)
-            assertTrue(match.millis in 15_000L..36_000L)
+            assertTrue(match.millis in 15_000L..42_000L)
             assertTrue(!g.players[1].derbyBonus)
         }
     }
@@ -483,6 +484,30 @@ class GameTest {
         assertEquals(listOf(Beat.OFF, Beat.GOLDEN), match.scenes.takeLast(2).map { it.beat })
         assertEquals(2, match.scenes.size - match.from)
         assertEquals(million(240), again.players.sumOf { it.money })
+    }
+
+    @Test
+    fun hiringAtHomeAndInTheWindow() {
+        // Saját klubra lépve oda, és csak egyet
+        val home = game(Phase.TRANSFER, Player("a", "A", 0, pos = 1, money = million(100)), Player("b", "B", 1))
+            .copy(owners = mapOf("HON" to 0, "FTC" to 0), hireClub = "HON", hireOne = true)
+        assertEquals(listOf("HON"), home.hireable().map { it.code })
+        val signed = Rules.hire(home, "HON", 0)
+        assertEquals(listOf(0), signed.staffOf("HON"))
+        assertTrue(signed.phase != Phase.TRANSFER && !signed.hireOne && signed.hireClub == null)
+        // Az 5. körben a lépés után mindenki igazolhat egyet, de csak egyszer
+        val window = Rules.done(home.copy(round = 5))
+        assertEquals(Phase.TRANSFER, window.phase)
+        assertEquals(2, window.hireable().size)
+        assertTrue(Rules.done(window).phase != Phase.TRANSFER)
+    }
+
+    @Test
+    fun everyRoundHasANewStarter() {
+        var g = Rules.start(Game(players = players(4), settings = Settings(45, quest = true)), Random(4))
+        val order = mutableListOf<Int>()
+        repeat(12) { order += g.turn; g = Rules.skip(g) }
+        assertEquals(listOf(0, 1, 2, 3, 1, 2, 3, 0, 2, 3, 0, 1), order)
     }
 
     @Test
@@ -560,7 +585,7 @@ class GameTest {
     /** Kiírja, melyik nagy küldetéssel milyen gyakran nyernek; ebből vannak beállítva a célszámok. */
     @Test
     fun questsAreBalanced() {
-        for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 500) } } + Triple(45, 4, 300) + Triple(45, 4, 200)) {
+        for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 500) } } ) {
             val won = mutableMapOf<Quest, Int>()
             val dealt = mutableMapOf<Quest, Int>()
             val parts = mutableMapOf<Quest, IntArray>()

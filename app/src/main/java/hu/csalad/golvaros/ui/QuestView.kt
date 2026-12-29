@@ -26,7 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import hu.csalad.golvaros.GameViewModel
-import hu.csalad.golvaros.Depth
+import hu.csalad.golvaros.Narrator
 import hu.csalad.golvaros.Talk
 import hu.csalad.golvaros.VoiceState
 import hu.csalad.golvaros.game.Game
@@ -131,29 +131,27 @@ fun TalkSettings(vm: GameViewModel) {
     }
     if (vm.talk == Talk.OFF) return
     Spacer(Modifier.height(8.dp))
-    when (vm.voiceState) {
-        VoiceState.READY -> {
-            Text("A hangja", fontSize = 13.sp)
-            Spacer(Modifier.height(6.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Depth.entries.forEach { depth ->
-                    Choice(vm.depth == depth, { vm.useDepth(depth) }, Modifier.weight(1f)) {
-                        Text(depth.label, Modifier.padding(vertical = 4.dp), fontSize = 12.sp, textAlign = TextAlign.Center)
-                    }
-                }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = vm::tryVoice) { Text("Meghallgatom") }
-                if (vm.voiceCount > 1) TextButton(onClick = vm::nextVoice) {
-                    Text("Másik hang (${vm.voice.mod(vm.voiceCount) + 1}/${vm.voiceCount})")
-                }
+    Text("Ki kommentáljon?", fontSize = 13.sp)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Narrator.entries.forEach { narrator ->
+            Choice(vm.narrator == narrator, { vm.useNarrator(narrator) }, Modifier.weight(1f)) {
+                Text(narrator.label, Modifier.padding(vertical = 4.dp), fontSize = 13.sp, textAlign = TextAlign.Center)
             }
         }
-        VoiceState.NO_HUNGARIAN -> Text(
-            "Ezen a telefonon nincs magyar hang. A telefon beállításaiban a szövegfelolvasásnál töltsd le a magyart, addig csak felirat lesz.",
-            fontSize = 13.sp, lineHeight = 18.sp
-        )
-        VoiceState.FAILED -> Text("Ezen a telefonon nem működik a felolvasó, csak felirat lesz.", fontSize = 13.sp)
-        VoiceState.STARTING -> Text("A hang betöltése…", fontSize = 13.sp)
     }
+    val phone = vm.narrator == Narrator.WOMAN
+    if (!phone || vm.voiceState == VoiceState.READY) Row(verticalAlignment = Alignment.CenterVertically) {
+        TextButton(onClick = vm::tryVoice) { Text("Meghallgatom") }
+        if (phone && vm.voiceCount > 1) TextButton(onClick = vm::nextVoice) {
+            Text("Másik hang (${vm.voice.mod(vm.voiceCount) + 1}/${vm.voiceCount})")
+        }
+    } else Text(
+        when (vm.voiceState) {
+            VoiceState.NO_HUNGARIAN -> "Ezen a telefonon nincs magyar hang. A telefon beállításaiban a szövegfelolvasásnál töltsd le a magyart, vagy válaszd Imrét."
+            VoiceState.FAILED -> "Ezen a telefonon nem működik a felolvasó, válaszd Imrét."
+            else -> "A hang betöltése…"
+        },
+        fontSize = 13.sp, lineHeight = 18.sp
+    )
 }

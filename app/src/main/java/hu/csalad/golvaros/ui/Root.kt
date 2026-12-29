@@ -314,7 +314,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                 }
                 if (game.settings.quest) {
-                    Text("Minden kör végén rangadó! Ha előbb teljesül egy küldetés, hamarabb vége.", fontSize = 13.sp)
+                    Text("Minden második kör végén rangadó, és minden kört más kezd. Ha előbb teljesül egy küldetés, hamarabb vége.", fontSize = 13.sp)
                 } else if (game.settings.rounds > SEASON) {
                     Text("50 körönként szezonzárás: díjak, új küldetés és új kölcsönlehetőség.", fontSize = 13.sp)
                 }

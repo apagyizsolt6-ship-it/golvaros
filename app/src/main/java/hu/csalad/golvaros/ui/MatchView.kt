@@ -108,7 +108,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
                 Beat.CARD -> kick(0.5f + 0.12f * side, 0.3f + (s.min % 5) / 10f, 450)
                 Beat.OFF -> kick(0.5f, 0.5f, 500)
                 else -> {
-                    kick(0.5f + 0.22f * side, if (s.min % 2 == 0) 0.22f else 0.78f, 450)
+                    kick(0.5f + 0.22f * side, if (s.min % 2 == 0) 0.22f else 0.78f, (Match.BUILD_UP - 260).toInt())
                     when (s.beat) {
                         Beat.GOAL, Beat.GOLDEN -> kick(goal, lane, 260)
                         Beat.SAVE -> { kick(goal - 0.05f * side, lane, 260); kick(goal - 0.2f * side, lane + 0.25f, 380) }
