@@ -147,7 +147,7 @@ class GameTest {
         assertEquals("100 M", money(million(100)))
         assertEquals("7,5 M", money(15))
         assertEquals("–0,5 M", money(-1))
-        assertEquals(15, upgradePrice(Board.clubs.getValue("JUV")))
+        assertEquals(15, upgradePrice(Board.clubs.getValue("ROM")))
         val real = Board.clubs.getValue("RMA")
         assertEquals(listOf(12, 24, 36, 60, 72, 96, 111, 129, 149).map(::million), (0..8).map { ticket(real, it) })
         assertEquals(million(293), ticket(real, MAX_LEVEL))
@@ -373,7 +373,7 @@ class GameTest {
         assertEquals(million(497), Rules.buy(g).players[0].money)
         val start = game(Phase.ROLL, Player("a", "A", 0, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
-        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && it.field.group == Group.KIHIVO && it.phase != Phase.LOBBY }
+        val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && Board.field(it.move!!.path.last()).group == Group.KIHIVO }
         assertEquals(million(6), paid.players[1].money)
     }
 
@@ -550,7 +550,7 @@ class GameTest {
 
     @Test
     fun roundDerbyUsesTheColourOfTheField() {
-        val end = game(Phase.UPGRADE, Player("a", "A", 0, pos = 1), Player("b", "B", 1, pos = 9), Player("c", "C", 2, pos = 2))
+        val end = game(Phase.UPGRADE, Player("a", "A", 0, pos = 1), Player("b", "B", 1, pos = 10), Player("c", "C", 2, pos = 2))
             .copy(turn = 2, round = 4, settings = Settings(45, quest = true), owners = mapOf("HON" to 0, "FTC" to 1, "MTK" to 1, "RMA" to 2))
         val seen = mutableSetOf<Int>()
         repeat(40) {

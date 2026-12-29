@@ -1145,9 +1145,14 @@ object Bot {
             Phase.DERBY -> {
                 val by = game.challenger
                 val clubs = game.derbyClubs(by)
+                val giant = quest && open(game, by).any { it.kind == Kind.UPSETS }
                 val own = if (level == BotLevel.EASY) clubs.random(random)
+                // Az Óriásölő szándékosan a gyengébb klubjával megy
+                else if (giant) clubs.minBy { game.power(it) }
                 else clubs.maxBy { game.power(it) + (if (quest && favourite(game, by, it)) 20 else 0) }
-                val rival = if (level == BotLevel.HARD) {
+                val rival = if (giant) {
+                    game.rivals().maxBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
+                } else if (level == BotLevel.HARD) {
                     game.rivals().minBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
                 } else game.rivals().random(random)
                 Rules.challenge(game, own.code, rival)
@@ -1155,8 +1160,11 @@ object Bot {
             Phase.DERBY_REPLY -> {
                 val rival = game.actor
                 val clubs = game.derbyClubs(rival)
+                val facing = game.power(Board.clubs.getValue(game.derby!!.club))
                 val club = if (level == BotLevel.EASY) clubs.random(random)
-                else clubs.maxBy { game.power(it) + (if (quest && favourite(game, rival, it)) 20 else 0) }
+                else if (quest && open(game, rival).any { it.kind == Kind.UPSETS }) {
+                    clubs.filter { game.power(it) < facing }.maxByOrNull { game.power(it) } ?: clubs.maxBy { game.power(it) }
+                } else clubs.maxBy { game.power(it) + (if (quest && favourite(game, rival, it)) 20 else 0) }
                 Rules.reply(game, club.code, random)
             }
             Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
@@ -1190,7 +1198,8 @@ object Bot {
                     }
                 }.maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price }
                 val aim = old ?: options.filter { c -> money - game.upgradeCost(c) >= million(15) && arenas.any { it.fits(c) && ((it.kind in builds && it.kind != Kind.ARENAS) || game.level(c.code) < ARENA) } }
-                    .maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price + (if (arenas.any { it.clubs != null && it.fits(c) }) 1000 else 0) }
+                    .maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price +
+                        (if (arenas.any { it.kind == Kind.SEATS }) capacity(c.code) / 200 else 0) + (if (arenas.any { it.clubs != null && it.fits(c) }) 1000 else 0) }
                 val pick = aim ?: when (level) {
                     BotLevel.EASY -> if (random.nextInt(4) == 0) options.random(random) else null
                     BotLevel.MEDIUM -> options.filter { money - game.upgradeCost(it) >= million(30) }

@@ -42,20 +42,20 @@ enum class Mission(
     val difficulty: Difficulty,
     private vararg val targets: Int
 ) {
-    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 2, 4, 2, 4),
+    SCOUT("Tehetségkutató", "Igazolj # játékost, és ne add el", Difficulty.EASY, 5, 10, 5, 10),
     PATRIOT("Hazafi", "Legyen # magyar klubod a végén", Difficulty.EASY, 3, 4, 3, 4),
-    PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 2, 3, 2, 3),
-    CHAMPION("Döntőhős", "Nyerj meg # Nagydöntőt", Difficulty.MEDIUM, 1, 2, 1, 2),
-    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 50, 75, 45, 65),
+    PRESS("Újságíró", "Húzz # Sporthír-kártyát", Difficulty.EASY, 1, 2, 2, 3),
+    CHAMPION("Döntőhős", "Nyerj meg # Nagydöntőt", Difficulty.MEDIUM, 2, 3, 2, 2),
+    BUILDER("Építkezés", "Fejlessz összesen # szintet", Difficulty.EASY, 50, 72, 55, 80),
     DERBY("Derbikirály", "Nyerj meg # rangadót", Difficulty.MEDIUM, 2, 4, 2, 4),
-    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 8, 10, 7, 9),
+    ARENA("Arénaépítő", "Építs fel # arénát", Difficulty.MEDIUM, 10, 13, 9, 12),
     CROWD("Teltház", "Szedj be összesen # millió jegybevételt", Difficulty.MEDIUM, 110, 300, 110, 300),
-    RIVALS("Örök rivális", "Legyen tiéd a Fradi vagy az Újpest, legalább # szinttel fejlesztve", Difficulty.MEDIUM, 5, 8, 5, 8),
+    RIVALS("Örök rivális", "Legyen tiéd a Fradi vagy az Újpest, legalább # szinttel fejlesztve", Difficulty.MEDIUM, 4, 6, 4, 6),
     THRIFTY("Spórolós", "Ne vegyél fel kölcsönt, és legyen # klubod a végén", Difficulty.MEDIUM, 10, 9, 9, 8),
     DREAM("Álomcsapat", "Egy klubodnak legyen kapusa, védője és csatára is (# játékos)", Difficulty.HARD, 3, 3, 3, 3),
     STARS("Sztárgyűjtő", "Legyen # sztár- vagy aranyklubod a végén", Difficulty.HARD, 3, 4, 3, 4),
     INVESTOR("Nagybefektető", "Legyen # klubod a végén", Difficulty.HARD, 11, 12, 11, 12),
-    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 9, 13, 9, 12),
+    MAGNATE("Stadionmágnás", "Építs fel # arénát", Difficulty.HARD, 11, 15, 11, 14),
     CATCH("Nagy fogás", "Kapj egyszerre legalább # millió jegyárat", Difficulty.MEDIUM, 48, 72, 48, 72),
     ALLROUND("Mindenevő", "Legyen klubod # különböző csoportból", Difficulty.MEDIUM, 5, 5, 5, 5);
 
