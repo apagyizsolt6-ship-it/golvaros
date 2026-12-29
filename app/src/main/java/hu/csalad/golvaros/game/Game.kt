@@ -1245,7 +1245,15 @@ object Bot {
             Phase.UPGRADE -> {
                 val options = game.upgradable()
                 val arenas = if (quest) open(game, game.turn).filter { it.kind in setOf(Kind.ARENAS, Kind.FULL, Kind.STARS, Kind.SEATS, Kind.TEMPLES) } else emptyList()
-                val aim = options.filter { c -> money - game.upgradeCost(c) >= million(15) && arenas.any { it.fits(c) && (it.kind == Kind.SEATS || it.kind == Kind.TEMPLES || game.level(c.code) < ARENA) } }
+                val wish = if (level == BotLevel.EASY) null else unfinished(game)
+                val old = options.filter { c ->
+                    money - game.upgradeCost(c) >= million(15) && when (wish) {
+                        Mission.ARENA, Mission.MAGNATE -> game.level(c.code) < ARENA
+                        Mission.RIVALS -> c.code == "FTC" || c.code == "UTE"
+                        else -> false
+                    }
+                }.maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price }
+                val aim = old ?: options.filter { c -> money - game.upgradeCost(c) >= million(15) && arenas.any { it.fits(c) && (it.kind == Kind.SEATS || it.kind == Kind.TEMPLES || game.level(c.code) < ARENA) } }
                     .maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price + (if (arenas.any { it.clubs != null && it.fits(c) }) 1000 else 0) }
                 val pick = aim ?: when (level) {
                     BotLevel.EASY -> if (random.nextInt(4) == 0) options.random(random) else null
