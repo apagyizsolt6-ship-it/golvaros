@@ -1,6 +1,8 @@
-- Új játékmód: Nagy Küldetés. Az nyer, aki elsőként teljesíti a titkos, négyrészes küldetését (12 küldetés, 30, 45 vagy 60 kör)
-- Minden kör végén rangadó: a legnagyobbat dobó hív ki valakit annak a mezőnek a színéből, ahol áll
-- A rangadó kockadobás helyett élő meccsszimuláció, gólokkal, védésekkel, videóbíróval és aranygóllal
-- Hangos magyar kommentátor férfias hangon; a szoba nyitója kiválasztja, melyik telefon legyen a hangszóró
-- Három rangadógyőzelem sorban +50 M, az aranygól +10 M
-- A régi, birodalomépítős mód is megmaradt
+- Új kommentátor: Imre, magyar férfihang, minden telefonon ugyanúgy. A női hang is választható
+- Több mint 250 mondat, a meccsek közben is folyamatos közvetítés, elnyújtott gólkiáltások
+- A külföldi klubok nevét kiejtés szerint mondja, és név szerint szól Zsolthoz, Nikihez, Mátéhoz és Rékához
+- Rangadó minden második kör végén. A kihívó csak olyat hívhat ki, akinek van klubja a mezője színéből
+- Az erősebb csapat gyakrabban nyer, ezért többet ér az igazolás
+- Igazolni lehet a saját klubodra lépve, és mindenkinek az 5., 15., 25. … körben
+- Áthangolt küldetések, kevesebb rangadó-győzelemmel
+- Küldetéses módban minden kört más játékos kezd

@@ -511,6 +511,25 @@ class GameTest {
     }
 
     @Test
+    fun imreKnowsTheFamilyAndTheClubs() {
+        val files = java.io.File("src/main/assets/imre").list()!!.toSet()
+        val phrases = Phrases(java.io.File("src/main/assets/mondatok.txt").readLines())
+        val parts = phrases.events.values.flatten().flatten().toSet().filter { it[0] != '@' }
+        val wanted = parts.flatMap { part ->
+            when {
+                "{n}" in part || "{o}" in part -> listOf("Zsolt", "Niki", "Máté", "Réka").map { part.replace("{n}", it).replace("{o}", it) }
+                "{k}" in part -> Board.clubs.values.map { part.replace("{k}", it.name) }
+                "{ak}" in part -> Board.clubs.values.map { part.replace("{ak}", Phrases.withArticle(it.name)) }
+                '{' in part -> emptyList()
+                else -> listOf(part)
+            }
+        }
+        val missing = wanted.filter { Phrases.clip(it) + ".ogg" !in files }
+        assertTrue("$missing", missing.size <= 1)
+        assertEquals("Mancseszter Junájtid", phrases.pronounce("Manchester United"))
+    }
+
+    @Test
     fun strongerTeamWinsMoreOften() {
         listOf(0 to 50, 1 to 65, 2 to 77, 3 to 87, 5 to 93, -2 to 23).forEach { (difference, percent) ->
             val random = Random(1)
