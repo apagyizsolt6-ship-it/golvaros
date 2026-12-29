@@ -235,10 +235,10 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     ),
     TEMPLOM(
         "Templomépítő", "Ne kezdj egyszerre ötöt, inkább hármat építs végig.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 8),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 9),
         Task(Kind.TEMPLE_HUES, "Építs # Focitemplomot, mind más színből", 2, 3, 3),
-        Task(Kind.CITIES, "Legyen # Stadionvárosod (13. szint)", 1, 1, 2)
+        Task(Kind.CITIES, "Legyen # Stadionvárosod (13. szint)", 1, 1, 3)
     ),
     TABOR(
         "Százezres tábor", "A nagy stadionú klubok viszik előre, például a Real, a Dortmund, a Milan vagy az Inter.",
@@ -264,8 +264,8 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     ORIAS(
         "Óriásölő", "A gyengébb csapatod a titkos fegyvered. A körforgó miatt úgyis sorra kerül!",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 5),
-        Task(Kind.UPSETS, "Győzz le # nálad erősebb csapatot", 1, 1, 2),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 4),
+        Task(Kind.UPSETS, "Győzz le # nálad erősebb csapatot", 1, 1, 1),
         Task(Kind.AWAY, "Nyerj #-szer az ellenfél stadionjában", 1, 2, 2)
     ),
     SOROZAT(
@@ -286,14 +286,14 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Jegykirály", "Ahol a többiek sűrűn járnak, ott építkezz először.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 65, 110, 180),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 58, 100, 165),
         Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3, 3, 3)
     ),
     FOGAS(
         "Nagy Fogás", "A sztár másfélszerezi, a telt ház duplázza a jegyet.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 28, 44, 60),
+        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 24, 42, 60),
         Task(Kind.TICKET_RINGS, "Legyen jegybevételed # különböző körről", 2, 2, 3)
     ),
     MILLIARD(
@@ -341,27 +341,27 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     TROFEA(
         "Trófeavadász", "A megnyert Nagydöntő is trófeának számít, így nem akadhatsz el.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 6),
-        Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is az)", 2, 2, 3),
-        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 4, 5)
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
+        Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is az)", 2, 2, 2),
+        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 4, 6)
     ),
     DONTO(
         "Döntőhős", "Az is számít, ha téged hívnak ki a Nagydöntőre.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 6),
         Task(Kind.FINALS, "Nyerj # Nagydöntőt", 1, 1, 2),
-        Task(Kind.FINAL_CLUBS, "Játssz Nagydöntőt # különböző klubbal", 2, 2, 3)
+        Task(Kind.FINAL_CLUBS, "Játssz Nagydöntőt # különböző klubbal", 2, 2, 2)
     ),
     KORUTAZO(
         "Körutazó", "Aranyklub mindenkinek jut: 12 van, és egy játékosé csak 3 lehet.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 7),
+        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 8),
         Task(Kind.ARENA_RINGS, "Legyen arénád mind a # körön", 3, 3, 3),
-        Task(Kind.WIN_RINGS, "Nyerj mind a # kör klubjával", 3, 3, 3)
+        Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 2, 3, 3)
     ),
     SZOMSZED(
         "Szomszédvár", "Bárhol jó a táblán. Figyeld, melyik klubod mellett szabad még a szomszéd!",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 4, 4, 7),
         Task(Kind.PAIRS, "Legyen # szomszédpárod: két egymás melletti klub", 1, 2, 2),
         Task(Kind.PAIR_ARENA, "Legyen legalább 1 aréna egy szomszédpárodban", 1, 1, 1)
