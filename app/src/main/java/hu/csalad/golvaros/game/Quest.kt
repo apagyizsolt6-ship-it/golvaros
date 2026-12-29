@@ -159,9 +159,9 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     EDZO(
         "Edzőzseni",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 7, 7, 7)
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 2, 2),
+        Task(Kind.WINS, "Nyerj # rangadót", 6, 5, 7),
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 6, 7, 7)
     ),
     RIVALIS(
         "Örök Rivális",
