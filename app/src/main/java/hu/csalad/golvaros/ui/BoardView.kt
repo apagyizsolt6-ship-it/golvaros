@@ -83,14 +83,6 @@ fun BoardView(game: Game, me: Int = -1, modifier: Modifier = Modifier, onField: 
             val u = size.width / Board.WIDTH
             allCells.forEach { cell ->
                 val code = Board.field(cell).code
-                val club = Board.clubs[code]
-                if (club != null && me in game.players.indices && game.owners[code] != me && game.wanted(me, club)) {
-                    // Csak a saját telefonon: ez a klub kell a küldetéshez
-                    val at = center(cell) * u + Offset(-14.5f, 14.5f) * u
-                    drawCircle(Color.Black, 8.6f * u, at)
-                    drawCircle(Color(0xFF1FA84A), 7.4f * u, at)
-                    drawPath(starPath(at, 6f * u, 2.6f * u), Color.White)
-                }
                 val owner = game.owners[code] ?: game.trophies[code] ?: return@forEach
                 val ring = Board.radius(cell)
                 val c = center(cell) * u
@@ -119,6 +111,17 @@ fun BoardView(game: Game, me: Int = -1, modifier: Modifier = Modifier, onField: 
                     drawRoundRect(Color.Black, at - Offset(1.4f, 1.4f) * u, Size(w + 2.8f * u, 17.8f * u), CornerRadius(8f * u))
                     drawRoundRect(levelColor(level), at, Size(w, 15f * u), CornerRadius(7f * u))
                     drawText(text, topLeft = at + Offset((w - text.size.width) / 2, (15f * u - text.size.height) / 2))
+                }
+            }
+            allCells.forEach { cell ->
+                val code = Board.field(cell).code
+                val club = Board.clubs[code]
+                if (club != null && me in game.players.indices && game.owners[code] != me && game.wanted(me, club)) {
+                    // Csak a saját telefonon: ez a klub kell a küldetéshez
+                    val at = center(cell) * u + Offset(-14.5f, 14.5f) * u
+                    drawCircle(Color.Black, 8.6f * u, at)
+                    drawCircle(Color(0xFF1FA84A), 7.4f * u, at)
+                    drawPath(starPath(at, 6f * u, 2.6f * u), Color.White)
                 }
             }
         }

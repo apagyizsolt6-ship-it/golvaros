@@ -608,11 +608,12 @@ private fun TransferButtons(vm: GameViewModel, game: Game, enabled: Boolean) {
                                 enabled && (if (has) !game.hireOne else game.current.money >= game.hireCost)
                             ) {
                                 Text(name, fontSize = 13.sp)
-                                Text(if (!has) "Veszem" else if (game.hireOne) "Megvan" else "Eladom", fontSize = 11.sp)
+                                Text(if (!has) (if (game.freeHire) "Ingyen" else "Veszem") else if (game.hireOne) "Megvan" else "Eladom", fontSize = 11.sp)
                             }
                         }
                     }
-                    if (game.level(club.code) >= ARENA) {
+                    if (game.freeHire) Unit
+                    else if (game.level(club.code) >= ARENA) {
                         StarChoice(vm, game, club, enabled)
                     } else Text("Sztárt a 6. szinttől, arénával igazolhat.", fontSize = 11.sp)
                 }
@@ -723,10 +724,6 @@ private fun Results(vm: GameViewModel, game: Game) {
             Modifier.heightIn(max = 270.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            val best = game.worth(ranking.first()).coerceAtLeast(1)
-            if (game.settings.quest) ranking.forEachIndexed { place, index -> QuestResult(game, place, index) }
-            else ranking.forEachIndexed { place, index -> ResultRow(game, place, index, best) }
-            if (!game.settings.quest) missions.forEach { MissionRow(game, it) }
             val awards = remember { game.awards() }
             if (awards.isNotEmpty()) GoldText("🏅 Díjkiosztó", 18.sp)
             awards.forEach { award ->
@@ -739,6 +736,10 @@ private fun Results(vm: GameViewModel, game: Game) {
                     }
                 }
             }
+            val best = game.worth(ranking.first()).coerceAtLeast(1)
+            if (game.settings.quest) ranking.forEachIndexed { place, index -> QuestResult(game, place, index) }
+            else ranking.forEachIndexed { place, index -> ResultRow(game, place, index, best) }
+            if (!game.settings.quest) missions.forEach { MissionRow(game, it) }
             game.players.maxBy { it.tickets }.takeIf { it.tickets > 0 }?.let {
                 Text("Legtöbb jegybevétel: ${it.name}, ${money(it.tickets)}", fontSize = 12.sp)
             }

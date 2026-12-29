@@ -277,7 +277,7 @@ class GameTest {
     fun finalMissionBonusCanDecide() {
         val last = game(
             Phase.UPGRADE, Player("a", "A", 0, money = million(100), mission = Mission.MAGNATE),
-            Player("b", "B", 1, money = million(90), mission = Mission.DERBY, stats = Stats(derbyWins = 2))
+            Player("b", "B", 1, money = million(90), mission = Mission.DERBY, stats = Stats(derbyWins = 3))
         ).copy(turn = 1, round = 30)
         val g = Rules.endTurn(last)
         assertEquals(Phase.OVER, g.phase)

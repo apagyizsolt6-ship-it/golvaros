@@ -31,6 +31,6 @@ class Phrases(lines: List<String>) {
             "%08x".format(CRC32().apply { update(part.toByteArray()) }.value)
 
         fun withArticle(name: String): String =
-            (if (name.first().lowercaseChar() in "aáeéiíoóöőuúüű" || name == "MTK") "az " else "a ") + name
+            (if (name.first().lowercaseChar() in "aáeéiíoóöőuúüű" || name == "MTK" || name.startsWith("RB ")) "az " else "a ") + name
     }
 }
