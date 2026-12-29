@@ -24,6 +24,7 @@ android {
         targetSdk = 35
         versionCode = versionMajor * 10_000 + versionMinor * 100 + versionPatch
         versionName = appVersion
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // A beépített frissítő innen tudja, melyik repó kiadásait nézze
         buildConfigField(
             "String", "GITHUB_REPO", "\"${System.getenv("GITHUB_REPOSITORY").orEmpty()}\""
@@ -64,6 +65,12 @@ android {
 }
 
 dependencies {
+    androidTestImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+
     implementation(platform("androidx.compose:compose-bom:2024.12.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
