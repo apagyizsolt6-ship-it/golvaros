@@ -387,7 +387,10 @@ data class Game(
 
     /** Akikkel a játékos kiállhat; a kör rangadóján csak a kisorsolt színből. */
     fun derbyClubs(player: Int): List<Field> =
-        clubsOf(player).filter { clash?.group == null || it.group == clash.group }
+        clubsOf(player).filter { clash == null || it.group == standsOn(player) }
+
+    /** Annak a mezőnek a színe, amelyen a játékos bábuja áll. */
+    fun standsOn(player: Int): Group? = players[player].let { Board.ring(it.ring)[it.pos].group }
 
     val canSwap: Boolean
         get() = settings.quest && phase == Phase.ROLL && round <= SWAP_UNTIL && !current.swapped &&
@@ -786,7 +789,7 @@ object Rules {
         fun of(player: Int): Clash? {
             val p = game.players[player]
             val group = Board.ring(p.ring)[p.pos].group ?: return null
-            val able = game.players.indices.filter { i -> game.clubsOf(i).any { it.group == group } }
+            val able = game.players.indices.filter { i -> game.clubsOf(i).any { it.group == game.standsOn(i) } }
             return if (player in able && able.size > 1) Clash(seq, rolls, player, group) else null
         }
         val clash = order.firstNotNullOfOrNull { of(it) } ?: return null
