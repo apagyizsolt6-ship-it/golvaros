@@ -172,7 +172,7 @@ function matchState(m,t){let k=-1;m.scenes.forEach((s,i)=>{if(t>=s[3]/1000)k=i})
 
 // --- Az app hívja: show({mode:'build'|'view'|'match', level, a, b, at, speed, scenes, pa, pb}) és stop()
 const cv=document.getElementById('c'),main=cv.getContext('2d');let job=null,raf=0,best=720,vw=0,vh=0,layers=null,busy=0,ticks=0;
-function size(){vw=innerWidth;vh=innerHeight;if(!vw||!vh)return false;const pw=Math.round(Math.min(best,vw*(devicePixelRatio||1)));cv.width=pw;cv.height=Math.round(pw*vh/vw);W=1080;H=1080*vh/vw;layers=null;return true}
+function size(){vw=innerWidth;vh=innerHeight;if(!vw||!vh)return false;const pw=Math.round(Math.min(best,vw*(devicePixelRatio||1)));cv.width=pw;cv.height=Math.round(pw*vh/vw);cv.style.height=vh+'px';W=1080;H=1080*vh/vw;layers=null;return true}
 function use(ctx,px){c=ctx;c.setTransform(px/1080,0,0,px/1080,0,0)}
 const done=(l,at=0)=>Array.from({length:15},(_,i)=>i<l?0:i==l?at:X);
 const dusk=l=>Math.min(1,Math.max(.05,(l-1)/5));

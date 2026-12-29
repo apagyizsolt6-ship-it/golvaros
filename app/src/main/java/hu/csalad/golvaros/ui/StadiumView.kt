@@ -44,6 +44,7 @@ import hu.csalad.golvaros.game.Build
 import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
+import hu.csalad.golvaros.game.ROOF
 import hu.csalad.golvaros.game.chapterNames
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.levelNames
@@ -69,7 +70,7 @@ class StadiumScene(private val body: String, val start: Long = SystemClock.elaps
 
         /** A sima szintek gyorsabban épülnek, a mérföldkövek rendes tempóban. */
         fun build(code: String, level: Int) =
-            StadiumScene("mode:'build',level:$level,speed:${if (isMilestone(level)) 1.0 else 1.7},${kit(code)}")
+            StadiumScene("mode:'build',level:$level,speed:${if (isMilestone(level)) 1.0 else if (level == ROOF) 2.2 else 1.7},${kit(code)}")
 
         fun match(code: String, level: Int, match: Match, home: Color, away: Color): StadiumScene {
             val scenes = (match.from until match.scenes.size).joinToString(",") { i ->
@@ -103,6 +104,8 @@ object StadiumPage {
         web?.let { return it }
         return try {
             WebView(context.applicationContext).apply {
+                // Enélkül a lap nulla magasnak látja magát, és üres marad
+                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 setBackgroundColor(0xFF0B0907.toInt())
                 settings.javaScriptEnabled = true
                 isVerticalScrollBarEnabled = false
