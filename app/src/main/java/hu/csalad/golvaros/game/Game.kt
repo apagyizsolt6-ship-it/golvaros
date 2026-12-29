@@ -353,7 +353,7 @@ data class Game(
         get() = phase == Phase.LEAVE && current.ring == Board.INNER && current.pos == 0 && current.goldOpen
 
     fun debt(player: Int): Int = million(LOAN_BACK) * maxOf(players[player].debts, if (players[player].loan) 1 else 0)
-    fun clubsWorth(player: Int): Int = clubsOf(player).sumOf { million(it.group!!.price) * (if (g.level(it.code) >= CITY) 2 else 1) }
+    fun clubsWorth(player: Int): Int = clubsOf(player).sumOf { million(it.group!!.price) }
     fun upgradesWorth(player: Int): Int = clubsOf(player).sumOf { value(it) } - clubsWorth(player)
 
     /** Egy mondat arról, mi döntött a győztes és a második között. */

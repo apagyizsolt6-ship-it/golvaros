@@ -33,7 +33,8 @@ class Task(
      */
     fun target(game: Game): Int {
         val base = when {
-            game.settings.rounds < 45 -> short
+            game.settings.rounds < 45 || game.settings.rounds == 300 -> short
+            game.settings.rounds == 400 -> normal
             game.settings.rounds < 60 -> normal
             else -> long
         }

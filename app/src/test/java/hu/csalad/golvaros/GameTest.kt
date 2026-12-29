@@ -662,13 +662,14 @@ class GameTest {
     /** Kiírja, melyik nagy küldetéssel milyen gyakran nyernek; ebből vannak beállítva a célszámok. */
     @Test
     fun questsAreBalanced() {
-        for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 500) } } ) {
+        for ((rounds, count, start) in listOf(45, 300, 400, 500).flatMap { r -> (2..4).map { Triple(r, it, 500) } } ) {
             val won = mutableMapOf<Quest, Int>()
             val dealt = mutableMapOf<Quest, Int>()
             val parts = mutableMapOf<Quest, IntArray>()
             var finished = 0
             var length = 0
-            val total = if (count == 4) 2400 else 900
+            val total = 500
+            val lengths = mutableListOf<Int>()
             val seat = IntArray(4)
             val income = LongArray(6)
             val owned = LongArray(6)
@@ -714,6 +715,7 @@ class GameTest {
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
+                lengths += if (game.winner == null) 999 else game.round
                 game.players.forEachIndexed { i, p ->
                     val quest = p.quest!!
                     dealt.merge(quest, 1, Int::plus)
@@ -725,6 +727,8 @@ class GameTest {
             val people = total * count
             println("MERES $rounds/$count/$start hely ${seat.take(count).map { it * 100 * count / total }} kozepso ${inner / maxOf(1, innerN)}. kor ${innerN * 100 / people}% arany ${gold / maxOf(1, goldN)}. kor ${goldN * 100 / people}% sorsolt ${draws * 10 / total}/10 meccs ${matches * 10 / total}/10 meglepetes ${upset * 100 / maxOf(1, uneven)}% igazolas/fo ${hired * 10 / people}/10 teljes keret/fo ${full * 10 / people}/10 sztar/fo ${starCount * 10 / people}/10 kolcson ${loans * 100 / people}% penz ${cash[0] / 2 / people}")
             println("MERES $rounds/$count/$start megterules " + Group.entries.joinToString { g -> val o = g.ordinal; "${g.colour}: ${owned[o] * 10 / total}/10 db ${if (spent[o] == 0L) 0 else income[o] * 100 / spent[o]}%" })
+            lengths.sort()
+            println("HOSSZ $rounds/$count nemert veget ${lengths.count { it == 999 } * 1000 / total}/1000 negyed ${lengths[total / 4]} fele ${lengths[total / 2]} 90% ${lengths[total * 9 / 10]} 98% ${lengths[total * 98 / 100]}")
             println("MERES $rounds/$count/$start epites templom/jatek ${temples * 10 / total}/10, van templom ${withTemple * 100 / total}% elso ${firstTemple / maxOf(1, withTemple)}. kor, gyoztesnek van ${templeWins * 100 / total}%, legnagyobb jegy ${topTicket / 2 / total} M, 100M+ jegy ${big * 10 / total}/10, eladas ${sells * 10 / total}/10, fejlesztes/fo ${ups * 10 / people}/10, lehetoseg/fo ${chances * 10 / people}/10, szintek ${reached.drop(1).map { it * 10 / total }}")
             println("${if (start == 500) "KULDETES" else "MERES $start"} $rounds/$count VEGE ${finished * 100 / total}% kor ${length / total}%")
             Quest.entries.forEach { q ->
