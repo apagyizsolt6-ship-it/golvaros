@@ -426,7 +426,7 @@ private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChang
 
 /** Négy fővel, gépi próbameccseken mért átlagos hossz. */
 private fun questTime(rounds: Int): String = when (rounds) {
-    30 -> "kb. 20 kör"
-    45 -> "kb. 25 kör"
-    else -> "kb. 30 kör"
+    30 -> "kb. 15 kör"
+    45 -> "kb. 20 kör"
+    else -> "kb. 25 kör"
 }
