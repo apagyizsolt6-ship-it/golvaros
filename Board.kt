@@ -52,7 +52,7 @@ object Board {
         club("NYI", "Nyíregyháza", Group.HAZAI),
         club("MTK", "MTK", Group.HAZAI),
         club("ZTE", "Zalaegerszeg", Group.HAZAI),
-        Field("IGAZ", "Átigazolás", info = "Vehetsz vagy eladhatsz játékost. Egy játékos 3 millió, és +1 erőt ad egy klubodnak. Eladáskor 2 milliót kapsz."),
+        Field("IGAZ", "Átigazolás", info = "Vehetsz vagy eladhatsz játékost. Egy játékos 3 millió, és +1 erőt ad egy klubodnak. Eladáskor 2 milliót kapsz. Saját klubodra lépve is igazolhatsz oda egyet, az 5., 15., 25. körben pedig mindenki igazolhat egyet."),
         club("PAK", "Paks", Group.NAGY),
         club("PUS", "Puskás Akadémia", Group.NAGY),
         sponsor(),

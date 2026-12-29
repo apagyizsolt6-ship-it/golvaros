@@ -13,7 +13,7 @@ norm=lambda t:re.sub(r'(.)\1+',r'\1',re.sub(r'[^\w]','',t.lower()))
 SET=[(1.1,.3,.4),(1.2,.6,.7),(1.0,.667,.8),(1.05,.5,.6),(1.15,.4,.5),(1.0,.4,.4),(1.15,.15,.2),(1.1,.667,.6),(1.25,.4,.4),(.95,.5,.6)]
 os.makedirs('ki',exist_ok=True); log=[]
 OLD={l.split('|')[1]:float(l.split('|')[0]) for l in open('imre_log.txt',encoding='utf-8')}
-NUM=lambda d:'állás' in d or 'eredmény' in d or 'millió' in d
+NUM=lambda d:'Az ára' in d or 'állás' in d or 'eredmény' in d or 'millió' in d
 todo=[(h,x) for h,x in sorted(out.items()) if OLD.get(h,0)<(.6 if NUM(x[0]) else .86)]
 print(len(todo))
 for k,(h,(d,s)) in enumerate(todo):
