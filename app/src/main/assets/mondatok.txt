@@ -405,8 +405,8 @@ busz: Elment a csapatbusz, valaki integet utána!
 sorsolas: A kör rangadója jön! Mindenki dob!
 sorsolas: Itt a sorsolás! Izgul mindenki!
 sorsolas: A kockák már pörögnek! Ki lesz a kihívó?
-kihivo: Aki kihív valakit, az {n}! / Ez a szín most {g}!
-kihivo: Aki ellenfelet választ, az {n}! / Ez a szín most {g}!
+kihivo: Aki kihív valakit, az {n}!
+kihivo: Aki ellenfelet választ, az {n}!
 
 felfedes: Állj! Valaki teljesítette a küldetését!
 felfedes: Ez a vége! Megvan a győztes, de ki az?
@@ -427,3 +427,16 @@ kerek_HIRE: Ingyen igazolás! Jöhet az új játékos!
 orokrangado: Ez örökrangadó! Dupla pénz a győztesnek! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
 orokrangado: Itt az örökrangadó! Ősi riválisok, hatvanmillió a tét! / Az egyik oldalon {ak}! / A másik oldalon {ak2}!
 dijkioszto: És most következzen a díjkiosztó!
+
+verseny_GOLD: Városi verseny! / Aki először fejleszt aranyklubot, ötvenmilliót kap!
+verseny_AWAY: Városi verseny! / Aki először nyer az ellenfél stadionjában, ötvenmilliót kap!
+verseny_GOALS: Városi verseny! / Aki először lő három gólt egy meccsen, ötvenmilliót kap!
+verseny_TICKET: Városi verseny! / Aki először kap húszmilliós jegyet, ötvenmilliót nyer!
+verseny_HIRE: Városi verseny! / Aki először igazol egy játékost, ötvenmilliót kap!
+verseny_START: Városi verseny! / Aki először halad át a Starton, ötvenmilliót kap!
+verseny_BUY: Városi verseny! / Aki először vesz új klubot, ötvenmilliót kap!
+verseny_ARENA: Városi verseny! / Aki először épít új arénát, ötvenmilliót kap!
+verseny_nyert: Megvan a városi verseny győztese! / Aki elviszi az ötvenmilliót, az {n}!
+verseny_nyert: Vége a városi versenynek! / Aki a leggyorsabb volt, az {n}!
+reszjutalom: Egy küldetési feladat kész! Harmincmillió a jutalom!
+reszjutalom: Részjutalom! Valaki megint közelebb került a célhoz!

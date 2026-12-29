@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import hu.csalad.golvaros.R
 import hu.csalad.golvaros.game.BotLevel
-import hu.csalad.golvaros.game.Group
+import hu.csalad.golvaros.game.Hue
 
 /** A választható kinézetek; mindenki a saját telefonján állítja. */
 enum class Look(
@@ -84,15 +84,7 @@ val BotLevel.image: Int
         BotLevel.HARD -> R.drawable.robot_hard
     }
 
-val Group.color: Color
-    get() = when (this) {
-        Group.HAZAI -> Color(0xFFD9482B)
-        Group.NAGY -> Color(0xFF2A9A4A)
-        Group.KIHIVO -> Color(0xFF2673D9)
-        Group.AGYU -> Color(0xFF7547DB)
-        Group.SZTAR -> Color(0xFFDDA21F)
-        Group.ARANY -> Color(0xFF5A4718)
-    }
+val Hue.color: Color get() = Color(argb)
 
 @Composable
 fun GolvarosTheme(look: Look, content: @Composable () -> Unit) {

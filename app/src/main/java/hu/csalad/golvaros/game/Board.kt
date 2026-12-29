@@ -5,16 +5,37 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** A klubok csoportjai; az ár és a jegy millióban értendő. */
-enum class Group(val label: String, val price: Int, val ticket: Int, val power: Int, val colour: String) {
-    HAZAI("Hazai csapatok", 6, 1, 2, "piros"),
-    NAGY("Hazai nagyok", 8, 2, 2, "zöld"),
-    KIHIVO("Kihívók", 10, 3, 3, "kék"),
-    AGYU("Nagyágyúk", 15, 4, 4, "lila"),
-    SZTAR("Sztárklubok", 20, 6, 5, "sárga"),
-    ARANY("Aranyklubok", 40, 12, 6, "arany")
+enum class Group(val label: String, val price: Int, val ticket: Int, val power: Int) {
+    HAZAI("Hazai csapatok", 6, 1, 2),
+    NAGY("Hazai nagyok", 8, 2, 2),
+    KIHIVO("Kihívók", 10, 3, 3),
+    AGYU("Nagyágyúk", 15, 4, 4),
+    SZTAR("Sztárklubok", 20, 6, 5),
+    ARANY("Aranyklubok", 40, 12, 6)
 }
 
-data class Field(val code: String, val name: String, val group: Group? = null, val info: String = "")
+/** A klubok színe a táblán; egy színből legfeljebb négy klub van, és mind ugyanazon a körön. */
+enum class Hue(val label: String, val argb: Long) {
+    PIROS("piros", 0xFFD9382B),
+    NARANCS("narancs", 0xFFE06A00),
+    ZOLD("zöld", 0xFF1F8A45),
+    LIME("lime", 0xFF7FA300),
+    KEK("kék", 0xFF1F62C8),
+    TURKIZ("türkiz", 0xFF0B9A92),
+    EZUST("ezüst", 0xFF7D8896),
+    LILA("lila", 0xFF6B3BC8),
+    ROZSA("rózsaszín", 0xFFD62F86),
+    SARGA("sárga", 0xFFC79600),
+    BARNA("barna", 0xFF7A4A24),
+    BORDO("arany-bordó", 0xFF7A1530),
+    SOTETKEK("arany-kék", 0xFF1C3C78),
+    FEKETE("arany-fekete", 0xFF4A3A14)
+}
+
+/** A három kör neve. */
+val ringNames = listOf("külső", "középső", "arany")
+
+data class Field(val code: String, val name: String, val group: Group? = null, val info: String = "", val hue: Hue? = null)
 
 object Board {
     const val OUTER = 0
@@ -37,7 +58,7 @@ object Board {
         return Triple(ring, on, on == 0)
     }
 
-    private fun club(code: String, name: String, group: Group) = Field(code, name, group)
+    private fun club(code: String, name: String, group: Group, hue: Hue) = Field(code, name, group, hue = hue)
     private fun hir() = Field("HÍR", "Sporthír", info = "Húzol egy eseménykártyát, és rögtön teljesül.")
 
     private fun sponsor() = Field("SZP", "Szponzor", info = "Dobsz egy kockával, és a dobás ötszörösét kapod millióban.")
@@ -51,83 +72,83 @@ object Board {
 
     val outer: List<Field> = listOf(
         Field("START", "Kezdőrúgás", info = "Ha áthaladsz rajta vagy rálépsz, 50 milliót kapsz."),
-        club("HON", "Honvéd", Group.HAZAI),
-        club("KVA", "Kisvárda", Group.HAZAI),
-        club("VAS", "Vasas", Group.HAZAI),
-        club("DIÓ", "Diósgyőr", Group.HAZAI),
+        club("HON", "Honvéd", Group.HAZAI, Hue.PIROS),
+        club("KVA", "Kisvárda", Group.HAZAI, Hue.PIROS),
+        club("VAS", "Vasas", Group.HAZAI, Hue.PIROS),
+        club("DIÓ", "Diósgyőr", Group.HAZAI, Hue.PIROS),
         hir(),
-        club("NYI", "Nyíregyháza", Group.HAZAI),
-        club("MTK", "MTK", Group.HAZAI),
-        club("ZTE", "Zalaegerszeg", Group.HAZAI),
+        club("NYI", "Nyíregyháza", Group.HAZAI, Hue.NARANCS),
+        club("MTK", "MTK", Group.HAZAI, Hue.NARANCS),
+        club("ZTE", "Zalaegerszeg", Group.HAZAI, Hue.NARANCS),
         transfer(),
-        club("PAK", "Paks", Group.NAGY),
-        club("PUS", "Puskás Akadémia", Group.NAGY),
+        club("PAK", "Paks", Group.NAGY, Hue.ZOLD),
+        club("PUS", "Puskás Akadémia", Group.NAGY, Hue.ZOLD),
         sponsor(),
-        club("DEB", "Debrecen", Group.NAGY),
-        club("ETO", "Győr", Group.NAGY),
-        club("VID", "Videoton", Group.NAGY),
+        club("DEB", "Debrecen", Group.NAGY, Hue.ZOLD),
+        club("ETO", "Győr", Group.NAGY, Hue.ZOLD),
+        club("VID", "Videoton", Group.NAGY, Hue.LIME),
         Field("ÉPÍT", "Építőnap", info = "Egy klubodat ingyen fejlesztheted egy szinttel."),
-        club("UTE", "Újpest", Group.NAGY),
-        club("FTC", "Ferencváros", Group.NAGY),
-        club("AJA", "Ajax", Group.KIHIVO),
-        club("CEL", "Celtic", Group.KIHIVO),
+        club("UTE", "Újpest", Group.NAGY, Hue.LIME),
+        club("FTC", "Ferencváros", Group.NAGY, Hue.LIME),
+        club("AJA", "Ajax", Group.KIHIVO, Hue.KEK),
+        club("CEL", "Celtic", Group.KIHIVO, Hue.KEK),
         wheel(),
-        club("FEN", "Fenerbahçe", Group.KIHIVO),
-        club("FEY", "Feyenoord", Group.KIHIVO),
-        club("BRU", "Club Brugge", Group.KIHIVO),
+        club("FEN", "Fenerbahçe", Group.KIHIVO, Hue.KEK),
+        club("FEY", "Feyenoord", Group.KIHIVO, Hue.KEK),
+        club("BRU", "Club Brugge", Group.KIHIVO, Hue.TURKIZ),
         hir(),
-        club("GAL", "Galatasaray", Group.KIHIVO),
-        club("MAR", "Marseille", Group.KIHIVO),
+        club("GAL", "Galatasaray", Group.KIHIVO, Hue.TURKIZ),
+        club("MAR", "Marseille", Group.KIHIVO, Hue.TURKIZ),
         derby(),
-        club("OLY", "Olimpiakosz", Group.KIHIVO),
-        club("LYO", "Lyon", Group.KIHIVO),
-        club("PSV", "PSV Eindhoven", Group.KIHIVO)
+        club("OLY", "Olimpiakosz", Group.KIHIVO, Hue.EZUST),
+        club("LYO", "Lyon", Group.KIHIVO, Hue.EZUST),
+        club("PSV", "PSV Eindhoven", Group.KIHIVO, Hue.EZUST)
     )
 
     val inner: List<Field> = listOf(
         transfer(),
-        club("ROM", "Roma", Group.AGYU),
-        club("BEN", "Benfica", Group.AGYU),
-        club("SCP", "Sporting CP", Group.AGYU),
+        club("ROM", "Roma", Group.AGYU, Hue.LILA),
+        club("BEN", "Benfica", Group.AGYU, Hue.LILA),
+        club("SCP", "Sporting CP", Group.AGYU, Hue.LILA),
         hir(),
-        club("POR", "Porto", Group.AGYU),
+        club("POR", "Porto", Group.AGYU, Hue.LILA),
         wheel(),
-        club("RBL", "RB Leipzig", Group.AGYU),
-        club("SGE", "Eintracht Frankfurt", Group.AGYU),
-        club("ATH", "Athletic Bilbao", Group.AGYU),
+        club("RBL", "RB Leipzig", Group.AGYU, Hue.ROZSA),
+        club("SGE", "Eintracht Frankfurt", Group.AGYU, Hue.ROZSA),
+        club("ATH", "Athletic Bilbao", Group.AGYU, Hue.ROZSA),
         Field("VIP", "VIP-páholy", info = "Minden klubod után 10 milliót kapsz."),
         Field("KUPA", "Kupaeste", info = "Ha áthaladsz rajta vagy rálépsz, 50 milliót kapsz. Ha itt állsz meg, dobsz is egyet, és a tízszeresét kapod millióban."),
-        club("JUV", "Juventus", Group.SZTAR),
-        club("MIL", "Milan", Group.SZTAR),
+        club("JUV", "Juventus", Group.SZTAR, Hue.SARGA),
+        club("MIL", "Milan", Group.SZTAR, Hue.SARGA),
         derby(),
-        club("NAP", "Napoli", Group.SZTAR),
-        club("TOT", "Tottenham", Group.SZTAR),
+        club("NAP", "Napoli", Group.SZTAR, Hue.SARGA),
+        club("TOT", "Tottenham", Group.SZTAR, Hue.SARGA),
         sponsor(),
-        club("AVL", "Aston Villa", Group.SZTAR),
-        club("NEW", "Newcastle", Group.SZTAR),
+        club("AVL", "Aston Villa", Group.SZTAR, Hue.BARNA),
+        club("NEW", "Newcastle", Group.SZTAR, Hue.BARNA),
         Field("KINCS", "Kincstár", info = "Dobsz egy kockával, és a dobás húszszorosát kapod millióban."),
-        club("B04", "Leverkusen", Group.SZTAR)
+        club("B04", "Leverkusen", Group.SZTAR, Hue.BARNA)
     )
 
     val gold: List<Field> = listOf(
         Field("ARANY", "Aranyeső", info = "Dobsz egy kockával, és a dobás harmincszorosát kapod millióban."),
-        club("RMA", "Real Madrid", Group.ARANY),
-        club("ARS", "Arsenal", Group.ARANY),
+        club("RMA", "Real Madrid", Group.ARANY, Hue.BORDO),
+        club("ARS", "Arsenal", Group.ARANY, Hue.BORDO),
         trophy("T1", "Gólvárosi Serleg"),
-        club("BAR", "Barcelona", Group.ARANY),
-        club("CHE", "Chelsea", Group.ARANY),
+        club("BAR", "Barcelona", Group.ARANY, Hue.BORDO),
+        club("CHE", "Chelsea", Group.ARANY, Hue.BORDO),
         wheel(),
-        club("FCB", "Bayern München", Group.ARANY),
-        club("BVB", "Borussia Dortmund", Group.ARANY),
+        club("FCB", "Bayern München", Group.ARANY, Hue.SOTETKEK),
+        club("BVB", "Borussia Dortmund", Group.ARANY, Hue.SOTETKEK),
         Field("DÖNTŐ", "Nagydöntő", info = "Itt mindenki megáll, akárhányat dobott. Kihívsz valakit, és megmérkőztök $FINAL_REWARD millióért. Az ellenfél a legerősebb klubjával áll ki."),
-        club("PSG", "Paris Saint-Germain", Group.ARANY),
-        club("ATM", "Atlético Madrid", Group.ARANY),
-        club("INT", "Inter", Group.ARANY),
+        club("PSG", "Paris Saint-Germain", Group.ARANY, Hue.SOTETKEK),
+        club("ATM", "Atlético Madrid", Group.ARANY, Hue.SOTETKEK),
+        club("INT", "Inter", Group.ARANY, Hue.FEKETE),
         trophy("T2", "Arany Síp"),
-        club("MCI", "Manchester City", Group.ARANY),
-        club("MUN", "Manchester United", Group.ARANY),
+        club("MCI", "Manchester City", Group.ARANY, Hue.FEKETE),
+        club("MUN", "Manchester United", Group.ARANY, Hue.FEKETE),
         Field("ADÓ", "Luxusadó", info = "Befizeted a pénzed tizedét."),
-        club("LIV", "Liverpool", Group.ARANY)
+        club("LIV", "Liverpool", Group.ARANY, Hue.FEKETE)
     )
 
     val clubs: Map<String, Field> = (outer + inner + gold).filter { it.group != null }.associateBy { it.code }
@@ -136,6 +157,14 @@ object Board {
     fun cellOf(code: String): Int = listOf(OUTER, INNER, GOLD).firstNotNullOf { r ->
         ring(r).indexOfFirst { it.code == code }.takeIf { it >= 0 }?.let { cell(r, it) }
     }
+
+    /** Melyik körön van a klub. */
+    fun ringOf(code: String): Int = rings.getValue(code)
+    private val rings: Map<String, Int> = clubs.keys.associateWith { cellOf(it) / 100 }
+
+    /** Az egymás melletti mezőkön álló klubpárok. */
+    val pairs: List<Pair<String, String>> = listOf(outer, inner, gold).flatMap { it.zipWithNext() }
+        .filter { (a, b) -> a.group != null && b.group != null }.map { (a, b) -> a.code to b.code }
 
     /** A klubok országa: magyar, holland, skót, török, belga, görög, francia, olasz, portugál, német, spanyol, angol. */
     private val countries: Map<String, List<String>> = mapOf(

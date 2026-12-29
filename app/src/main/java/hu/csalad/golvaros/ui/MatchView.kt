@@ -345,18 +345,9 @@ fun ClashOverlay(game: Game, clash: Clash) {
                 }
             }
         }
-        val higher = clash.rolls.any { it > clash.rolls[clash.by] }
         Text(
-            when {
-                !stopped -> "Mindenki dob…"
-                clash.group == null -> "Senki nem áll jó színen, ezért bármelyik klub játszhat."
-                higher -> "Szín: ${clash.group.colour}. A nagyobbat dobónak itt nincs ilyen színű klubja."
-                else -> "Szín: ${clash.group.colour}, mert ilyen mezőn áll a bábuja."
-            },
+            if (stopped) "Szabad a vásár: bármelyik klub jöhet, ami még nem játszott a körforgóban." else "Mindenki dob…",
             Modifier.heightIn(min = 48.dp), color = Color.White, textAlign = TextAlign.Center
         )
-        if (stopped && clash.group != null) Surface(color = clash.group.color, contentColor = Color.White, shape = RoundedCornerShape(8.dp)) {
-            Text(clash.group.label, Modifier.padding(horizontal = 14.dp, vertical = 6.dp), fontWeight = FontWeight.Bold)
-        }
     }
 }

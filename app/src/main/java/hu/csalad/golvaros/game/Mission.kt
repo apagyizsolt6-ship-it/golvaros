@@ -27,7 +27,21 @@ data class Stats(
     /** Győzelmek nála erősebb csapat ellen. */
     val upsets: Int = 0,
     /** Győzelmek pályán lévő sztárral. */
-    val starWins: Int = 0
+    val starWins: Int = 0,
+    /** Lőtt gólok klubonként, és külön a sztárok góljai. */
+    val goals: Map<String, Int> = emptyMap(),
+    val starGoals: Int = 0,
+    /** Győzelmek az ellenfél stadionjában. */
+    val away: Int = 0,
+    /** A leghosszabb győzelmi sorozat. */
+    val bestStreak: Int = 0,
+    /** Szponzorpénz fél millióban: a Szponzor mező és a névadó szponzor. */
+    val sponsor: Int = 0,
+    /** Akik már fizettek neki jegyet, és amelyik körről már volt jegybevétele. */
+    val payers: Set<Int> = emptySet(),
+    val ticketRings: Set<Int> = emptySet(),
+    val beaten: Set<Int> = emptySet(),
+    val finalClubs: Set<String> = emptySet()
 )
 
 /**

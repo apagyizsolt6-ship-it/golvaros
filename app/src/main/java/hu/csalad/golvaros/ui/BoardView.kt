@@ -63,7 +63,7 @@ private fun center(cell: Int): Offset = Board.xy(cell).let { Offset(it.first, it
 private val spread = listOf(Offset(-9f, 3f), Offset(9f, 3f), Offset(-9f, -7f), Offset(9f, -7f))
 
 @Composable
-fun BoardView(game: Game, me: Int = -1, modifier: Modifier = Modifier, onField: (Int) -> Unit) {
+fun BoardView(game: Game, modifier: Modifier = Modifier, onField: (Int) -> Unit) {
     val tap by rememberUpdatedState(onField)
     val measurer = rememberTextMeasurer(64)
     BoxWithConstraints(modifier.aspectRatio(Board.WIDTH / Board.HEIGHT)) {
@@ -113,16 +113,6 @@ fun BoardView(game: Game, me: Int = -1, modifier: Modifier = Modifier, onField: 
                     drawText(text, topLeft = at + Offset((w - text.size.width) / 2, (15f * u - text.size.height) / 2))
                 }
             }
-            allCells.forEach { cell ->
-                val code = Board.field(cell).code
-                val club = Board.clubs[code]
-                if (club != null && me in game.players.indices && game.owners[code] != me && game.wanted(me, club)) {
-                    // Csak a saját telefonon: ez a klub kell a küldetéshez
-                    val at = center(cell) * u + Offset(-14.5f, 14.5f) * u
-                    drawCircle(Color.Black, 8.6f * u, at)
-                    drawCircle(Color(0xFF1FA84A), 7.4f * u, at)
-                    drawPath(starPath(at, 6f * u, 2.6f * u), Color.White)
-                }
             }
         }
 

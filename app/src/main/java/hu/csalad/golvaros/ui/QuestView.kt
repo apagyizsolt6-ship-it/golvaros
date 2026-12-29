@@ -13,6 +13,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.input.pointer.pointerInput
 import hu.csalad.golvaros.game.Quest
 import hu.csalad.golvaros.game.QuestPick
+import hu.csalad.golvaros.game.ARENA
+import hu.csalad.golvaros.game.Board
+import hu.csalad.golvaros.game.HUE_LIMIT
+import hu.csalad.golvaros.game.TASK_REWARD
+import hu.csalad.golvaros.game.ringNames
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,6 +66,16 @@ fun QuestDialog(vm: GameViewModel, game: Game, index: Int, onClose: () -> Unit) 
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Ha elsőként teljesíted mind a négy feladatot, azonnal nyersz.", fontSize = 13.sp)
                 QuestTasks(game, index, bars = true)
+                if (game.playing) quest.hint(game, index)?.let { hint ->
+                    Surface(color = Color(0xFF3A2F14), contentColor = Color.White, shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, Color(0xFFF0CC6A))) {
+                        Column(Modifier.fillMaxWidth().padding(10.dp)) {
+                            Text("💡 Következő jó lépésed", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFFFFE594))
+                            Text(hint, fontSize = 13.sp, lineHeight = 18.sp)
+                        }
+                    }
+                }
+                RoutePlan(game, index)
+                Text("Egy színből legfeljebb $HUE_LIMIT klub számít. Minden először teljesített feladat $TASK_REWARD milliót ér.", fontSize = 12.sp, lineHeight = 17.sp)
                 Text(
                     "Csak te látod. Ha eladsz egy klubot, a hozzá kötött feladat újra megnyílhat, a győzelmek és a bevétel megmaradnak.",
                     fontSize = 12.sp, lineHeight = 17.sp
@@ -83,6 +98,30 @@ fun QuestDialog(vm: GameViewModel, game: Game, index: Int, onClose: () -> Unit) 
         },
         confirmButton = { TextButton(onClick = onClose) { Text("Rendben") } }
     )
+}
+
+/** Útiterv: a három kör, pipával ott, ahol már van klubja, és hogy éppen melyiken jár. */
+@Composable
+private fun RoutePlan(game: Game, index: Int) {
+    Text("🧭 Útiterv", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color(0xFFFFE594))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ringNames.forEachIndexed { ring, name ->
+            val own = game.clubsOf(index).filter { Board.ringOf(it.code) == ring }
+            val arenas = own.count { game.level(it.code) >= ARENA }
+            val here = game.players[index].ring == ring
+            Surface(
+                Modifier.weight(1f), color = if (own.isNotEmpty()) Color(0xFF173D22) else Color(0xFF17130C), contentColor = Color.White,
+                shape = RoundedCornerShape(12.dp), border = BorderStroke(if (here) 2.dp else 1.dp, if (here) Color(0xFFF0CC6A) else Color(0x66FFFFFF))
+            ) {
+                Column(Modifier.padding(vertical = 8.dp, horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text((if (own.isNotEmpty()) "✅ " else "") + name.replaceFirstChar { it.uppercase() }, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text("${own.size} klub", fontSize = 12.sp)
+                    Text("$arenas aréna", fontSize = 12.sp)
+                    Text(if (here) "itt jársz" else "${game.stepsToRing(index, ring)} mező", fontSize = 11.sp, color = Color(0xFFCFC8B4))
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -136,6 +175,7 @@ fun QuestPicker(vm: GameViewModel, game: Game) {
                         Column(Modifier.padding(12.dp)) {
                             Text(quest.title, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Color(0xFFFFE594))
                             quest.tasks.forEach { Text("• ${it.describe(game)}", fontSize = 13.sp, lineHeight = 19.sp) }
+                            if (open) Text("💡 ${quest.tip}", Modifier.padding(top = 6.dp), fontSize = 12.sp, lineHeight = 17.sp, color = Color(0xFFCFC8B4))
                         }
                     }
                 }
