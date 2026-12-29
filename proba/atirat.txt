@@ -1,0 +1,205 @@
+# z00 Zsolt megvette! FONEMA [['ʒ', 'ˈ', 'o', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z00|0|--|Csót megvette!
+z00|1|--|Sót megvette!
+z00|2|--|Sót megvette.
+z00|3|--|Solt megvette!
+# z01 Gratulálok, Zsolt! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', '!']]
+z01|0|OK|Gratulálok zsolt!
+z01|1|--|Gratulálok Solt!
+z01|2|--|Gratulálok, Csolt!
+z01|3|OK|Gratulálok Zsolt!
+# z02 Jön Zsolt, ő dob! FONEMA [['j', 'ˈ', 'ø', 'n', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', ',', ' ', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z02|0|--|Kiencsólt ődöbb!
+z02|1|OK|Jön Zsolt ődöbb!
+z02|2|OK|Jön Zsolt ődöbb!
+z02|3|OK|Jön Zsolt ődob.
+# z10 Zsólt megvette! FONEMA [['ʒ', 'ˈ', 'o', 'ː', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z10|0|--|Sólt megvettel!
+z10|1|--|Sólt megvette!
+z10|2|--|Sólt megvette!
+z10|3|--|Sót megvette!
+# z11 Gratulálok, Zsólt! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ˈ', 'o', 'ː', 'l', 't', '!']]
+z11|0|--|Gratulálok Csort!
+z11|1|--|Gratulálok, Csólt!
+z11|2|--|Gratulálok Csólt!
+z11|3|--|Gratulálok Jolt!
+# z12 Jön Zsólt, ő dob! FONEMA [['j', 'ˈ', 'ø', 'n', ' ', 'ʒ', 'ˈ', 'o', 'ː', 'l', 't', ',', ' ', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z12|0|OK|Jön Zsolt, ődob.
+z12|1|OK|Ilyen zsolt ődöbb.
+z12|2|--|Jön Zsót ődöbb.
+z12|3|--|Ilyen zsót ő dob!
+# z20 Zzsolt megvette! FONEMA [['ʒ', 'ː', 'ˈ', 'o', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z20|0|--|S jót megvette!
+z20|1|--|S jót megvette!
+z20|2|--|Sziót megvette!
+z20|3|--|S jót megvette!
+# z21 Gratulálok, Zzsolt! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ː', 'ˈ', 'o', 'l', 't', '!']]
+z21|0|--|Gratulálok Csort!
+z21|1|--|Gratulálok, Csolt!
+z21|2|--|Gratulálok Csort!
+z21|3|--|Gratulálok Csort!
+# z22 Jön Zzsolt, ő dob! FONEMA [['j', 'ˈ', 'ø', 'n', 'ʒ', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', ',', ' ', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z22|0|--|Jó étvágyat kívánunk!
+z22|1|OK|Jön Zsolt ődöbb!
+z22|2|--|Ilyen is volt ődob.
+z22|3|--|Ilyen is volt ődob.
+# z30 [[ʒːolt]] megvette! FONEMA [['ʒ', 'ː', 'o', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z30|0|--|Show-t megvette!
+z30|1|--|Csót megvette!
+z30|2|--|S jót megvette!
+z30|3|--|S jót megvette!
+# z31 Gratulálok, [[ʒːolt]]! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ː', 'o', 'l', 't']]
+z31|0|--|Gratulálok a short!
+z31|1|--|Gratulálok Solt!
+z31|2|--|Gratulálok SORT!
+z31|3|--|Ratulálok a sört!
+# z32 Jön [[ʒːolt]], ő dob! FONEMA [['j', 'ˌ', 'ø', 'n', ' ', 'ʒ', 'ː', 'o', 'l', 't', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z32|0|--|Jó étvágyat kívánunk!
+z32|1|--|Jó étvágyat kívánunk!
+z32|2|--|Jó étvágyat kívánunk!
+z32|3|--|Jó étvágyat kívánunk!
+# z40 [[ʒˈolt]] megvette! FONEMA [['ʒ', 'ˈ', 'o', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z40|0|--|Sót megvette!
+z40|1|--|Sót megvette!
+z40|2|--|Sót megvette.
+z40|3|--|Sót megverte!
+# z41 Gratulálok, [[ʒˈolt]]! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ˈ', 'o', 'l', 't']]
+z41|0|--|RETULÁLOK A SORT!
+z41|1|--|Gratulálok is ott!
+z41|2|--|Gratulálok Solt!
+z41|3|--|Gratulálok is ott!
+# z42 Jön [[ʒˈolt]], ő dob! FONEMA [['j', 'ˌ', 'ø', 'n', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z42|0|--|Ilyen zsó tődobb!
+z42|1|--|Jó étvágyat kívánunk!
+z42|2|--|Jó étvágyat kívánunk!
+z42|3|--|Jó étvágyat kívánunk!
+# z50 [[dʒˈolt]] megvette! FONEMA [['d', 'ʒ', 'ˈ', 'o', 'l', 't', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z50|0|OK|Zsolt megvette!
+z50|1|OK|Zsolt megvette!
+z50|2|--|Gyót megvette.
+z50|3|--|Gyólt megvette!
+# z51 Gratulálok, [[dʒˈolt]]! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'd', 'ʒ', 'ˈ', 'o', 'l', 't']]
+z51|0|--|Rotulálok gyors-t.
+z51|1|--|Gratulálok Jolt!
+z51|2|--|Gratulálok George!
+z51|3|--|Gratulálok, George!
+# z52 Jön [[dʒˈolt]], ő dob! FONEMA [['j', 'ˌ', 'ø', 'n', ' ', 'd', 'ʒ', 'ˈ', 'o', 'l', 't', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z52|0|--|Ilyen csótődobb!
+z52|1|--|Én Gyotődob.
+z52|2|--|Ilyen csótőtap!
+z52|3|--|Ilyen zsottődob.
+# z60 [[ʒˈoltː]] megvette! FONEMA [['ʒ', 'ˈ', 'o', 'l', 't', 'ː', ' ', 'm', 'ˈ', 'ɛ', 'ɡ', 'v', 'ɛ', 't', 'ː', 'ɛ', '!']]
+z60|0|--|Sóz megvette!
+z60|1|--|Sóz megvette!
+z60|2|--|Sóz megvette!
+z60|3|--|Sóz megvette!
+# z61 Gratulálok, [[ʒˈoltː]]! FONEMA [['ɡ', 'r', 'ˈ', 'ɑ', 't', 'u', 'l', 'a', 'ː', 'l', 'o', 'k', ',', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', 'ː']]
+z61|0|--|Gratulálok is ott!
+z61|1|--|Gratulálok, Solt!
+z61|2|--|Gratulálok Solt!
+z61|3|--|Gratulálok a sort!
+# z62 Jön [[ʒˈoltː]], ő dob! FONEMA [['j', 'ˌ', 'ø', 'n', ' ', 'ʒ', 'ˈ', 'o', 'l', 't', 'ː', 'ˈ', 'ø', 'ː', ' ', 'd', 'ˈ', 'o', 'b', '!']]
+z62|0|--|Jó étvágyat kívánunk.
+z62|1|--|Jó étvágyat kívánunk.
+z62|2|--|Jó étvágyat kívánunk!
+z62|3|--|Jó étvágyat kívánunk!
+# g0 Gól! FONEMA [['ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g0|0|--|Jól van.
+g0|1|--|Tovább!
+g0|2|--|Tovább!
+g0|3|--|Tovább!
+# g1 Góól! FONEMA [['ɡ', 'ˈ', 'o', 'ː', 'o', 'ː', 'l', '!']]
+g1|0|--|Tóla!
+g1|1|--|Tól!
+g1|2|--|Úr!
+g1|3|--|Tová le!
+# g2 Góóóól! FONEMA [['ɡ', 'ˈ', 'o', 'ː', 'o', 'ː', 'o', 'ː', 'o', 'ː', 'l', '!']]
+g2|0|--|Tóóó!
+g2|1|--|Tovább!
+g2|2|--|Tóra!
+g2|3|--|Óóóóóóó!
+# g3 [[ɡˈoːːːl]]! FONEMA [['ɡ', 'ˈ', 'o', 'ː', 'ː', 'ː', 'l']]
+g3|0|--|Jó évek!
+g3|1|--|Tovább!
+g3|2|--|Jó étvágyat!
+g3|3|--|Tudom.
+# g4 [[ɡɡˈoːːl]]! FONEMA [['ɡ', 'ɡ', 'ˈ', 'o', 'ː', 'ː', 'l']]
+g4|0|--|VORF!
+g4|1|--|Fúj!
+g4|2|--|Fúj!
+g4|3|--|Fúj!
+# g5 És gól! FONEMA [['ˌ', 'e', 'ː', 'ʃ', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g5|0|--|És kóra!
+g5|1|--|És kóra!
+g5|2|--|És kóra!
+g5|3|--|és kórna.
+# g6 És góóól! FONEMA [['ˌ', 'e', 'ː', 'ʃ', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'o', 'ː', 'o', 'ː', 'l', '!']]
+g6|0|--|És kór!
+g6|1|--|És kúrva!
+g6|2|--|És kóra!
+g6|3|--|és kóra!
+# g7 Ez gól! FONEMA [['ˈ', 'ɛ', 'z', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g7|0|OK|Ez gól.
+g7|1|OK|Ez gól.
+g7|2|OK|Ez gól.
+g7|3|OK|Ez gól!
+# g8 Bent van! Gól! FONEMA [['b', 'ˈ', 'ɛ', 'n', 't', ' ', 'v', 'ˌ', 'ɑ', 'n', '!'], ['ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g8|0|--|Rendben van, tovább!
+g8|1|--|Bencvan, túl!
+g8|2|--|Benfam, tovább!
+g8|3|--|Benfam, túl!
+# g9 Micsoda gól! FONEMA [['m', 'ˈ', 'i', 't', 'ʃ', 'o', 'd', 'ɑ', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g9|0|--|Mit csinálsz, Dagol?
+g9|1|--|Mit csináltak volna?
+g9|2|--|Micsoda goa!
+g9|3|--|Mit csöthagol?
+# g10 Gól, gól, gól! FONEMA [['ɡ', 'ˈ', 'o', 'ː', 'l', ',', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'l', ',', ' ', 'ɡ', 'ˈ', 'o', 'ː', 'l', '!']]
+g10|0|--|Doors, doors, doors!
+g10|1|--|SZÓL SZÓL SZÓL!
+g10|2|--|Jó, jó, jó!
+g10|3|--|Bár... Bár... Bár...
+# s0 Sípszó! FONEMA [['ʃ', 'ˈ', 'i', 'ː', 'p', 's', 'o', 'ː', '!']]
+s0|0|--|Kicsor!
+s0|1|--|Csípszor!
+s0|2|--|Csítszó!
+s0|3|--|Csítszó!
+# s1 Síp, szó! FONEMA [['ʃ', 'ˌ', 'i', 'ː', 'p', ',', ' ', 's', 'ˌ', 'o', 'ː', '!']]
+s1|0|--|Csípszó!
+s1|1|--|Csípp-só!
+s1|2|--|Csípp-só!
+s1|3|--|Csípp-só!
+# s2 [[ʃˈiːpsoː]]! FONEMA [['ʃ', 'ˈ', 'i', 'ː', 'p', 's', 'o', 'ː']]
+s2|0|--|Sziasztok!
+s2|1|--|Kicsó.
+s2|2|--|Csítszó!
+s2|3|--|Csítszol!
+# s3 Itt a sípszó! FONEMA [['ˈ', 'i', 't', 'ː', ' ', 'ˌ', 'ɑ', ' ', 'ʃ', 'ˈ', 'i', 'ː', 'p', 's', 'o', 'ː', '!']]
+s3|0|OK|Itt a sípszó!
+s3|1|--|Itt a Csípszó!
+s3|2|OK|Itt a sípszó!
+s3|3|OK|Itt a sípszó!
+# s4 Megszólal a sípszó! FONEMA [['m', 'ˈ', 'ɛ', 'ɡ', 's', 'o', 'ː', 'l', 'ɑ', 'l', ' ', 'ˌ', 'ɑ', ' ', 'ʃ', 'ˈ', 'i', 'ː', 'p', 's', 'o', 'ː', '!']]
+s4|0|--|Megcsóvá lassítsuk szó!
+s4|1|--|Megszól a sípszó!
+s4|2|--|Megszólassítsuk szó!
+s4|3|--|Megszól a sipszó!
+# s5 Sípol a bíró! FONEMA [['ʃ', 'ˈ', 'i', 'ː', 'p', 'o', 'l', ' ', 'ˌ', 'ɑ', ' ', 'b', 'ˈ', 'i', 'ː', 'r', 'o', 'ː', '!']]
+s5|0|--|Csípola biró.
+s5|1|--|Csípola biró!
+s5|2|--|Csitóla bíró!
+s5|3|--|Csító a labiró!
+# s6 A bíró a sípjába fúj! FONEMA [['ˌ', 'ɑ', ' ', 'b', 'ˈ', 'i', 'ː', 'r', 'o', 'ː', ' ', 'ˌ', 'ɑ', ' ', 'ʃ', 'ˈ', 'i', 'ː', 'p', 'j', 'a', 'ː', 'b', 'ɑ', ' ', 'f', 'ˈ', 'u', 'ː', 'j', '!']]
+s6|0|--|a bíró a sítiába fúj.
+s6|1|--|A bíró a sítjába fúj.
+s6|2|--|A bíró a sírkéjába fúj!
+s6|3|--|A bíró a síptiába fúj.
+# s7 Kezdődik a meccs! FONEMA [['k', 'ˈ', 'ɛ', 'z', 'd', 'ø', 'ː', 'd', 'i', 'k', ' ', 'ˌ', 'ɑ', ' ', 'm', 'ˈ', 'ɛ', 't', 'ʃ', 'ː', '!']]
+s7|0|OK|Kezdődik a meccs!
+s7|1|--|Kezdődik a match!
+s7|2|OK|Kezdődik a meccs!
+s7|3|--|Kezdődik a match!
+# s8 Elindult a labda! FONEMA [['ˈ', 'ɛ', 'l', 'i', 'n', 'd', 'u', 'l', 't', ' ', 'ˌ', 'ɑ', ' ', 'l', 'ˈ', 'ɑ', 'b', 'd', 'ɑ', '!']]
+s8|0|--|Elindult a labba.
+s8|1|OK|Elindult a labda.
+s8|2|OK|Elindult a labda.
+s8|3|--|Elindult a labba.
