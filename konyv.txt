@@ -1,0 +1,261 @@
+#0|
+Jó napot kívánok, és üdvözlöm Önöket Gólvárosban!
+Ez a játék hangos szabálykönyve.
+Dőljön hátra, készítse elő a szotyit, és hallgassa végig, hogyan épül fel egy focibirodalom.
+Az egész alig húsz perc, tehát egy félidőnél is rövidebb.
+#1|A játék célja
+Itt a következő fejezet: A játék célja!
+A Gólváros focis társasjáték, két, három vagy négy játékosnak.
+Mindenki a saját telefonján játszik.
+Klubokat veszel, fejleszted a stadionjaikat, rangadókat játszol, és beszeded a jegyek árát a többiektől.
+Kétféleképpen lehet nyerni.
+A Nagy Küldetés módban az győz, aki elsőként teljesíti a titkos, négyrészes küldetését.
+A Birodalom módban az utolsó kör végén az nyer, akinek a birodalma a legtöbbet éri.
+#2|Előkészületek
+Itt a következő fejezet: Előkészületek!
+Az egyik játékos szobát nyit, a többiek a szobakóddal csatlakoznak.
+Az üres helyekre gépi játékos is ülhet.
+A szoba nyitója kiválasztja a játékmódot és a játék hosszát.
+A Nagy Küldetés legfeljebb harminc, negyvenöt vagy hatvan körig tart.
+A Birodalom harminc, ötven, száz vagy százötven körös lehet.
+Azt is ő dönti el, hogy egy vagy két kockával játszotok, és hogy melyik telefon legyen a kommentátor.
+Ezután mindenki bábut és színt választ.
+Tizenkét bábu és tizenhat szín közül lehet válogatni.
+Mindenki ötszáz millióval kezd a Start mezőn, és kap egy titkos küldetést.
+Hogy ki kezd, azt a játék sorsolja ki.
+A Nagy Küldetés módban utána minden kört más játékos kezd.
+#3|Egy kör menete
+Itt a következő fejezet: Egy kör menete!
+Amikor te jössz, öt dolog történhet.
+Először: dobás előtt egyszer cserét ajánlhatsz valakinek.
+Másodszor: dobsz, és a bábud az óramutató járása szerint lép.
+Harmadszor: végrehajtod a mezőt, ahova érkeztél.
+Klubot vehetsz, jegyet fizetsz, vagy egy különleges mező szabálya jön.
+Negyedszer: ha két kockával duplát, vagy egy kockával hatost dobtál, pörgethetsz a Szerencsekeréken.
+Ötödször: egy klubodat egy szinttel fejlesztheted.
+Egy kör akkor telik le, amikor mindenki egyszer sorra került.
+#4|Nagy Küldetés
+Itt a következő fejezet: Nagy Küldetés!
+Mindenki más küldetést kap, és csak a sajátját látja.
+Egy küldetés négy feladatból áll, és mind a négy kell hozzá.
+Aki elsőként elkészül, azonnal nyer, és felfedi a küldetését.
+Vigyázz, a klubhoz kötött feladat újra megnyílhat, ha eladod a klubot!
+A rangadó-győzelmek és a jegybevétel viszont megmaradnak.
+Ha valaki három feladattal kész, a játék riadót fúj: valaki közel jár!
+Azt persze nem árulja el, hogy ki az.
+Ha nem tetszik a küldetésed, a tizedik körig egyszer másikat kérhetsz, ötven millióért.
+Ha letelnek a körök, az nyer, akinek a legtöbb feladata kész.
+Egyenlőségnél a birodalom értéke dönt.
+#5|A tizenhárom küldetés
+Itt a következő fejezet: A tizenhárom küldetés!
+Tizenhárom küldetéskártya van.
+A Magyar Álom gazdája magyar klubokkal hódít.
+A Derbikirály rangadókat nyer sorozatban.
+A Stadionmágnás arénákat épít.
+Az Aranyláz aranyklubokat és trófeát kíván.
+A Világhódítónak sokféle színből kell klub.
+A Jegykirály a kasszát tölti.
+Az Angol Korona angol, az Olasz Mester olasz klubokra épül.
+A Kék Birodalom a kihívókat gyűjti.
+Az Edzőzseni teljes kereteket nevel.
+Az Örök Rivális a Fradival vagy az Újpesttel megy a Nagydöntőig.
+A Trófeavadász a serlegeket hajtja.
+A Sztárparádé gazdája pedig sztárokat gyűjt.
+A pontos számokat a Küldetés gomb mutatja, mert a játék hosszától és a játékosok számától függenek.
+#6|A kör rangadója
+Itt a következő fejezet: A kör rangadója!
+A Nagy Küldetés módban minden második kör végén rangadó jön.
+Mindenki dob egyet, és a legnagyobbat dobó lesz a kihívó.
+Mindenki abból a színből választ klubot, amilyen mezőn a saját bábuja áll.
+Így lehet például zöld a piros elleni rangadó is.
+Aki színtelen mezőn áll, vagy nincs klubja a mezője színéből, az most kimarad.
+Ha nincs legalább két ilyen játékos, a rangadó elmarad.
+Az első rangadóhoz legalább két játékosnak kell, hogy legyen klubja.
+#7|Klubok és jegyek
+Itt a következő fejezet: Klubok és jegyek!
+Összesen harmincnyolc klub van a táblán.
+Ha szabad klubra lépsz, megveheted, vagy kihagyhatod.
+Ha a klub másé, jegyet fizetsz a gazdájának.
+Ha a tiéd, nem fizetsz semmit.
+A klubok hat színcsoportba tartoznak.
+A pirosak a hazai csapatok, az áruk hat millió.
+A zöldek a hazai nagyok, például a Ferencváros és az Újpest, nyolc millióért.
+A kékek a kihívók, tíz millióért.
+A lilák a nagyágyúk, tizenöt millióért.
+A sárgák a sztárklubok, húsz millióért.
+A legdrágábbak az aranyklubok, negyven millióért.
+Ilyen például a Real Madrid és a Barcelona.
+Minél drágább egy klub, annál drágább a jegy is.
+#8|Stadionfejlesztés
+Itt a következő fejezet: Stadionfejlesztés!
+Minden klub füves pályával indul.
+Háromszor fejlesztheted: először lelátó, aztán stadion, végül aréna lesz belőle.
+Egy fejlesztés ára a klub árának a fele.
+A jegy ára viszont minden szinten megduplázódik.
+Az arénában tehát nyolcszor annyit fizetnek, mint a füves pályán.
+Egy aranyklub arénájába kilencvenhat millióba kerül a belépő!
+Körönként egyetlen klubot fejleszthetsz, egyetlen szinttel.
+#9|A külső és a középső kör
+Itt a következő fejezet: A külső és a középső kör!
+A tábla három körből áll, és mindenki a legkülsőn kezd.
+A középső körbe csak akkor mehetsz be, ha megvan a belépőd.
+Ehhez öt klub kell, és rajtuk összesen öt fejlesztés.
+Amint megvan, a játék szól, és a középső kör végleg megnyílik előtted.
+A két kört négy kapu köti össze.
+Ha a bábud kapuhoz ér, a játék megkérdezi, átmész-e.
+A dobásod maradékát már a másik körben léped le.
+Ugyanezeken a kapukon kifelé is át lehet menni.
+Egy dobásnál csak az első kapunál kérdez a játék.
+#10|Az Aranykör
+Itt a következő fejezet: Az Aranykör!
+A tábla közepén van az Aranykör, a legnagyobb nevekkel és a legnagyobb pénzekkel.
+A belépőhöz három középső köri klub és két aréna kell.
+Ha négyen játszotok, két középső köri klub is elég.
+A Kupa mezőnél mehetsz be.
+Ilyenkor a dobásod maradéka elvész, és a következő körödben indulsz tovább.
+Az Aranykörben mindig egyetlen kockával dobsz.
+Amikor először érsz a Kapu mezőhöz, választhatsz, hogy kimész vagy maradsz.
+Másodszorra viszont mindenképp visszakerülsz a középső körbe.
+Később újra bejöhetsz.
+A Nagy Küldetés módban a belépő rögtön Nagydöntőt is játszhat.
+#11|Az Aranykör kincsei
+Itt a következő fejezet: Az Aranykör kincsei!
+Két trófea várja a gazdáját: a Gólvárosi Serleg és az Arany Síp.
+Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.
+A Döntő mezőn Nagydöntőt játszhatsz.
+Kihívsz valakit, és száz millióért játszotok.
+Az ellenfél a legerősebb klubjával áll ki.
+Van itt Luxusadó is.
+Ha rálépsz, befizeted a pénzed tizedét.
+Ez bizony a leggazdagabbnak fáj a legjobban.
+#12|Különleges mezők
+Itt a következő fejezet: Különleges mezők!
+Ha áthaladsz a Starton vagy a Kupán, ötven milliót kapsz.
+Ha a Kupa mezőn állsz meg, dobsz is egyet, és a dobás tízszeresét kapod millióban.
+A Szponzor a dobásod ötszörösét adja.
+A Kincstár a húszszorosát!
+A VIP páholyban minden klubod után tíz millió jár.
+Az Átigazolás mezőn játékosokat vehetsz és adhatsz el.
+A Videóbíró mezőn kapsz egy videóbírót, amivel egyszer újradobathatsz egy ellenfelet, vagy visszavonathatsz egy gólt.
+A Rangadó mezőn kihívhatsz valakit egy meccsre.
+A Kerék mezőn pörgetsz, a Hír mezőn pedig kártyát húzol.
+#13|Szerencsekerék
+Itt a következő fejezet: Szerencsekerék!
+A keréken nyolc mező van.
+Nyerhetsz ötven vagy száz milliót.
+Az Építkezésnél ebben a körben ingyen fejleszthetsz egy klubot.
+Az Újra mezőnél még egyszer te jössz.
+A Sétánál a saját körödben szinte bármelyik mezőre odaléphetsz.
+A Cserénél helyet cserélsz egy kisorsolt játékossal.
+Kaphatsz videóbírót is.
+És van egy kellemetlen mező: ott húsz milliót kell fizetned.
+#14|Őrült kör
+Itt a következő fejezet: Őrült kör!
+Minden tizedik körben elszabadul a pokol!
+A játék kisorsol egy különleges szabályt, ami egyetlen körig él.
+Akciónapon minden szabad klub féláron van.
+Telt házas napon minden jegy dupla árba kerül.
+Derbinapon mindenki játszik egy rangadót.
+A Kerékpartin pedig mindenki pörget egyet.
+#15|Sporthír-kártyák
+Itt a következő fejezet: Sporthír-kártyák!
+Hat kártya van a pakliban.
+Telt ház: a következő jegybevételed dupla.
+Beázott az öltöző: fizess tíz milliót a banknak.
+Sztár a lelátón: minden játékostól öt milliót kapsz.
+Lekésett csapatbusz: a következő körből kimaradsz.
+Utolsó perces gól: a következő rangadódon két ponttal erősebb a csapatod.
+Megsérült a sztár: egy sztárod két körig nem játszhat.
+#16|Igazolás
+Itt a következő fejezet: Igazolás!
+Egy igazolt játékos három millióba kerül, és egy ponttal erősebb lesz tőle az egyik klubod.
+Egy klubnak egy kapusa, egy védője és egy csatára lehet.
+Aki mind a hármat megszerzi, annak teljes a kerete.
+Igazolni az Átigazolás mezőn lehet, vagy ha a saját klubodra lépsz.
+Az ötödik, a tizenötödik és a huszonötödik körben pedig mindenki igazolhat egyet, és így tovább, tízkörönként.
+A Nagy Küldetés módban a rangadót nyerő klubhoz ingyen csatlakozik egy játékos, amíg nincs teljes kerete.
+#17|Így zajlik a rangadó
+Itt a következő fejezet: Így zajlik a rangadó!
+Választasz egy saját klubot, és kihívsz egy ellenfelet.
+Ő is választ egy klubot, és már kezdődik is a meccs!
+Minden telefonon ugyanaz a közvetítés látszik, gólokkal, védésekkel és kapufákkal.
+Egyforma erőnél ötven-ötven az esély.
+Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.
+A győztes harminc milliót kap, a vesztes nem fizet.
+Döntetlennél aranygól dönt, és az tíz millióval többet ér.
+Aki három rangadót nyer sorban, ötven millió ráadást kap.
+Ha egy góllal kikapsz, és van videóbíród, visszavonathatod az ellenfél utolsó gólját.
+Utána aranygól dönt.
+#18|Sztárigazolás
+Itt a következő fejezet: Sztárigazolás!
+Ha egy klubodnak arénája van, leigazolhatod hozzá az egyik sztárját.
+Minden klubnál két sztár közül választhatsz.
+A Gólvágó öt erőt ad, és döntetlennél nagyobb eséllyel lövi az aranygólt.
+Egy rangadó után viszont pihen egyet.
+A Vezér négy erőt ad, de minden meccsen játszhat.
+A Barcelonánál például Yamal a Gólvágó, és Pedri a Vezér.
+A Liverpool Vezére pedig Szoboszlai!
+Egy sztár ára negyven és százötven millió között van, a klub színétől függően.
+A sztáros klubnál a jegy másfélszer annyiba kerül.
+Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat!
+#19|A kommentátor
+Itt a következő fejezet: A kommentátor!
+A játékot Imre közvetíti, de a telefon női hangját is választhatod.
+A szoba nyitója választja ki, melyik telefonból szóljon.
+A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosat mondja, vagy hallgasson.
+#20|Klubcsere
+Itt a következő fejezet: Klubcsere!
+A köröd elején, még dobás előtt, egyszer ajánlatot tehetsz valakinek.
+Cserélhetsz klubot klubért, de adhatsz vagy kérhetsz pénzt is.
+A másik játékos elfogadja vagy elutasítja.
+A klubbal együtt megy a stadionja és minden igazolt játékosa.
+Trófeát nem lehet cserélni.
+#21|Ha elfogy a pénzed
+Itt a következő fejezet: Ha elfogy a pénzed!
+Semmi pánik!
+Ha nem tudsz fizetni, ötven millió kölcsönt kapsz.
+A játék végén ezért hatvan milliót von le a bank.
+Ha ez is kevés, te választod ki, melyik klubodat adod el.
+A bank az ár és a fejlesztések felét fizeti ki, a klub pedig újra szabad lesz.
+Ha már klubod sincs, kifizeted, amid van.
+Kiesni nem lehet.
+Ráadásul tíz körönként az utolsó helyezett harminc millió segítséget kap.
+#22|Küldetések a Birodalom módban
+Itt a következő fejezet: Küldetések a Birodalom módban!
+Mindenki véletlenszerűen kap egy titkos küldetést, amit csak ő lát.
+A Küldetés gombbal bármikor megnézheted, hol tartasz.
+Vannak könnyű, közepes és nehéz küldetések.
+A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.
+Lehet, hogy magyar klubokat kell gyűjtened, rangadókat nyerned, vagy arénákat építened.
+A pontos számot a játék mutatja, mert a meccs hosszától függ.
+A játék végén minden küldetés felfordul.
+Ha nem sikerült a tiéd, nem veszítesz semmit, csak nem jár érte jutalom.
+#23|Hosszú futamok és szünet
+Itt a következő fejezet: Hosszú futamok és szünet!
+A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.
+Minden szezon végén kiderülnek a küldetések, és mindenki újat húz.
+Az első helyezett száz, a második ötven milliót kap.
+Újra lehet kölcsönt kérni, de a régi tartozás megmarad.
+Ha elfáradtatok, a menüben bárki szünetet kérhet.
+A játék elmentődik, és másnap ugyanonnan folytathatjátok.
+#24|Időzítő és gépi játékosok
+Itt a következő fejezet: Időzítő és gépi játékosok!
+Ha be van kapcsolva az időzítő, hatvan másodperced van a körödre.
+Ha lejár, a játék dob helyetted, de nem vásárol és nem fejleszt.
+A gépi játékosnak három szintje van: könnyű, közepes és nehéz.
+A gép ugyanúgy dob, mint bárki más, tehát nem csal.
+A Nagy Küldetés módban néha cserét is ajánl.
+Ha valaki kilép, vagy megszakad a nete, hatvan másodperc után a gép ugrik be a helyére.
+Ezt a szoba nyitója ki is kapcsolhatja.
+Ha a gép helyetted nyer, a győzelem akkor is a tiéd!
+#25|A játék vége
+Itt a következő fejezet: A játék vége!
+A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát.
+Ekkor felfordul minden küldetéskártya, és hull a konfetti.
+A Birodalom módban az utolsó kör után mindenki összeadja a vagyonát.
+Számít a megmaradt pénz, a klubok ára és minden fejlesztés.
+Minden trófea százhúsz milliót ér.
+Hozzáadódik a titkos küldetés jutalma, és levonódik minden kölcsönért hatvan millió.
+Egyenlőség esetén az nyer, akinek több klubja van.
+Ennyi volt a szabálykönyv.
+Jó játékot, sok gólt, és ne feledje: Gólvárosban a labda mindig kerek!

@@ -1,0 +1,35 @@
+name: Hangoskönyv
+on:
+  push:
+    branches: [hangminta]
+    paths: ['konyv.txt', 'konyv.py', '.github/workflows/konyv.yml']
+permissions:
+  contents: write
+jobs:
+  hang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix: { resz: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q piper-tts faster-whisper
+      - run: python -m piper.download_voices hu_HU-imre-medium && python konyv.py ${{ matrix.resz }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: 'kk-${{ matrix.resz }}', path: kk }
+  gyujt:
+    needs: hang
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'kk-*', path: kk, merge-multiple: true }
+      - run: |
+          mkdir -p konyv; touch konyv_log.txt
+          for f in kk/*.wav; do ffmpeg -v error -y -i "$f" -c:a libvorbis -q:a 4 "konyv/$(basename "$f" .wav).ogg" < /dev/null; done
+          cat kk/log_*.txt konyv_log.txt | awk -F'|' '!v[$2]++' > uj.txt && mv uj.txt konyv_log.txt
+          git config user.name hang && git config user.email hang@users.noreply.github.com
+          git add konyv konyv_log.txt && git commit -qm "Hangoskönyv felvételei" && git push -q
