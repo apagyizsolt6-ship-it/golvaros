@@ -38,7 +38,8 @@ class Task(
             else -> long
         }
         if (kind == Kind.WINS) return when (game.players.size) {
-            2 -> (base * 4 + 1) / 3
+            // Ketten több a győzelem, de egy adott klubbal vagy országgal nem
+            2 -> if (clubs == null) (base * 4 + 1) / 3 else base
             4 -> (base * 3 + 2) / 4
             else -> base
         }
@@ -96,7 +97,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Magyar Álom",
         Task(Kind.CLUBS, "Legyen # magyar klubod", 5, 7, 8, hungarian),
         Task(Kind.ARENAS, "Legyen # magyar arénád", 3, 6, 7, hungarian),
-        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 3, 5, 7, hungarian),
+        Task(Kind.WINS, "Nyerj # rangadót magyar klubbal", 3, 5, 6, hungarian),
         Task(Kind.FINAL, "Nyerj Nagydöntőt magyar klubbal", 1, 1, 1, hungarian)
     ),
     DERBI(
@@ -110,7 +111,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Stadionmágnás",
         Task(Kind.CLUBS, "Legyen # klubod", 6, 8, 9),
         Task(Kind.ARENAS, "Legyen # arénád", 5, 7, 8),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 65, 125, 180),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 130, 250, 360),
         Task(Kind.ARENAS, "Legyen # aranyklubod arénával", 1, 1, 1, golden)
     ),
     ARANYLAZ(
@@ -131,15 +132,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
         "Jegykirály",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 7, 8),
         Task(Kind.ARENAS, "Legyen # arénád", 3, 5, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 70, 110, 130),
-        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 32, 32, 48)
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 140, 220, 260),
+        Task(Kind.BEST, "Kapj egyszerre legalább # millió jegyárat", 64, 64, 96)
     ),
     ANGOL(
         "Angol Korona",
         Task(Kind.CLUBS, "Legyen # angol klubod", 3, 3, 3, english),
         Task(Kind.ARENAS, "Legyen # angol arénád", 2, 3, 3, english),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 115, 200, 270)
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 230, 400, 620)
     ),
     OLASZ(
         "Olasz Mester",
@@ -158,15 +159,15 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     EDZO(
         "Edzőzseni",
         Task(Kind.CLUBS, "Legyen # klubod", 5, 6, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 3),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 1, 2, 2),
         Task(Kind.WINS, "Nyerj # rangadót", 4, 6, 8),
-        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 7, 7, 7)
+        Task(Kind.POWER, "Legyen egy legalább #-es erejű klubod", 6, 7, 7)
     ),
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
         Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
-        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 5, eternal),
+        Task(Kind.WINS, "Nyerj vele # rangadót", 2, 3, 4, eternal),
         Task(Kind.PLAYED, "Játssz vele Nagydöntőt", 1, 1, 1, eternal)
     ),
     TROFEA(

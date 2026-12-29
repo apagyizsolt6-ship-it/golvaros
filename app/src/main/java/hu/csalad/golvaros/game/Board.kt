@@ -6,12 +6,12 @@ import kotlin.math.sin
 
 /** A klubok csoportjai; az ár és a jegy millióban értendő. */
 enum class Group(val label: String, val price: Int, val ticket: Int, val power: Int, val colour: String) {
-    HAZAI("Hazai csapatok", 6, 1, 2, "piros"),
-    NAGY("Hazai nagyok", 8, 2, 2, "zöld"),
-    KIHIVO("Kihívók", 10, 3, 3, "kék"),
-    AGYU("Nagyágyúk", 15, 4, 4, "lila"),
-    SZTAR("Sztárklubok", 20, 6, 5, "sárga"),
-    ARANY("Aranyklubok", 40, 12, 6, "arany")
+    HAZAI("Hazai csapatok", 12, 2, 2, "piros"),
+    NAGY("Hazai nagyok", 16, 4, 2, "zöld"),
+    KIHIVO("Kihívók", 20, 6, 3, "kék"),
+    AGYU("Nagyágyúk", 30, 8, 4, "lila"),
+    SZTAR("Sztárklubok", 40, 12, 5, "sárga"),
+    ARANY("Aranyklubok", 80, 24, 6, "arany")
 }
 
 data class Field(val code: String, val name: String, val group: Group? = null, val info: String = "")
