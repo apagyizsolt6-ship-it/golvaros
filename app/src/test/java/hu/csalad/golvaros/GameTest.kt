@@ -41,6 +41,7 @@ import hu.csalad.golvaros.game.levelNames
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -180,6 +181,17 @@ class GameTest {
         assertTrue(runCatching { Rules.challenge(rest, "RMA", 1) }.isFailure)
         val final = Rules.grand(rest.copy(phase = Phase.GRAND), 1, Random(1), "RMA")
         assertEquals(setOf("RMA"), final.players[0].used)
+    }
+
+    @Test
+    fun thirdClubOfAColourNeverHelps() {
+        val reds = Board.clubs.values.groupBy { it.hue }.values.first { it.size >= 3 }
+        Quest.entries.filter { q -> q.tasks.none { it.kind == Kind.PAIRS } }.forEach { quest ->
+            val g = game(Phase.BUY, Player("a", "A", 0, quest = quest), Player("b", "B", 1))
+                .copy(settings = Settings(45, quest = true), owners = mapOf(reds[0].code to 0))
+            assertTrue(quest.name, g.needs(0, reds[1]))
+            assertFalse(quest.name, g.copy(owners = g.owners + (reds[1].code to 0)).needs(0, reds[2]))
+        }
     }
 
     @Test

@@ -88,7 +88,7 @@ class Task(
             Kind.SEATS -> own.sumOf { seats(it.code, game.level(it.code)) } / 1_000
             Kind.FULL_HUES -> hues(level(FULL_SEATS))
             Kind.LEVELS -> game.levelsOf(index)
-            Kind.ARENAS -> level(ARENA).let { minOf(it.size, target(game) - (3 - hues(it)).coerceAtLeast(0)).coerceAtLeast(0) }
+            Kind.ARENAS -> level(ARENA).let { minOf(counted(it), target(game) - (3 - hues(it)).coerceAtLeast(0)).coerceAtLeast(0) }
             Kind.WIN_HUES -> stats.wins.keys.map { Board.clubs.getValue(it).hue }.distinct().size
             Kind.BEATEN -> stats.beaten.size
             Kind.UPSETS -> stats.upsets
@@ -128,6 +128,8 @@ class Task(
         val target = target(game)
         val now = progress(game, index)
         if (now >= target) return false
+        // Egy színből a harmadik klub már csak szomszédnak jó
+        if (kind != Kind.PAIRS && game.sameHue(index, club) >= HUE_LIMIT) return false
         val own = game.clubsOf(index)
         val newRing = own.none { Board.ringOf(it.code) == Board.ringOf(club.code) }
         val hues = own.map { it.hue }.distinct()

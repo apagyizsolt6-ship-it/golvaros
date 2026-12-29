@@ -404,12 +404,13 @@ private fun NeedNote(game: Game, player: Int, club: Field) {
         val same = game.sameHue(player, club)
         Text(
             when {
+                same >= HUE_LIMIT && needed -> "⚠️ Már van $same ${club.hue?.label} klubod, ez a klubjaid számába nem számít, de szomszédpárnak jó."
+                same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésed klubjai közé. Biztosan megveszed?"
                 needed -> "✅ Kell a küldetésedhez!"
-                same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésedbe. Biztosan megveszed?"
                 tickets -> "⚠️ Ezt a klubot nem keresi a küldetésed, de a jegye bevételt hoz."
                 else -> "⚠️ Ez nem kell a küldetésedhez. Biztosan megveszed?"
             },
-            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = if (needed) Good else Warn
+            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = if (needed && same < HUE_LIMIT) Good else Warn
         )
     }
     if (club.group == Group.ARANY) Text(
@@ -702,7 +703,7 @@ private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Un
                 }
                 if (resting.isNotEmpty()) {
                     val left = game.derbyClubs(player).size
-                    Text("😴 Már játszott, akkor jöhet újra, ha a többi $left is sorra került:", fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFB8B0A0))
+                    Text("😴 Már játszott, akkor jöhet újra, ha ${if (left == 1) "a másik klubod" else "a többi $left"} is sorra került:", fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFB8B0A0))
                     resting.sortedByDescending { game.power(it) }.forEach { club ->
                         LineButton({}, Modifier.fillMaxWidth(), enabled = false) {
                             Text(club.name, Modifier.weight(1f))
