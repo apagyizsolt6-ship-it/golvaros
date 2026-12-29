@@ -171,7 +171,7 @@ enum class Quest(val title: String, vararg val tasks: Task) {
     RIVALIS(
         "Örök Rivális",
         Task(Kind.CLUBS, "Legyen tiéd a Fradi vagy az Újpest", 1, 1, 1, eternal),
-        Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 6, 6, 6, eternal),
+        Task(Kind.FULL, "Legyen ott arénád és teljes kereted (# lépés)", 8, 8, 8, eternal),
         Task(Kind.WINS, "Nyerj vele # rangadót", 2, 4, 4, eternal),
         Task(Kind.PLAYED, "Játssz vele Nagydöntőt", 1, 1, 1, eternal)
     ),

@@ -44,7 +44,7 @@ const val CATCH_UP = 30
 
 /** Ennyi klub és fejlesztés kell a belső körhöz. */
 const val ENTRY_CLUBS = 5
-const val ENTRY_LEVELS = 5
+const val ENTRY_LEVELS = 8
 
 /** Az Aranykör belépője: ennyi középső köri klub és aréna. Négyen kevesebb klub jut egy játékosra. */
 fun goldClubs(players: Int): Int = if (players >= 4) 2 else 3
@@ -440,8 +440,7 @@ data class Game(
     }
 
     fun canUpgrade(club: Field): Boolean =
-        owners[club.code] == turn && level(club.code) < MAX_LEVEL &&
-            (!built || level(club.code) >= ARENA) && current.money >= upgradeCost(club)
+        owners[club.code] == turn && level(club.code) < MAX_LEVEL && current.money >= upgradeCost(club)
 
     fun upgradable(): List<Field> = clubsOf(turn).filter { canUpgrade(it) }
 }
@@ -958,7 +957,7 @@ object Rules {
                 .say("${game.current.name} fejlesztett: ${club.name} – ${levelNames[level]}.")
         // Az aréna belsejében egy körben két szintet is léphet
         val more = g.unlock().copy(built = true)
-        return if (level > ARENA && !game.built && !game.freeUpgrade && champion(more) == null && more.upgradable().isNotEmpty()) more
+        return if (!game.built && !game.freeUpgrade && champion(more) == null && more.upgradable().isNotEmpty()) more
         else next(g)
     }
 
