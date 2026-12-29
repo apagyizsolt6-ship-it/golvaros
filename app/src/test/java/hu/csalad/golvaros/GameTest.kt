@@ -677,7 +677,7 @@ class GameTest {
             var inner = 0; var innerN = 0; var gold = 0; var goldN = 0
             var matches = 0; var starCount = 0; var loans = 0; var hired = 0; var full = 0; var upset = 0; var uneven = 0; var draws = 0; var lost = 0
             var temples = 0; var firstTemple = 0; var withTemple = 0; var topTicket = 0L; var big = 0; var sells = 0; var templeWins = 0; var ups = 0; var chances = 0
-            val reached = IntArray(12)
+            val reached = IntArray(15)
             val cash = LongArray(4)
             repeat(total) { seed ->
                 val random = Random(seed * 7 + rounds * 10_000 + count)
@@ -693,7 +693,7 @@ class GameTest {
                     if (game.clashSeq != old.clashSeq) draws++
                     if (old.phase == Phase.SELL) sells++
                     if (old.phase != Phase.UPGRADE && game.phase == Phase.UPGRADE) chances++
-                    if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 8 && game.levels.values.count { it >= 8 } == 1) { firstTemple += game.round; withTemple++ } } }
+                    if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 11 && game.levels.values.count { it >= 11 } == 1) { firstTemple += game.round; withTemple++ } } }
                     game.players.forEachIndexed { i, p -> if (p.stats.tickets - old.players[i].stats.tickets >= million(100)) big++ }
                     if (old.phase == Phase.DERBY_REPLY && game.derby?.match != null) {
                         val d = game.derby!!
@@ -709,7 +709,7 @@ class GameTest {
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
                 starCount += game.stars.size
-                temples += game.levels.values.count { it >= 8 }
+                temples += game.levels.values.count { it >= 11 }
                 topTicket += game.players.maxOf { it.stats.bestTicket }
                 if (withTemple >= 0 && game.templesOf(game.ranking().first()).isNotEmpty()) templeWins++
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
