@@ -186,7 +186,7 @@ class GameTest {
     @Test
     fun thirdClubOfAColourNeverHelps() {
         val reds = Board.clubs.values.groupBy { it.hue }.values.first { it.size >= 3 }
-        Quest.entries.filter { q -> q.tasks.none { it.kind == Kind.PAIRS } }.forEach { quest ->
+        Quest.entries.filter { q -> q.tasks.none { it.kind == hu.csalad.golvaros.game.Kind.PAIRS } }.forEach { quest ->
             val g = game(Phase.BUY, Player("a", "A", 0, quest = quest), Player("b", "B", 1))
                 .copy(settings = Settings(45, quest = true), owners = mapOf(reds[0].code to 0))
             assertTrue(quest.name, g.needs(0, reds[1]))
