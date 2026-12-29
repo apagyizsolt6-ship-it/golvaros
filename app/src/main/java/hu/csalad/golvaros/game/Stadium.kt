@@ -2,7 +2,8 @@ package hu.csalad.golvaros.game
 
 /** A fejlesztési szintek; az aréna után a belsejét lehet kiépíteni. */
 val levelNames = listOf(
-    "Füves pálya", "Lelátó", "Stadion", "Aréna", "Szektorok", "Első székek", "Fél lelátó", "Teljes lelátó", "Focitemplom"
+    "Füves pálya", "Lelátó", "Stadion", "Aréna", "Szektorok", "Első székek", "Fél lelátó", "Teljes lelátó", "Focitemplom",
+    "Nyitható tető", "Stadionváros", "Galaktikus Aréna"
 )
 const val ARENA = 3
 /** Aranygólnál előny. */
@@ -14,7 +15,13 @@ const val HALF_FULL = 6
 const val FULL_SEATS = 7
 /** Még +1 erő és szponzorpénz. */
 const val TEMPLE = 8
-const val MAX_LEVEL = TEMPLE
+/** Nem árt a beázás. */
+const val ROOF = 9
+/** Dupla szponzorpénz. */
+const val CITY = 10
+/** Még +1 erő. */
+const val GALACTIC = 11
+const val MAX_LEVEL = GALACTIC
 
 /** A szektorokkal épült klub esélye az aranygólra. */
 const val FANS_CHANCE = 0.70
@@ -25,10 +32,10 @@ const val NAMING_EVERY = 5
 /** Ennyi megkezdett ülőhely ad egy milliót a jegyárhoz. */
 const val SEATS_PER_MILLION = 5_000
 
-private val ticketTimes = listOf(1, 2, 4, 8, 9, 10, 12, 13, 15)
+private val ticketTimes = listOf(1, 2, 4, 8, 9, 10, 12, 13, 15, 17, 19, 22)
 
 /** A szint ára a klub fél árához képest. */
-private val costTimes = listOf(0, 1, 1, 1, 1, 1, 1, 2, 4)
+private val costTimes = listOf(0, 1, 1, 1, 1, 1, 1, 2, 4, 4, 6, 8)
 
 /** A stadionok valódi férőhelye. */
 private val capacities = mapOf(

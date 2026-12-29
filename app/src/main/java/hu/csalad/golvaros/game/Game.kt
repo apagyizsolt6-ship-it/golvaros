@@ -290,7 +290,7 @@ data class Game(
     fun staffOf(code: String): List<Int> = staff[code].orEmpty()
     /** A klub ereje a sztárja nélkül. */
     fun basePower(club: Field): Int = club.group!!.power + staffOf(club.code).size +
-        (if (level(club.code) >= FULL_SEATS) 1 else 0) + (if (level(club.code) >= TEMPLE) 1 else 0)
+        (if (level(club.code) >= FULL_SEATS) 1 else 0) + (if (level(club.code) >= TEMPLE) 1 else 0) + (if (level(club.code) >= GALACTIC) 1 else 0)
     fun power(club: Field): Int = basePower(club) + (playingStar(club.code)?.let { starPowers[it] } ?: 0)
 
     /** A sztár, ha van, és most pályára léphet. */
@@ -333,7 +333,7 @@ data class Game(
     fun trophiesOf(player: Int): List<Field> = Board.trophies.filter { trophies[it.code] == player }
     fun trophiesWorth(player: Int): Int = million(TROPHY_WORTH) * trophiesOf(player).size
     fun arenasOf(player: Int): Int = clubsOf(player).count { level(it.code) >= ARENA }
-    fun templesOf(player: Int): List<Field> = clubsOf(player).filter { level(it.code) == TEMPLE }
+    fun templesOf(player: Int): List<Field> = clubsOf(player).filter { level(it.code) >= TEMPLE }
     fun seatsOf(player: Int): Int = clubsOf(player).sumOf { seats(it.code, level(it.code)) }
     fun innerClubsOf(player: Int): Int = clubsOf(player).count { it.code in Board.innerClubs }
 
@@ -353,7 +353,7 @@ data class Game(
         get() = phase == Phase.LEAVE && current.ring == Board.INNER && current.pos == 0 && current.goldOpen
 
     fun debt(player: Int): Int = million(LOAN_BACK) * maxOf(players[player].debts, if (players[player].loan) 1 else 0)
-    fun clubsWorth(player: Int): Int = clubsOf(player).sumOf { million(it.group!!.price) }
+    fun clubsWorth(player: Int): Int = clubsOf(player).sumOf { million(it.group!!.price) * (if (g.level(it.code) >= CITY) 2 else 1) }
     fun upgradesWorth(player: Int): Int = clubsOf(player).sumOf { value(it) } - clubsWorth(player)
 
     /** Egy mondat arról, mi döntött a győztes és a második között. */
@@ -596,7 +596,7 @@ object Rules {
         val g = game.copy(card = card).stat(game.turn) { it.copy(news = it.news + 1) }.say("Sporthír ($name): ${card.title}. ${card.text}.")
         return when (card) {
             Card.TELT_HAZ -> finish(g.me { it.copy(fullHouse = true) })
-            Card.BEAZAS -> pay(g, million(10), null, "$name kifizette a javítást")
+            Card.BEAZAS -> if (g.clubsOf(g.turn).any { g.level(it.code) >= ROOF }) finish(g.say("$name klubját megvédte a tető.")) else pay(g, million(10), null, "$name kifizette a javítást")
             Card.SZTAR -> {
                 val gifts = g.players.mapIndexed { i, p -> if (i == g.turn) 0 else minOf(p.money, million(5)) }
                 finish(g.copy(players = g.players.mapIndexed { i, p ->
@@ -1060,7 +1060,7 @@ object Rules {
 
     /** Névadó szponzor: minden Focitemplom a klub árát fizeti a gazdájának. */
     private fun naming(game: Game): Game = game.players.indices.fold(game) { g, i ->
-        val sum = g.templesOf(i).sumOf { million(it.group!!.price) }
+        val sum = g.templesOf(i).sumOf { million(it.group!!.price) * (if (g.level(it.code) >= CITY) 2 else 1) }
         if (sum == 0) g
         else g.change(i) { it.copy(money = it.money + sum) }.say("Névadó szponzor: ${g.players[i].name} +${money(sum)}.")
     }

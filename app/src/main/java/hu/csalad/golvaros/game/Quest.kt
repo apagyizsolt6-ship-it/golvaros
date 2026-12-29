@@ -61,7 +61,7 @@ class Task(
             Kind.CLUBS -> own.size
             Kind.ARENAS -> own.count { game.level(it.code) >= ARENA }
             Kind.SEATS -> own.sumOf { seats(it.code, game.level(it.code)) } / 1_000
-            Kind.TEMPLES -> own.count { game.level(it.code) == TEMPLE }
+            Kind.TEMPLES -> own.count { game.level(it.code) >= TEMPLE }
             Kind.WINS -> sum(stats.wins)
             Kind.FINAL -> sum(stats.finals)
             Kind.SQUADS -> own.count { game.staffOf(it.code).size == staffNames.size }
