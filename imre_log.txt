@@ -4,6 +4,7 @@
 1.00|ff0b6d36|Az ára 1 millió!|Az ára egy milió.
 1.00|fe65f858|Az ára 282 millió!|Az ára 282 millió.
 1.00|fe16bba5|Az ára 225 millió!|Az ára 225 millió.
+1.00|fdf2433c|Itt vannak a luxuspáholyok!|Itt vannak a luxus páholyok.
 1.00|fda410ef|Az új klubja: PSV Eindhoven!|Az új klubja, PSV Eindhoven.
 1.00|fd94cae5|Az ára 246 millió!|Az ára 246 millió.
 1.00|fd8b3dd0|Ilyen gólért jár ki az ember a meccsre!|Ilyen gólért jár ki az ember a meccsre.
@@ -1582,6 +1583,7 @@
 0.86|be9503fe|Aki a tárgyalóasztalnál ül, az Máté!|A kiatár től osztalnál ül az Máté.
 0.86|b769902d|Aki most aláírt, az Catamo!|Aki most talál érte, az Katámo.
 0.86|b0987c70|Aki most aláírt, az Olise!|aki most talál érte az oléze.
+0.86|9bd42b6f|Aki most aláírt, az Yıldız!|Aki most talál ért, az ilyediz.
 0.86|8df6f322|Az új klubja: Kisvárda!|Az új klubé a Kisfáda.
 0.86|75bac3ea|A mai sztár neve: Pulisic!|A ma isten mevet, puliszik!
 0.86|746d52d0|Épült és szépült: Ajax!|Éppült és sépült ajaksz!
@@ -1598,11 +1600,11 @@
 0.85|df0437c7|A mai sztár neve: Szendrei!|A mai stár neve, Szent Ré.
 0.85|deda92f6|A mai sztár neve: Kane!|A maisztár neve, Kim.
 0.85|d77b3f0f|Ünnepelhet Réka!|Jönepehet, Réka!
+0.85|b782002d|Aki most aláírt, az João Pedro!|Aki most talál ért, az Jó Pedro.
 0.85|934dbff0|Örül a Feyenoord!|Örül a fejen old!
 0.85|645711e4|Üzlet! Új gazdánál a klub!|Üzlet, úgy gazdálna a klub!
-0.85|108f37fe|Épült és szépült: Paks!|Épp öteszépült, paks.
+0.85|108f37fe|Épült és szépült: Paks!|Épp ötöszépült, paks.
 0.84|e12bdaf4|Aki most aláírt, az Torreira!|aki most talál ért a sztorérra.
-0.84|b782002d|Aki most aláírt, az João Pedro!|Aki most aláért, az Ú Pedro.
 0.84|61543534|Örül a Paks!|Érdül a paks.
 0.83|d5134eec|Aki most aláírt, az Luis Suárez!|aki most aláért az új szuárez.
 0.82|585f2896|A mai sztár neve: Corbu!|A mai isten neve korbú.
@@ -1612,7 +1614,6 @@
 0.80|578acdac|A mai sztár neve: Szalai!|A ma is tanámevert szalai.
 0.80|4882b4c2|Itt a mesterhármas, ötvenmillió a jutalom!|Itt a Mester 3-as 50 millió ajutalom.
 0.80|2bde3a00|A mai sztár neve: Gouiri!|A ma is tan neve, Guili.
-0.79|9bd42b6f|Aki most aláírt, az Yıldız!|Aki most talál ért, az ijedézz!
 0.79|5bf4ff98|A mai sztár neve: Koné!|A ma istármévek koni!
 0.78|df1f38a9|Ujjheggyel, de kivédte!|Hogy egy eldeg kivétel!
 0.78|67b9d55c|Örül a Győr!|Erül a nyőr!
@@ -1676,3 +1677,4 @@
 0.58|2d553ae4|A kezdő játékos: Zsolt!|A kezdőjátékos sort!
 0.57|69f41919|A sisakot most Zsolt viseli!|A sisakot most sólt vicseni.
 0.56|bc8a35d5|Eggyel kijjebb lép Zsolt!|Egyre kiebb lépcsolt.
+
