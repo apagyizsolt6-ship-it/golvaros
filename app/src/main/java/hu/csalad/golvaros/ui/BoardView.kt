@@ -327,7 +327,7 @@ private fun Pawn(
 
 /** A kockák bepattognak, közben gurulnak. */
 @Composable
-fun Dice(dice: List<Int>, seq: Int, size: Dp, tempo: Tempo, modifier: Modifier = Modifier) {
+fun Dice(dice: List<Int>, seq: Int, size: Dp, tempo: Tempo = Tempo.FULL, modifier: Modifier = Modifier) {
     var shown by remember { mutableStateOf(dice) }
     var last by remember { mutableIntStateOf(seq) }
     val roll = remember { Animatable(1f) }

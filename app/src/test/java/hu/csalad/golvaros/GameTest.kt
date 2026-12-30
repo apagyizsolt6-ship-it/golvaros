@@ -1,6 +1,16 @@
 package hu.csalad.golvaros
 
 import hu.csalad.golvaros.game.Board
+import hu.csalad.golvaros.game.millis
+import hu.csalad.golvaros.game.goal
+import hu.csalad.golvaros.game.classicStart
+import hu.csalad.golvaros.game.Tempo
+import hu.csalad.golvaros.game.Show
+import hu.csalad.golvaros.game.Play
+import hu.csalad.golvaros.game.Move
+import hu.csalad.golvaros.game.FINAL_REWARD
+import hu.csalad.golvaros.game.DERBY_REWARD
+import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Card
