@@ -30,7 +30,13 @@ class Shots {
             MotionEvent.obtain(t, SystemClock.uptimeMillis(), a, x, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true)
     }
     private fun tap(text: String) {
-        val n = i.uiAutomation.windows.mapNotNull { it.root }.plus(listOfNotNull(i.uiAutomation.rootInActiveWindow)).firstNotNullOfOrNull { r -> r.findAccessibilityNodeInfosByText(text).firstOrNull() }
+        fun find(x: android.view.accessibility.AccessibilityNodeInfo?): android.view.accessibility.AccessibilityNodeInfo? {
+            if (x == null) return null
+            if (x.text?.toString() == text) return x
+            for (k in 0 until x.childCount) find(x.getChild(k))?.let { return it }
+            return null
+        }
+        val n = i.uiAutomation.windows.firstNotNullOfOrNull { find(it.root) } ?: find(i.uiAutomation.rootInActiveWindow)
         if (n == null) { android.util.Log.e("STADION", "nincs: $text"); return }
         val b = Rect().also { n.getBoundsInScreen(it) }
         press(b.exactCenterX(), b.exactCenterY())
@@ -70,14 +76,14 @@ class Shots {
         go(g.copy(build = Build(3, 0, "UTE", 7), levels = g.levels + ("UTE" to 7)))
         shot("epul", 1300); shot("epult", 2500)
         go(g.copy(build = Build(4, 0, "HON", 5), levels = g.levels + ("HON" to 5)))
-        shot("merfoldko", 2500); Thread.sleep(3500)
+        shot("mk1", 1200); shot("mk2", 1200); shot("mk3", 1200); Thread.sleep(3500)
         // jegy
         scenario.onActivity { vm.useFollow(true) }
         walk(1, 5) { it.copy(phase = Phase.ROLL, turn = 2, players = it.players.mapIndexed { k, q -> when (k) { 1 -> q.copy(money = q.money - 60); 2 -> q.copy(money = q.money + 60); else -> q } }) }
         shot("koveti", 1900); shot("jegy", 1300); Thread.sleep(3500)
         scenario.onActivity { vm.useFollow(false) }
         for (m in BoardMode.entries) { tap("Nézet"); Thread.sleep(900); if (m == BoardMode.OWNERS) shot("nezetek", 0); tap(m.label); shot(m.name, if (m == BoardMode.HISTORY) 1500 else 1100); if (m == BoardMode.HISTORY) Thread.sleep(4000) else { press(540f, 1000f); Thread.sleep(600) } }
-        tap("Menü"); shot("menu", 1200); i.uiAutomation.performGlobalAction(1); Thread.sleep(900)
+        tap("Menü"); shot("menu", 1200); tap("Bezárás"); Thread.sleep(900)
         // kerék
         go(g.copy(wheel = Wheel(7, 0, Prize.M100), players = g.players.mapIndexed { k, q -> if (k == 0) q.copy(money = q.money + 200) else q }))
         shot("kerek", 3900); shot("kerekpenz", 1200); Thread.sleep(2500)
