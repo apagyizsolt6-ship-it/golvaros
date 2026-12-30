@@ -18,7 +18,7 @@
 <script>
 // Gólváros rangadó: könyvtár nélküli WebGL2-motor. Minden kép az időből számolódik, ezért minden telefonon ugyanaz.
 {
-let job=null;const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,stencil:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+let job=null;const $=i=>document.getElementById(i),vv=$('c'),v2=vv.getContext('2d',{alpha:false}),cv=document.createElement('canvas'),gl=cv.getContext('webgl2',{antialias:true,stencil:true,powerPreference:'high-performance'});
 if(!gl)throw Error('nincs WebGL2');
 const {sin,cos,PI,abs,min,max,sqrt,floor,hypot,atan2}=Math,cl=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},rn=i=>{const x=sin(i*127.1+11.7)*43758.5453;return x-floor(x)},hex=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
 // --- mátrixok (oszlopfolytonos)
@@ -285,12 +285,14 @@ function render(T_,dt){let i=SEG.findIndex(g=>T_<g.at+g.dur);if(i<0)i=SEG.length
 // --- vezérlés: show({...}) és stop()
 let now=0,playing=false,last=0,best=parseFloat(location.hash.slice(1))||1.5,slow=16,sum=0,frames=0,raf=0,built='';
 // A vászon mérete meccs közben nem változik: néhány telefonon ettől megállna a kép
-function size(){if(cv.dataset.ok)return true;const r=cv.getBoundingClientRect(),q=min(devicePixelRatio||1,best);if(!r.width||!r.height)return false;cv.width=floor(r.width*q);cv.height=floor(r.height*q);cv.dataset.ok=1;return true}
-function loop(n){raf=0;if(!job)return;raf=requestAnimationFrame(loop);if(window.hold||!size())return;const raw=min(400,n-last);last=n;const t=(performance.now()-job.t0)/1000,dt=min(.1,max(0,t-now));now=t;slow=mix(slow,raw,.06);window.fps=1000/slow;if(now>4){sum+=raw;frames++;window.mean=1000*frames/sum}render(min(max(0,now),TOT-.001),dt)}
+function size(){if(cv.dataset.ok)return true;const r=vv.getBoundingClientRect(),q=min(devicePixelRatio||1,best);if(!r.width||!r.height)return false;vv.width=cv.width=floor(r.width*q);vv.height=cv.height=floor(r.height*q);cv.dataset.ok=1;return true}
+// A kész kép sima 2D-s vászonra kerül: ez a stadionrajzolóval már minden telefonon bevált
+function paint(t,dt){if(!size())return;render(t,dt);v2.drawImage(cv,0,0)}
+function loop(n){raf=0;if(!job)return;raf=requestAnimationFrame(loop);if(window.hold||!size())return;const raw=min(400,n-last);last=n;const t=(performance.now()-job.t0)/1000,dt=min(.1,max(0,t-now));now=t;slow=mix(slow,raw,.06);window.fps=1000/slow;if(now>4){sum+=raw;frames++;window.mean=1000*frames/sum}paint(min(max(0,now),TOT-.001),dt)}
 window.show=j=>{j=typeof j=='string'?JSON.parse(j):j;job=j;j.t0=performance.now()-(j.at||0);lv=j.level;weather=j.weather;snd=!!j.sound;kits();const key=lv+j.a.k+j.b.k;if(key!=built){for(const k in Q)Q[k].length=0;stadium();built=key}
  build();ads.go();tifo.go();scr=[0,0];scrMin=1;big.go();lastCue='';now=(j.at||0)/1000;for(const [q,t] of [['A',j.a],['B',j.b]]){$('n'+q).textContent=t.n;$('p'+q).innerHTML='';for(const l of [t.p,'Erő '+t.w+(t.s?', ★ '+t.s:'')]){const e=document.createElement('div');e.textContent=l;$('p'+q).append(e)}$('c'+q).textContent=t.c;$('c'+q).style.setProperty('--c',t.pc);$('s'+q).style.borderColor=t.pc}$('cim').textContent=j.title;
  playing=true;audio();if(AC&&snd&&AC.state=='suspended')AC.resume();document.body.style.opacity=1;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 window.stop=()=>{job=null;playing=false;if(ng)ng.gain.value=0;if(AC)AC.suspend();document.body.style.opacity=0};
-window.diag=()=>[window.fps|0,window.mean|0,cv.width,cv.height,gl.isContextLost(),window.lost|0,now.toFixed(1)].join(' ');cv.addEventListener('webglcontextlost',()=>{window.lost=1});document.fonts?.ready.then(()=>num.go());window.__r={seg:()=>SEG.map(g=>[g.s?g.s.kind+g.s.beat:g.mode,+g.at.toFixed(3),+g.dur.toFixed(3)]),tot:()=>TOT,at:t=>{for(let k=6;k>=0;k--)render(min(TOT-.001,max(0,t-k*.033)),.033)}};
+window.speed=()=>window.lost?-1:frames>40?window.mean:60;window.diag=()=>[window.fps|0,window.mean|0,cv.width,cv.height,gl.isContextLost(),window.lost|0,now.toFixed(1)].join(' ');cv.addEventListener('webglcontextlost',()=>{window.lost=1});document.fonts?.ready.then(()=>num.go());window.__r={seg:()=>SEG.map(g=>[g.s?g.s.kind+g.s.beat:g.mode,+g.at.toFixed(3),+g.dur.toFixed(3)]),tot:()=>TOT,at:t=>{for(let k=6;k>=0;k--)paint(min(TOT-.001,max(0,t-k*.033)),.033)}};
 }
 </script></body></html>
