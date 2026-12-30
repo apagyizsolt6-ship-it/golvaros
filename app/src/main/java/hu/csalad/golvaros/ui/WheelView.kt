@@ -2,6 +2,7 @@ package hu.csalad.golvaros.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -26,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
@@ -34,9 +36,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import hu.csalad.golvaros.game.Prize
+import hu.csalad.golvaros.game.Tempo
 import hu.csalad.golvaros.game.Wheel
-
-private const val SPIN_MILLIS = 3_000
+import hu.csalad.golvaros.spin
 
 private val slices = listOf(
     Color(0xFFD9482B), Color(0xFF2673D9), Color(0xFF5E5E5E), Color(0xFF2A9A4A),
@@ -45,14 +47,17 @@ private val slices = listOf(
 
 /** A már kisorsolt nyereményre álló kerék; minden telefonon ugyanaz látszik. */
 @Composable
-fun WheelOverlay(wheel: Wheel, name: String) {
+fun WheelOverlay(wheel: Wheel, name: String, tempo: Tempo) {
+    // A kerék a pálya közepéből nő ki
+    val grow = remember(wheel.seq) { Animatable(if (tempo == Tempo.OFF) 1f else 0.1f) }
+    LaunchedEffect(wheel.seq) { grow.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 300f)) }
     val turn = remember(wheel.seq) { Animatable(0f) }
     var stopped by remember(wheel.seq) { mutableStateOf(false) }
     val step = 360f / Prize.entries.size
     LaunchedEffect(wheel.seq) {
         turn.animateTo(
             360f * 5 - wheel.prize.ordinal * step,
-            tween(SPIN_MILLIS, easing = CubicBezierEasing(0.15f, 0.7f, 0.2f, 1f))
+            tween(tempo.spin.toInt().coerceAtLeast(1), easing = CubicBezierEasing(0.15f, 0.7f, 0.2f, 1f))
         )
         stopped = true
     }
@@ -64,7 +69,7 @@ fun WheelOverlay(wheel: Wheel, name: String) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             GoldText("Szerencsekerék", 26.sp)
-            Canvas(Modifier.size(300.dp)) {
+            Canvas(Modifier.size(300.dp).graphicsLayer { scaleX = grow.value; scaleY = grow.value }) {
                 val radius = size.width / 2 * 0.93f
                 val middle = Offset(size.width / 2, size.height / 2)
                 val box = Size(radius * 2, radius * 2)

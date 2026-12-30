@@ -55,6 +55,7 @@ import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.SEASON
 import hu.csalad.golvaros.game.Settings
+import hu.csalad.golvaros.game.Tempo
 import hu.csalad.golvaros.game.pawnNames
 import hu.csalad.golvaros.game.QuestPick
 import hu.csalad.golvaros.game.questRounds
@@ -141,7 +142,7 @@ private fun HomeScreen(vm: GameViewModel) {
         }
 
         Panel(Modifier.fillMaxWidth()) {
-            Text("Kinézet", fontWeight = FontWeight.Bold)
+            Text("Tábla", fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
             LookPicker(vm)
             Spacer(Modifier.height(8.dp))
@@ -151,18 +152,6 @@ private fun HomeScreen(vm: GameViewModel) {
         }
         TextButton(onClick = updates::checkManually) {
             Text("Verzió: ${BuildConfig.VERSION_NAME} · Frissítés keresése")
-        }
-    }
-}
-
-@Composable
-fun LookPicker(vm: GameViewModel) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Look.entries.forEach { look ->
-            Choice(vm.look == look, { vm.choose(look) }, Modifier.weight(1f)) {
-                Image(painterResource(look.board), null, Modifier.height(84.dp))
-                Text(look.label, fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 1)
-            }
         }
     }
 }
@@ -413,10 +402,24 @@ fun SettingsEditor(settings: Settings, enabled: Boolean, onChange: (Settings) ->
 fun SignalSwitches(vm: GameViewModel) {
     SwitchRow("Hang (sípszó)", vm.sound, true, vm::useSound)
     SwitchRow("Rezgés", vm.vibration, true, vm::useVibration)
+    SwitchRow("Rangadó 3D-ben", vm.solid && !DerbyPage.broken, !DerbyPage.broken, vm::useSolid)
+    if (DerbyPage.broken) Text("Ez a telefon nem tudja a 3D-s meccset, itt a régi rangadó látszik.", fontSize = 12.sp, lineHeight = 16.sp)
+}
+
+/** Az animációk tempója; közös, bárki átállíthatja. */
+@Composable
+fun TempoPicker(tempo: Tempo, enabled: Boolean, onChange: (Tempo) -> Unit) {
+    Text("Animációk (mindenkinél)", fontWeight = FontWeight.Bold)
+    Spacer(Modifier.height(6.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Tempo.entries.forEach { value ->
+            Choice(tempo == value, { onChange(value) }, Modifier.weight(1f), enabled) { Text(value.label, fontSize = 13.sp) }
+        }
+    }
 }
 
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))

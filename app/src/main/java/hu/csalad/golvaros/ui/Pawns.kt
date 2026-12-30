@@ -24,14 +24,14 @@ import hu.csalad.golvaros.game.pawnNames
 
 /** Egy bábuszín; a [second] színnel csíkos, a [shine] színnel fémes. */
 class PawnColor(val name: String, val main: Color, private val second: Color? = null, private val shine: Color? = null) {
-    /** Ecset egy [size] képpont széles rajzhoz. */
-    fun brush(size: Float): Brush = when {
+    /** Ecset egy [size] képpont széles rajzhoz, aminek a bal felső sarka az [at]. */
+    fun brush(size: Float, at: Offset = Offset.Zero): Brush = when {
         second != null -> Brush.linearGradient(
             0f to main, 0.5f to main, 0.5f to second, 1f to second,
-            start = Offset.Zero, end = Offset(size / 4f, 0f), tileMode = TileMode.Repeated
+            start = at, end = at + Offset(size / 4f, 0f), tileMode = TileMode.Repeated
         )
         shine != null -> Brush.linearGradient(
-            0f to shine, 0.45f to main, 0.6f to shine, 1f to main, start = Offset.Zero, end = Offset(size, size)
+            0f to shine, 0.45f to main, 0.6f to shine, 1f to main, start = at, end = at + Offset(size, size)
         )
         else -> SolidColor(main)
     }

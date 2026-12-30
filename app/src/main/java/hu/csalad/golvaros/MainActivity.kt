@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         val dark = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(statusBarStyle = dark, navigationBarStyle = dark)
         setContent {
-            GolvarosTheme(game.look) {
+            GolvarosTheme(game.shownLook) {
                 GolvarosRoot(game)
                 UpdateHost()
             }

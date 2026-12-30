@@ -46,14 +46,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import hu.csalad.golvaros.CLASH_STOPS
+import hu.csalad.golvaros.clashStops
 import hu.csalad.golvaros.game.Beat
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Clash
 import hu.csalad.golvaros.game.Derby
-import hu.csalad.golvaros.game.FINAL_REWARD
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
+import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.starsOf
 import kotlinx.coroutines.delay
@@ -92,8 +92,8 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
     LaunchedEffect(match.seq) {
         var at = 0L
         for (i in match.scenes.indices) {
-            delay(match.startOf(i) - at)
-            at = match.startOf(i)
+            delay(derby.classicStart(i) - at)
+            at = derby.classicStart(i)
             landed = false
             scene = i
             val s = match.scenes[i]
@@ -121,9 +121,9 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             // A következő jelenet előtt visszakerül középre
             delay((Match.millis(s.beat) - used - 700).coerceAtLeast(0))
             ball.animateTo(Offset(0.5f, 0.5f), tween(450))
-            at = match.startOf(i) + Match.millis(s.beat) - 250
+            at = derby.classicStart(i) + Match.millis(s.beat) - 250
         }
-        delay((match.startOf(match.scenes.size) - at).coerceAtLeast(0))
+        delay((derby.classicStart(match.scenes.size) - at).coerceAtLeast(0))
         scene = match.scenes.size
     }
     val shown = if (landed) scene + 1 else scene
@@ -137,12 +137,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
 
     Overlay {
         GoldText(
-            when {
-                derby.prize == FINAL_REWARD -> "Nagydöntő"
-                derby.eternal -> "🔥 Örökrangadó"
-                derby.round -> "A kör rangadója"
-                else -> "Rangadó"
-            }, 24.sp
+            derby.title(), 24.sp
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Team(home.name, a.name, game.derbyPower(home, derby.by), derby.star?.let { starsOf(home.code)[it] }, a.look.main, Modifier.weight(1f))
@@ -318,7 +313,7 @@ fun ClashOverlay(game: Game, clash: Clash) {
     var rolls by remember(clash.seq) { mutableStateOf(clash.rolls.map { Random.nextInt(1, 7) }) }
     var stopped by remember(clash.seq) { mutableStateOf(false) }
     LaunchedEffect(clash.seq) {
-        repeat((CLASH_STOPS / 100).toInt()) {
+        repeat((game.settings.tempo.clashStops / 100).toInt()) {
             rolls = clash.rolls.map { Random.nextInt(1, 7) }
             delay(100)
         }

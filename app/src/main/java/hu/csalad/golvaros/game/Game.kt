@@ -221,8 +221,13 @@ data class Settings(
     val quest: Boolean = false,
     val pick: QuestPick = QuestPick.DEAL,
     /** Annak a játékosnak az azonosítója, akinek a telefonja kommentál; null, ha mindenkié. */
-    val speaker: String? = null
+    val speaker: String? = null,
+    /** Az animációk tempója; közös, hogy a telefonok együtt járjanak. */
+    val tempo: Tempo = Tempo.FULL
 )
+
+@Serializable
+enum class Tempo(val label: String) { FULL("Teljes"), FAST("Gyors"), OFF("Ki") }
 
 /** A legutóbbi fejlesztés, ebből játssza le minden telefon az építkezést. */
 @Serializable
@@ -1273,8 +1278,8 @@ object Bot {
                 else line(game, by, clubs, quest)
                 val fresh = if (quest && open(game, by).any { it.kind == Kind.BEATEN }) game.rivals().filter { it !in game.players[by].stats.beaten } else emptyList()
                 val pool = fresh.ifEmpty { game.rivals() }
-                val rival = if (giant) pool.maxBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
-                else if (level == BotLevel.HARD) pool.minBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
+                val rival = if (giant) pool.shuffled(random).maxBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
+                else if (level == BotLevel.HARD) pool.shuffled(random).minBy { i -> game.derbyClubs(i).maxOf { game.power(it) } }
                 else pool.random(random)
                 Rules.challenge(game, own.code, rival)
             }
@@ -1292,7 +1297,7 @@ object Bot {
             Phase.TRADE_REPLY -> Rules.answer(game, likes(game, level))
             Phase.TROPHY -> if (money >= million(if (quest) TROPHY_PRICE else TROPHY_PRICE + 30)) Rules.buyTrophy(game) else Rules.pass(game)
             Phase.GRAND -> Rules.grand(
-                game, game.rivals().minBy { game.derbyPower(game.strongest(it)!!, it) }, random,
+                game, game.rivals().shuffled(random).minBy { game.derbyPower(game.strongest(it)!!, it) }, random,
                 game.clubsOf(game.turn).maxBy {
                     game.power(it) - (if (quest && it.code in game.current.stats.finalClubs && open(game, game.turn).any { t -> t.kind == Kind.FINAL_CLUBS }) 20 else 0)
                 }.code

@@ -322,6 +322,10 @@ class GameTest {
                 // A közvetítés minden helyzetben értelmes, és nem lóg túl az animáción
                 val lines = Commentary.script(phrases, before, game, steps.toLong())
                 val end = Timeline(before, game).end
+                Commentary.script(phrases, before, game, steps.toLong(), solid = true).forEach { line ->
+                    assertTrue(line.text, line.text.isNotBlank() && '{' !in line.text && line.at in -200..end + 500)
+                    spoken += line.text
+                }
                 lines.forEach { line ->
                     assertTrue(line.text, line.text.isNotBlank() && '{' !in line.text && !Regex("\\bnull\\b").containsMatchIn(line.text) && line.at in -200..end + 500)
                     spoken += line.text
@@ -620,8 +624,49 @@ class GameTest {
             assertEquals(million(if (home > away) prize else 100), g.players[0].money)
             assertEquals(million(if (home > away) 100 else prize), g.players[1].money)
             assertTrue(match.millis in 15_000L..42_000L)
+            assertTrue("${derby.millis}", derby.millis in 30_000L..42_000L)
+            assertEquals(Show.of(derby)!!.shots, Show.of(derby)!!.shots)
             assertTrue(!g.players[1].derbyBonus)
         }
+    }
+
+    @Test
+    fun solidMatchTellsTheRealScore() {
+        val plays = mutableSetOf<Play>()
+        val lengths = mutableMapOf<Boolean, MutableList<Long>>()
+        repeat(4_000) { seed ->
+            val random = Random(seed)
+            val match = Match.play(seed, random.nextInt(-4, 5), random, listOf(null, 0, 1).random(random), listOf(null, 0, 1).random(random))
+            val derby = Derby("FTC", 1, "BAR", if (seed % 3 == 0) FINAL_REWARD else DERBY_REWARD, match = match, eternal = seed % 3 == 1)
+            val show = Show.of(derby)!!
+            // A jelenetek sorban jönnek, hézag és átfedés nélkül, és a döntő gól mindig látszik
+            var at = show.intro
+            show.shots.forEach { shot ->
+                assertEquals(at, shot.start)
+                assertTrue(shot.hit in 1 until shot.length - shot.replays * Show.REPLAY)
+                at += shot.length
+                plays += shot.play
+            }
+            assertEquals(at, show.finale)
+            assertTrue(show.shots.map { it.scene } == show.shots.map { it.scene }.sorted() && show.shots.size in 2..6)
+            assertEquals(1, show.shots.count { it.replays > 0 && match.scenes[it.scene].home == match.homeWon && match.scenes[it.scene].goal }.coerceAtMost(1))
+            assertTrue(derby.classicStart(match.scenes.size) + Match.ENDING <= derby.millis)
+            lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
+        }
+        assertEquals(Play.entries.toSet(), plays)
+        println("RANGADO rovid ${lengths[false]!!.min()}..${lengths[false]!!.max()} atlag ${lengths[false]!!.average()} nagy ${lengths[true]!!.min()}..${lengths[true]!!.max()} atlag ${lengths[true]!!.average()}")
+        assertTrue(lengths[false]!!.average() in 30_000.0..35_500.0)
+        assertTrue(lengths[true]!!.all { it in 50_000L..64_000L })
+    }
+
+    @Test
+    fun oldRoomsOpenWithFullAnimations() {
+        val old = Json { ignoreUnknownKeys = true }.decodeFromString<Settings>("""{"rounds":45,"quest":true}""")
+        assertEquals(Tempo.FULL, old.tempo)
+        // Kikapcsolt animációnál csak a meccs, a kerék és a sorsolás állítja meg a játékot
+        val before = game(Phase.ROLL, Player("a", "A", 0), Player("b", "B", 1)).copy(settings = Settings(tempo = Tempo.OFF))
+        val after = before.copy(rollSeq = before.rollSeq + 1, move = Move(9, 0, listOf(1, 2, 3)))
+        assertEquals(300L, Timeline(before, after).end)
     }
 
     @Test

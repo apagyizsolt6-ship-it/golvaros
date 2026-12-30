@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.firestore.FirebaseFirestoreException
+import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.COLOR_COUNT
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
@@ -25,7 +26,10 @@ import hu.csalad.golvaros.game.pawnNames
 import hu.csalad.golvaros.net.Room
 import hu.csalad.golvaros.net.RoomException
 import hu.csalad.golvaros.net.Rooms
+import hu.csalad.golvaros.ui.BoardStyle
+import hu.csalad.golvaros.ui.DerbyPage
 import hu.csalad.golvaros.ui.Look
+import hu.csalad.golvaros.ui.Step
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -117,6 +121,42 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString("name", name).apply()
     }
 
+    /** A tábla kinézete ezen a telefonon. */
+    var board by mutableStateOf(BoardStyle.entries.firstOrNull { it.name == prefs.getString("board", null) } ?: BoardStyle.LELATO)
+        private set
+
+    /** A saját színű táblákhoz illő háttér jár, a többihez a választott színvilág. */
+    val shownLook: Look get() = board.look ?: look
+
+    /** Igaz, ha a rangadó 3D-ben látszik; különben a régi, felülnézetes. */
+    var solid by mutableStateOf(prefs.getBoolean("solid", true))
+        private set
+    /** Lépésnél a kép a bábut követi. */
+    var follow by mutableStateOf(prefs.getBoolean("follow", false))
+        private set
+
+    /** A többiek lépései a legutóbbi saját lépésem óta. */
+    var history by mutableStateOf<List<Step>>(emptyList())
+        private set
+
+    fun choose(value: BoardStyle) {
+        board = value
+        prefs.edit().putString("board", value.name).apply()
+    }
+
+    fun useSolid(value: Boolean) {
+        solid = value
+        prefs.edit().putBoolean("solid", value).apply()
+    }
+
+    fun useFollow(value: Boolean) {
+        follow = value
+        prefs.edit().putBoolean("follow", value).apply()
+    }
+
+    /** Ezen a telefonon szól-e a közvetítés. */
+    val speaking: Boolean get() = room?.game?.settings?.speaker.let { it == null || it == uid }
+
     fun choose(value: Look) {
         look = value
         prefs.edit().putString("look", value.name).apply()
@@ -181,7 +221,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     /** Elmondja, mi történt; hangosan csak a kijelölt telefon beszél, a felirat mindenhol megjelenik. */
     private fun narrate(old: Room, fresh: Room) {
-        val lines = Commentary.script(phrases, old.game, fresh.game, fresh.rev * 7919 + fresh.code.hashCode())
+        val lines = Commentary.script(phrases, old.game, fresh.game, fresh.rev * 7919 + fresh.code.hashCode(), solid && !DerbyPage.broken)
         if (lines.isEmpty() || talk == Talk.OFF) return
         val start = now()
         talkJob = viewModelScope.launch {
@@ -272,6 +312,10 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         // Aki most került a szobába, annak is jár a türelmi idő
         fresh.uids.forEach { seenAt.getOrPut(it) { time } }
         val wasMine = old != null && myTurn
+        if (old != null) fresh.game.move?.takeIf { it.seq != old.game.move?.seq && it.path.isNotEmpty() }?.let { move ->
+            val from = old.game.players[move.player].let { Board.cell(it.ring, it.pos) }
+            history = if (move.player == myIndex) emptyList() else (history + Step(move.player, from, move.path)).takeLast(12)
+        } else history = emptyList()
         val tasksBefore = old?.game?.tasksDone(myIndex) ?: 0
         room = fresh
         val started = old != null && old.game.phase == Phase.LOBBY && fresh.game.playing
