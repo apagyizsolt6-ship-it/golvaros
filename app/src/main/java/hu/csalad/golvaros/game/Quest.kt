@@ -131,8 +131,17 @@ class Task(
         // Egy színből a harmadik klub már csak szomszédnak jó
         if (kind != Kind.PAIRS && game.sameHue(index, club) >= HUE_LIMIT) return false
         val own = game.clubsOf(index)
-        val newRing = own.none { Board.ringOf(it.code) == Board.ringOf(club.code) }
-        val hues = own.map { it.hue }.distinct()
+        val stats = game.players[index].stats
+        // Ami egyszer már sikerült egy színnel vagy körrel, ahhoz nem kell új klub
+        val past: Collection<String> = when (kind) {
+            Kind.WIN_HUES, Kind.WIN_RINGS -> stats.wins.keys
+            Kind.GOAL_RINGS -> stats.goals.keys
+            else -> emptyList()
+        }
+        val ring = Board.ringOf(club.code)
+        val newRing = (own.map { it.code } + past).none { Board.ringOf(it) == ring } &&
+            !(kind == Kind.TICKET_RINGS && ring in stats.ticketRings)
+        val hues = (own.map { it.hue } + past.map { Board.clubs.getValue(it).hue }).distinct()
         return when (kind) {
             Kind.SPREAD, Kind.PAIRS -> progress(game.copy(owners = game.owners + (club.code to index)), index) > now
             Kind.ARENA_HUES, Kind.TEMPLE_HUES, Kind.FULL_HUES, Kind.WIN_HUES, Kind.STAR_HUES -> hues.size < target && club.hue !in hues
@@ -141,6 +150,13 @@ class Task(
             Kind.ARENAS, Kind.FINAL_CLUBS -> own.size < target
             else -> false
         }
+    }
+
+    /** Miért kell hozzá a [club]: a vásárlásnál a játékos ezt olvassa. */
+    fun reason(game: Game, index: Int, club: Field): String {
+        if (kind != Kind.SPREAD) return "ehhez: ${describe(game)}."
+        val after = progress(game.copy(owners = game.owners + (club.code to index)), index)
+        return "ez lenne a(z) $after. a szükséges ${target(game)} klubból.".replace("a(z) 1.", "az 1.").replace("a(z) 5.", "az 5.").replace("a(z)", "a")
     }
 
     /** Mit érdemes most tenni ezért a feladatért; a Küldetés gomb tippje. */

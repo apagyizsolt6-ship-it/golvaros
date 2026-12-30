@@ -145,6 +145,50 @@ class GameTest {
         assertTrue("középső" in Quest.JEGY.hint(two, 0)!!)
     }
 
+    /** Amire a játék azt írja, hogy kell, az tényleg közelebb visz: teljesen kiépített klubokkal több lenne meg a feladatból. */
+    @Test
+    fun neededClubsReallyHelp() {
+        val random = Random(12)
+        val all = Board.clubs.keys.toList()
+        fun full(g: Game): Game {
+            val own = g.clubsOf(0).map { it.code }
+            val won = own.associateWith { 1 }
+            return g.copy(
+                levels = own.associateWith { 14 }, stars = own.associateWith { 0 }, staff = own.associateWith { listOf(0, 1, 2) },
+                players = g.players.mapIndexed { i, p ->
+                    if (i > 0) p else p.copy(stats = p.stats.copy(
+                        wins = p.stats.wins + won, goals = p.stats.goals + won, finalClubs = p.stats.finalClubs + own,
+                        ticketRings = p.stats.ticketRings + own.map { Board.ringOf(it) }
+                    ))
+                }
+            )
+        }
+        var yes = 0
+        var no = 0
+        Quest.entries.forEach { quest ->
+            repeat(60) {
+                val own = all.shuffled(random).take(random.nextInt(0, 9))
+                val past = all.shuffled(random).take(random.nextInt(0, 3))
+                val stats = hu.csalad.golvaros.game.Stats(wins = past.associateWith { 1 }, goals = past.associateWith { 1 })
+                val g = game(Phase.BUY, Player("a", "A", 0, quest = quest, stats = stats), Player("b", "B", 1), Player("c", "C", 2))
+                    .copy(settings = Settings(45, quest = true), owners = own.associateWith { 0 })
+                (all - own.toSet()).map { Board.clubs.getValue(it) }.forEach { club ->
+                    val why = g.why(0, club)
+                    if (why == null) no++ else {
+                        yes++
+                        val more = g.copy(owners = g.owners + (club.code to 0))
+                        assertTrue("${quest.title} ${club.name} $own $past: $why", quest.tasks.any {
+                            it.progress(g, 0) < it.target(g) && it.progress(full(more), 0) > it.progress(full(g), 0)
+                        })
+                        assertTrue(why, "(" !in why && "null" !in why)
+                    }
+                }
+            }
+        }
+        println("KELL igen $yes, nem $no")
+        assertTrue(yes > 1000 && no > 1000)
+    }
+
     /** Minden küldetésnek minden helyzetben van értelmes tippje. */
     @Test
     fun hintsAlwaysMakeSense() {

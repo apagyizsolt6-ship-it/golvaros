@@ -1,9 +1,4 @@
-- 800 millióval indultok
-- 20 vadonatúj küldetés: egyik sem kér adott színt, országot vagy klubot, viszont mind az egész táblán szétszórva játszható
-- 14 szín a táblán, egy színből legfeljebb 4 klub. A küldetésedbe egy színből 2 klub számít, a harmadiknál a játék szól
-- Küldetés gomb: „Következő jó lépésed” tipp és Útiterv a három körről, csak a saját telefonodon
-- Részjutalom: minden először teljesített feladat 30 milliót ér
-- Rangadó: szabad a vásár, nincs színmegkötés
-- Körforgó: amíg minden klubod sorra nem került, ugyanaz a klub nem játszhat még egyszer. A pihenő klubokat 😴 jelöli. A Nagydöntő kivétel
-- Városi verseny minden 5. körben: a leggyorsabb 50 milliót kap
-- Az 1.11-gyel kezdett játékot fejezzétek be frissítés előtt, a régi szobák az új verzióban nem nyílnak meg
+- Vásárlásnál a „Kell a küldetésedhez” mellé azt is kiírja, miért kell, például: ez lenne a 3. a szükséges 6 klubból
+- Ha egy körről már elég klubod van, azt is megmondja
+- Pontosabb jelzés cserénél, és olyan színnél vagy körnél, amivel egy feladat már megvolt
+- A futó 1.12-es játék folytatható

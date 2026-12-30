@@ -348,8 +348,19 @@ data class Game(
     fun goldFull(player: Int, club: Field): Boolean = club.group == Group.ARANY && goldOf(player) >= MAX_GOLD
 
     /** Kell-e a klub a játékos nyitott feladataihoz. */
-    fun needs(player: Int, club: Field): Boolean =
-        players[player].quest?.tasks.orEmpty().any { it.helps(this, player, club) }
+    fun needs(player: Int, club: Field): Boolean = why(player, club) != null
+
+    /** Miért kell a klub a játékos küldetéséhez; null, ha nem visz közelebb. */
+    fun why(player: Int, club: Field): String? =
+        if (goldFull(player, club)) null
+        else players[player].quest?.tasks.orEmpty().firstOrNull { it.helps(this, player, club) }?.reason(this, player, club)
+
+    /** Betelt-e a klub köre: innen már van elég, a többi körről viszont még hiányzik. */
+    fun ringFull(player: Int, club: Field): Boolean {
+        val quest = players[player].quest ?: return false
+        val rings = clubsOf(player).map { Board.ringOf(it.code) }.toSet()
+        return Board.ringOf(club.code) in rings && rings.size < ringNames.size && !quest.tasks.first().done(this, player)
+    }
 
     /** Fájna-e a küldetésnek, ha a játékos megválna a saját klubjától. */
     fun misses(player: Int, club: Field): Boolean {

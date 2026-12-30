@@ -399,14 +399,16 @@ private val Good = Color(0xFF7EE08F)
 private fun NeedNote(game: Game, player: Int, club: Field) {
     val quest = game.players[player].quest
     if (quest != null) {
-        val needed = game.needs(player, club)
+        val why = game.why(player, club)
+        val needed = why != null
         val tickets = quest.tasks.any { it.kind in setOf(Kind.TICKETS, Kind.BEST, Kind.PAYERS) && !it.done(game, player) }
         val same = game.sameHue(player, club)
         Text(
             when {
                 same >= HUE_LIMIT && needed -> "⚠️ Már van $same ${club.hue?.label} klubod, ez a klubjaid számába nem számít, de szomszédpárnak jó."
                 same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésed klubjai közé. Biztosan megveszed?"
-                needed -> "✅ Kell a küldetésedhez!"
+                needed -> "✅ Kell a küldetésedhez, $why"
+                game.ringFull(player, club) -> "⚠️ Erről a körről már elég klubod van a küldetésedhez, más körről kell még. Biztosan megveszed?"
                 tickets -> "⚠️ Ezt a klubot nem keresi a küldetésed, de a jegye bevételt hoz."
                 else -> "⚠️ Ez nem kell a küldetésedhez. Biztosan megveszed?"
             },
@@ -518,7 +520,7 @@ private fun TradeDialog(game: Game, onClose: () -> Unit, onOffer: (Trade) -> Uni
                 TradeClubs("Ezt adom", game, game.turn, give) { give = it }
                 give?.let { if (game.misses(game.turn, Board.clubs.getValue(it))) Text("⚠️ Vigyázz, ez kell a küldetésedhez!", fontSize = 13.sp, color = Warn) }
                 TradeClubs("Ezt kérem tőle: $name", game, to, want) { want = it }
-                want?.let { NeedNote(game, game.turn, Board.clubs.getValue(it)) }
+                want?.let { NeedNote(game.copy(owners = game.owners - setOfNotNull(give)), game.turn, Board.clubs.getValue(it)) }
                 Text(
                     when {
                         cash > 0 -> "Én fizetek: $cash M"
@@ -579,7 +581,7 @@ private fun TradeAnswer(vm: GameViewModel, game: Game, enabled: Boolean) {
     Text("Te kapod: $gets", fontSize = 13.sp, color = Color(0xFF7EE08F))
     Text("Te adod: $gives", fontSize = 13.sp, color = Color(0xFFFF9A76))
     trade.want?.let { if (game.misses(game.actor, Board.clubs.getValue(it))) Text("⚠️ Vigyázz, amit adsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Warn) }
-    trade.give?.let { if (game.needs(game.actor, Board.clubs.getValue(it))) Text("✅ Amit kapsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Good) }
+    trade.give?.let { if (game.copy(owners = game.owners - setOfNotNull(trade.want)).needs(game.actor, Board.clubs.getValue(it))) Text("✅ Amit kapsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Good) }
     Spacer(Modifier.height(6.dp))
     TwoButtons(
         "Elfogadom", { vm.act { Rules.answer(it, true) } },
@@ -982,7 +984,7 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                 }
                 val owner = game.owners[field.code]
                 Text(if (owner == null) "Szabad klub" else "Tulajdonos: ${game.players[owner].name}")
-                if (owner != me && me in game.players.indices && game.needs(me, field)) Text("✅ Kell a küldetésedhez!", color = Good, fontWeight = FontWeight.Bold)
+                if (owner != me && me in game.players.indices && game.needs(me, field)) Text("✅ Kell a küldetésedhez, ${game.why(me, field)}", color = Good, fontWeight = FontWeight.Bold)
                 if (owner == me && game.misses(me, field)) Text("✅ Számít a küldetésedben", color = Good, fontWeight = FontWeight.Bold)
                 Board.rivals.firstOrNull { it.first == field.code || it.second == field.code }?.let { (a, b) ->
                     Line("🔥 Ősi riválisa", Board.clubs.getValue(if (a == field.code) b else a).name)
