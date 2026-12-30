@@ -1846,6 +1846,7 @@
 0.88|06e34b10|És nyert a Feyenoord!|és nyert a fejen old.
 0.88|06c006c5|Aki most aláírt, az Koszta!|Aki most talál érte, ez koszta.
 0.88|04b61773|Örül a Benfica!|Örül a benfékkal!
+0.88|00c8fc00|És nyert az RB Leipzig!|És nyert az Erbélák csik!
 0.87|f9f37cbc|A mai sztár neve: Højbjerg!|A mai isteneve hojbjeg.
 0.87|f24fbe89|A neve: Arsenal!|A neve ozenáll.
 0.87|ec86495f|Ez helycsere! Két bábu helyet cserél!|Ezhelyek csele, két bábohelyek cserél.
@@ -1898,7 +1899,6 @@
 0.85|934dbff0|Örül a Feyenoord!|Örül a fejen old!
 0.85|645711e4|Üzlet! Új gazdánál a klub!|Üzlet, úgy gazdálna a klub!
 0.85|108f37fe|Épült és szépült: Paks!|Épp ötöszépült, paks.
-0.85|00c8fc00|És nyert az RB Leipzig!|és nyert az ebbél átcsik!
 0.84|a6866d04|Aki most aláírt, az Nkunku!|Aki most talál érte, azunk unko.
 0.84|75abe096|Aki most aláírt, az Koch!|Aki most talál érte, azkor...
 0.84|61543534|Örül a Paks!|Érdül a paks.
@@ -1974,3 +1974,4 @@
 0.58|2d553ae4|A kezdő játékos: Zsolt!|A kezdőjátékos sort!
 0.57|69f41919|A sisakot most Zsolt viseli!|A sisakot most sólt vicseni.
 0.56|bc8a35d5|Eggyel kijjebb lép Zsolt!|Egyre kiebb lépcsolt.
+
