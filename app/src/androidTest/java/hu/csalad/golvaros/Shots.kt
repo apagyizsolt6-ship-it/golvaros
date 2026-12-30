@@ -120,17 +120,14 @@ class Shots {
         fun go(next: Game) { g = next; scenario.onActivity { call("received", Room::class.java, Room("ABC234", "a", listOf("a", "b"), rev++, g)) } }
         scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
         go(g); Thread.sleep(25000)
-        for (n in 1..2) {
-            go(g.copy(build = Build(n, 0, "HON", 5), levels = g.levels + ("HON" to 5)))
-            repeat(3) { shot("b$n$it", 900); ask(StadiumPage, "[cv.width,cv.height,best,!!job,innerWidth].join(' ')") }
-            Thread.sleep(5000)
-        }
         val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(71, Beat.CARD, true), Scene(80, Beat.GOAL, true)))
-        for (n in 1..2) {
+        for (n in 1..5) {
+            i.runOnMainSync { DerbyPage.retry() }
+            g = g.copy(levels = mapOf("FTC" to listOf(0, 0, 14, 2, 0)[n - 1]))
             go(g.copy(derby = Derby("FTC", 1, "BAR", by = 0, star = 0, match = m.copy(seq = n), round = true), matchSeq = g.matchSeq + 1))
             Thread.sleep(2300)
-            repeat(12) { shot("d$n$it", 1800); ask(DerbyPage, "diag()") }
-            Thread.sleep(16000)
+            repeat(8) { shot("d$n$it", 1800); ask(DerbyPage, "diag()") }
+            Thread.sleep(14000)
         }
     }
 }
