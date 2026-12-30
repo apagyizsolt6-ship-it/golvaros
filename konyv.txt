@@ -129,6 +129,7 @@ Minden stadion a valódi férőhelyével szerepel a játékban.
 Egy körben összesen két szintet léphetsz, ha van rá pénzed.
 Minden építkezés látszik minden telefonon.
 Ha rákoppintasz egy klubra, bármikor megnézheted a stadionját.
+Sőt, a táblán is ott áll minden klub kis stadionja, és szintről szintre nő.
 #9|A három kör
 Itt a következő fejezet: A három kör!
 A tábla három körből áll, és mindenki a külső körön kezd.
@@ -213,7 +214,13 @@ Itt a következő fejezet: Így zajlik a rangadó!
 Választasz egy saját klubot, és kihívsz egy ellenfelet.
 Ő is választ egy klubot, és már kezdődik is a meccs!
 A meccset a kihívó stadionjában látjátok, pontosan olyan állapotban, ahol az építkezés tart.
-Minden telefonon ugyanaz a közvetítés megy, gólokkal, védésekkel és kapufákkal.
+A meccs igazi háromdimenziós közvetítés, a két csapat színeiben, és minden telefonon egyszerre megy.
+Lehet benne szabadrúgás, tizenegyes, fejes, szóló, ollózás, sőt még piros lap is.
+Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállingózik a hó.
+A döntő gólt lassítva is megnézhetitek.
+Egy rangadó nagyjából fél perc, a Nagydöntő és az Örökrangadó viszont körülbelül egy perc.
+A Nagydöntő végén a győztes a magasba emeli a kupát!
+Aki jobban szereti a régi, felülnézetes rangadót, a menüben visszakapcsolhatja a saját telefonján.
 Egyforma erőnél ötven-ötven az esély.
 Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.
 A győztes harminc milliót kap, a vesztes nem fizet.
@@ -239,14 +246,29 @@ Itt a következő fejezet: A kommentátor!
 A játékot Imre közvetíti, de a telefon női hangját is választhatod.
 A szoba nyitója választja ki, melyik telefonból szóljon.
 A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosat mondja, vagy hallgasson.
-#21|Klubcsere
+#21|A tábla és a nézetek
+Itt a következő fejezet: A tábla és a nézetek!
+Nyolcféle tábla közül választhatsz, és mindenki a saját telefonján állítja be, ami neki tetszik.
+Van Lelátó, Klasszikus, Zseton és Mezek.
+Van Metrótérkép, Galaxis, Ónix és arany, meg Svájci óra.
+A szabályok mindegyiken ugyanazok, csak a látvány más.
+A megvett klub kerete mindig a gazdája színét kapja.
+A Nézet gombbal kérdezhetsz is a táblától.
+A Kié mi megmutatja, melyik klub kihez tartozik, és hányadik szinten áll.
+A Jegyáraknál látod, hol mennyit fizetnél most.
+A Hová léphetek kiírja, melyik mezőre mekkora eséllyel jutsz.
+A Küldetésnézet zölddel jelöli, ami még kell neked, és ezt csak te látod.
+A Mi történt eddig visszajátssza a többiek lépéseit.
+A Közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.
+Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsoltra állíthatók, és ez mindenkinél egyszerre vált.
+#22|Klubcsere
 Itt a következő fejezet: Klubcsere!
 A köröd elején, még dobás előtt, egyszer ajánlatot tehetsz valakinek.
 Cserélhetsz klubot klubért, de adhatsz vagy kérhetsz pénzt is.
 A másik játékos elfogadja vagy elutasítja.
 A klubbal együtt megy a stadionja és minden igazolt játékosa.
 Trófeát nem lehet cserélni.
-#22|Ha elfogy a pénzed
+#23|Ha elfogy a pénzed
 Itt a következő fejezet: Ha elfogy a pénzed!
 Semmi pánik!
 Ha nem tudsz fizetni, ötven millió kölcsönt kapsz.
@@ -256,7 +278,7 @@ A bank az ár és a fejlesztések felét fizeti ki, a klub pedig újra szabad le
 Ha már klubod sincs, kifizeted, amid van.
 Kiesni nem lehet.
 Ráadásul tíz körönként az utolsó helyezett harminc millió segítséget kap.
-#23|Küldetések a Birodalom módban
+#24|Küldetések a Birodalom módban
 Itt a következő fejezet: Küldetések a Birodalom módban!
 Mindenki véletlenszerűen kap egy titkos küldetést, amit csak ő lát.
 A Küldetés gombbal bármikor megnézheted, hol tartasz.
@@ -266,7 +288,7 @@ Lehet, hogy magyar klubokat kell gyűjtened, rangadókat nyerned, vagy arénáka
 A pontos számot a játék mutatja, mert a meccs hosszától függ.
 A játék végén minden küldetés felfordul.
 Ha nem sikerült a tiéd, nem veszítesz semmit, csak nem jár érte jutalom.
-#24|Hosszú futamok és szünet
+#25|Hosszú futamok és szünet
 Itt a következő fejezet: Hosszú futamok és szünet!
 A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.
 Minden szezon végén kiderülnek a küldetések, és mindenki újat húz.
@@ -274,7 +296,7 @@ Az első helyezett száz, a második ötven milliót kap.
 Újra lehet kölcsönt kérni, de a régi tartozás megmarad.
 Ha elfáradtatok, a menüben bárki szünetet kérhet.
 A játék elmentődik, és másnap ugyanonnan folytathatjátok.
-#25|Gépi játékosok
+#26|Gépi játékosok
 Itt a következő fejezet: Gépi játékosok!
 A gépi játékosnak három szintje van: könnyű, közepes és nehéz.
 A gép ugyanúgy dob, mint bárki más, tehát nem csal.
@@ -282,7 +304,7 @@ A Nagy Küldetés módban néha cserét is ajánl.
 Ha valaki kilép, vagy megszakad a nete, hatvan másodperc után a gép ugrik be a helyére.
 Ezt a szoba nyitója ki is kapcsolhatja.
 Ha a gép helyetted nyer, a győzelem akkor is a tiéd!
-#26|A játék vége
+#27|A játék vége
 Itt a következő fejezet: A játék vége!
 A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát, vagy ha mindenki kéri a befejezést.
 Ekkor felfordul minden küldetéskártya, és hull a konfetti.

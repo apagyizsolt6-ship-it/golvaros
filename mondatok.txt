@@ -463,5 +463,5 @@ golvonal: A gólvonalról vágták ki!
 golvonal: Mentés az utolsó pillanatban!
 ujra: Nézzük meg még egyszer, lassítva!
 ujra: Ezt muszáj újra látni!
-kupa: Magasba emelik a kupát!
-kupa: Itt a kupa, és szól az ének!
+kupaemeles: Magasba emelik a kupát!
+kupaemeles: Itt a kupa, és szól az ének!
