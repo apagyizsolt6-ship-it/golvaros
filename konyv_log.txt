@@ -1,55 +1,77 @@
-0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30, 50, 100 vagy 150 körös lehet.
+0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30-50, 100 vagy 150 körös lehet.
+0.98|Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállingózik a hó.|Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállengózik a hó.
+0.97|Van Lelátó, Klasszikus, Zseton és Mezek.|Van lelátó klasszikus seton és mezek.
+0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
+0.73|Tizenkét bábu és harminc szín közül lehet válogatni.|12 báb és 30 szín közül lehet válogatni.
+0.98|A döntő gólt lassítva is megnézhetitek.|A döntő gót lassítva is megnézhetitek.
+0.95|Van Metrótérkép, Galaxis, Ónix és arany, meg Svájci óra.|Van metrótérkép, galaxis, Onyx és arany, meg Svájcióra.
+0.68|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közetes 50, a nehéz 70 milliót ér.
+1.00|A meccs igazi háromdimenziós közvetítés, a két csapat színeiben, és minden telefonon egyszerre megy.|A meccs igazi háromdimenziós közvetítés a két csapat színeiben és minden telefonon egyszerre megy.
+1.00|Itt a következő fejezet: A tábla és a nézetek!|Itt a következő fejezet, a tábla és a nézetek.
+1.00|A Közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.|A közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.
+0.99|Lehet benne szabadrúgás, tizenegyes, fejes, szóló, ollózás, sőt még piros lap is.|Lehet benne szabadrúgás, tizenegyes, fejes, szóló, oldózás, sőt még piros lap is.
+0.99|Nyolcféle tábla közül választhatsz, és mindenki a saját telefonján állítja be, ami neki tetszik.|Nyolcféle tábla közül választhatsz, és mindenki a saját telefonnyán állítja be, ami neki tetszik.
+0.99|Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsoltra állíthatók, és ez mindenkinél egyszerre vált.|Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsolatra állíthatók, és ez mindenkimél egyszerre vált.
+0.72|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy címből legfeljebb 4 klub.
+1.00|Egy rangadó nagyjából fél perc, a Nagydöntő és az Örökrangadó viszont körülbelül egy perc.|Egy rangadó nagyjából fél perc, a nagy döntő és az örök rangadó viszont körülbelül egy perc.
+1.00|A szabályok mindegyiken ugyanazok, csak a látvány más.|A szabályok mindegyiken ugyanazok, csak a látvány más.
+0.78|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és a 150 körös játék 50 körös szezonokból vál.
+0.77|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívók ára 10, a nagyágyúké 15, a státkluboké 20 millió.
+0.99|A Nagydöntő végén a győztes a magasba emeli a kupát!|A nagyöntő végén a győztes a magasba emeli a kupát.
+0.98|A megvett klub kerete mindig a gazdája színét kapja.|A megvedt lub kerete mindig a gazdája színét kapja.
+0.83|Az első helyezett száz, a második ötven milliót kap.|Az első helyezett 100 a második 50 milliót kap.
+0.88|A legdrágábbak az aranyklubok, negyven millióért.|a legdrágábbak az aranyklubok 40 millióért.
+0.98|Aki jobban szereti a régi, felülnézetes rangadót, a menüben visszakapcsolhatja a saját telefonján.|Aki jobban szereti a régi, felülnézetes rangadót, a menüben visszakapcsolhatja a saját telefonnál.
+0.99|A Nézet gombbal kérdezhetsz is a táblától.|A nézet gomba kérdezhetsz is a táblától.
+0.78|Minden trófea százhúsz milliót ér.|Minden trófe a 120 milliót ér.
+0.88|A szektoroktól kezdve hetven százalék eséllyel te lövöd az aranygólt.|A szektoroktól kezdve 70 százalék eséllyel telövöd az aran volt.
+0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
+0.96|A Kié mi megmutatja, melyik klub kihez tartozik, és hányadik szinten áll.|a Kiémi megmutatja, melyik klubkihez tartozik és hány eddig szinten áll.
+0.97|Sőt, a táblán is ott áll minden klub kis stadionja, és szintről szintre nő.|Sőt, a táblán is ott áll minden klubkis stadi jönja, és szintről szintrenő.
+0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
+1.00|A Jegyáraknál látod, hol mennyit fizetnél most.|A jegyáraknál látod, hol mennyit fizetnél most.
+0.87|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Mindkettő 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
+0.82|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangadót néhány sorban 50 millió rávást kap.
+0.97|A Hová léphetek kiírja, melyik mezőre mekkora eséllyel jutsz.|A hová léthetek írja, melyik mezőre mekkora esélyel jutsz?
+0.84|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyos ő pedig a dobásot 30 szorosát adja.
+0.78|Itt hatvan millió a nyeremény.|Itt 60 millióan eremény.
+0.98|A Küldetésnézet zölddel jelöli, ami még kell neked, és ezt csak te látod.|A küldetés nézet zöldei jelöli, ami még kell neked, és ezt csak te látod.
+0.89|Aki a leggyorsabb, az ötven milliót visz haza!|aki a leggyorsabb az 50 milliót visz haza.
+0.80|Egy sztár ára negyven és százötven millió között van, a klub árától függően.|Egy stárára 40 és 150 millió között van a klubbárától függően.
+0.99|A Mi történt eddig visszajátssza a többiek lépéseit.|Ah, mit történt, eddig visszajátsz a többiek lépéseit.
 0.98|A Sorozatgyőztes egymás után többször is nyer, a Gólgyáros pedig a gólokat gyűjti.|A sorozatgyőztes egymás után többször is nyelv, a gólgyáros pedig a gólokat gyűjti.
 1.00|A kihívó bárkit kihívhat, akinek van klubja.|A kihívó bárkit kihívhat, akinek van klubja.
-0.76|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívókára 10, a nagyjágyúké 15, a sztátluboké 20 millió.
-0.88|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangvadót nyelv sorban 50 millió ráadást kap.
-0.72|Tizenkét bábu és harminc szín közül lehet válogatni.|12 bábú és 30 szín közül lehet válogatni.
 1.00|A Jegykirály a kasszát tölti, a Nagy Fogás egyetlen óriási jegyre vár.|A jegykirály a kasszát tölti, a nagyfogás egyetlen óriási jegyre vár.
 0.99|Szabad a vásár, vagyis nincs színmegkötés: mindketten a saját klubjaik közül választanak.|Szabad a vásár, vagyis nincs színekötés, mindketten a saját klubjai közül választanak.
-0.88|A legdrágábbak az aranyklubok, negyven millióért.|A legdrágábbak az aranyklubok 40 millióért.
-0.78|Itt hatvan millió a nyeremény.|Itt 60 millióan eremény.
 1.00|Az Építésvezető a szinteket számolja.|Az építésvezető a szinteket számolja.
 0.98|Alatta az Útiterv mutatja, melyik körről van már klubod, és milyen messze van a többi.|Alatta az úti terv mutatja, melyik körül van már klubod és milyen messze van a többi.
 0.95|A legolcsóbbak a hazai csapatok, az áruk hat millió.|A legolcsóbbak a hazai csapatok az áruk 6 millió.
-0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
 0.98|A Derbikirály sokféle csapattal nyer.|A debbi király sokféle csapattal nyer.
 0.98|Mindezt csak a te telefonodon látod.|Mindez csak a te telefonodon látod.
 0.97|A hazai nagyok, például a Ferencváros és az Újpest, nyolc millióba kerülnek.|A hazai nagyok, például a Ferencváros és az Újpest nyolc mélyóba kerülnek.
-0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
 0.91|Mindenki nyolcszáz millióval kezd a Start mezőn, és kap egy titkos küldetést.|Mindenki 800 millióval kezd a startmezőn, és kap egy titkos küldetést.
 1.00|A Milliárdos vagyont halmoz, a Szponzorok Kedvence szponzorpénzt.|A milliárdos vagyont halmoz a szponzorok kedvence szponzorpénzt.
 1.00|Egy dologra viszont figyelni kell, ez a körforgó!|Egy dologra viszont figyelni kell ez a körforgó.
-0.86|A szektoroktól kezdve hetven százalék eséllyel te lövöd az aranygólt.|A szektoroktól kezdve 70 százalék eséllyel Telövöd az aránd volt.
-0.81|Egy sztár ára negyven és százötven millió között van, a klub árától függően.|Egy sztárára 40-en és 150 millió között van a klub állától függően.
 0.91|Minden feladatért, amit először teljesítesz, harminc millió részjutalmat kapsz.|Minden feladat ért, amit először teljesítesz, 30 millió részű utalmat kapsz.
 0.98|A Sztárparádé sztárokat gyűjt, a Sztárcsatár pedig a sztárok góljait.|A Sztár Parád és Sztárokat gyűjt, a Sztárcsatár pedig a Sztárok gólyait.
 0.94|Amelyik klubod játszott, az pihen, amíg az összes többi klubod sorra nem került.|a mélyklubot játszott, az pihen, amíg az összes többi klubot sorra nem került.
-0.87|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Mindkettő 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
-0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
 0.99|Egyik sem kér tőled adott színt, országot vagy klubot, viszont mindegyik az egész táblán szétszórva játszható.|Egyik sem kért tőled adott szint, országot vagy klubot, viszont mindegyik az egész táblán szétszórva játszható.
 0.98|Az Edzőzseni teljes kereteket nevel, a Tehetségkutató sok játékost igazol.|Az egzőzseni teljes kereteket nevel a tehetségkutatósok játékost igazol.
 1.00|Ez a kihívóra és a kihívottra is érvényes, és a Rangadó mezőn is így van.|Ez a kihívóra és a kihívottra is érvényes, és a rangadó mezőn is így van.
-0.88|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyoső pedig a dobásot harmincó dosát adja.
-0.70|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közepes 50, a nehéz 70 milliót ér.
 0.94|Minden küldetéshez kell klub a külső, a középső és az aranykörről is, és rangadókat is kell nyerned.|Minden küldetéshez kertúbb a külső, a középső és az aranyköről is, és rangadókat is kenyermed.
 0.98|A Trófeavadász a serlegeket hajtja, a Döntőhős a Nagydöntőben remekel.|A trófe vadász a serlegeket hajtja, a döntőhős a nagy döntőbe remek el.
 0.98|A pihenő klubokat a játék szürkén mutatja, így nem lehet eltéveszteni.|A pihenőkubokat a játékszürké mutatja, így nem lehet eltéveszteni.
 1.00|Itt a következő fejezet: Városi verseny!|Itt a következő fejezet, Városi verseny.
-0.78|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és a 150 körös játék 50 körös szezonokból vál.
 0.94|Egy színből legfeljebb két klubod számít bele.|Egy színből legfeljebb két tubot számít bele.
 1.00|A Körutazó mindhárom körön épít és nyer.|A körutazó mind három körön épít és nyer.
 0.95|Ha minden klubod sorra került, elölről kezdődik a körforgó.|Ha minden klubot sorra került, előről kezdődik a körforgó.
 1.00|Minden ötödik körben közös feladatot kaptok.|Minden ötödik körben közös feladatot kaptok.
-0.83|Az első helyezett száz, a második ötven milliót kap.|Az első helyezett 100 a második 50 milliót kap.
 0.99|A harmadikat is megveheted, de a játék előre szól, hogy az már nem számít.|A harmadikat is megveheted, de a játék előre szól, hogy azt már nem számít.
 1.00|A Szomszédvár egymás melletti klubokat keres.|A szomszéd vár egymás melleti klubokat keres.
 0.98|Csak a Nagydöntő kivétel: oda bármelyik klubodat viheted.|Csak a nagy döntő kivétel, oda bármelyik tubodat viheted.
 0.99|Lehet, hogy aranyklubot kell fejleszteni, új klubot venni, vagy három gólt lőni egy meccsen.|Lehet, hogy aran klubot kell fejleszteni, új klubot venni, vagy három gót lőni egy meccsen.
-0.81|Minden trófea százhúsz milliót ér.|Minden trófe az 120 milliót ér.
 1.00|A Galaktikus Álom egy klubot egészen a csúcsig épít.|A galaktikus állom egy klubot egészen a csúcsigépít.
 0.99|A megnyert Nagydöntő trófeának is számít.|A megnyert nagy döntő trófának is számít.
-0.67|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy címből legfeljebb 4 trub.
-0.89|Aki a leggyorsabb, az ötven milliót visz haza!|Aki a leggyorsabb, az 50 milliót visz haza.
 1.00|A Templomépítő Focitemplomokat, a Százezres tábor hatalmas lelátókat szeretne.|A templomépítő focitemplomokat a százezres tábor hatalmas lelátókat szeretne.
 1.00|A Küldetés gombnál ott van a következő jó lépésed.|A küldetés gombnál ott van a következő jólépésed.
 0.98|A klubok ára hat csoportra oszlik.|A klubok ára hatcsoportra oszik.
