@@ -121,6 +121,10 @@ object DerbyPage {
     private var ready = false
     private var current: Pair<String, Long>? = null
 
+    /** Hány képpont jut egy egységre; lassabb telefonon kevesebb. */
+    private var sharpness = 1.5f
+    private fun prefs(context: Context) = context.getSharedPreferences("golvaros", Context.MODE_PRIVATE)
+
     /** Igaz, ha ezen a telefonon nem megy a 3D-s rajz; ilyenkor a régi rangadó látszik. */
     var broken by mutableStateOf(false)
         private set
@@ -129,6 +133,7 @@ object DerbyPage {
     fun view(context: Context): WebView? {
         if (broken) return null
         web?.let { return it }
+        sharpness = prefs(context).getFloat("elesseg", 1.5f)
         return try {
             WebView(context.applicationContext).apply {
                 layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -155,7 +160,7 @@ object DerbyPage {
                         return true
                     }
                 }
-                loadUrl("file:///android_asset/rangado.html")
+                loadUrl("file:///android_asset/rangado.html#$sharpness")
             }.also { web = it }
         } catch (_: Exception) {
             fail()
@@ -185,13 +190,35 @@ object DerbyPage {
         if (ready) send(job)
     }
 
-    fun stop(job: Pair<String, Long>) {
+    /**
+     * A meccs után friss lap töltődik a következőhöz. Ha akadozott a kép, az már kisebb felbontású lesz;
+     * ha a legkisebb is akadozik, vagy elveszett a kép, a régi rangadó jön.
+     */
+    fun stop(job: Pair<String, Long>, context: Context) {
         if (current !== job) return
         current = null
-        // Ha a telefonnak ez túl nehéz (akadozott, vagy elveszett a kép), legközelebb a régi rangadó jön
-        if (ready) web?.evaluateJavascript("(function(){var bad=window.lost||(now>20&&window.fps<8);stop();return bad?'lassu':'jo'})()") { if (it == "\"lassu\"") fail() }
+        val old = web ?: return
+        if (!ready) return
+        old.evaluateJavascript("(function(){var r=window.lost?-1:(now>15?window.mean||0:60);stop();return r})()") { text ->
+            val fps = text.toFloatOrNull() ?: 60f
+            if (web !== old || current != null) return@evaluateJavascript
+            web = null
+            ready = false
+            (old.parent as? ViewGroup)?.removeView(old)
+            old.destroy()
+            when {
+                fps < 0 || (fps < 9 && sharpness <= LOWEST) -> broken = true
+                fps < 26 && sharpness > LOWEST -> {
+                    sharpness = if (sharpness > 1f) 1f else LOWEST
+                    prefs(context).edit().putFloat("elesseg", sharpness).apply()
+                }
+            }
+            view(context)
+        }
     }
 }
+
+private const val LOWEST = 0.7f
 
 /** A 3D-s rangadó a teljes képernyőn. A [start] az óra, amihez a hang és a felirat is igazodik. */
 @Composable
@@ -204,6 +231,6 @@ fun DerbyOverlay(before: Game, derby: Derby, prize: String, sound: Boolean, star
     }
     DisposableEffect(job) {
         DerbyPage.show(job)
-        onDispose { DerbyPage.stop(job) }
+        onDispose { DerbyPage.stop(job, context) }
     }
 }
