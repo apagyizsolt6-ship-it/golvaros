@@ -18,7 +18,7 @@ import java.io.File
 
 class Shots {
     private val i = InstrumentationRegistry.getInstrumentation()
-    private var number = 10
+    private var number = 10 + (android.os.Process.myPid() % 1000) * 100
     private fun shot(name: String, wait: Long) {
         Thread.sleep(wait)
         val f = File(i.targetContext.getExternalFilesDir(null), "${number++}_$name.png")
@@ -121,7 +121,7 @@ class Shots {
         scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
         go(g); Thread.sleep(25000)
         val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(71, Beat.CARD, true), Scene(80, Beat.GOAL, true)))
-        for (n in 1..5) {
+        for (n in 1..2) {
             i.runOnMainSync { DerbyPage.retry() }
             g = g.copy(levels = mapOf("FTC" to listOf(0, 0, 14, 2, 0)[n - 1]))
             go(g.copy(derby = Derby("FTC", 1, "BAR", by = 0, star = 0, match = m.copy(seq = n), round = true), matchSeq = g.matchSeq + 1))
