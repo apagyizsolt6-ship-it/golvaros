@@ -105,9 +105,9 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
 val Scene.goal: Boolean get() = beat == Beat.GOAL || beat == Beat.GOLDEN
 
 /** A rangadó hossza; a két megjelenítés ugyanaddig tart, hogy a telefonok együtt járjanak. */
-val Derby.millis: Long get() = maxOf(match?.millis ?: 0L, Show.of(this)?.millis ?: 0L)
+val Derby.millis: Long get() = Show.of(this)?.millis ?: 0L
 
-/** A régi rangadó jeleneteinek kezdete; a jelenetek közt szétosztja a különbséget, hogy végig történjen valami. */
+/** A régi rangadó jeleneteinek kezdete; a jelenetek közt szétosztja a különbséget, hogy ugyanaddig tartson. */
 fun Derby.classicStart(index: Int): Long {
     val m = match ?: return 0L
     return m.startOf(index) + (millis - m.millis) * index / m.scenes.size

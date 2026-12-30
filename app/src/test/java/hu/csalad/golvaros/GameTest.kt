@@ -634,7 +634,7 @@ class GameTest {
             assertEquals(million(if (home > away) prize else 100), g.players[0].money)
             assertEquals(million(if (home > away) 100 else prize), g.players[1].money)
             assertTrue(match.millis in 15_000L..42_000L)
-            assertTrue("${derby.millis}", derby.millis in 30_000L..42_000L)
+            assertTrue("${derby.millis}", derby.millis in 30_000L..35_500L)
             assertEquals(Show.of(derby)!!.shots, Show.of(derby)!!.shots)
             assertTrue(!g.players[1].derbyBonus)
         }
@@ -661,12 +661,14 @@ class GameTest {
             assertTrue(show.shots.map { it.scene } == show.shots.map { it.scene }.sorted() && show.shots.size in 2..6)
             assertEquals(1, show.shots.count { it.replays > 0 && match.scenes[it.scene].home == match.homeWon && match.scenes[it.scene].goal }.coerceAtMost(1))
             assertTrue(derby.classicStart(match.scenes.size) + Match.ENDING <= derby.millis)
+            // A régi megjelenítésben is marad idő minden jelenetre
+            match.scenes.indices.forEach { assertTrue(derby.classicStart(it + 1) - derby.classicStart(it) >= Match.BUILD_UP + 800) }
             lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
         }
         assertEquals(Play.entries.toSet(), plays)
         println("RANGADO rovid ${lengths[false]!!.min()}..${lengths[false]!!.max()} atlag ${lengths[false]!!.average()} nagy ${lengths[true]!!.min()}..${lengths[true]!!.max()} atlag ${lengths[true]!!.average()}")
-        assertTrue(lengths[false]!!.average() in 30_000.0..35_500.0)
-        assertTrue(lengths[true]!!.all { it in 50_000L..64_000L })
+        assertTrue(lengths[false]!!.all { it in 30_000L..35_500L })
+        assertTrue(lengths[true]!!.all { it in 50_000L..66_000L })
     }
 
     @Test

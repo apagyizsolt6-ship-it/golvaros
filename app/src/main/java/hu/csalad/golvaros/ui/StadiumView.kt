@@ -74,7 +74,7 @@ class StadiumScene(private val body: String, val start: Long = SystemClock.elaps
         fun match(derby: Derby, level: Int, match: Match, home: Color, away: Color): StadiumScene {
             val scenes = match.scenes.indices.joinToString(",") { i ->
                 val s = match.scenes[i]
-                "[${s.min},'${s.beat.name}',${if (s.home) 1 else 0},${derby.classicStart(i)},${Match.millis(s.beat)}]"
+                "[${s.min},'${s.beat.name}',${if (s.home) 1 else 0},${derby.classicStart(i)},${minOf(Match.millis(s.beat), derby.classicStart(i + 1) - derby.classicStart(i))}]"
             }
             return StadiumScene(
                 "mode:'match',level:$level,${kit(derby.club)},pa:${rgb(home.toArgb())},pb:${rgb(away.toArgb())},scenes:[$scenes]"

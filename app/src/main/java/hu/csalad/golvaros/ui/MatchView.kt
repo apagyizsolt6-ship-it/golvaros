@@ -119,9 +119,10 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             }
             landed = true
             // A következő jelenet előtt visszakerül középre
-            delay((Match.millis(s.beat) - used - 700).coerceAtLeast(0))
+            val length = minOf(Match.millis(s.beat), derby.classicStart(i + 1) - derby.classicStart(i))
+            delay((length - used - 700).coerceAtLeast(0))
             ball.animateTo(Offset(0.5f, 0.5f), tween(450))
-            at = derby.classicStart(i) + Match.millis(s.beat) - 250
+            at = derby.classicStart(i) + length - 250
         }
         delay((derby.classicStart(match.scenes.size) - at).coerceAtLeast(0))
         scene = match.scenes.size
