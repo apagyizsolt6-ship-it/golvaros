@@ -1,0 +1,17 @@
+name: Kiejtéspróba
+on:
+  push:
+    branches: [hangminta]
+    paths: ['proba2.py']
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q piper-tts faster-whisper
+      - run: python -m piper.download_voices hu_HU-imre-medium && python proba2.py
+      - uses: actions/upload-artifact@v4
+        with: { name: ki2, path: ki2 }
