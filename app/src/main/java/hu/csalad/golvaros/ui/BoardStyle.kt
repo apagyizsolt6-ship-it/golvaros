@@ -174,7 +174,7 @@ private fun DrawScope.ownedTile(plan: BoardPlan, owned: ImageBitmap, game: Game,
     tile(tile, owned)
     if (plan.orbit) orbit(tile, color, front = true) else frame(plan, tile, color)
     stadium(plan, tile, game.level(code), color)
-    if (code in game.stars) goldStar(tile.at + Offset(15f, -13f), 7.5f)
+    if (code in game.stars) goldStar(tile.at + Offset(17.5f, -16.5f), 6.5f)
 }
 
 private fun DrawScope.frame(plan: BoardPlan, tile: Tile, color: PawnColor) {
