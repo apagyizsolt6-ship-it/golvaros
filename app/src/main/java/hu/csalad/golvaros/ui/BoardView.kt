@@ -168,7 +168,7 @@ fun BoardView(
             if (!busy) {
                 Text(
                     "${game.round}. kör" + if (game.settings.quest) "" else "\n/ ${game.settings.rounds}",
-                    Modifier.align(Alignment.TopCenter).offset(y = unit * 228f),
+                    Modifier.align(Alignment.TopCenter).offset(y = unit * 238f),
                     color = style.ink, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 15.sp,
                     textAlign = TextAlign.Center
                 )
