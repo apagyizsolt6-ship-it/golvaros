@@ -134,7 +134,7 @@ class BoardStage {
             effects += Effect.Coins(Spot.Chip(owner, n), Spot.Field(at), landed, t(700), 6)
             effects += Effect.Flip(at, landed, t(900))
             effects += Effect.Burst(Spot.Field(at), 75f, landed + t(600), t(1_500))
-            effects += Effect.Pop(Spot.Field(at), "${new.players[owner].name}é!", 17f, Color(0xFFFFE36E), landed + t(500), t(1_700))
+            effects += Effect.Pop(Spot.Field(at), "${owns(new.players[owner].name)}!", 17f, Color(0xFFFFE36E), landed + t(500), t(1_700))
         }
 
         // Pénz: érmék repülnek attól, aki fizet, ahhoz, aki kapja
@@ -199,6 +199,13 @@ class BoardStage {
         val k = effects.firstNotNullOfOrNull { e -> (e as? Effect.Heartbeat)?.progress(clock)?.takeIf { it in 0f..1f } } ?: return 1f
         return 1f + 0.018f * beat(k)
     }
+}
+
+/** Kié: Zsolté, Rékáé. */
+fun owns(name: String): String = when (name.lastOrNull()) {
+    'a' -> name.dropLast(1) + "áé"
+    'e' -> name.dropLast(1) + "éé"
+    else -> name + "é"
 }
 
 private fun beat(k: Float): Float = sin((k * 8 % 1f) * PI.toFloat()).let { if ((k * 8).toInt() % 2 == 0) it else it * 0.4f }
