@@ -199,7 +199,7 @@ object DerbyPage {
         current = null
         val old = web ?: return
         if (!ready) return
-        old.evaluateJavascript("(function(){var r=window.lost?-1:(now>15?window.mean||0:60);stop();return r})()") { text ->
+        old.evaluateJavascript("(function(){var r=speed();stop();return r})()") { text ->
             val fps = text.toFloatOrNull() ?: 60f
             if (web !== old || current != null) return@evaluateJavascript
             web = null
