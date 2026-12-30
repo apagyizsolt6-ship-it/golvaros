@@ -61,7 +61,7 @@ class Shots {
         // lépés, majd vásárlás
         fun walk(who: Int, n: Int, then: (Game) -> Game) { val p = g.players[who]; val path = (1..n).map { Board.cell(p.ring, (p.pos + it) % Board.ring(p.ring).size) }
             go(then(g.copy(turn = who, dice = listOf(2, n - 2), rollSeq = g.rollSeq + 1, move = Move(g.move!!.seq + 1, who, path), players = g.players.mapIndexed { k, q -> if (k == who) q.copy(pos = path.last() % 100) else q }))) }
-        walk(0, 7) { it.copy(phase = Phase.BUY) }
+        walk(0, 6) { it.copy(phase = Phase.BUY) }
         shot("kocka", 350); shot("fenyut", 900); shot("erkezes", 2600)
         val code = g.field.code
         go(g.copy(owners = g.owners + (code to 0), phase = Phase.UPGRADE, players = g.players.mapIndexed { k, q -> if (k == 0) q.copy(money = q.money - 40) else q }))
