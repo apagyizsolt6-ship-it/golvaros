@@ -1,6 +1,5 @@
 package hu.csalad.golvaros.ui
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -43,7 +42,6 @@ import hu.csalad.golvaros.game.Hue
 /** A választható kinézetek; mindenki a saját telefonján állítja. */
 enum class Look(
     val label: String,
-    @DrawableRes val board: Int,
     val top: Color,
     val bottom: Color,
     val panel: Color,
@@ -51,15 +49,15 @@ enum class Look(
     val text: Color
 ) {
     ARANY(
-        "Fekete-arany", R.drawable.board_arany,
+        "Fekete-arany",
         Color(0xFF24201A), Color(0xFF080706), Color(0xFF2A241A), Color(0xFFD9B35A), Color(0xFFF6E3B0)
     ),
     KRISTALY(
-        "Kristálykék", R.drawable.board_kristaly,
+        "Kristálykék",
         Color(0xFF1C3E86), Color(0xFF060F2E), Color(0xFF16306B), Color(0xFFA9D8FF), Color(0xFFEAF5FF)
     ),
     SMARAGD(
-        "Smaragd", R.drawable.board_smaragd,
+        "Smaragd",
         Color(0xFF0F5A45), Color(0xFF03231A), Color(0xFF0B4535), Color(0xFFE5C878), Color(0xFFF3F7E9)
     )
 }

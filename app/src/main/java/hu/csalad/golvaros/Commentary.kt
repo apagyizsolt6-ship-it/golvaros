@@ -8,7 +8,11 @@ import hu.csalad.golvaros.game.Field
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Phase
+import hu.csalad.golvaros.game.Play
 import hu.csalad.golvaros.game.Prize
+import hu.csalad.golvaros.game.Scene
+import hu.csalad.golvaros.game.Show
+import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.starsOf
 import kotlin.random.Random
@@ -35,7 +39,9 @@ data class Line(val at: Long, val parts: List<String>, val key: Boolean = false,
  * ugyanazt a mondatot választja, így a feliratok is egyeznek.
  */
 class Commentary private constructor(
-    private val phrases: Phrases, private val old: Game, private val new: Game, seed: Long
+    private val phrases: Phrases, private val old: Game, private val new: Game, seed: Long,
+    /** Igaz, ha ezen a telefonon a 3D-s rangadó látszik; annak más jelenetei vannak. */
+    private val solid: Boolean
 ) {
     private val random = Random(seed)
     private val time = Timeline(old, new)
@@ -89,9 +95,9 @@ class Commentary private constructor(
     }
 
     private fun moving() {
-        val at = time.matchStart
+        val at = time.landed
         val me = name(old.turn)
-        if (time.rolled && new.dice.size == 2 && new.dice[0] == new.dice[1]) say(DICE_MILLIS, "dupla")
+        if (time.rolled && new.dice.size == 2 && new.dice[0] == new.dice[1]) say(time.diceEnd, "dupla")
         val move = time.move ?: return
         val field = Board.field(move.path.last())
         if (news.any { "a STARTon" in it }) say(at - 200, "start")
@@ -104,7 +110,7 @@ class Commentary private constructor(
                 Board.INNER -> "kozep_be"
                 else -> "kint"
             }
-            say(time.diceEnd + i * STEP_MILLIS, event, move.path[i] / 100 == Board.GOLD, false, me)
+            say(time.diceEnd + i * time.tempo.step, event, move.path[i] / 100 == Board.GOLD, false, me)
         }
         val owner = old.owners[field.code]
         val ticket = ticketOf(me.second)
@@ -142,7 +148,7 @@ class Commentary private constructor(
     }
 
     private fun business() {
-        val at = time.matchStart
+        val at = time.landed
         val me = name(old.turn)
         for ((code, owner) in new.owners) if (code !in old.owners) {
             say(at, "vetel", true, false, name(owner), club(Board.clubs.getValue(code)))
@@ -189,23 +195,44 @@ class Commentary private constructor(
             start + 100, if (d.prize == FINAL_REWARD) "dontomeccs" else "meccs", true, false,
             side(true), "ak2" to Phrases.withArticle(away.name)
         )
-        match.scenes.forEachIndexed { i, scene ->
-            val at = start + match.startOf(i)
-            val end = at + Match.BUILD_UP
+        fun result(at: Long, scene: Scene) {
             val team = side(scene.home)
-            if (scene.beat != Beat.CARD) {
-                say(at + 100, "tamad", false, false, team, "s" to score(match, i))
-            }
             when (scene.beat) {
-                Beat.GOAL -> if (scene.star) say(end, "gol_sztar", true, true, star(scene.home)) else say(end, "gol", true, true, team)
-                Beat.GOLDEN -> if (scene.star) say(end, "aranygol_sztar", true, true, star(scene.home)) else say(end, "aranygol", true, true)
-                Beat.CHANCE -> say(end, "melle")
-                Beat.SAVE -> say(end, "vedes")
-                Beat.POST -> say(end, "kapufa")
-                Beat.CARD -> say(at + 500, "sarga")
+                Beat.GOAL -> if (scene.star) say(at, "gol_sztar", true, true, star(scene.home)) else say(at, "gol", true, true, team)
+                Beat.GOLDEN -> if (scene.star) say(at, "aranygol_sztar", true, true, star(scene.home)) else say(at, "aranygol", true, true)
+                Beat.CHANCE -> say(at, "melle")
+                Beat.SAVE -> say(at, "vedes")
+                Beat.POST -> say(at, "kapufa")
+                Beat.CARD -> say(at, "sarga")
             }
         }
-        val end = start + match.startOf(match.scenes.size) + 200
+        val end: Long
+        if (solid) {
+            val show = Show.of(d) ?: return
+            show.shots.forEach { shot ->
+                val scene = match.scenes[shot.scene]
+                val at = start + shot.start
+                val hit = at + shot.hit
+                val event = KINDS[shot.play]
+                if (event != null) say(at + 100, event)
+                else if (scene.beat != Beat.CARD) say(at + 100, "tamad", false, false, side(scene.home), "s" to score(match, shot.scene))
+                when (shot.play) {
+                    Play.RED -> say(hit, "piros", true)
+                    Play.LINE -> say(hit, "golvonal")
+                    else -> result(hit, scene)
+                }
+                if (shot.replays > 0) say(at + shot.length - shot.replays * Show.REPLAY, "ujra")
+            }
+            end = start + show.finale + 200
+            if (show.cup) say(start + show.finale + 3_600, "kupaemeles", true, true)
+        } else {
+            match.scenes.forEachIndexed { i, scene ->
+                val at = start + d.classicStart(i)
+                if (scene.beat != Beat.CARD) say(at + 100, "tamad", false, false, side(scene.home), "s" to score(match, i))
+                result(if (scene.beat == Beat.CARD) at + 500 else at + Match.BUILD_UP, scene)
+            }
+            end = start + d.classicStart(match.scenes.size) + 200
+        }
         val best = maxOf(match.score(true), match.score(false))
         val less = minOf(match.score(true), match.score(false))
         say(
@@ -220,7 +247,7 @@ class Commentary private constructor(
     private fun wheel() {
         val wheel = time.wheel ?: return
         say(time.wheelStart + 100, "kerek", false, false, name(wheel.player))
-        say(time.wheelStart + WHEEL_STOPS, "kerek_${wheel.prize.name}", true, wheel.prize == Prize.M100)
+        say(time.wheelStart + time.tempo.spin, "kerek_${wheel.prize.name}", true, wheel.prize == Prize.M100)
     }
 
     private fun milestones() {
@@ -242,7 +269,7 @@ class Commentary private constructor(
     private fun clash() {
         val clash = time.clash ?: return
         say(time.clashStart + 100, "sorsolas")
-        say(time.clashStart + CLASH_STOPS + 200, "kihivo", true, false, name(clash.by))
+        say(time.clashStart + time.tempo.clashStops + 200, "kihivo", true, false, name(clash.by))
     }
 
     private fun ending() {
@@ -255,11 +282,16 @@ class Commentary private constructor(
     }
 
     companion object {
+        /** A 3D-s jelenetek bevezető mondatai. */
+        private val KINDS = mapOf(
+            Play.FREE to "szabadrugas", Play.PENALTY to "tizenegyes", Play.HEAD to "szoglet", Play.SOLO to "szolo",
+            Play.LONG to "tavoli", Play.CHIP to "emeles", Play.SCISSORS to "ollozas"
+        )
         private val HOLE = Regex("\\{(\\w+)\\}")
         private val NUMBERS = listOf("nulla", "egy", "kettő", "három", "négy", "öt", "hat")
 
-        fun script(phrases: Phrases, old: Game, new: Game, seed: Long): List<Line> =
-            Commentary(phrases, old, new, seed).script()
+        fun script(phrases: Phrases, old: Game, new: Game, seed: Long, solid: Boolean = false): List<Line> =
+            Commentary(phrases, old, new, seed, solid).script()
 
         /** A hangpróba mondata a beállításokban. */
         fun sample(phrases: Phrases): Line =

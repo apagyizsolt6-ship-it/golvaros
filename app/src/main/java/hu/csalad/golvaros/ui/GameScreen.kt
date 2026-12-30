@@ -60,11 +60,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import hu.csalad.golvaros.CLASH_MILLIS
 import hu.csalad.golvaros.Talk
 import hu.csalad.golvaros.Timeline
 import hu.csalad.golvaros.GameViewModel
-import hu.csalad.golvaros.WHEEL_MILLIS
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Trade
 import hu.csalad.golvaros.game.Group
@@ -88,7 +86,18 @@ import hu.csalad.golvaros.game.MAX_LEVEL
 import hu.csalad.golvaros.game.capacity
 import hu.csalad.golvaros.game.perk
 import hu.csalad.golvaros.game.levelNames
-import hu.csalad.golvaros.buildMillis
+import hu.csalad.golvaros.build
+import hu.csalad.golvaros.clash
+import hu.csalad.golvaros.night
+import hu.csalad.golvaros.wheel
+import hu.csalad.golvaros.game.Tempo
+import hu.csalad.golvaros.game.isMilestone
+import hu.csalad.golvaros.game.millis
+import android.os.SystemClock
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.mutableLongStateOf
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.game.staffNames
@@ -125,45 +134,75 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     var settled by remember { mutableStateOf(game) }
     var spinning by remember { mutableStateOf<Wheel?>(null) }
     var kicking by remember { mutableStateOf<Derby?>(null) }
+    var kickoff by remember { mutableLongStateOf(0L) }
     var drawing by remember { mutableStateOf<Clash?>(null) }
     var building by remember { mutableStateOf<Build?>(null) }
+    // Amit a tábla mutat: az építkezés közben vált át az új állásra
+    var revealed by remember { mutableStateOf(game) }
+    val stage = remember { BoardStage() }
+    var mode by remember { mutableStateOf<BoardMode?>(null) }
+    var modes by remember { mutableStateOf(false) }
+    var viewer by remember { mutableIntStateOf(vm.myIndex.coerceAtLeast(0)) }
+    val tempo = game.settings.tempo
     val context = LocalContext.current
-    // A stadionrajzoló előre betölt, hogy az első építkezés is azonnal induljon
-    LaunchedEffect(Unit) { StadiumPage.view(context) }
+    // A stadionrajzoló és a 3D-s pálya előre betölt, hogy az első meccs is azonnal induljon
+    LaunchedEffect(Unit) {
+        StadiumPage.view(context)
+        delay(1_500)
+        if (vm.solid) DerbyPage.view(context)
+    }
+    var played by remember { mutableStateOf(game) }
+    LaunchedEffect(game) {
+        val now = SystemClock.elapsedRealtime()
+        if (played.players.size == game.players.size) stage.play(played, game, now)
+        // Új esemény jött, a nézet ne takarja el
+        if (played.matchSeq != game.matchSeq || played.wheel?.seq != game.wheel?.seq || played.build?.seq != game.build?.seq || (played.turn != game.turn && game.turn == vm.myIndex)) mode = null
+        played = game
+    }
     LaunchedEffect(seq) {
         spinning = null
         kicking = null
         drawing = null
         building = null
+        stage.night = null
+        if (stage.zoom.value > 0f) stage.zoom.snapTo(0f)
         if (seq != arrived) {
             val time = Timeline(settled, game)
-            delay(time.matchStart)
-            time.match?.let {
+            revealed = settled
+            delay(time.landed)
+            time.derby?.let {
                 field = null
-                kicking = game.derby
+                stage.spotlight(it, tempo.night)
+                kickoff = SystemClock.elapsedRealtime()
+                kicking = it
                 delay(it.millis)
                 kicking = null
             }
             time.wheel?.let {
                 spinning = it
-                delay(WHEEL_MILLIS)
+                delay(tempo.wheel)
                 spinning = null
             }
             time.build?.let {
                 field = null
-                building = it
-                delay(buildMillis(it.level))
-                building = null
+                if (isMilestone(it.level)) {
+                    building = it
+                    delay(tempo.build(it.level))
+                    building = null
+                } else {
+                    val cell = Board.cellOf(it.code)
+                    stage.works(cell, it.level, BoardPlan.of(context, vm.board)[cell].at, tempo) { revealed = game }
+                }
             }
             time.clash?.let {
                 drawing = it
-                delay(CLASH_MILLIS)
+                delay(tempo.clash)
                 drawing = null
             }
             arrived = seq
         }
     }
-    LaunchedEffect(game, arrived) { if (arrived == seq) settled = game }
+    LaunchedEffect(game, arrived) { if (arrived == seq) { settled = game; revealed = game } }
 
     BackHandler { leaving = true }
     Column(
@@ -172,26 +211,32 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     ) {
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             game.players.indices.forEach { i ->
-                PlayerChip(if (arrived == seq) game else settled, i, game.players[i].id in vm.missing, Modifier.weight(1f)) { player = i }
+                PlayerChip(if (arrived == seq) game else settled, i, game.players[i].id in vm.missing, Modifier.weight(1f), mode == BoardMode.OWNERS && viewer == i) {
+                    if (mode == BoardMode.OWNERS) viewer = i else player = i
+                }
             }
         }
         Box(Modifier.weight(1f).padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
-            BoardView(game) { cell -> field = cell }
+            BoardView(
+                game, if (arrived == seq) game else revealed, vm.board, stage, vm.myIndex.coerceAtLeast(0), vm.follow,
+                mode, viewer, vm.history, onEnd = { mode = null }
+            ) { cell -> field = cell }
         }
         if (game.phase == Phase.OVER && arrived == seq) {
             Results(vm, game)
         } else {
-            Controls(vm, game, arrived == seq, onMission = { mission = true }) { menu = true }
+            Controls(vm, game, arrived == seq, onMission = { mission = true }, onModes = { modes = true }) { menu = true }
         }
         Spacer(Modifier.height(6.dp))
     }
 
-    spinning?.let { WheelOverlay(it, game.players[it.player].name) }
+    spinning?.let { WheelOverlay(it, game.players[it.player].name, tempo) }
     kicking?.let { derby ->
         val match = derby.match ?: return@let
         val prize = game.log.lastOrNull { "nyert, +" in it }?.substringAfterLast(". ")
         // Az erőket a meccs előtti állásból mutatja, a győztes ugyanis közben új játékost kap
-        MatchOverlay(settled, derby, match, prize)
+        if (vm.solid && !DerbyPage.broken) DerbyOverlay(settled, derby, prize.orEmpty(), vm.sound && vm.speaking, kickoff)
+        else MatchOverlay(settled, derby, match, prize)
     }
     building?.let { BuildOverlay(settled, game, it) }
     drawing?.let { ClashOverlay(game, it) }
@@ -218,6 +263,7 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     player?.let { index ->
         PlayerDialog(game, index, onClub = { code -> player = null; field = Board.cellOf(code) }) { player = null }
     }
+    if (modes) ModeDialog(vm, game, { modes = false; viewer = vm.myIndex.coerceAtLeast(0); mode = it }) { modes = false }
     if (menu) MenuDialog(vm, room, onLeave = { menu = false; leaving = true }) { menu = false }
     if (leaving) AlertDialog(
         onDismissRequest = { leaving = false },
@@ -234,10 +280,13 @@ fun GameScreen(vm: GameViewModel, room: Room) {
 }
 
 @Composable
-private fun PlayerChip(game: Game, index: Int, missing: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun PlayerChip(game: Game, index: Int, missing: Boolean, modifier: Modifier, watched: Boolean, onClick: () -> Unit) {
     val look = LocalLook.current
     val p = game.players[index]
-    val active = game.playing && game.turn == index
+    val active = watched || (game.playing && game.turn == index)
+    // A pénz számolva nő vagy fogy; közben egész milliókat mutat
+    val rolling by animateIntAsState(p.money, if (game.settings.tempo == Tempo.OFF) snap() else tween(900), label = "pénz")
+    val cash = if (rolling == p.money) rolling else rolling / 2 * 2
     Surface(
         modifier = modifier.clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
@@ -257,15 +306,19 @@ private fun PlayerChip(game: Game, index: Int, missing: Boolean, modifier: Modif
             Spacer(Modifier.width(3.dp))
             Column {
                 Text(p.name, fontSize = 11.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(money(p.money), fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                Text(money(cash), fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
     }
 }
 
 @Composable
+private fun SmallButton(label: String, onClick: () -> Unit) =
+    TextButton(onClick, contentPadding = PaddingValues(horizontal = 8.dp)) { Text(label, maxLines = 1) }
+
+@Composable
 private fun Controls(
-    vm: GameViewModel, game: Game, ready: Boolean, onMission: () -> Unit, onMenu: () -> Unit
+    vm: GameViewModel, game: Game, ready: Boolean, onMission: () -> Unit, onModes: () -> Unit, onMenu: () -> Unit
 ) {
     val mine = vm.myTurn
     Panel(Modifier.fillMaxWidth()) {
@@ -279,8 +332,9 @@ private fun Controls(
                 else -> "${game.current.name} jön"
             }
             GoldText(title, 17.sp, Modifier.weight(1f))
-            if (vm.me?.mission != null || vm.me?.quest != null) TextButton(onClick = onMission) { Text("Küldetés") }
-            TextButton(onClick = onMenu) { Text("Menü") }
+            if (vm.me?.mission != null || vm.me?.quest != null) SmallButton("Küldetés", onMission)
+            SmallButton("Nézet", onModes)
+            SmallButton("Menü", onMenu)
         }
         game.crazy?.let {
             Text("${it.title}: ${it.text}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFFED6FA3))
@@ -399,17 +453,20 @@ private val Good = Color(0xFF7EE08F)
 private fun NeedNote(game: Game, player: Int, club: Field) {
     val quest = game.players[player].quest
     if (quest != null) {
-        val needed = game.needs(player, club)
+        val why = game.why(player, club)
+        val needed = why != null
         val tickets = quest.tasks.any { it.kind in setOf(Kind.TICKETS, Kind.BEST, Kind.PAYERS) && !it.done(game, player) }
         val same = game.sameHue(player, club)
         Text(
             when {
-                needed -> "✅ Kell a küldetésedhez!"
-                same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésedbe. Biztosan megveszed?"
+                same >= HUE_LIMIT && needed -> "⚠️ Már van $same ${club.hue?.label} klubod, ez a klubjaid számába nem számít, de szomszédpárnak jó."
+                same >= HUE_LIMIT -> "⚠️ Már van $same ${club.hue?.label} klubod, ez nem számít a küldetésed klubjai közé. Biztosan megveszed?"
+                needed -> "✅ Kell a küldetésedhez, $why"
+                game.ringFull(player, club) -> "⚠️ Erről a körről már elég klubod van a küldetésedhez, más körről kell még. Biztosan megveszed?"
                 tickets -> "⚠️ Ezt a klubot nem keresi a küldetésed, de a jegye bevételt hoz."
                 else -> "⚠️ Ez nem kell a küldetésedhez. Biztosan megveszed?"
             },
-            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = if (needed) Good else Warn
+            fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = if (needed && same < HUE_LIMIT) Good else Warn
         )
     }
     if (club.group == Group.ARANY) Text(
@@ -517,7 +574,7 @@ private fun TradeDialog(game: Game, onClose: () -> Unit, onOffer: (Trade) -> Uni
                 TradeClubs("Ezt adom", game, game.turn, give) { give = it }
                 give?.let { if (game.misses(game.turn, Board.clubs.getValue(it))) Text("⚠️ Vigyázz, ez kell a küldetésedhez!", fontSize = 13.sp, color = Warn) }
                 TradeClubs("Ezt kérem tőle: $name", game, to, want) { want = it }
-                want?.let { NeedNote(game, game.turn, Board.clubs.getValue(it)) }
+                want?.let { NeedNote(game.copy(owners = game.owners - setOfNotNull(give)), game.turn, Board.clubs.getValue(it)) }
                 Text(
                     when {
                         cash > 0 -> "Én fizetek: $cash M"
@@ -578,7 +635,7 @@ private fun TradeAnswer(vm: GameViewModel, game: Game, enabled: Boolean) {
     Text("Te kapod: $gets", fontSize = 13.sp, color = Color(0xFF7EE08F))
     Text("Te adod: $gives", fontSize = 13.sp, color = Color(0xFFFF9A76))
     trade.want?.let { if (game.misses(game.actor, Board.clubs.getValue(it))) Text("⚠️ Vigyázz, amit adsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Warn) }
-    trade.give?.let { if (game.needs(game.actor, Board.clubs.getValue(it))) Text("✅ Amit kapsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Good) }
+    trade.give?.let { if (game.copy(owners = game.owners - setOfNotNull(trade.want)).needs(game.actor, Board.clubs.getValue(it))) Text("✅ Amit kapsz, az kell a küldetésedhez!", fontSize = 13.sp, color = Good) }
     Spacer(Modifier.height(6.dp))
     TwoButtons(
         "Elfogadom", { vm.act { Rules.answer(it, true) } },
@@ -702,7 +759,7 @@ private fun ClubPicker(title: String, game: Game, player: Int, onClose: () -> Un
                 }
                 if (resting.isNotEmpty()) {
                     val left = game.derbyClubs(player).size
-                    Text("😴 Már játszott, akkor jöhet újra, ha a többi $left is sorra került:", fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFB8B0A0))
+                    Text("😴 Már játszott, akkor jöhet újra, ha ${if (left == 1) "a másik klubod" else "a többi $left"} is sorra került:", fontSize = 13.sp, lineHeight = 18.sp, color = Color(0xFFB8B0A0))
                     resting.sortedByDescending { game.power(it) }.forEach { club ->
                         LineButton({}, Modifier.fillMaxWidth(), enabled = false) {
                             Text(club.name, Modifier.weight(1f))
@@ -981,7 +1038,7 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                 }
                 val owner = game.owners[field.code]
                 Text(if (owner == null) "Szabad klub" else "Tulajdonos: ${game.players[owner].name}")
-                if (owner != me && me in game.players.indices && game.needs(me, field)) Text("✅ Kell a küldetésedhez!", color = Good, fontWeight = FontWeight.Bold)
+                if (owner != me && me in game.players.indices && game.needs(me, field)) Text("✅ Kell a küldetésedhez, ${game.why(me, field)}", color = Good, fontWeight = FontWeight.Bold)
                 if (owner == me && game.misses(me, field)) Text("✅ Számít a küldetésedben", color = Good, fontWeight = FontWeight.Bold)
                 Board.rivals.firstOrNull { it.first == field.code || it.second == field.code }?.let { (a, b) ->
                     Line("🔥 Ősi riválisa", Board.clubs.getValue(if (a == field.code) b else a).name)
@@ -1093,12 +1150,13 @@ private fun MenuDialog(vm: GameViewModel, room: Room, onLeave: () -> Unit, onClo
                     )
                 }
                 SignalSwitches(vm)
+                Column { TempoPicker(room.game.settings.tempo, !vm.busy) { t -> vm.edit { it.copy(settings = it.settings.copy(tempo = t)) } } }
                 Column { TalkSettings(vm) }
                 if (vm.isHost) {
                     Column { SpeakerPicker(room.game, !vm.busy) { id -> vm.edit { it.copy(settings = it.settings.copy(speaker = id)) } } }
                     SettingsEditor(room.game.settings, !vm.busy) { s -> vm.edit { it.copy(settings = s) } }
                 }
-                Text("Kinézet", fontWeight = FontWeight.Bold)
+                Text("Tábla", fontWeight = FontWeight.Bold)
                 LookPicker(vm)
                 LineButton(onLeave, Modifier.fillMaxWidth()) { Text("Kilépés") }
             }

@@ -1,6 +1,16 @@
 package hu.csalad.golvaros
 
 import hu.csalad.golvaros.game.Board
+import hu.csalad.golvaros.game.millis
+import hu.csalad.golvaros.game.goal
+import hu.csalad.golvaros.game.classicStart
+import hu.csalad.golvaros.game.Tempo
+import hu.csalad.golvaros.game.Show
+import hu.csalad.golvaros.game.Play
+import hu.csalad.golvaros.game.Move
+import hu.csalad.golvaros.game.FINAL_REWARD
+import hu.csalad.golvaros.game.DERBY_REWARD
+import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Bot
 import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Card
@@ -41,6 +51,7 @@ import hu.csalad.golvaros.game.levelNames
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
@@ -144,6 +155,50 @@ class GameTest {
         assertTrue("középső" in Quest.JEGY.hint(two, 0)!!)
     }
 
+    /** Amire a játék azt írja, hogy kell, az tényleg közelebb visz: teljesen kiépített klubokkal több lenne meg a feladatból. */
+    @Test
+    fun neededClubsReallyHelp() {
+        val random = Random(12)
+        val all = Board.clubs.keys.toList()
+        fun full(g: Game): Game {
+            val own = g.clubsOf(0).map { it.code }
+            val won = own.associateWith { 1 }
+            return g.copy(
+                levels = own.associateWith { 14 }, stars = own.associateWith { 0 }, staff = own.associateWith { listOf(0, 1, 2) },
+                players = g.players.mapIndexed { i, p ->
+                    if (i > 0) p else p.copy(stats = p.stats.copy(
+                        wins = p.stats.wins + won, goals = p.stats.goals + won, finalClubs = p.stats.finalClubs + own,
+                        ticketRings = p.stats.ticketRings + own.map { Board.ringOf(it) }
+                    ))
+                }
+            )
+        }
+        var yes = 0
+        var no = 0
+        Quest.entries.forEach { quest ->
+            repeat(60) {
+                val own = all.shuffled(random).take(random.nextInt(0, 9))
+                val past = all.shuffled(random).take(random.nextInt(0, 3))
+                val stats = hu.csalad.golvaros.game.Stats(wins = past.associateWith { 1 }, goals = past.associateWith { 1 })
+                val g = game(Phase.BUY, Player("a", "A", 0, quest = quest, stats = stats), Player("b", "B", 1), Player("c", "C", 2))
+                    .copy(settings = Settings(45, quest = true), owners = own.associateWith { 0 })
+                (all - own.toSet()).map { Board.clubs.getValue(it) }.forEach { club ->
+                    val why = g.why(0, club)
+                    if (why == null) no++ else {
+                        yes++
+                        val more = g.copy(owners = g.owners + (club.code to 0))
+                        assertTrue("${quest.title} ${club.name} $own $past: $why", quest.tasks.any {
+                            it.progress(g, 0) < it.target(g) && it.progress(full(more), 0) > it.progress(full(g), 0)
+                        })
+                        assertTrue(why, "(" !in why && "null" !in why)
+                    }
+                }
+            }
+        }
+        println("KELL igen $yes, nem $no")
+        assertTrue(yes > 1000 && no > 1000)
+    }
+
     /** Minden küldetésnek minden helyzetben van értelmes tippje. */
     @Test
     fun hintsAlwaysMakeSense() {
@@ -180,6 +235,17 @@ class GameTest {
         assertTrue(runCatching { Rules.challenge(rest, "RMA", 1) }.isFailure)
         val final = Rules.grand(rest.copy(phase = Phase.GRAND), 1, Random(1), "RMA")
         assertEquals(setOf("RMA"), final.players[0].used)
+    }
+
+    @Test
+    fun thirdClubOfAColourNeverHelps() {
+        val reds = Board.clubs.values.groupBy { it.hue }.values.first { it.size >= 3 }
+        Quest.entries.filter { q -> q.tasks.none { it.kind == hu.csalad.golvaros.game.Kind.PAIRS } }.forEach { quest ->
+            val g = game(Phase.BUY, Player("a", "A", 0, quest = quest), Player("b", "B", 1))
+                .copy(settings = Settings(45, quest = true), owners = mapOf(reds[0].code to 0))
+            assertTrue(quest.name, g.needs(0, reds[1]))
+            assertFalse(quest.name, g.copy(owners = g.owners + (reds[1].code to 0)).needs(0, reds[2]))
+        }
     }
 
     @Test
@@ -266,6 +332,10 @@ class GameTest {
                 // A közvetítés minden helyzetben értelmes, és nem lóg túl az animáción
                 val lines = Commentary.script(phrases, before, game, steps.toLong())
                 val end = Timeline(before, game).end
+                Commentary.script(phrases, before, game, steps.toLong(), solid = true).forEach { line ->
+                    assertTrue(line.text, line.text.isNotBlank() && '{' !in line.text && line.at in -200..end + 500)
+                    spoken += line.text
+                }
                 lines.forEach { line ->
                     assertTrue(line.text, line.text.isNotBlank() && '{' !in line.text && !Regex("\\bnull\\b").containsMatchIn(line.text) && line.at in -200..end + 500)
                     spoken += line.text
@@ -564,8 +634,54 @@ class GameTest {
             assertEquals(million(if (home > away) prize else 100), g.players[0].money)
             assertEquals(million(if (home > away) 100 else prize), g.players[1].money)
             assertTrue(match.millis in 15_000L..42_000L)
+            assertTrue("${derby.millis}", derby.millis in 30_000L..35_500L)
+            assertEquals(Show.of(derby)!!.shots, Show.of(derby)!!.shots)
             assertTrue(!g.players[1].derbyBonus)
         }
+    }
+
+    @Test
+    fun solidMatchTellsTheRealScore() {
+        val plays = mutableSetOf<Play>()
+        val lengths = mutableMapOf<Boolean, MutableList<Long>>()
+        repeat(4_000) { seed ->
+            val random = Random(seed)
+            val match = Match.play(seed, random.nextInt(-4, 5), random, listOf(null, 0, 1).random(random), listOf(null, 0, 1).random(random))
+            val derby = Derby("FTC", 1, "BAR", if (seed % 3 == 0) FINAL_REWARD else DERBY_REWARD, match = match, eternal = seed % 3 == 1)
+            val show = Show.of(derby)!!
+            // A jelenetek sorban jönnek, hézag és átfedés nélkül, és a döntő gól mindig látszik
+            var at = show.intro
+            show.shots.forEach { shot ->
+                assertEquals(at, shot.start)
+                assertTrue(shot.hit in 1 until shot.length - shot.replays * Show.REPLAY)
+                at += shot.length
+                plays += shot.play
+            }
+            assertEquals(at, show.finale)
+            assertTrue(show.shots.map { it.scene } == show.shots.map { it.scene }.sorted() && show.shots.size in 2..6)
+            assertEquals(1, show.shots.count { it.replays > 0 && match.scenes[it.scene].home == match.homeWon && match.scenes[it.scene].goal }.coerceAtMost(1))
+            assertTrue(derby.classicStart(match.scenes.size) + Match.ENDING <= derby.millis)
+            // A régi megjelenítésben is marad idő minden jelenetre
+            match.scenes.indices.forEach {
+                val gap = derby.classicStart(it + 1) - derby.classicStart(it)
+                assertTrue("$gap", gap >= if (match.scenes[it].beat == Beat.CARD) 1_300 else 2_200)
+            }
+            lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
+        }
+        assertEquals(Play.entries.toSet(), plays)
+        println("RANGADO rovid ${lengths[false]!!.min()}..${lengths[false]!!.max()} atlag ${lengths[false]!!.average()} nagy ${lengths[true]!!.min()}..${lengths[true]!!.max()} atlag ${lengths[true]!!.average()}")
+        assertTrue(lengths[false]!!.all { it in 30_000L..35_500L })
+        assertTrue(lengths[true]!!.all { it in 50_000L..66_000L })
+    }
+
+    @Test
+    fun oldRoomsOpenWithFullAnimations() {
+        val old = Json { ignoreUnknownKeys = true }.decodeFromString<Settings>("""{"rounds":45,"quest":true}""")
+        assertEquals(Tempo.FULL, old.tempo)
+        // Kikapcsolt animációnál csak a meccs, a kerék és a sorsolás állítja meg a játékot
+        val before = game(Phase.ROLL, Player("a", "A", 0), Player("b", "B", 1)).copy(settings = Settings(tempo = Tempo.OFF))
+        val after = before.copy(rollSeq = before.rollSeq + 1, move = Move(9, 0, listOf(1, 2, 3)))
+        assertEquals(300L, Timeline(before, after).end)
     }
 
     @Test

@@ -440,3 +440,28 @@ verseny_nyert: Megvan a városi verseny győztese! / Aki elviszi az ötvenmilli�
 verseny_nyert: Vége a városi versenynek! / Aki a leggyorsabb volt, az {n}!
 reszjutalom: Egy küldetési feladat kész! Harmincmillió a jutalom!
 reszjutalom: Részjutalom! Valaki megint közelebb került a célhoz!
+
+# A 3D-s rangadó jelenetei
+szabadrugas: Szabadrúgás jön, jó helyről!
+szabadrugas: Áll a sorfal, jön a szabadrúgás!
+szabadrugas: Innen már rúgtak szép gólokat!
+tizenegyes: Tizenegyes! Mindenki lélegzet-visszafojtva figyel!
+tizenegyes: Tizenegyes! Szemben a kapus és a lövő!
+szoglet: Szöglet következik!
+szoglet: Szöglet, a fejesek már előre húzódtak!
+szolo: Elindul egyedül, és cselez!
+szolo: Egy csel, két csel, ez cirkusz, kérem!
+tavoli: Messziről is megpróbálja!
+tavoli: Innen lőni? Bátor ember!
+emeles: Kilép a kapus, jöhet az emelés!
+emeles: Egyedül megy a kapusra!
+ollozas: Háttal a kapunak, mire készül?
+ollozas: Jön a magas labda, ezt figyeljék!
+piros: Piros lap! Mehet zuhanyozni!
+piros: Kiállítás! Ez bizony piros!
+golvonal: A gólvonalról vágták ki!
+golvonal: Mentés az utolsó pillanatban!
+ujra: Nézzük meg még egyszer, lassítva!
+ujra: Ezt muszáj újra látni!
+kupaemeles: Magasba emelik a kupát!
+kupaemeles: Itt a kupa, és szól az ének!

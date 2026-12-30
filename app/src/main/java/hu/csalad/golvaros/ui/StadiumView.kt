@@ -44,8 +44,9 @@ import hu.csalad.golvaros.game.Build
 import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
-import hu.csalad.golvaros.game.ROOF
+import hu.csalad.golvaros.game.Tempo
 import hu.csalad.golvaros.game.chapterNames
+import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.money
@@ -68,17 +69,15 @@ class StadiumScene(private val body: String, val start: Long = SystemClock.elaps
 
         fun view(code: String, level: Int) = StadiumScene("mode:'view',level:$level,${kit(code)}")
 
-        /** A sima szintek gyorsabban épülnek, a mérföldkövek rendes tempóban. */
-        fun build(code: String, level: Int) =
-            StadiumScene("mode:'build',level:$level,speed:${if (isMilestone(level)) 1.0 else if (level == ROOF) 2.2 else 1.7},${kit(code)}")
+        fun build(code: String, level: Int, speed: Float) = StadiumScene("mode:'build',level:$level,speed:$speed,${kit(code)}")
 
-        fun match(code: String, level: Int, match: Match, home: Color, away: Color): StadiumScene {
+        fun match(derby: Derby, level: Int, match: Match, home: Color, away: Color): StadiumScene {
             val scenes = match.scenes.indices.joinToString(",") { i ->
                 val s = match.scenes[i]
-                "[${s.min},'${s.beat.name}',${if (s.home) 1 else 0},${match.startOf(i)},${Match.millis(s.beat)}]"
+                "[${s.min},'${s.beat.name}',${if (s.home) 1 else 0},${derby.classicStart(i)},${minOf(Match.millis(s.beat), derby.classicStart(i + 1) - derby.classicStart(i))}]"
             }
             return StadiumScene(
-                "mode:'match',level:$level,${kit(code)},pa:${rgb(home.toArgb())},pb:${rgb(away.toArgb())},scenes:[$scenes]"
+                "mode:'match',level:$level,${kit(derby.club)},pa:${rgb(home.toArgb())},pb:${rgb(away.toArgb())},scenes:[$scenes]"
             )
         }
     }
@@ -192,7 +191,7 @@ fun LevelDots(level: Int, modifier: Modifier = Modifier) {
 fun BuildOverlay(old: Game, game: Game, build: Build) {
     val club = Board.clubs.getValue(build.code)
     val level = build.level
-    val scene = remember(build.seq) { StadiumScene.build(build.code, level) }
+    val scene = remember(build.seq) { StadiumScene.build(build.code, level, if (game.settings.tempo == Tempo.FAST) 1.7f else 1f) }
     Overlay {
         GoldText(club.name, 26.sp)
         LevelDots(level)
@@ -225,12 +224,12 @@ private fun Figure(label: String, value: String, modifier: Modifier) {
 /** A meccs a hazai csapat stadionjában, abban az állapotban, ahol éppen tart. */
 @Composable
 fun MatchStadium(game: Game, derby: Derby, match: Match, home: Color, away: Color, modifier: Modifier) {
-    val scene = remember(match.seq) { StadiumScene.match(derby.club, game.level(derby.club), match, home, away) }
+    val scene = remember(match.seq) { StadiumScene.match(derby, game.level(derby.club), match, home, away) }
     StadiumView(scene, modifier)
 }
 
 /** A klubok két színe a lelátóhoz. */
-private val kits: Map<String, Pair<Int, Int>> = mapOf(
+val kits: Map<String, Pair<Int, Int>> = mapOf(
     "HON" to (0xC4122E to 0x1A1A1A), "KVA" to (0xD22630 to 0xF4F4F0), "VAS" to (0xC8102E to 0x1F4FA3),
     "NYI" to (0xD3202B to 0x1D4E9E), "MTK" to (0x1F5FBF to 0xF4F4F0), "ZTE" to (0x1E50A0 to 0xF4F4F0),
     "PAK" to (0x1E8A3C to 0xF4F4F0), "PUS" to (0x1B3F8B to 0xF2C230), "DEB" to (0xC41E3A to 0xF4F4F0),
