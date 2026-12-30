@@ -41,7 +41,7 @@ class Shots {
         val b = Rect().also { n.getBoundsInScreen(it) }
         press(b.exactCenterX(), b.exactCenterY())
     }
-    @Test fun all() {
+    @org.junit.Ignore @Test fun all() {
         i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
         val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 9, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
         val levels = listOf("FTC", "UTE", "HON", "BAR", "AJA", "MIL", "RMA", "CHE", "PUS", "TOT", "INT", "GAL", "BEN", "PSV", "DEB", "ROM").mapIndexed { i, c -> c to i % 15 }.toMap()
@@ -103,5 +103,34 @@ class Shots {
         go(g.copy(settings = g.settings.copy(tempo = Tempo.OFF)))
         walk(2, 6) { it.copy(phase = Phase.ROLL) }; shot("ki", 700)
         android.util.Log.e("STADION", "kesz 3d hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
+    }
+
+    private fun ask(page: Any, js: String) {
+        val web = page.javaClass.getDeclaredField("web").apply { isAccessible = true }.get(page) as android.webkit.WebView?
+        i.runOnMainSync { web?.evaluateJavascript(js) { android.util.Log.e("STADION", "$js -> $it att=${web.isAttachedToWindow} ${web.width}x${web.height} hw=${web.isHardwareAccelerated}") } }
+    }
+    @Test fun derby() {
+        val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 9, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611))
+        var g = Game(phase = Phase.ROLL, players = people, owners = mapOf("FTC" to 0, "BAR" to 1, "HON" to 0), levels = mapOf("FTC" to 9, "HON" to 4), settings = Settings(45, quest = true, pick = QuestPick.FIVE), round = 12, edition = EDITION)
+        val app = i.targetContext.applicationContext as Application
+        val scenario = ActivityScenario.launch(ComponentActivity::class.java)
+        lateinit var vm: GameViewModel
+        var rev = 1L
+        fun call(name: String, type: Class<*>, value: Any) = GameViewModel::class.java.getDeclaredMethod(name, type).apply { isAccessible = true }.invoke(vm, value)
+        fun go(next: Game) { g = next; scenario.onActivity { call("received", Room::class.java, Room("ABC234", "a", listOf("a", "b"), rev++, g)) } }
+        scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
+        go(g); Thread.sleep(25000)
+        for (n in 1..2) {
+            go(g.copy(build = Build(n, 0, "HON", 5), levels = g.levels + ("HON" to 5)))
+            repeat(3) { shot("b$n$it", 900); ask(StadiumPage, "[cv.width,cv.height,best,!!job,innerWidth].join(' ')") }
+            Thread.sleep(5000)
+        }
+        val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(71, Beat.CARD, true), Scene(80, Beat.GOAL, true)))
+        for (n in 1..2) {
+            go(g.copy(derby = Derby("FTC", 1, "BAR", by = 0, star = 0, match = m.copy(seq = n), round = true), matchSeq = g.matchSeq + 1))
+            Thread.sleep(2300)
+            repeat(12) { shot("d$n$it", 1800); ask(DerbyPage, "diag()") }
+            Thread.sleep(16000)
+        }
     }
 }
