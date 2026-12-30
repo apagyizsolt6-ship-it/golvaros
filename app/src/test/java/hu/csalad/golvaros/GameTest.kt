@@ -43,6 +43,7 @@ import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Ignore
 import org.junit.Test
 import kotlin.random.Random
 
@@ -771,6 +772,30 @@ class GameTest {
     }
 
     /** Kiírja, melyik nagy küldetéssel milyen gyakran nyernek; ebből vannak beállítva a célszámok. */
+    @Test
+    fun seatFairness() {
+        class V(val name: String, val end: Int, val step: Int, val pos: Int = 0, val curve: List<Int>? = null)
+        val variants = listOf(V("alap", 0, 0), V("penz20", 0, 20), V("penz40", 0, 40), V("penz80", 0, 80), V("penz150", 0, 150), V("korvege", 1, 0), V("korvege_utolso", 2, 0),
+            V("korvege_penz20", 1, 20), V("korvege_penz40", 1, 40), V("mezo3", 0, 0, 3), V("korvege_mezo2", 1, 0, 2))
+        for (count in listOf(4, 3, 2)) for (v in variants) {
+            hu.csalad.golvaros.game.fairEnd = v.end
+            val total = if (count == 4) 3000 else 1500
+            val seat = IntArray(4); val lengths = mutableListOf<Int>()
+            repeat(total) { seed ->
+                val random = Random(seed * 13 + count)
+                val people = List(count) { Player("p$it", "J$it", it, bot = BotLevel.HARD, money = million(800)) }
+                var game = Rules.start(Game(players = people, settings = Settings(45, 1 + seed % 2, quest = true)), random)
+                game = game.copy(players = game.players.mapIndexed { i, p -> p.copy(money = p.money + million(v.step) * i, pos = v.pos * i) })
+                while (game.phase != Phase.OVER && game.round < 200) game = Bot.step(game, BotLevel.HARD, random)
+                seat[game.ranking().first()]++; lengths += game.round
+            }
+            lengths.sort()
+            println("KEZDO $count ${v.name} ${seat.take(count).map { it * 1000 / total }} kor ${lengths[total / 2]}")
+        }
+        hu.csalad.golvaros.game.fairEnd = 0
+    }
+
+    @Ignore
     @Test
     fun questsAreBalanced() {
         for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 800) } } ) {

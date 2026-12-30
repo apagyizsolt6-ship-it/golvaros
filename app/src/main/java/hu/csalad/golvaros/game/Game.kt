@@ -56,6 +56,7 @@ const val TROPHY_WORTH = 120
 const val FINAL_REWARD = 100
 
 /** Ennyi körönként indul Városi verseny, és ennyi a díja millióban. */
+var fairEnd = 0
 const val RACE_EVERY = 5
 const val RACE_REWARD = 50
 
@@ -941,6 +942,14 @@ object Rules {
     private fun champion(game: Game): Game? {
         if (!game.settings.quest) return null
         val order = listOf(game.challenger) + game.players.indices.filter { it != game.challenger }
+        if (fairEnd > 0) {
+            // Mérés: a kört mindenki befejezi, és csak utána dől el
+            if (game.turn != game.players.lastIndex) return null
+            val ready = game.players.indices.filter { game.players[it].quest?.done(game, it) == true }
+            if (ready.isEmpty()) return null
+            val best = if (fairEnd == 1) game.ranking().first { it in ready } else ready.last()
+            return game.copy(phase = Phase.REVEAL, winner = best, due = null, trade = null)
+        }
         val winner = order.firstOrNull { game.players[it].quest?.done(game, it) == true } ?: return null
         return game.copy(phase = Phase.REVEAL, winner = winner, due = null, trade = null)
             .say("Valaki teljesítette a küldetését!")
