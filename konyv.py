@@ -7,7 +7,7 @@ KI={'Real Madrid':'Reál Madrid','Yamal':'Jamál','Liverpool':'Liverpúl','Start
 def say(t):
     for a,b in KI.items(): t=t.replace(a,b)
     return t
-S=[l.rstrip('\n') for l in open('konyv.txt',encoding='utf-8') if l[0]!='#']
+S=[l.rstrip('\n') for l in open('konyv.txt',encoding='utf-8') if l.strip() and l[0]!='#']
 OLD={}
 if os.path.exists('konyv_log.txt'):
     for l in open('konyv_log.txt',encoding='utf-8'): q=l.rstrip('\n').split('|'); OLD[q[1]]=(float(q[0]))
