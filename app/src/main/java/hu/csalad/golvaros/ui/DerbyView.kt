@@ -169,6 +169,11 @@ object DerbyPage {
         web = null
     }
 
+    /** Kapcsoláskor újra megpróbálja. */
+    fun retry() {
+        broken = false
+    }
+
     /** Ha a lap hibára fut a meccsen, a következő már a régi módon megy. */
     private fun send(job: Pair<String, Long>) {
         val at = SystemClock.elapsedRealtime() - job.second
@@ -183,7 +188,8 @@ object DerbyPage {
     fun stop(job: Pair<String, Long>) {
         if (current !== job) return
         current = null
-        if (ready) web?.evaluateJavascript("stop()", null)
+        // Ha a telefonnak ez túl nehéz (akadozott, vagy elveszett a kép), legközelebb a régi rangadó jön
+        if (ready) web?.evaluateJavascript("(function(){var bad=window.lost||(now>20&&window.fps<8);stop();return bad?'lassu':'jo'})()") { if (it == "\"lassu\"") fail() }
     }
 }
 

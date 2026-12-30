@@ -402,8 +402,11 @@ fun SettingsEditor(settings: Settings, enabled: Boolean, onChange: (Settings) ->
 fun SignalSwitches(vm: GameViewModel) {
     SwitchRow("Hang (sípszó)", vm.sound, true, vm::useSound)
     SwitchRow("Rezgés", vm.vibration, true, vm::useVibration)
-    SwitchRow("Rangadó 3D-ben", vm.solid && !DerbyPage.broken, !DerbyPage.broken, vm::useSolid)
-    if (DerbyPage.broken) Text("Ez a telefon nem tudja a 3D-s meccset, itt a régi rangadó látszik.", fontSize = 12.sp, lineHeight = 16.sp)
+    SwitchRow("Rangadó 3D-ben", vm.solid && !DerbyPage.broken, true) { on ->
+        if (on) DerbyPage.retry()
+        vm.useSolid(on)
+    }
+    if (DerbyPage.broken) Text("A 3D-s meccs akadozott ezen a telefonon, ezért a régi rangadó látszik. Itt újra bekapcsolhatod.", fontSize = 12.sp, lineHeight = 16.sp)
 }
 
 /** Az animációk tempója; közös, bárki átállíthatja. */
