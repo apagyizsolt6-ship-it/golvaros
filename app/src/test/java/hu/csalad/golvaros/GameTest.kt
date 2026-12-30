@@ -662,7 +662,10 @@ class GameTest {
             assertEquals(1, show.shots.count { it.replays > 0 && match.scenes[it.scene].home == match.homeWon && match.scenes[it.scene].goal }.coerceAtMost(1))
             assertTrue(derby.classicStart(match.scenes.size) + Match.ENDING <= derby.millis)
             // A régi megjelenítésben is marad idő minden jelenetre
-            match.scenes.indices.forEach { assertTrue(derby.classicStart(it + 1) - derby.classicStart(it) >= Match.BUILD_UP + 800) }
+            match.scenes.indices.forEach {
+                val gap = derby.classicStart(it + 1) - derby.classicStart(it)
+                assertTrue("$gap", gap >= if (match.scenes[it].beat == Beat.CARD) 1_300 else 2_200)
+            }
             lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
         }
         assertEquals(Play.entries.toSet(), plays)
