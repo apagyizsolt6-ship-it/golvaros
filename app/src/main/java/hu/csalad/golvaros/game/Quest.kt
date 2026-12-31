@@ -210,7 +210,7 @@ class Task(
                 else "A(z) $name körről még nincs klubod, ${away(ring ?: 0)}."
             }
             Kind.MONEY -> "Még $left millió hiányzik. Most inkább gyűjts, és csak a legfontosabbra költs!"
-            Kind.SPONSOR -> if (game.templesOf(index).isEmpty()) build(TEMPLE) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb Focitemplom még többet hoz!"
+            Kind.SPONSOR -> if (game.sponsored(index).isEmpty()) build(ROOF) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb Focitemplom még többet hoz!"
             Kind.ARENA_RINGS -> missing(own.filter { game.level(it.code) >= ARENA }.map { it.code }).let { ring ->
                 if (ring == null || own.any { Board.ringOf(it.code) == ring }) build(ARENA) { Board.ringOf(it.code) == ring }
                 else "Kell egy klub a(z) ${ringNames[ring]} körről, ${away(ring)}."

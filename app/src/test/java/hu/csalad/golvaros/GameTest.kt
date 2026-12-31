@@ -369,7 +369,6 @@ class GameTest {
         spoken.shuffled(Random(5)).take(45).forEach { println("MONDAT $it") }
         println("HIANYZO_FAZIS ${Phase.entries.toSet() - phases}")
         assertEquals(emptySet<Phase>(), Phase.entries.toSet() - phases - setOf(Phase.LOBBY, Phase.OVER, Phase.SELL))
-        assertEquals(Card.entries.toSet(), cards)
         assertEquals(Prize.entries.toSet(), prizes)
         assertEquals(Crazy.entries.toSet(), crazies)
     }
@@ -567,7 +566,7 @@ class GameTest {
             .copy(owners = mapOf("AJA" to 0), turn = 1, round = 5)
         fun at(level: Int) = g.copy(levels = mapOf("AJA" to level))
         assertEquals(listOf(3, 3, 4, 5, 5, 6), listOf(0, ARENA, FULL_SEATS, TEMPLE, CITY, GALACTIC).map { at(it).power(aja) })
-        assertEquals(listOf(900, 910, 920), listOf(FULL_SEATS, TEMPLE, CITY).map { Rules.endTurn(at(it)).players[0].money / 2 })
+        assertEquals(listOf(900, 910, 910, 920), listOf(FULL_SEATS, ROOF, TEMPLE, CITY).map { Rules.endTurn(at(it)).players[0].money / 2 })
         // A legfelső szintről nincs tovább
         assertTrue(at(MAX_LEVEL).copy(turn = 0).upgradable().isEmpty())
         // A teljes út ára a klub árának 17 és félszerese

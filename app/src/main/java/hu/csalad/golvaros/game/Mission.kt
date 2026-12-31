@@ -107,7 +107,8 @@ enum class Mission(
     companion object {
         /** Mindenki más küldetést kap, és nem ismétlődik meg a saját előzője. */
         fun deal(game: Game, random: Random): Game {
-            val pool = entries.shuffled(random).toMutableList()
+            // Sporthír-mező már nincs, ezért az Újságíró nem kerül elő
+            val pool = (entries - PRESS).shuffled(random).toMutableList()
             return game.copy(players = game.players.map { player ->
                 val mission = pool.first { it != player.mission }
                 pool.remove(mission)

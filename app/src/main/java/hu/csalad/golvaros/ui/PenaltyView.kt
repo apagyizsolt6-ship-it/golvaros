@@ -66,6 +66,13 @@ import kotlin.math.min
 /** A kapu helye a képen: a közepe alul, egy fél kapunyi és egy kapumagasságnyi elmozdulás. */
 private class GoalFrame(val base: Offset, val side: Offset, val up: Offset) {
     fun at(z: Float, h: Float): Offset = base + side * (z / 3.66f) + up * (h / 2.44f)
+    /** A képernyő egy pontja méterben a kapu síkján; az [at] fordítottja, ferde kamerával is pontos. */
+    fun point(p: Offset): Offset {
+        val d = p - base
+        val det = side.x * up.y - side.y * up.x
+        if (det == 0f) return Offset.Zero
+        return Offset((d.x * up.y - d.y * up.x) / det * 3.66f, (side.x * d.y - side.y * d.x) / det * 2.44f)
+    }
     /** Egy méter hossza képpontban. */
     val meter: Float get() = side.getDistance() / 3.66f
 }
@@ -135,14 +142,14 @@ fun PenaltyPad(vm: GameViewModel, game: Game, derby: Derby, kick: Kick?, start: 
         val text = when {
             won && !solid -> "Győztes: ${names[if (match.homeWon) derby.by else derby.rival].name}! ${scoreText(match, duel)}\n$prize"
             kick != null || won -> null
-            aiming && shooting -> "Te lősz! Tartsd nyomva az ujjad, húzd oda, ahová célzol, és engedd el. Ha sokáig nyomod, erősebb, de pontatlanabb."
-            aiming -> "Te védesz! Húzd a kapusodat oda, ahová vetődjön, és engedd el."
+            aiming && shooting -> "1. Koppints a kapuban oda, ahová lőnél!  2. Tartsd nyomva a gombot, és engedd el, ha elég erős!"
+            aiming -> "1. Koppints a kapuban oda, ahová vetődjön a kapusod!  2. Nyomd meg a gombot!"
             vm.aiming -> "Készülj…"
             vm.myIndex == game.shooter || vm.myIndex == game.goalie -> "Megvan! Várunk a másikra…"
             else -> "${names[game.shooter].name} lő, ${names[game.goalie].name} véd."
         }
         if (text != null) Text(
-            text, Modifier.align(Alignment.BottomCenter).padding(14.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xE60B0D16)).padding(horizontal = 14.dp, vertical = 9.dp),
+            text, Modifier.align(Alignment.BottomCenter).padding(14.dp).padding(bottom = if (aiming) 84.dp else 0.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xE60B0D16)).padding(horizontal = 14.dp, vertical = 9.dp),
             color = Color.White, fontSize = 15.sp, lineHeight = 20.sp, textAlign = TextAlign.Center
         )
     }
@@ -183,28 +190,36 @@ private fun Board(game: Game, derby: Derby, match: Match, duel: Duel, kick: Kick
     }
 }
 
-/** A célkereszt: a karika a valódi szórás, a kapusnál a valódi hatósugár. */
+/**
+ * Célzás két lépésben: koppintással vagy húzással áll be a célkereszt és ott is marad, aztán a gomb rúg vagy vetődik.
+ * A karika a valódi szórás, a kapusnál a valódi hatósugár.
+ */
 @Composable
 private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolean, corners: List<Float>?, key: Int) {
     var aim by remember(key, duel.spot) { mutableStateOf(Offset(0f, 1f)) }
+    var placed by remember(key, duel.spot) { mutableStateOf(false) }
     var held by remember(key, duel.spot) { mutableStateOf(false) }
+    var sent by remember(key, duel.spot) { mutableStateOf(false) }
     var power by remember(key, duel.spot) { mutableFloatStateOf(0f) }
     var left by remember(key, duel.spot) { mutableIntStateOf(AIM_SECONDS) }
     var size by remember { mutableStateOf(Size.Zero) }
     val edge = remember(key, duel.spot, shooting) { game.edge(if (shooting) duel.home else !duel.home, shooting) }
     val frame = rememberUpdatedState(frameOf(corners, size))
-    fun send() = vm.aim(Aim(aim.x, aim.y, if (shooting) power else 0f))
+    fun send(p: Float) { sent = true; vm.aim(Aim(aim.x, aim.y, if (shooting) p else 0f)) }
     LaunchedEffect(key, duel.spot) {
         while (left > 0) { delay(1_000); left-- }
-        // Ha a két telefon egyszerre küldött, újra próbálja
-        while (true) { if (held) send() else vm.aim(null); delay(2_000) }
+        // Aki már célzott, annak a célpontja számít akkor is, ha a gombot nem nyomta meg; ütközésnél újra próbálja
+        while (true) {
+            if (sent || placed || held) send(if (power > 0f) power else 0.5f) else vm.aim(null)
+            delay(2_000)
+        }
     }
     LaunchedEffect(held) {
         if (!held || !shooting) return@LaunchedEffect
         val first = withFrameMillis { it }
         var beat = 0L
         while (true) withFrameMillis {
-            power = ((it - first) / 1_700f).coerceAtMost(1f)
+            power = ((it - first) / 1_700f).coerceIn(0.05f, 1f)
             if (it - first >= beat) { vm.play(Sound.SZIV, 0.8f); beat += 720 }
         }
     }
@@ -212,19 +227,21 @@ private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolea
         Modifier.fillMaxSize().pointerInput(key, duel.spot) {
             awaitEachGesture {
                 val down = awaitFirstDown()
+                if (sent || held) return@awaitEachGesture
+                val f = frame.value
+                // A kapura koppintva rögtön oda ugrik, máshonnan húzva az ujj mozgását követi
+                val hit = f.point(down.position)
+                if (hit.x in -4.6f..4.6f && hit.y in -0.5f..3.4f) aim = clamp(hit)
+                placed = true
                 val from = aim
-                held = true
-                var gone = false
-                while (!gone) {
+                while (true) {
                     val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                    val moved = (change.position - down.position) / frame.value.meter * 1.15f
-                    val dir = if (frame.value.side.x < 0) -1 else 1
-                    aim = Offset((from.x + moved.x * dir).coerceIn(-4.1f, 4.1f), (from.y - moved.y).coerceIn(0.12f, 3f))
+                    if (sent || held) break
+                    val moved = f.point(change.position) - f.point(down.position)
+                    aim = clamp(from + moved)
                     change.consume()
-                    gone = !change.pressed
+                    if (!change.pressed) break
                 }
-                held = false
-                if (gone) send()
             }
         }
     ) {
@@ -233,19 +250,50 @@ private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolea
         val at = f.at(aim.x, aim.y)
         val color = if (shooting) Color(0xFFFFD94A) else Color(0xFF5BC8FF)
         val r = f.meter * (if (shooting) Kicker.spread(power, edge) else Kicker.reach(0.5f, edge))
-        drawCircle(color.copy(alpha = 0.2f), r, at)
-        drawCircle(color, r, at, style = Stroke(3.dp.toPx(), pathEffect = if (held) null else PathEffect.dashPathEffect(floatArrayOf(18f, 14f))))
-        val c = 9.dp.toPx()
+        drawCircle(color.copy(alpha = 0.22f), r, at)
+        drawCircle(color, r, at, style = Stroke(3.dp.toPx(), pathEffect = if (placed) null else PathEffect.dashPathEffect(floatArrayOf(18f, 14f))))
+        val c = 11.dp.toPx()
         drawLine(Color.White, at - Offset(c, 0f), at + Offset(c, 0f), 2.5.dp.toPx())
         drawLine(Color.White, at - Offset(0f, c), at + Offset(0f, c), 2.5.dp.toPx())
-        if (shooting) {
-            // Erőmérő a jobb szélen; a piros résznél már nagyon szór
-            val w = 20.dp.toPx()
-            val h = this.size.height * 0.32f
-            val o = Offset(this.size.width - w - 14.dp.toPx(), this.size.height * 0.56f)
-            drawRect(Brush.verticalGradient(0f to Color(0xFFE0463C), 0.16f to Color(0xFFE0463C), 0.35f to Color(0xFFF0CC6A), 1f to Color(0xFF35C46A), startY = o.y, endY = o.y + h), o, Size(w, h))
-            drawRect(Color(0xD907080D), o, Size(w, h * (1 - power)))
-            drawRect(Color.White, o, Size(w, h), style = Stroke(2.dp.toPx()))
+    }
+    Box(Modifier.fillMaxSize().padding(14.dp), contentAlignment = Alignment.BottomCenter) {
+        val label = when {
+            sent -> "Megvan!"
+            !shooting -> "VETŐDÉS IDE!"
+            held && power > 0.84f -> "Vigyázz, már szór!"
+            held -> "Engedd el, és lő!"
+            else -> "TARTSD NYOMVA, ÉS LŐJ!"
+        }
+        Box(
+            Modifier.fillMaxWidth().height(72.dp).clip(RoundedCornerShape(18.dp)).background(Color(0xF0141008))
+                .border(2.dp, Color(0xFFF0CC6A), RoundedCornerShape(18.dp))
+                .pointerInput(key, duel.spot, shooting) {
+                    awaitEachGesture {
+                        awaitFirstDown().consume()
+                        if (sent) return@awaitEachGesture
+                        if (!shooting) { send(0f); return@awaitEachGesture }
+                        held = true
+                        do {
+                            val event = awaitPointerEvent()
+                            event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
+                        held = false
+                        if (!sent) send(power)
+                    }
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            // A gomb maga az erőmérő: zöldtől a pirosig telik
+            Canvas(Modifier.fillMaxSize()) {
+                val full = if (shooting) power else 1f
+                drawRect(
+                    if (shooting) Brush.horizontalGradient(0f to Color(0xFF2E9E57), 0.6f to Color(0xFFD9A93A), 0.84f to Color(0xFFE0463C), 1f to Color(0xFFB3261E), endX = this.size.width)
+                    else Brush.horizontalGradient(listOf(Color(0xFF1F6FA8), Color(0xFF2B8FD0))),
+                    size = Size(this.size.width * full, this.size.height)
+                )
+                if (shooting) drawLine(Color.White, Offset(this.size.width * 0.84f, 0f), Offset(this.size.width * 0.84f, this.size.height), 2.dp.toPx())
+            }
+            Text(label, color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         }
     }
     Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.TopEnd) {
@@ -254,6 +302,8 @@ private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolea
         }
     }
 }
+
+private fun clamp(p: Offset) = Offset(p.x.coerceIn(-3.9f, 3.9f), p.y.coerceIn(0.12f, 2.7f))
 
 /** Egyszerű kapu azoknak a telefonoknak, ahol nem megy a 3D-s pálya. */
 @Composable

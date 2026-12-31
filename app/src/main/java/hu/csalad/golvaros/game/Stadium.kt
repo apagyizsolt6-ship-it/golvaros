@@ -11,15 +11,15 @@ val chapterNames = listOf("A kezdetek", "A stadion", "A szurkolók", "A luxus", 
 const val SECTORS = 4
 /** Innentől igazolható sztár, és ettől számít arénának. */
 const val ARENA = 5
-/** A sztár nem sérülhet meg. */
+/** A tehetség egy körrel hamarabb lép szintet. */
 const val FIRST_SEATS = 6
 const val HALF_FULL = 7
 /** +1 erő. */
 const val FULL_SEATS = 8
 const val VIP = 9
-/** Nem árt a beázás. */
+/** Innentől fizet a névadó szponzor. */
 const val ROOF = 10
-/** Még +1 erő és szponzorpénz. */
+/** Még +1 erő. */
 const val TEMPLE = 11
 /** Dupla szponzorpénz. */
 const val CITY = 12
@@ -31,7 +31,7 @@ const val MAX_LEVEL = GALACTIC
 /** Ennyivel erősebb tizenegyesnél, akinek a szurkolói szektorokból buzdítanak. */
 const val FANS_EDGE = 0.4f
 
-/** Ennyi körönként fizet a névadó szponzor a Focitemplomoknak, a klub árát. */
+/** Ennyi körönként fizet a névadó szponzor a nyitható tetőtől, a klub árát. */
 const val NAMING_EVERY = 5
 
 /** Ennyi megkezdett ülőhely ad egy milliót a jegyárhoz. */
@@ -89,12 +89,12 @@ fun perk(level: Int): String = when (level) {
     3 -> "Kigyúltak a reflektorok"
     SECTORS -> "Tizenegyesnél a szurkolóid segítenek"
     ARENA -> "Jöhet a sztárigazolás!"
-    FIRST_SEATS -> "A sztárod nem sérülhet meg"
+    FIRST_SEATS -> "A tehetséged egy körrel hamarabb lép szintet"
     HALF_FULL -> "Jönnek a szurkolók"
     FULL_SEATS -> "+1 erő minden rangadón"
     VIP, PALACE -> "Nagyobb jegyárugrás"
-    ROOF -> "Nem ázik be többé az öltöző"
-    TEMPLE -> "+1 erő és szponzorpénz minden $NAMING_EVERY. körben"
+    ROOF -> "Szponzorpénz minden $NAMING_EVERY. körben"
+    TEMPLE -> "Még +1 erő minden rangadón"
     CITY -> "Dupla szponzorpénz"
     else -> "Még +1 erő, a csillagok között!"
 }
