@@ -27,8 +27,8 @@ val Tempo.night: Long get() = pick(2_200, 1_100, 0)
 val Tempo.clashStops: Long get() = pick(2_000, 1_000, 0)
 val Tempo.clash: Long get() = pick(5_200, 3_400, 2_200)
 
-/** Egy fejlesztés építkezése; a mérföldköveknél nagy stadionrajz jön, a többi a táblán épül. */
-fun Tempo.build(level: Int): Long = if (isMilestone(level)) pick(4_200, 2_600, 0) else pick(2_600, 1_300, 0)
+/** Egy fejlesztés építkezése nagy stadionrajzzal; a mérföldkő kicsit tovább tart. */
+fun Tempo.build(level: Int): Long = if (isMilestone(level)) pick(4_800, 2_800, 0) else pick(4_000, 2_200, 0)
 
 /**
  * Mi mikor látszik, amíg a játék az egyik állásból a másikba ér. Ebből dolgozik a képernyő,

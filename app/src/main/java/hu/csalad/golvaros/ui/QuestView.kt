@@ -1,5 +1,7 @@
 package hu.csalad.golvaros.ui
 
+import androidx.compose.material3.OutlinedTextField
+import hu.csalad.golvaros.Spoken
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -139,7 +141,8 @@ fun QuestTasks(game: Game, index: Int, bars: Boolean) {
                 )
                 Text(
                     if (done) "Kész" else "$progress / $target", Modifier.padding(start = 8.dp),
-                    fontSize = if (bars) 15.sp else 12.sp, fontWeight = FontWeight.Bold, color = if (done) Done else Color.Unspecified
+                    fontSize = if (bars) 15.sp else 12.sp, lineHeight = if (bars) 20.sp else 16.sp, fontWeight = FontWeight.Bold,
+                    color = if (done) Done else Color.Unspecified
                 )
             }
             if (bars) LinearProgressIndicator(
@@ -229,11 +232,14 @@ fun TalkSettings(vm: GameViewModel) {
         }
     }
     val phone = vm.narrator == Narrator.WOMAN
+    var spelling by remember { mutableStateOf(false) }
+    if (spelling) SpokenDialog(vm) { spelling = false }
     if (!phone || vm.voiceState == VoiceState.READY) Row(verticalAlignment = Alignment.CenterVertically) {
         TextButton(onClick = vm::tryVoice) { Text("Meghallgatom") }
         if (phone && vm.voiceCount > 1) TextButton(onClick = vm::nextVoice) {
             Text("Másik hang (${vm.voice.mod(vm.voiceCount) + 1}/${vm.voiceCount})")
         }
+        if (phone) TextButton(onClick = { spelling = true }) { Text("Kiejtés") }
     } else Text(
         when (vm.voiceState) {
             VoiceState.NO_HUNGARIAN -> "Ezen a telefonon nincs magyar hang. A telefon beállításaiban a szövegfelolvasásnál töltsd le a magyart, vagy válaszd Imrét."
@@ -241,5 +247,43 @@ fun TalkSettings(vm: GameViewModel) {
             else -> "A hang betöltése…"
         },
         fontSize = 13.sp, lineHeight = 18.sp
+    )
+}
+
+/** A női hang kiejtése: minden szónál több leírás próbálható ki, vagy saját is beírható. */
+@Composable
+private fun SpokenDialog(vm: GameViewModel, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Kiejtés") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text("Koppints egy gombra, és meghallod. Amelyiket utoljára választod, az marad.", fontSize = 13.sp, lineHeight = 18.sp)
+                Spoken.entries.forEach { word ->
+                    val now = vm.spoken.getValue(word)
+                    Spacer(Modifier.height(12.dp))
+                    Text(word.label, fontWeight = FontWeight.Bold)
+                    word.ways.chunked(3).forEach { row ->
+                        Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            row.forEach { way ->
+                                Choice(now == way, { vm.useSpoken(word, way) }, Modifier.weight(1f)) {
+                                    Text("${word.ways.indexOf(way) + 1}. $way", Modifier.padding(vertical = 6.dp), fontSize = 13.sp, maxLines = 1)
+                                }
+                            }
+                            repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                        }
+                    }
+                    var own by remember { mutableStateOf(now.takeIf { it !in word.ways }.orEmpty()) }
+                    Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        OutlinedTextField(
+                            own, { own = it.take(24) }, Modifier.weight(1f), singleLine = true,
+                            label = { Text("Saját leírás", fontSize = 12.sp) }
+                        )
+                        TextButton(onClick = { vm.useSpoken(word, own.trim()) }, enabled = own.isNotBlank()) { Text("Ez legyen") }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text("Kész") } }
     )
 }

@@ -89,6 +89,23 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         voiceState = state
         if (state == VoiceState.READY) applyVoice()
     }.also { it.narrator = narrator }
+
+    /** Hogyan írja le a nehéz szavakat a telefon felolvasójának. */
+    var spoken by mutableStateOf(Spoken.entries.associateWith { prefs.getString("kiejtes_${it.name}", null) ?: it.ways.first() })
+        private set
+
+    init {
+        commentator.spoken = spoken
+    }
+
+    fun useSpoken(word: Spoken, way: String) {
+        spoken = spoken + (word to way)
+        prefs.edit().putString("kiejtes_${word.name}", way).apply()
+        commentator.spoken = spoken
+        commentator.hush()
+        commentator.say(Line(0, listOf(word.sample), true, false))
+    }
+
     val voiceCount: Int get() = commentator.voiceCount
 
     /** A kommentátor legutóbbi mondata, feliratként. */

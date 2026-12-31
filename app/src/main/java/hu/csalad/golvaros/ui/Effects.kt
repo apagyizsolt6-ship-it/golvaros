@@ -1,6 +1,5 @@
 package hu.csalad.golvaros.ui
 
-import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
@@ -31,14 +30,11 @@ import hu.csalad.golvaros.game.Crazy
 import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Tempo
-import hu.csalad.golvaros.game.levelNames
 import hu.csalad.golvaros.game.million
 import hu.csalad.golvaros.game.millis
 import hu.csalad.golvaros.game.money
 import hu.csalad.golvaros.wheel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -57,7 +53,6 @@ sealed class Effect(val start: Long, val length: Long) {
     class Wave(start: Long, length: Long) : Effect(start, length)
     class Storm(val badge: String?, val cells: List<Int>, start: Long, length: Long) : Effect(start, length)
     class Heartbeat(start: Long, length: Long) : Effect(start, length)
-    class Works(val cell: Int, val label: String, start: Long, length: Long) : Effect(start, length)
 
     fun progress(now: Long): Float = (now - start).toFloat() / length
 }
@@ -89,20 +84,6 @@ class BoardStage {
     fun clear() {
         trail = emptyList()
         night = null
-    }
-
-    /** Kis építkezés a táblán: ráközelít a mezőre, és menet közben [change] után már az új stadion látszik. */
-    suspend fun works(cell: Int, level: Int, at: Offset, tempo: Tempo, change: () -> Unit) = coroutineScope {
-        val total = tempo.build(level)
-        if (total == 0L) return@coroutineScope change()
-        focus = { at }
-        power = 2.9f
-        val side = total / 4
-        effects += Effect.Works(cell, "${level + 1}. ${levelNames[level]}", SystemClock.elapsedRealtime() + side, total - side)
-        launch { delay(side + side / 2); change() }
-        zoom.animateTo(1f, tween(side.toInt()))
-        delay(2 * side)
-        zoom.animateTo(0f, tween(side.toInt()))
     }
 
     suspend fun spotlight(derby: Derby, millis: Long) {
@@ -307,23 +288,5 @@ fun DrawScope.effect(e: Effect, k: Float, picture: BoardPicture, pen: Pen) {
         is Effect.Heartbeat -> drawRoundRect(
             Color(0xFFFF3B2E), Offset(4f, 4f), Size(412f, 602f), CornerRadius(120f), Stroke(14f), beat(k) * 0.9f
         )
-        is Effect.Works -> {
-            val tile = plan[e.cell]
-            val q = (k / 0.66f).coerceAtMost(1f)
-            tile(tile, picture.full, 1 + 0.16f * sin(q * PI.toFloat()))
-            repeat(10) { i ->
-                val random = Random(i)
-                val p = ((q * 1.6f - random.nextFloat() * 0.6f)).coerceIn(0f, 1f)
-                if (p > 0 && p < 1) drawCircle(
-                    Color(0xFFD9CDB0), 4f * (1 + p), tile.at + Offset((random.nextFloat() - 0.5f) * 40 * (1 + p), 17 - p * 10), 0.6f * (1 - p)
-                )
-            }
-            val wide = 14f + e.label.length * 5.2f
-            val at = Offset(tile.at.x.coerceIn(wide / 2 + 2, Board.WIDTH - wide / 2 - 2), if (tile.at.y < 60) tile.at.y + 38 else tile.at.y - 38)
-            val alpha = (min(q * 6, (1 - k) * 5)).coerceIn(0f, 1f)
-            drawRoundRect(Color(0xFF17130D), at - Offset(wide / 2, 9.5f), Size(wide, 19f), CornerRadius(9.5f), alpha = alpha)
-            drawRoundRect(Color(0xFFF0CC6A), at - Offset(wide / 2, 9.5f), Size(wide, 19f), CornerRadius(9.5f), Stroke(1f), alpha)
-            pen.write(this, e.label, at, 8.6f, Color(0xFFF0CC6A), alpha = alpha)
-        }
     }
 }

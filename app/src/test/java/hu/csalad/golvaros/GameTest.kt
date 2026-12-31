@@ -671,7 +671,7 @@ class GameTest {
         assertEquals(Play.entries.toSet(), plays)
         println("RANGADO rovid ${lengths[false]!!.min()}..${lengths[false]!!.max()} atlag ${lengths[false]!!.average()} nagy ${lengths[true]!!.min()}..${lengths[true]!!.max()} atlag ${lengths[true]!!.average()}")
         assertTrue(lengths[false]!!.all { it in 30_000L..35_500L })
-        assertTrue(lengths[true]!!.all { it in 50_000L..66_000L })
+        assertTrue(lengths[true]!!.all { it in 50_000L..69_000L })
     }
 
     @Test
@@ -726,6 +726,10 @@ class GameTest {
         val missing = wanted.filter { Phrases.clip(it) + ".ogg" !in files }
         assertTrue("$missing", missing.size <= 1)
         assertEquals("Mancseszter Junájtid", phrases.pronounce("Manchester United"))
+        // A családnak javítható szavak: ragozva és nagy kezdőbetűvel is
+        val fixes = mapOf(Spoken.KAPUS to "kapuss", Spoken.TAPSOL to "tappsol", Spoken.LYON to "Lijon")
+        assertEquals("Kapussra lő a Lijon, tappsol az Újpest!", phrases.pronounce("Kapusra lő a Lyon, tapsol az Újpest!", fixes))
+        assertEquals("Kapusra lő a Lion!", phrases.pronounce("Kapusra lő a Lyon!", mapOf(Spoken.KAPUS to "kapus", Spoken.LYON to "Lion")))
     }
 
     @Test

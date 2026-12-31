@@ -91,7 +91,6 @@ import hu.csalad.golvaros.clash
 import hu.csalad.golvaros.night
 import hu.csalad.golvaros.wheel
 import hu.csalad.golvaros.game.Tempo
-import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.millis
 import android.os.SystemClock
 import androidx.compose.animation.core.animateIntAsState
@@ -185,13 +184,12 @@ fun GameScreen(vm: GameViewModel, room: Room) {
             }
             time.build?.let {
                 field = null
-                if (isMilestone(it.level)) {
+                val length = tempo.build(it.level)
+                if (length > 0) {
                     building = it
-                    delay(tempo.build(it.level))
+                    delay(length)
+                    revealed = game
                     building = null
-                } else {
-                    val cell = Board.cellOf(it.code)
-                    stage.works(cell, it.level, BoardPlan.of(context, vm.board)[cell].at, tempo) { revealed = game }
                 }
             }
             time.clash?.let {

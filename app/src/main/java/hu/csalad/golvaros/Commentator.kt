@@ -28,6 +28,9 @@ class Commentator(private val context: Context, private val phrases: Phrases, pr
             field = value
         }
 
+    /** A nehéz szavak leírása a telefon felolvasójának. */
+    var spoken: Map<Spoken, String> = emptyMap()
+
     // Imre: a felvételek sorban, egymás után
     private val clips: Set<String> = runCatching { context.assets.list("imre")?.toSet() }.getOrNull().orEmpty()
     private val queue = ArrayDeque<String>()
@@ -123,7 +126,7 @@ class Commentator(private val context: Context, private val phrases: Phrases, pr
             if (line.excited) waiting.set(0)
             waiting.incrementAndGet()
             engine.speak(
-                phrases.pronounce(line.text), if (line.excited) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD,
+                phrases.pronounce(line.text, spoken), if (line.excited) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD,
                 null, "g${System.nanoTime()}"
             )
         }

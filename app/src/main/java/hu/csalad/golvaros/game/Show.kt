@@ -23,7 +23,7 @@ data class Shot(
  * A sima rangadó 30–35 másodperc, a nagy meccs (Nagydöntő, Örökrangadó) körülbelül egy perc.
  */
 class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
-    val intro: Long = if (big) 9_000 else 3_600
+    val intro: Long = if (big) 11_500 else 3_600
     val weather: Weather
     val shots: List<Shot>
 
@@ -45,7 +45,7 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
         val order = listOf(decisive) + scenes.indices.filter { it != decisive && scenes[it].goal } +
             scenes.indices.filter { !scenes[it].goal }.shuffled(random)
         val picked = mutableListOf<Int>()
-        var room = if (big) 40_000L else 25_300L
+        var room = if (big) 40_500L else 25_300L
         order.forEach { i -> if (picked.size < 6 && lengthOf(scenes[i]) <= room) { picked += i; room -= lengthOf(scenes[i]) } }
         picked.sort()
 
@@ -73,7 +73,7 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
     }
 
     private fun lengthOf(s: Scene): Long = hitOf(s) + when {
-        s.goal -> if (big) 3_600L else 2_800L
+        s.goal -> if (big) 4_600L else 3_100L
         s.beat == Beat.CARD -> if (big) 1_900L else 1_500L
         else -> if (big) 1_800L else 1_500L
     }
@@ -86,8 +86,8 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
 
     companion object {
         const val REPLAY = 2_800L
-        /** A gólörömök száma: térdre csúszás, szaltó, repülő, tánc. */
-        const val JOYS = 4
+        /** A gólörömök száma: hasalós és térdelős csúszás, babaringatás, csitítás, társak a nyakában, szaltó, repülő, tánc. */
+        const val JOYS = 8
         private val goalPlays = listOf(
             Play.ATTACK, Play.FREE, Play.SOLO, Play.HEAD, Play.LONG, Play.CHIP, Play.PENALTY, Play.REBOUND, Play.SCISSORS
         )
