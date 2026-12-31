@@ -259,9 +259,9 @@ class GameTest {
     @Test
     fun taskRewardIsPaidOnce() {
         val g = game(Phase.UPGRADE, Player("a", "A", 0, money = 0, quest = Quest.EDZO), Player("b", "B", 1, quest = Quest.JEGY))
-            .copy(settings = Settings(45, quest = true), owners = mapOf("RMA" to 0, "HON" to 0), staff = listOf("RMA", "HON").associateWith { listOf(0, 1, 2) })
+            .copy(settings = Settings(45, quest = true), owners = mapOf("RMA" to 0, "HON" to 0, "FTC" to 0), staff = listOf("RMA", "HON", "FTC").associateWith { listOf(0, 1, 2) }, levels = mapOf("RMA" to FULL_SEATS))
         val once = Rules.endTurn(g)
-        // Teljes keret és kilences erő: két kész feladat
+        // Három teljes keret és tizenegyes erő: két kész feladat
         assertEquals(million(60), once.players[0].money)
         val again = Rules.endTurn(once.copy(phase = Phase.UPGRADE, turn = 0))
         assertEquals(million(60), again.players[0].money)
@@ -957,7 +957,7 @@ class GameTest {
         val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT", "VAS", "UTE")
         val stats = Stats(wins = mapOf("HON" to 30), derbyWins = 30)
         val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.TEMPLOM), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
-            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), staff = mapOf("RMA" to listOf(0, 1, 2), "INT" to listOf(0, 1)))
+            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), staff = mapOf("RMA" to listOf(0, 1, 2), "HON" to listOf(0, 1, 2), "INT" to listOf(0, 1)))
         val near = Rules.endTurn(g)
         assertTrue(near.players[1].near && near.winner == null)
         val done = Rules.endTurn(g.copy(staff = g.staff + ("INT" to listOf(0, 1, 2))))

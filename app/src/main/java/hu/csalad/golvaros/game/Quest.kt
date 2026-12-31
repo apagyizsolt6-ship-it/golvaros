@@ -333,7 +333,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.STAR_HUES, "Legyen # sztárod, mind más színű klubnál", 3, 4, 5),
-        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 2, 3, 4)
+        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 3, 4, 5)
     ),
     EDZO(
         "Edzőzseni", "A győztes klub ingyen kap egy játékost.",
