@@ -45,11 +45,11 @@ data class Duel(
 }
 
 /** Ennyi idő van célozni; utána a gép rúg vagy véd a játékos helyett. */
-const val AIM_SECONDS = 10
+const val AIM_SECONDS = 15
 
 object Kicker {
     /** A lövés szórása méterben: az erős lövés pontatlanabb, a jobb csapaté pontosabb. */
-    fun spread(p: Float, edge: Float): Float = (0.22f + 0.42f * p * p + (if (p > 0.84f) (p - 0.84f) * 4 else 0f)) * (1 - 0.25f * edge)
+    fun spread(p: Float, edge: Float): Float = (0.1f + 0.24f * p * p + (if (p > 0.84f) (p - 0.84f) * 3 else 0f)) * (1 - 0.25f * edge)
 
     /** Meddig ér el a kapus méterben; az erős lövésre kevesebb ideje van. */
     fun reach(p: Float, edge: Float): Float = (1.3f - 0.32f * p) * (1 + 0.16f * edge)

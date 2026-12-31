@@ -142,7 +142,7 @@ class Commentary private constructor(
             "ÉPÍT" -> if (new.freeUpgrade) say(at, "epitonap", true)
             "ADÓ" -> say(at, "ado")
             "HÍR" -> new.card?.let { say(at, if (news.any { n -> "megvédte a tető" in n }) "teto_ved" else "kartya_${it.name}", true) }
-            "IGAZ" -> if (new.phase == Phase.TRANSFER) say(at, "igazolas_mezo")
+            "IGAZ" -> if (new.sale) say(at, "igazolas_mezo")
             "RNG" -> if (new.phase == Phase.DERBY) say(at, "rangado_mezo", true, false, me)
             "DÖNTŐ" -> if (new.phase == Phase.GRAND) say(at, "dontohivas", true, true)
             "T1", "T2" -> if (new.phase == Phase.TROPHY) say(at, "trofea_mezo", true, false, me)

@@ -210,7 +210,7 @@ class Task(
                 else "A(z) $name körről még nincs klubod, ${away(ring ?: 0)}."
             }
             Kind.MONEY -> "Még $left millió hiányzik. Most inkább gyűjts, és csak a legfontosabbra költs!"
-            Kind.SPONSOR -> if (game.templesOf(index).isEmpty()) build(TEMPLE) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb Focitemplom még többet hoz!"
+            Kind.SPONSOR -> if (game.sponsored(index).isEmpty()) build(ROOF) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb Focitemplom még többet hoz!"
             Kind.ARENA_RINGS -> missing(own.filter { game.level(it.code) >= ARENA }.map { it.code }).let { ring ->
                 if (ring == null || own.any { Board.ringOf(it.code) == ring }) build(ARENA) { Board.ringOf(it.code) == ring }
                 else "Kell egy klub a(z) ${ringNames[ring]} körről, ${away(ring)}."
@@ -304,14 +304,14 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Jegykirály", "Ahol a többiek sűrűn járnak, ott építkezz először.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 48, 78, 135),
+        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 44, 72, 130),
         Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3, 3, 3)
     ),
     FOGAS(
         "Nagy Fogás", "A sztár másfélszerezi, a telt ház duplázza a jegyet.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 21, 34, 50),
+        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 19, 31, 46),
         Task(Kind.TICKET_RINGS, "Legyen jegybevételed # különböző körről", 2, 2, 3)
     ),
     MILLIARD(
@@ -340,13 +340,13 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
         Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 4),
-        Task(Kind.POWER, "Legyen egy legalább #-as erejű klubod", 10, 11, 12)
+        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 10, 11, 12)
     ),
     KUTATO(
         "Tehetségkutató", "A piacon és a saját klubodra lépve is igazolhatsz.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 9, 13, 19),
+        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 11, 16, 24),
         Task(Kind.KEEPER_RINGS, "Legyen kapusod mind a # kör egy-egy klubjánál", 3, 3, 3)
     ),
     CSATAR(

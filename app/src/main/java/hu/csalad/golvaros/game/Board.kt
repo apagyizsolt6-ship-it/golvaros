@@ -59,12 +59,10 @@ object Board {
     }
 
     private fun club(code: String, name: String, group: Group, hue: Hue) = Field(code, name, group, hue = hue)
-    private fun hir() = Field("HÍR", "Sporthír", info = "Húzol egy eseménykártyát, és rögtön teljesül.")
 
     private fun sponsor() = Field("SZP", "Szponzor", info = "Dobsz egy kockával, és a dobás ötszörösét kapod millióban.")
-    private fun derby() = Field("RNG", "Rangadó", info = "Kihívsz egy játékost egy meccsre. Az erősebb klubnak nagyobb az esélye, a győzelem $DERBY_REWARD milliót ér.")
 
-    private fun transfer() = Field("IGAZ", "Átigazolás", info = "Vehetsz vagy eladhatsz játékost. Egy játékos 3 millió, és +1 erőt ad egy klubodnak. Eladáskor 2 milliót kapsz. Saját klubodra lépve is igazolhatsz oda egyet, az 5., 15., 25. körben pedig mindenki igazolhat egyet.")
+    private fun transfer() = Field("IGAZ", "Átigazolás", info = "Itt minden féláron van! Játékost rögtön vehetsz 1,5 millióért, és el is adhatsz 1 millióért. A köröd végén a piacról egy sztárt, edzőt, tehetséget vagy játékost is féláron igazolhatsz.")
     private fun wheel() = Field("KERÉK", "Szerencsekerék", info = "Pörgetsz egyet a Szerencsekeréken.")
     private fun trophy(code: String, name: String) = Field(
         code, name, info = "Trófea: $TROPHY_PRICE millióért megveheted. A végén $TROPHY_WORTH milliót ér, és senki nem veheti el tőled."
@@ -76,7 +74,7 @@ object Board {
         club("KVA", "Kisvárda", Group.HAZAI, Hue.PIROS),
         club("VAS", "Vasas", Group.HAZAI, Hue.PIROS),
         club("DIÓ", "Diósgyőr", Group.HAZAI, Hue.PIROS),
-        hir(),
+        transfer(),
         club("NYI", "Nyíregyháza", Group.HAZAI, Hue.NARANCS),
         club("MTK", "MTK", Group.HAZAI, Hue.NARANCS),
         club("ZTE", "Zalaegerszeg", Group.HAZAI, Hue.NARANCS),
@@ -87,7 +85,7 @@ object Board {
         club("DEB", "Debrecen", Group.NAGY, Hue.ZOLD),
         club("ETO", "Győr", Group.NAGY, Hue.ZOLD),
         club("VID", "Videoton", Group.NAGY, Hue.LIME),
-        Field("ÉPÍT", "Építőnap", info = "Egy klubodat ingyen fejlesztheted egy szinttel."),
+        transfer(),
         club("UTE", "Újpest", Group.NAGY, Hue.LIME),
         club("FTC", "Ferencváros", Group.NAGY, Hue.LIME),
         club("AJA", "Ajax", Group.KIHIVO, Hue.KEK),
@@ -96,10 +94,10 @@ object Board {
         club("FEN", "Fenerbahçe", Group.KIHIVO, Hue.KEK),
         club("FEY", "Feyenoord", Group.KIHIVO, Hue.KEK),
         club("BRU", "Club Brugge", Group.KIHIVO, Hue.TURKIZ),
-        hir(),
+        transfer(),
         club("GAL", "Galatasaray", Group.KIHIVO, Hue.TURKIZ),
         club("MAR", "Marseille", Group.KIHIVO, Hue.TURKIZ),
-        derby(),
+        transfer(),
         club("OLY", "Olimpiakosz", Group.KIHIVO, Hue.EZUST),
         club("LYO", "Lyon", Group.KIHIVO, Hue.EZUST),
         club("PSV", "PSV Eindhoven", Group.KIHIVO, Hue.EZUST)
@@ -110,7 +108,7 @@ object Board {
         club("ROM", "Roma", Group.AGYU, Hue.LILA),
         club("BEN", "Benfica", Group.AGYU, Hue.LILA),
         club("SCP", "Sporting CP", Group.AGYU, Hue.LILA),
-        hir(),
+        transfer(),
         club("POR", "Porto", Group.AGYU, Hue.LILA),
         wheel(),
         club("RBL", "RB Leipzig", Group.AGYU, Hue.ROZSA),
@@ -120,7 +118,7 @@ object Board {
         Field("KUPA", "Kupaeste", info = "Ha áthaladsz rajta vagy rálépsz, 50 milliót kapsz. Ha itt állsz meg, dobsz is egyet, és a tízszeresét kapod millióban."),
         club("JUV", "Juventus", Group.SZTAR, Hue.SARGA),
         club("MIL", "Milan", Group.SZTAR, Hue.SARGA),
-        derby(),
+        transfer(),
         club("NAP", "Napoli", Group.SZTAR, Hue.SARGA),
         club("TOT", "Tottenham", Group.SZTAR, Hue.SARGA),
         sponsor(),

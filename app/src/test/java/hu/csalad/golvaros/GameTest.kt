@@ -308,7 +308,6 @@ class GameTest {
     @Test
     fun botGamesAlwaysFinish() {
         val phases = mutableSetOf<Phase>()
-        val cards = mutableSetOf<Card>()
         val prizes = mutableSetOf<Prize>()
         val crazies = mutableSetOf<Crazy>()
         val phrases = Phrases(java.io.File("src/main/assets/mondatok.txt").readLines())
@@ -332,7 +331,6 @@ class GameTest {
                     break
                 }
                 phases += game.phase
-                game.card?.let { cards += it }
                 game.wheel?.let { prizes += it.prize }
                 game.crazy?.let { crazies += it }
                 val before = game
@@ -369,7 +367,6 @@ class GameTest {
         spoken.shuffled(Random(5)).take(45).forEach { println("MONDAT $it") }
         println("HIANYZO_FAZIS ${Phase.entries.toSet() - phases}")
         assertEquals(emptySet<Phase>(), Phase.entries.toSet() - phases - setOf(Phase.LOBBY, Phase.OVER, Phase.SELL))
-        assertEquals(Card.entries.toSet(), cards)
         assertEquals(Prize.entries.toSet(), prizes)
         assertEquals(Crazy.entries.toSet(), crazies)
     }
@@ -567,7 +564,7 @@ class GameTest {
             .copy(owners = mapOf("AJA" to 0), turn = 1, round = 5)
         fun at(level: Int) = g.copy(levels = mapOf("AJA" to level))
         assertEquals(listOf(3, 3, 4, 5, 5, 6), listOf(0, ARENA, FULL_SEATS, TEMPLE, CITY, GALACTIC).map { at(it).power(aja) })
-        assertEquals(listOf(900, 910, 920), listOf(FULL_SEATS, TEMPLE, CITY).map { Rules.endTurn(at(it)).players[0].money / 2 })
+        assertEquals(listOf(900, 910, 910, 920), listOf(FULL_SEATS, ROOF, TEMPLE, CITY).map { Rules.endTurn(at(it)).players[0].money / 2 })
         // A legfelső szintről nincs tovább
         assertTrue(at(MAX_LEVEL).copy(turn = 0).upgradable().isEmpty())
         // A teljes út ára a klub árának 17 és félszerese
@@ -1027,7 +1024,7 @@ class GameTest {
                 starCount += Board.clubs.keys.count { game.hasStar(it) }
                 temples += game.levels.values.count { it >= 11 }
                 topTicket += game.players.maxOf { it.stats.bestTicket }
-                if (withTemple >= 0 && game.templesOf(game.ranking().first()).isNotEmpty()) templeWins++
+                if (withTemple >= 0 && game.sponsored(game.ranking().first()).isNotEmpty()) templeWins++
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
