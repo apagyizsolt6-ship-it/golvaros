@@ -7,7 +7,7 @@ val levelNames = listOf(
 )
 val chapterNames = listOf("A kezdetek", "A stadion", "A szurkolók", "A luxus", "A legenda")
 
-/** Aranygólnál előny. */
+/** Tizenegyesnél előny. */
 const val SECTORS = 4
 /** Innentől igazolható sztár, és ettől számít arénának. */
 const val ARENA = 5
@@ -28,8 +28,8 @@ const val PALACE = 13
 const val GALACTIC = 14
 const val MAX_LEVEL = GALACTIC
 
-/** A szektorokkal épült klub esélye az aranygólra. */
-const val FANS_CHANCE = 0.70
+/** Ennyivel erősebb tizenegyesnél, akinek a szurkolói szektorokból buzdítanak. */
+const val FANS_EDGE = 0.4f
 
 /** Ennyi körönként fizet a névadó szponzor a Focitemplomoknak, a klub árát. */
 const val NAMING_EVERY = 5
@@ -87,7 +87,7 @@ fun perk(level: Int): String = when (level) {
     1 -> "Dupla jegyár"
     2 -> "Három oldalon lelátó"
     3 -> "Kigyúltak a reflektorok"
-    SECTORS -> "Aranygólnál 70% eséllyel te lövöd"
+    SECTORS -> "Tizenegyesnél a szurkolóid segítenek"
     ARENA -> "Jöhet a sztárigazolás!"
     FIRST_SEATS -> "A sztárod nem sérülhet meg"
     HALF_FULL -> "Jönnek a szurkolók"

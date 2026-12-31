@@ -16,20 +16,32 @@ data class Scene(val min: Int, val beat: Beat, val home: Boolean, val star: Bool
  * ezért mindenhol ugyanaz a meccs látszik.
  */
 @Serializable
-data class Match(val seq: Int, val scenes: List<Scene>) {
+data class Match(
+    val seq: Int, val scenes: List<Scene>,
+    /** Ha a meccset tizenegyes dönti el, ennyi jelenet látszik előtte; különben -1. */
+    val reel: Int = -1,
+    /** A párbaj végeredménye, hazai és vendég gólok. */
+    val pens: List<Int> = emptyList(),
+    /** Meccs közbeni tizenegyes a végén: a hazaiak (true) vagy a vendégek kapják. */
+    val spot: Boolean? = null
+) {
+    /** A tizenegyesekig tartó része, amit film mutat. */
+    val film: List<Scene> get() = if (reel < 0) scenes else scenes.take(reel)
+    val shootout: Boolean get() = pens.isNotEmpty()
+
     fun score(home: Boolean, upTo: Int = scenes.size): Int {
         val own = scenes.take(upTo).filter { it.home == home }.map { it.beat }
         return own.count { it == Beat.GOAL || it == Beat.GOLDEN }
     }
 
-    val homeWon: Boolean get() = score(true) > score(false)
-    val golden: Boolean get() = scenes.last().beat == Beat.GOLDEN
+    val homeWon: Boolean
+        get() = (score(true) - score(false)).let { if (it == 0 && shootout) pens[0] > pens[1] else it > 0 }
 
     /** A jelenet kezdete a lejátszás elejétől, ezredmásodpercben. */
     fun startOf(index: Int): Long =
         INTRO + scenes.subList(0, index).sumOf { millis(it.beat) }
 
-    val millis: Long get() = startOf(scenes.size) + ENDING
+    val millis: Long get() = startOf(film.size) + ENDING
 
     companion object {
         const val INTRO = 3_600L
@@ -56,19 +68,6 @@ data class Match(val seq: Int, val scenes: List<Scene>) {
             return if (difference >= 0) better else 1 - better
         }
 
-        /** Az aranygól esélye: a Gólvágó csapata legalább 65%, a szektoros aréna csapata legalább 70%. */
-        private fun goldenChance(difference: Int, home: Int?, away: Int?, homeFans: Boolean, awayFans: Boolean): Double {
-            val base = chance(difference)
-            fun edge(star: Int?, fans: Boolean) = if (fans) FANS_CHANCE else if (star == SCORER) GOLDEN_CHANCE else 0.0
-            val ours = edge(home, homeFans)
-            val theirs = edge(away, awayFans)
-            return when {
-                ours > theirs -> maxOf(base, ours)
-                theirs > ours -> minOf(base, 1 - theirs)
-                else -> base
-            }
-        }
-
         /** Lőheti-e a sztár: a Gólvágó gyakrabban. */
         private fun byStar(star: Int?, random: Random): Boolean = when (star) {
             SCORER -> random.nextInt(10) < 6
@@ -76,30 +75,30 @@ data class Match(val seq: Int, val scenes: List<Scene>) {
             else -> false
         }
 
-        fun play(
-            seq: Int, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null,
-            homeFans: Boolean = false, awayFans: Boolean = false
-        ): Match {
-            val golden = random.nextInt(5) == 0
-            val homeWins = random.nextDouble() <
-                (if (golden) goldenChance(difference, homeStar, awayStar, homeFans, awayFans) else chance(difference))
-            val (won, lost) = if (golden) listOf(0 to 0, 1 to 1, 1 to 1, 2 to 2).random(random)
-            else listOf(1 to 0, 2 to 0, 2 to 1, 2 to 1, 3 to 1, 3 to 2, 4 to 1).random(random)
+        fun play(seq: Int, difference: Int, random: Random, homeStar: Int? = null, awayStar: Int? = null): Match {
+            // Minden ötödik meccs döntetlen, és néhányban a végén tizenegyest ítél a bíró
+            val kind = random.nextInt(20)
+            val better = random.nextDouble() < chance(difference)
+            val spot = better.takeIf { kind in 4..6 }
+            // A tizenegyes előtt vagy döntetlen az állás, vagy épp a rúgó csapat van hátrányban
+            val behind = spot != null && random.nextBoolean()
+            val leader = if (behind) !better else better
+            val (won, lost) = when {
+                behind -> listOf(1 to 0, 2 to 1, 2 to 1, 3 to 2)
+                kind < 7 -> listOf(0 to 0, 1 to 1, 1 to 1, 2 to 2)
+                else -> listOf(1 to 0, 2 to 0, 2 to 1, 2 to 1, 3 to 1, 3 to 2, 4 to 1)
+            }.random(random)
             val beats = mutableListOf<Pair<Beat, Boolean>>()
-            repeat(won) { beats += Beat.GOAL to homeWins }
-            repeat(lost) { beats += Beat.GOAL to !homeWins }
+            repeat(won) { beats += Beat.GOAL to leader }
+            repeat(lost) { beats += Beat.GOAL to !leader }
             repeat(maxOf(2, 5 - beats.size)) {
                 beats += listOf(Beat.CHANCE, Beat.SAVE, Beat.POST, Beat.CARD).random(random) to random.nextBoolean()
             }
-            val minutes = (3..89).shuffled(random).take(beats.size).sorted()
+            val minutes = (3..88).shuffled(random).take(beats.size).sorted()
             val scenes = beats.shuffled(random).mapIndexed { i, (beat, home) ->
                 Scene(minutes[i], beat, home, beat == Beat.GOAL && byStar(if (home) homeStar else awayStar, random))
             }
-            val winner = if (homeWins) homeStar else awayStar
-            return Match(
-                seq,
-                if (golden) scenes + Scene(random.nextInt(91, 116), Beat.GOLDEN, homeWins, winner == SCORER) else scenes
-            )
+            return Match(seq, scenes, if (kind < 7) scenes.size else -1, spot = spot)
         }
     }
 }

@@ -54,6 +54,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import hu.csalad.golvaros.game.*
 import kotlin.random.Random
 
 class GameTest {
@@ -62,6 +63,13 @@ class GameTest {
     }
 
     private fun game(phase: Phase, vararg players: Player) = Game(phase = phase, players = players.toList())
+
+    /** Lejátssza a hátralévő tizenegyeseket, mintha mindkét oldalon gép rúgna. */
+    private fun Game.kicks(random: Random): Game {
+        var g = this
+        while (g.phase == Phase.PENALTY) g = Rules.aim(g, g.aimers().first(), Kicker.guess(random), random)
+        return g
+    }
 
     @Test
     fun boardHas50Clubs() {
@@ -226,14 +234,14 @@ class GameTest {
             val club = g.derbyClubs(0).maxBy { c -> g.power(c) }.code
             seen += club
             assertEquals(listOf("BAR"), g.derbyClubs(1).map { c -> c.code })
-            g = Rules.reply(Rules.challenge(g, club, 1), "BAR", Random(it)).copy(phase = Phase.DERBY, turn = 0)
+            g = Rules.reply(Rules.challenge(g, club, 1), "BAR", Random(it)).kicks(Random(it)).copy(phase = Phase.DERBY, turn = 0)
         }
         assertEquals(setOf("RMA", "HON", "FTC"), seen.take(3).toSet())
         assertEquals(setOf("RMA", "HON", "FTC"), seen.drop(3).toSet())
         // Pihenő klubbal nem lehet kihívni, de a Nagydöntőre igen
         val rest = g.copy(players = g.players.mapIndexed { i, p -> if (i == 0) p.copy(used = setOf("RMA")) else p })
         assertTrue(runCatching { Rules.challenge(rest, "RMA", 1) }.isFailure)
-        val final = Rules.grand(rest.copy(phase = Phase.GRAND), 1, Random(1), "RMA")
+        val final = Rules.grand(rest.copy(phase = Phase.GRAND), 1, Random(1), "RMA").kicks(Random(1))
         assertEquals(setOf("RMA"), final.players[0].used)
     }
 
@@ -274,8 +282,8 @@ class GameTest {
     fun eternalDerbyPaysDouble() {
         val g = game(Phase.DERBY, Player("a", "A", 0, money = 0), Player("b", "B", 1, money = 0))
             .copy(owners = mapOf("UTE" to 0, "FTC" to 1))
-        val end = Rules.reply(Rules.challenge(g, "UTE", 1), "FTC", Random(1))
-        val golden = if (end.derby!!.match!!.golden) 10 else 0
+        val end = Rules.reply(Rules.challenge(g, "UTE", 1), "FTC", Random(1)).kicks(Random(1))
+        val golden = if (end.derby!!.match!!.shootout) 10 else 0
         assertTrue(end.derby!!.eternal)
         assertEquals(million(60 + golden), end.players.sumOf { it.money })
         assertEquals(1, end.players.sumOf { it.stats.eternal.values.sum() })
@@ -586,6 +594,7 @@ class GameTest {
     fun imreKnowsEveryTicketPrice() {
         val files = java.io.File("src/main/assets/imre").list()!!.toSet()
         val prices = Board.clubs.values.flatMap { club -> (0..MAX_LEVEL).flatMap { l -> ticket(club, l).let { t -> if (l < ARENA) listOf(t) else listOf(t, t * 3 / 2) } } }
+            .flatMap { listOf(it, maxOf(it + 1, (it * 6 / 5 + 1) / 2 * 2)) }
         val missing = prices.flatMap { listOf(it, it * 2) }.toSet().map { "Az ára ${money(it).removeSuffix(" M")} millió!" }.filter { Phrases.clip(it) + ".ogg" !in files }
         assertTrue("$missing", missing.isEmpty())
     }
@@ -624,17 +633,18 @@ class GameTest {
         repeat(100) { seed ->
             val asked = Rules.challenge(derbyGame(), "RMA", 1)
             assertEquals(1, asked.actor)
-            val g = Rules.reply(asked, "HON", Random(seed))
+            val g = Rules.reply(asked, "HON", Random(seed)).kicks(Random(seed))
             val derby = g.derby!!
             val match = derby.match!!
             val home = match.score(true)
             val away = match.score(false)
-            assertTrue(home != away)
-            val prize = if (match.golden) 140 else 130
-            assertEquals(million(if (home > away) prize else 100), g.players[0].money)
-            assertEquals(million(if (home > away) 100 else prize), g.players[1].money)
-            assertTrue(match.millis in 15_000L..42_000L)
-            assertTrue("${derby.millis}", derby.millis in 30_000L..35_500L)
+            assertTrue(home != away || match.shootout)
+            assertEquals(match.reel >= 0, g.kick != null)
+            val prize = if (match.shootout) 140 else 130
+            assertEquals(million(if (match.homeWon) prize else 100), g.players[0].money)
+            assertEquals(million(if (match.homeWon) 100 else prize), g.players[1].money)
+            assertTrue(match.millis in 12_000L..42_000L)
+            assertTrue("${derby.millis}", derby.millis in (if (match.reel < 0) 30_000L else 10_000L)..35_500L)
             assertEquals(Show.of(derby)!!.shots, Show.of(derby)!!.shots)
             assertTrue(!g.players[1].derbyBonus)
         }
@@ -659,16 +669,17 @@ class GameTest {
             }
             assertEquals(at, show.finale)
             assertTrue(show.shots.map { it.scene } == show.shots.map { it.scene }.sorted() && show.shots.size in 2..6)
-            assertEquals(1, show.shots.count { it.replays > 0 && match.scenes[it.scene].home == match.homeWon && match.scenes[it.scene].goal }.coerceAtMost(1))
-            assertTrue(derby.classicStart(match.scenes.size) + Match.ENDING <= derby.millis)
+            if (match.reel < 0) assertEquals(1, show.shots.count { it.replays > 0 && match.film[it.scene].home == match.homeWon && match.film[it.scene].goal }.coerceAtMost(1))
+            assertTrue(derby.classicStart(match.film.size) + (if (match.reel < 0) Match.ENDING else 0L) <= derby.millis)
             // A régi megjelenítésben is marad idő minden jelenetre
-            match.scenes.indices.forEach {
+            match.film.indices.forEach {
                 val gap = derby.classicStart(it + 1) - derby.classicStart(it)
-                assertTrue("$gap", gap >= if (match.scenes[it].beat == Beat.CARD) 1_300 else 2_200)
+                assertTrue("$gap", match.reel >= 0 || gap >= if (match.film[it].beat == Beat.CARD) 1_300 else 2_200)
             }
-            lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
+            assertEquals(match.reel >= 0, show.open)
+            if (match.reel < 0) lengths.getOrPut(show.big) { mutableListOf() } += derby.millis
         }
-        assertEquals(Play.entries.toSet(), plays)
+        assertEquals(Play.entries.toSet() - Play.PENALTY, plays)
         println("RANGADO rovid ${lengths[false]!!.min()}..${lengths[false]!!.max()} atlag ${lengths[false]!!.average()} nagy ${lengths[true]!!.min()}..${lengths[true]!!.max()} atlag ${lengths[true]!!.average()}")
         assertTrue(lengths[false]!!.all { it in 30_000L..35_500L })
         assertTrue(lengths[true]!!.all { it in 50_000L..69_000L })
@@ -693,11 +704,6 @@ class GameTest {
         val signed = Rules.hire(home, "HON", 0)
         assertEquals(listOf(0), signed.staffOf("HON"))
         assertTrue(signed.phase != Phase.TRANSFER && !signed.hireOne && signed.hireClub == null)
-        // Az 5. körben a lépés után mindenki igazolhat egyet, de csak egyszer
-        val window = Rules.done(home.copy(round = 5))
-        assertEquals(Phase.TRANSFER, window.phase)
-        assertEquals(2, window.hireable().size)
-        assertTrue(Rules.done(window).phase != Phase.TRANSFER)
     }
 
     @Test
@@ -734,11 +740,27 @@ class GameTest {
 
     @Test
     fun strongerTeamWinsMoreOften() {
-        listOf(0 to 50, 1 to 65, 2 to 77, 3 to 87, 5 to 93, -2 to 23).forEach { (difference, percent) ->
+        val wins = listOf(-2, 0, 1, 2, 3, 5).map { difference ->
             val random = Random(1)
-            val won = (0 until 20_000).count { Match.play(1, difference, random).homeWon }
-            assertTrue("$difference: $won", won / 200.0 in percent - 2.0..percent + 2.0)
+            var open = 0
+            val won = (0 until 20_000).count {
+                val m = Match.play(1, difference, random)
+                if (m.reel < 0) return@count m.homeWon
+                open++
+                val edge = (difference / 3f).coerceIn(-1f, 1f)
+                fun goal(home: Boolean) = Kicker.kick(1, home, true, Kicker.guess(random), Kicker.guess(random), if (home) edge else -edge, if (home) -edge else edge, random).goal
+                val spot = m.spot
+                val gap = m.score(true) - m.score(false) + (if (spot != null && goal(spot)) (if (spot) 1 else -1) else 0)
+                if (gap != 0) return@count gap > 0
+                var duel = Duel(false, true)
+                while (!duel.decided) duel = duel.copy(home = !duel.home, kicks = duel.kicks + Kick(1, duel.home, Aim(0f, 0f), Aim(0f, 0f), if (goal(duel.home)) Beat.GOAL else Beat.SAVE, false))
+                duel.goals(true) > duel.goals(false)
+            }
+            println("ESELY $difference: ${won / 200} tizenegyessel ${open / 200}%")
+            won / 200
         }
+        assertEquals(wins.sorted(), wins)
+        assertTrue(wins[0] in 18..34 && wins[1] in 48..52 && wins[3] in 66..82 && wins[5] in 82..95)
     }
 
     @Test
@@ -755,7 +777,7 @@ class GameTest {
             assertEquals(setOf("FTC", "MTK"), g.derbyClubs(1).map { c -> c.code }.toSet())
             assertEquals(listOf(1 - by), g.rivals())
             val codes = listOf("HON", "MTK")
-            val next = Rules.reply(Rules.challenge(g, codes[by], 1 - by), codes[1 - by], Random(it))
+            val next = Rules.reply(Rules.challenge(g, codes[by], 1 - by), codes[1 - by], Random(it)).kicks(Random(it))
             assertEquals(5, next.round)
             assertEquals(0, next.turn)
             assertTrue(next.clash == null)
@@ -770,38 +792,161 @@ class GameTest {
 
     @Test
     fun starsNeedAnArenaAndGetTired() {
-        val start = game(Phase.TRANSFER, Player("a", "A", 0, money = million(400)), Player("b", "B", 1, money = million(100)))
-            .copy(owners = mapOf("BAR" to 0, "DEB" to 0, "RMA" to 1), levels = mapOf("BAR" to ARENA), hireOne = true)
-        assertEquals(listOf("BAR"), start.starable().map { it.code })
+        val lots = listOf(Lot(Ware.STAR, StarRef("BAR", 0)), Lot(Ware.STAR, StarRef("RMA", 1)), Lot(Ware.PLAYER, kind = 2), Lot(Ware.COACH, kind = Coach.MOTIVATOR.ordinal), Lot(Ware.TALENT))
+        val start = game(Phase.UPGRADE, Player("a", "A", 0, money = million(400)), Player("b", "B", 1, money = million(100)))
+            .copy(owners = mapOf("BAR" to 0, "DEB" to 0, "RMA" to 1), levels = mapOf("BAR" to ARENA), market = lots)
+        assertEquals(listOf("BAR"), start.lotClubs(lots[0]).map { it.code })
         val bar = Board.clubs.getValue("BAR")
-        val g = Rules.signStar(start, "BAR", 0)
+        val g = Rules.sign(start, 0, "BAR")
         assertEquals("Yamal", g.starName("BAR"))
-        assertEquals(listOf("Szendrei", "Kocsis"), starsOf("DEB"))
         assertEquals(million(250), g.players[0].money)
-        assertEquals(11, g.power(bar))
+        // A hazatérő sztár eggyel erősebb, és egy körben csak egyszer lehet igazolni
+        assertEquals(12, g.power(bar))
         assertEquals(million(144), g.ticketOf(bar))
-        // A Gólvágó a meccs után pihen egyet, a Vezér nem
-        fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0, players = state.players.map { it.copy(used = emptySet()) }), "BAR", 1), "RMA", Random(3))
+        assertTrue(g.signed && !g.canDeal && g.market[0].sold == 0 && g.signing!!.after == 12)
+        fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0, players = state.players.map { it.copy(used = emptySet()) }), "BAR", 1), "RMA", Random(3)).kicks(Random(3))
         val once = play(g)
         assertEquals(0, once.derby!!.star)
+        assertEquals("Yamal", once.derby!!.starName)
         assertEquals(6, once.power(bar))
-        val twice = play(once)
-        assertEquals(null, twice.derby!!.star)
-        assertEquals(11, twice.power(bar))
-        val leader = Rules.signStar(once.copy(phase = Phase.TRANSFER, turn = 0, hireOne = true), "BAR", 1)
+        assertEquals(12, play(once).power(bar))
+        // A Motivátor sztárja nem pihen
+        assertEquals(12, play(g.copy(coaches = mapOf("BAR" to Coach.MOTIVATOR))).power(bar))
+        // Idegen klub Vezére a régi sztár helyére, akiért a bank a fél árát adja
+        val leader = Rules.sign(once.copy(phase = Phase.UPGRADE, turn = 0, signed = false), 1, "BAR")
         assertEquals(once.players[0].money - million(75), leader.players[0].money)
+        assertEquals("Bellingham", leader.starName("BAR"))
         assertEquals(10, play(leader).power(bar))
-        // A sérült sztár két körig nem játszik
         assertEquals(6, leader.copy(injured = mapOf("BAR" to leader.round + 2)).power(bar))
-        assertEquals(10, leader.copy(injured = mapOf("BAR" to leader.round - 1)).power(bar))
+        // A sztár átvihető a másik arénás klubhoz, és a fáradtsága is vele megy
+        val two = once.copy(phase = Phase.ROLL, turn = 0, levels = once.levels + ("DEB" to ARENA))
+        val moved = Rules.moveStar(two, "BAR", "DEB")
+        assertEquals("Yamal", moved.starName("DEB"))
+        assertTrue("BAR" !in moved.stars && "DEB" in moved.tired && moved.moved)
+        assertEquals(7, moved.copy(tired = emptySet()).power(Board.clubs.getValue("DEB")))
         assertTrue(Board.clubs.keys.all { starsOf(it).toSet().size == 2 })
+    }
+
+    @Test
+    fun coachesAndRolesHelp() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(500)), Player("b", "B", 1))
+            .copy(owners = mapOf("FTC" to 0, "HON" to 1), market = listOf(Lot(Ware.COACH, kind = 0), Lot(Ware.PLAYER, kind = 1)))
+        val ftc = Board.clubs.getValue("FTC")
+        val coach = Rules.sign(g, 0, "FTC")
+        assertEquals(million(455), coach.players[0].money)
+        assertEquals(listOf(2, 4), listOf(false, true).map { coach.derbyPower(ftc, 0, it) })
+        assertEquals(listOf(3, 4), listOf(false, true).map { Rules.sign(g, 1, "FTC").derbyPower(ftc, 0, it) })
+        // Teljes keret: három játékos és az összeszokottság
+        assertEquals(6, g.copy(staff = mapOf("FTC" to listOf(0, 1, 2))).power(ftc))
+        assertEquals(million(2) * 6 / 5 / 2 * 2 + 1, g.copy(coaches = mapOf("FTC" to Coach.UZLETEMBER)).ticketOf(ftc))
+        // Az IGAZ mezőn minden féláron van
+        assertEquals(million(45) / 2, g.copy(sale = true).lotPrice(g.market[0]))
+        val full = g.copy(owners = listOf("FTC", "MTK", "VAS", "DEB").associateWith { 0 }, coaches = listOf("MTK", "VAS", "DEB").associateWith { Coach.TANAR })
+        assertEquals(setOf("MTK", "VAS", "DEB"), full.lotClubs(full.market[0]).map { it.code }.toSet())
+    }
+
+    @Test
+    fun talentGrowsIntoAStar() {
+        var g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(500)), Player("b", "B", 1))
+            .copy(settings = Settings(30), owners = mapOf("FTC" to 0, "HON" to 1), market = listOf(Lot(Ware.TALENT)))
+        g = Rules.sign(g, 0, "FTC", "Réka#1:", true)
+        assertEquals("Réka", g.talents.single().name)
+        assertEquals(million(490), g.players[0].money)
+        val ftc = Board.clubs.getValue("FTC")
+        val powers = mutableListOf<Int>()
+        repeat(9) { g = Rules.endTurn(g.copy(phase = Phase.UPGRADE, turn = 1)); powers += g.power(ftc) }
+        assertEquals(listOf(2, 2, 3, 3, 3, 4, 4, 4, 7), powers)
+        assertTrue(g.hasStar("FTC") && g.ace("FTC")!!.own && g.signing!!.name == "Réka")
+        // Cserébe is adható, a klub eladásakor pedig a gazdájánál marad
+        val away = Rules.answer(Rules.offer(g.copy(phase = Phase.ROLL, turn = 0, traded = false), Trade(1, "#1", null, -million(10))), true)
+        assertEquals(1, away.talents.single().owner)
+        assertEquals("HON", away.talents.single().club)
+        val sold = Rules.sell(g.copy(phase = Phase.SELL, turn = 0, due = Due(million(5), null, "x")), "FTC")
+        assertEquals(0, sold.talents.single().owner)
+        assertEquals(null, sold.talents.single().club)
+        assertEquals(million(60), Rules.sellTalent(g.copy(phase = Phase.ROLL, turn = 0), 1).players[0].money - g.players[0].money)
+        // A gólja számít az év felfedezettjéhez
+        val scored = g.copy(talents = g.talents.map { it.copy(goals = 3) })
+        assertEquals("Réka, 3 gól", scored.awards().first { it.title == "Az év felfedezettje" }.text)
+    }
+
+    @Test
+    fun secretAuctionGoesToTheHighestBid() {
+        val stars = listOf(StarRef("BAR", 0), StarRef("ROM", 0), StarRef("RMA", 0))
+        val g = game(Phase.AUCTION, Player("a", "A", 0, money = million(500)), Player("b", "B", 1, money = million(300)), Player("c", "C", 2))
+            .copy(owners = mapOf("FTC" to 0, "BAR" to 1, "HON" to 2), levels = mapOf("FTC" to ARENA, "BAR" to ARENA), auction = Auction(1, stars, mapOf(2 to listOf(0, 0, 0))))
+        assertEquals(listOf(0, 1), g.bidders())
+        assertTrue(runCatching { Rules.bid(g, 0, listOf(million(74), 0, 0)) }.isFailure)
+        assertTrue(runCatching { Rules.bid(g, 1, listOf(million(200), million(120), 0)) }.isFailure)
+        val one = Rules.bid(g, 1, listOf(million(100), million(60), 0))
+        assertEquals(Phase.AUCTION, one.phase)
+        // Egyenlő ajánlatnál a szegényebb nyer; akinek egy arénája van, egy sztárt vihet
+        val end = Rules.bid(one, 0, listOf(million(100), million(50), 0))
+        assertEquals(Phase.ROLL, end.phase)
+        assertEquals(listOf(1, 0, null), end.auction!!.winners)
+        assertEquals(listOf("BAR", "FTC", null), end.auction!!.clubs)
+        assertEquals(listOf(450, 200), end.players.take(2).map { it.money / 2 })
+        assertEquals(stars[1], end.starOf("FTC"))
+        // A határidőnap az 5. kör elején nyílik, ha van kinek licitálnia
+        val before = g.copy(phase = Phase.UPGRADE, auction = null, turn = 2, round = 4)
+        assertEquals(Phase.AUCTION, Rules.endTurn(before).phase)
+        assertEquals(Phase.ROLL, Rules.endTurn(before.copy(levels = emptyMap())).phase)
+        assertEquals(Phase.ROLL, Rules.endTurn(before.copy(round = 5)).phase)
+    }
+
+    @Test
+    fun penaltiesAreTakenByThePlayers() {
+        val random = Random(4)
+        var spots = 0
+        var duels = 0
+        repeat(300) { seed ->
+            var g = Rules.reply(Rules.challenge(derbyGame(), "RMA", 1), "HON", Random(seed))
+            val open = g.phase == Phase.PENALTY
+            assertEquals(open, g.derby!!.match!!.reel >= 0)
+            if (!open) return@repeat
+            assertEquals(million(200), g.players.sumOf { it.money })
+            if (g.duel!!.spot) spots++ else duels++
+            while (g.phase == Phase.PENALTY) {
+                assertEquals(setOf(g.shooter, g.goalie), setOf(0, 1))
+                val later = Rules.aim(g, g.goalie, Kicker.guess(random), random)
+                assertEquals(listOf(g.shooter), later.aimers())
+                val before = g
+                g = Rules.aim(later, later.shooter, Kicker.guess(random), random)
+                val time = Timeline(before, g)
+                assertTrue(time.kick != null && time.derby == null && time.end >= KICK_MILLIS)
+                assertEquals(g.duel!!.over, time.won)
+            }
+            val match = g.derby!!.match!!
+            assertEquals(million(if (match.shootout) 240 else 230), g.players.sumOf { it.money })
+        }
+        assertTrue("$spots $duels", spots > 20 && duels > 35)
+        // Az üres kapuba gól, a kapus kezébe védés, mellé pedig mellé
+        fun kick(z: Float, h: Float, kz: Float) = Kicker.kick(1, true, false, Aim(z, h), Aim(kz, h), 0f, 0f, Random(1)).beat
+        assertEquals(listOf(Beat.GOAL, Beat.SAVE, Beat.CHANCE), listOf(kick(-2.5f, 1f, 3f), kick(-2.5f, 1f, -2.5f), kick(-4.1f, 1f, 3f)))
+        // Erősebb csapat, csatár és mester: pontosabb lövés
+        val g = Rules.reply(Rules.challenge(derbyGame().copy(coaches = mapOf("RMA" to Coach.TIZENEGYES)), "RMA", 1), "HON", Random(1))
+        assertEquals(1f + ROLE_EDGE + MASTER_EDGE, g.edge(true, true), 0.001f)
+        assertEquals(-1f, g.edge(false, false), 0.001f)
+    }
+
+    @Test
+    fun marketAlwaysHasFiveCards() {
+        var g = Rules.start(Game(players = players(3), settings = Settings(60)), Random(1))
+        repeat(40) {
+            assertEquals(listOf(Ware.STAR, Ware.STAR, Ware.PLAYER, Ware.COACH, Ware.TALENT), g.market.map { it.ware })
+            assertTrue(g.market[0].star!!.price < million(80) && g.market[1].star!!.price >= million(80))
+            val round = g.round
+            while (g.round == round) g = Bot.step(g, BotLevel.HARD, Random(it))
+        }
+        val taken = g.stars.keys.map { g.starOf(it) }
+        assertEquals(taken.size, taken.toSet().size)
     }
 
     @Test
     fun threeWinsInARowPayExtra() {
         val g = derbyGame().let { d -> d.copy(players = d.players.map { it.copy(streak = 2) }) }
-        val end = Rules.reply(Rules.challenge(g, "RMA", 1), "HON", Random(1))
-        val golden = if (end.derby!!.match!!.golden) 10 else 0
+        val end = Rules.reply(Rules.challenge(g, "RMA", 1), "HON", Random(1)).kicks(Random(1))
+        val golden = if (end.derby!!.match!!.shootout) 10 else 0
         assertEquals(million(200 + 30 + 50 + golden), end.players.sumOf { it.money })
         assertEquals(listOf(0, 0), end.players.map { it.streak })
     }
@@ -865,7 +1010,7 @@ class GameTest {
                     if (old.phase != Phase.UPGRADE && game.phase == Phase.UPGRADE) chances++
                     if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 11 && game.levels.values.count { it >= 11 } == 1) { firstTemple += game.round; withTemple++ } } }
                     game.players.forEachIndexed { i, p -> if (p.stats.tickets - old.players[i].stats.tickets >= million(100)) big++ }
-                    if (old.phase == Phase.DERBY_REPLY && game.derby?.match != null) {
+                    if (old.phase == Phase.DERBY_REPLY && game.derby?.match?.let { it.reel < 0 } == true) {
                         val d = game.derby!!
                         val diff = old.power(Board.clubs.getValue(d.club)) - old.power(Board.clubs.getValue(d.rivalClub!!))
                         matches++
@@ -878,7 +1023,7 @@ class GameTest {
                     val c = Board.clubs.getValue(code)
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
-                starCount += game.stars.size
+                starCount += Board.clubs.keys.count { game.hasStar(it) }
                 temples += game.levels.values.count { it >= 11 }
                 topTicket += game.players.maxOf { it.stats.bestTicket }
                 if (withTemple >= 0 && game.templesOf(game.ranking().first()).isNotEmpty()) templeWins++
@@ -916,7 +1061,7 @@ class GameTest {
         val hired = Rules.hire(g, "FTC", 2)
         assertEquals(3, hired.power(Board.clubs.getValue("FTC")))
         assertEquals(million(97), hired.players[0].money)
-        assertEquals(million(99), Rules.release(hired, "FTC", 2).players[0].money)
+        assertEquals(million(98), Rules.release(hired, "FTC", 2).players[0].money)
     }
 
     @Test

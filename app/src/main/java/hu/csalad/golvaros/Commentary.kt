@@ -14,7 +14,7 @@ import hu.csalad.golvaros.game.Scene
 import hu.csalad.golvaros.game.Show
 import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.isMilestone
-import hu.csalad.golvaros.game.starsOf
+import hu.csalad.golvaros.game.Ware
 import kotlin.random.Random
 
 /** A gólkiáltások és a síp helye egy mondat részei között. */
@@ -87,6 +87,8 @@ class Commentary private constructor(
         moving()
         business()
         derby()
+        penalty()
+        transfers()
         wheel()
         milestones()
         clash()
@@ -166,10 +168,6 @@ class Commentary private constructor(
             if (news.any { "Megvan a csere" in it }) say(0, "csere", true) else say(0, "kosar")
         }
         if (old.phase == Phase.TRANSFER && news.any { "igazolt:" in it }) say(0, "igazolt")
-        for ((code, star) in new.stars) if (old.stars[code] != star) {
-            say(0, "sztar", true, true, "j" to starsOf(code)[star], club(Board.clubs.getValue(code)))
-        }
-        if (new.phase == Phase.TRANSFER && new.windowDone && !old.windowDone) say(at, "igazolas_ablak", false, false, name(new.turn))
         for (code in new.trophies.keys - old.trophies.keys) say(at, "trofea", true, true, name(new.trophies.getValue(code)))
         if (news.any { "küldetést cserélt" in it }) say(0, "kuldetescsere", false, false, me)
     }
@@ -186,7 +184,7 @@ class Commentary private constructor(
         val home = Board.clubs.getValue(d.club)
         val away = Board.clubs.getValue(d.rivalClub ?: return)
         fun side(isHome: Boolean) = "ak" to Phrases.withArticle((if (isHome) home else away).name)
-        fun star(isHome: Boolean) = "j" to starsOf((if (isHome) home else away).code)[(if (isHome) d.star else d.rivalStar) ?: 0]
+        fun star(isHome: Boolean) = "j" to d.nameOf(isHome).orEmpty()
         val start = time.matchStart
         if (d.eternal && d.prize != FINAL_REWARD) say(
             start + 100, "orokrangado", true, true,
@@ -198,8 +196,7 @@ class Commentary private constructor(
         fun result(at: Long, scene: Scene) {
             val team = side(scene.home)
             when (scene.beat) {
-                Beat.GOAL -> if (scene.star) say(at, "gol_sztar", true, true, star(scene.home)) else say(at, "gol", true, true, team)
-                Beat.GOLDEN -> if (scene.star) say(at, "aranygol_sztar", true, true, star(scene.home)) else say(at, "aranygol", true, true)
+                Beat.GOAL, Beat.GOLDEN -> if (scene.star) say(at, "gol_sztar", true, true, star(scene.home)) else say(at, "gol", true, true, team)
                 Beat.CHANCE -> say(at, "melle")
                 Beat.SAVE -> say(at, "vedes")
                 Beat.POST -> say(at, "kapufa")
@@ -210,7 +207,7 @@ class Commentary private constructor(
         if (solid) {
             val show = Show.of(d) ?: return
             show.shots.forEach { shot ->
-                val scene = match.scenes[shot.scene]
+                val scene = match.film[shot.scene]
                 val at = start + shot.start
                 val hit = at + shot.hit
                 val event = KINDS[shot.play]
@@ -224,22 +221,71 @@ class Commentary private constructor(
                 if (shot.replays > 0) say(at + shot.length - shot.replays * Show.REPLAY, "ujra")
             }
             end = start + show.finale + 200
-            if (show.cup) say(start + show.finale + 3_600, "kupaemeles", true, true)
+            if (show.cup && !show.open) say(start + show.finale + 3_600, "kupaemeles", true, true)
         } else {
-            match.scenes.forEachIndexed { i, scene ->
+            match.film.forEachIndexed { i, scene ->
                 val at = start + d.classicStart(i)
                 if (scene.beat != Beat.CARD) say(at + 100, "tamad", false, false, side(scene.home), "s" to score(match, i))
                 result(if (scene.beat == Beat.CARD) at + 500 else at + Match.BUILD_UP, scene)
             }
-            end = start + d.classicStart(match.scenes.size) + 200
+            end = start + d.classicStart(match.film.size) + 200
         }
+        if (match.reel >= 0) {
+            say(end, if (match.spot != null) "tizenegyes_vegen" else "parbaj", true, true)
+            return
+        }
+        winner(end, match, d)
+    }
+
+    private fun winner(end: Long, match: Match, d: Derby) {
+        val home = Board.clubs.getValue(d.club)
+        val away = Board.clubs.getValue(d.rivalClub ?: return)
+        fun side(isHome: Boolean) = "ak" to Phrases.withArticle((if (isHome) home else away).name)
         val best = maxOf(match.score(true), match.score(false))
         val less = minOf(match.score(true), match.score(false))
         say(
-            end, "vege", true, false, side(match.homeWon), name(if (match.homeWon) d.by else d.rival),
+            end, if (match.shootout) "vege_parbaj" else "vege", true, false, side(match.homeWon), name(if (match.homeWon) d.by else d.rival),
             "s" to "${NUMBERS[best]} ${NUMBERS[less]}"
         )
         if (news.any { "Három győzelem sorban" in it }) say(end + 100, "sorozat", true)
+    }
+
+    /** A játékosok által rúgott tizenegyes eredménye. */
+    private fun penalty() {
+        val kick = time.kick ?: return
+        val d = new.derby ?: return
+        say(
+            time.landed + KICK_AT + flight(kick.ball.p),
+            when (kick.beat) {
+                Beat.GOAL, Beat.GOLDEN -> "pen_gol"
+                Beat.SAVE -> "vedes"
+                Beat.POST -> "kapufa"
+                else -> "pen_melle"
+            }, true, true
+        )
+        val match = d.match ?: return
+        if (time.won) winner(time.kickEnd + 200, match, d)
+        else if (kick.spot) say(time.kickEnd, "parbaj", true)
+        else if (new.duel?.sudden == true && old.duel?.sudden == false) say(time.kickEnd - 400, "hirtelen", true, true)
+    }
+
+    private fun transfers() {
+        time.signing?.let {
+            val club = Board.clubs[it.club] ?: return@let
+            val at = time.signingStart
+            when {
+                it.ware == Ware.STAR -> say(at, "sztar", true, true, "j" to it.name, club(club))
+                it.ware == Ware.COACH -> say(at, "edzo", true, false, club(club))
+                it.kind == 3 -> say(at, "sajat_sztar", true, true)
+                else -> say(at, "akademia", true)
+            }
+        }
+        if (new.phase == Phase.AUCTION && old.phase != Phase.AUCTION) say(time.end + 100, "licit", true, true)
+        time.auction?.let { a ->
+            val i = a.winners.indexOfFirst { it != null }
+            if (i < 0) say(time.auctionStart + time.tempo.auction * 3 / 4, "licit_senki", true)
+            else say(time.auctionStart + time.tempo.auction * 3 / 4, "licit_nyert", true, true, name(a.winners[i]!!), "j" to a.stars[i].name)
+        }
     }
 
     private fun score(match: Match, upTo: Int): String = "${NUMBERS[match.score(true, upTo)]} ${NUMBERS[match.score(false, upTo)]}"

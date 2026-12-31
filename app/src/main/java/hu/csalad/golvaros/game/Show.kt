@@ -25,6 +25,8 @@ data class Shot(
 class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
     val intro: Long = if (big) 11_500 else 3_600
     val weather: Weather
+    /** Igaz, ha a film után a játékosok rúgják a tizenegyest. */
+    val open: Boolean = match.reel >= 0
     val shots: List<Shot>
 
     /** Amikor a jelenetek után az ünneplés kezdődik. */
@@ -32,17 +34,18 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
     val millis: Long
 
     init {
-        val random = Random(match.seq * 7919L + match.scenes.sumOf { it.min } * 31L)
+        val random = Random(match.seq * 7919L + match.film.sumOf { it.min } * 31L)
         weather = when (random.nextInt(10)) { 0, 1 -> Weather.RAIN; 2 -> Weather.SNOW; else -> Weather.CLEAR }
-        val scenes = match.scenes
+        val scenes = match.film
         // A döntő gól: amivel a győztes végleg megelőzte a másikat
         val loser = minOf(match.score(true), match.score(false))
         var count = 0
-        val decisive = scenes.indices.first { i ->
+        // Ha tizenegyes dönt, a filmben még nincs döntő gól
+        val decisive = if (open) -1 else scenes.indices.first { i ->
             if (scenes[i].goal && scenes[i].home == match.homeWon) count++
             count == loser + 1
         }
-        val order = listOf(decisive) + scenes.indices.filter { it != decisive && scenes[it].goal } +
+        val order = listOf(decisive).filter { it >= 0 } + scenes.indices.filter { it != decisive && scenes[it].goal } +
             scenes.indices.filter { !scenes[it].goal }.shuffled(random)
         val picked = mutableListOf<Int>()
         var room = if (big) 40_500L else 25_300L
@@ -68,8 +71,8 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
             Shot(i, play, at, hitOf(s), lengthOf(s) + replays * REPLAY, replays, random.nextInt(JOYS)).also { at += it.length }
         }
         finale = at
-        val ending = if (cup) 8_000L else if (big) 6_500L else 3_400L
-        millis = maxOf(at + ending, if (big) 50_000L else 30_000L)
+        val ending = if (open) OPEN_END else if (cup) 8_000L else if (big) 6_500L else 3_400L
+        millis = if (open) at + ending else maxOf(at + ending, if (big) 50_000L else 30_000L)
     }
 
     private fun lengthOf(s: Scene): Long = hitOf(s) + when {
@@ -86,13 +89,16 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
 
     companion object {
         const val REPLAY = 2_800L
+        /** Ennyi ideig látszik, hogy tizenegyes jön. */
+        const val OPEN_END = 2_600L
         /** A gólörömök száma: hasalós és térdelős csúszás, babaringatás, csitítás, társak a nyakában, szaltó, repülő, tánc. */
         const val JOYS = 8
+        /** Tizenegyes nincs köztük: azt mindig a játékosok rúgják. */
         private val goalPlays = listOf(
-            Play.ATTACK, Play.FREE, Play.SOLO, Play.HEAD, Play.LONG, Play.CHIP, Play.PENALTY, Play.REBOUND, Play.SCISSORS
+            Play.ATTACK, Play.FREE, Play.SOLO, Play.HEAD, Play.LONG, Play.CHIP, Play.REBOUND, Play.SCISSORS
         )
         private val starPlays = setOf(Play.SCISSORS, Play.FREE, Play.SOLO, Play.LONG)
-        private val savePlays = listOf(Play.ATTACK, Play.PENALTY, Play.FREE, Play.HEAD, Play.LONG, Play.SCISSORS)
+        private val savePlays = listOf(Play.ATTACK, Play.FREE, Play.HEAD, Play.LONG, Play.SCISSORS)
         private val postPlays = listOf(Play.ATTACK, Play.FREE, Play.LONG, Play.HEAD, Play.SCISSORS)
         private val missPlays = listOf(Play.CHIP, Play.LINE, Play.ATTACK)
 
@@ -104,11 +110,15 @@ class Show(val match: Match, val big: Boolean, val cup: Boolean = false) {
 
 val Scene.goal: Boolean get() = beat == Beat.GOAL || beat == Beat.GOLDEN
 
+/** Egy tizenegyes: a nekifutástól az eredményig; a párbaj utolsó rúgása után ünneplés jön. */
+const val KICK_MILLIS = 5_000L
+const val WIN_MILLIS = 4_000L
+
 /** A rangadó hossza; a két megjelenítés ugyanaddig tart, hogy a telefonok együtt járjanak. */
 val Derby.millis: Long get() = Show.of(this)?.millis ?: 0L
 
 /** A régi rangadó jeleneteinek kezdete; a jelenetek közt szétosztja a különbséget, hogy ugyanaddig tartson. */
 fun Derby.classicStart(index: Int): Long {
     val m = match ?: return 0L
-    return m.startOf(index) + (millis - m.millis) * index / m.scenes.size
+    return m.startOf(index) + (millis - m.millis) * index / m.film.size
 }

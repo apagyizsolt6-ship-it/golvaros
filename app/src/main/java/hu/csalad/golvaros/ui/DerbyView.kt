@@ -29,7 +29,9 @@ import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.FINAL_REWARD
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Show
-import hu.csalad.golvaros.game.starsOf
+import hu.csalad.golvaros.game.Kick
+import hu.csalad.golvaros.game.Duel
+import hu.csalad.golvaros.game.Match
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.addJsonObject
@@ -78,11 +80,14 @@ fun derbyJob(before: Game, derby: Derby, prize: String, sound: Boolean): JsonObj
         put("finale", show.finale)
         put("total", show.millis)
         putJsonArray("score") { add(match.score(true)); add(match.score(false)) }
-        put("last", match.scenes.last().min)
+        put("last", match.film.lastOrNull()?.min ?: 90)
+        put("open", show.open)
+        put("openText", if (match.spot != null) "Tizenegyes a végén!" else "Döntetlen! Tizenegyespárbaj!")
+        put("spot", match.spot ?: true)
         put("prize", prize)
         putJsonArray("shots") {
             show.shots.forEach { shot ->
-                val scene = match.scenes[shot.scene]
+                val scene = match.film[shot.scene]
                 addJsonObject {
                     put("min", scene.min)
                     put("kind", shot.play.code)
@@ -99,18 +104,18 @@ fun derbyJob(before: Game, derby: Derby, prize: String, sound: Boolean): JsonObj
                 }
             }
         }
-        fun side(key: String, code: String, player: Int, star: Int?, kit: Pair<Int, Int>) = putJsonObject(key) {
+        fun side(key: String, code: String, player: Int, star: String?, kit: Pair<Int, Int>) = putJsonObject(key) {
             val club = Board.clubs.getValue(code)
             put("n", club.name)
             put("c", code)
             put("p", before.players[player].name)
-            put("w", before.derbyPower(club, player))
-            put("s", star?.let { starsOf(code)[it] }.orEmpty())
+            put("w", before.derbyPower(club, player, key == "b"))
+            put("s", star.orEmpty())
             put("pc", hex(before.players[player].look.bright.toArgb()))
             putJsonArray("k") { add(hex(kit.first)); add(hex(kit.second)) }
         }
-        side("a", derby.club, derby.by, derby.star, homeKit)
-        side("b", rival, derby.rival, derby.rivalStar, awayKit)
+        side("a", derby.club, derby.by, derby.starName, homeKit)
+        side("b", rival, derby.rival, derby.rivalStarName, awayKit)
     }
 }
 
@@ -183,10 +188,36 @@ object DerbyPage {
     private fun send(job: Pair<String, Long>) {
         val at = SystemClock.elapsedRealtime() - job.second
         web?.evaluateJavascript("(function(){try{var j=${job.first};j.at=$at;show(j);return 'ok'}catch(e){return 'baj'}})()") { if (it != "\"ok\"") fail() }
+        command()
+    }
+
+    /** A tizenegyesek utolsó parancsa; ha a lap később töltődik be, akkor kapja meg. */
+    private var order: Pair<String, Long>? = null
+
+    /** A [name] a lap függvénye: duel, rug vagy gyoz; a [start] óta eltelt idővel indul. */
+    fun run(name: String, data: JsonObject, start: Long) {
+        order = "$name(Object.assign($data,{at:%AT%}))" to start
+        if (ready && current != null) command()
+    }
+
+    private fun command() {
+        val (code, start) = order ?: return
+        val call = code.replace("%AT%", (SystemClock.elapsedRealtime() - start).coerceAtLeast(0).toString())
+        web?.evaluateJavascript("(function(){try{$call;return 'ok'}catch(e){return 'baj'}})()") { if (it != "\"ok\"") fail() }
+    }
+
+    /** A kapu négy sarka a képernyőn, a kép arányában; null, amíg a lap nem rajzolta ki. */
+    fun goal(use: (List<Float>?) -> Unit) {
+        val page = web
+        if (page == null || !ready) return use(null)
+        page.evaluateJavascript("(function(){var k=kapu();return k?k.join(','):''})()") { text ->
+            use(text.trim('"').split(',').mapNotNull { it.toFloatOrNull() }.takeIf { it.size == 8 })
+        }
     }
 
     fun show(job: Pair<String, Long>) {
         current = job
+        order = null
         if (ready) send(job)
     }
 
@@ -197,6 +228,7 @@ object DerbyPage {
     fun stop(job: Pair<String, Long>, context: Context) {
         if (current !== job) return
         current = null
+        order = null
         val old = web ?: return
         if (!ready) return
         old.evaluateJavascript("(function(){var r=speed();stop();return r})()") { text ->
@@ -233,4 +265,35 @@ fun DerbyOverlay(before: Game, derby: Derby, prize: String, sound: Boolean, star
         DerbyPage.show(job)
         onDispose { DerbyPage.stop(job, context) }
     }
+}
+
+/** Az állás a meccsen és a párbajban, például „1 : 1 (4 : 3)”. */
+fun scoreText(match: Match, duel: Duel?): String = "${match.score(true)} : ${match.score(false)}" +
+    (duel?.takeIf { !it.spot }?.let { " (${it.goals(true)} : ${it.goals(false)})" }.orEmpty())
+
+/** A tizenegyes képei a 3D-s lapnak: várakozás, a rúgás, és a párbaj végén az ünneplés. */
+fun waitJob(duel: Duel, match: Match): JsonObject = buildJsonObject {
+    put("home", duel.home)
+    putJsonArray("sc") { add(match.score(true)); add(match.score(false)) }
+}
+
+fun kickJob(kick: Kick, match: Match): JsonObject = buildJsonObject {
+    put("home", kick.home)
+    put("z", kick.ball.z)
+    put("h", kick.ball.h)
+    put("p", kick.ball.p)
+    put("kz", kick.keeper.z)
+    put("kh", kick.keeper.h)
+    put("beat", kick.beat.name)
+    put("joy", kick.seq * 3 % Show.JOYS)
+    putJsonArray("sc") { add(match.score(true)); add(match.score(false)) }
+}
+
+fun winJob(duel: Duel, match: Match, prize: String): JsonObject = buildJsonObject {
+    putJsonArray("pens") {
+        add(if (duel.spot) match.score(true) else duel.goals(true))
+        add(if (duel.spot) match.score(false) else duel.goals(false))
+    }
+    put("text", scoreText(match, duel))
+    put("prize", prize)
 }

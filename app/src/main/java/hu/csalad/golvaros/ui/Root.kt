@@ -400,7 +400,8 @@ fun SettingsEditor(settings: Settings, enabled: Boolean, onChange: (Settings) ->
 
 @Composable
 fun SignalSwitches(vm: GameViewModel) {
-    SwitchRow("Hang (sípszó)", vm.sound, true, vm::useSound)
+    SwitchRow("Hang (sípszó, meccs)", vm.sound, true, vm::useSound)
+    SwitchRow("Játékhangok (kocka, pénz, gól…)", vm.effects, true, vm::useEffects)
     SwitchRow("Rezgés", vm.vibration, true, vm::useVibration)
     SwitchRow("Rangadó 3D-ben", vm.solid && !DerbyPage.broken, true) { on ->
         if (on) DerbyPage.retry()

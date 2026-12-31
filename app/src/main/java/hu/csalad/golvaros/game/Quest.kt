@@ -76,12 +76,12 @@ class Task(
         fun hues(clubs: List<Field>) = clubs.map { it.hue }.distinct().size
         fun rings(codes: Collection<String>) = codes.map { Board.ringOf(it) }.distinct().size
         fun level(least: Int) = own.filter { game.level(it.code) >= least }
-        fun stars() = own.filter { it.code in game.stars }
+        fun stars() = own.filter { game.hasStar(it.code) }
         return when (kind) {
             // Amíg egy körről hiányzik klub, addig annyival kevesebb a haladás
             Kind.SPREAD -> minOf(counted(own), target(game) - (3 - rings(own.map { it.code }))).coerceAtLeast(0)
             Kind.WINS -> stats.wins.values.sum()
-            Kind.STAR_GALAXY -> level(GALACTIC).count { it.code in game.stars }
+            Kind.STAR_GALAXY -> level(GALACTIC).count { game.hasStar(it.code) }
             Kind.ARENA_HUES -> hues(level(ARENA))
             Kind.TEMPLE_HUES -> hues(level(TEMPLE))
             Kind.CITIES -> level(CITY).size
@@ -107,7 +107,7 @@ class Task(
             Kind.STAR_HUES -> hues(stars())
             Kind.STAR_WINS -> stats.starWins
             Kind.SQUADS -> own.count { game.staffOf(it.code).size == staffNames.size }
-            Kind.POWER -> own.maxOfOrNull { game.basePower(it) + (game.stars[it.code]?.let { star -> starPowers[star] } ?: 0) } ?: 0
+            Kind.POWER -> own.maxOfOrNull { game.basePower(it) + (game.ace(it.code, rested = true)?.power ?: 0) } ?: 0
             Kind.HIRES -> stats.hired
             Kind.KEEPER_RINGS -> rings(own.map { it.code }.filter { 0 in game.staffOf(it) })
             Kind.STAR_GOALS -> stats.starGoals
@@ -187,7 +187,7 @@ class Task(
                 ?: "Még $left klub hiányzik. Olyan színűt vegyél, amiből még nincs $HUE_LIMIT!"
             Kind.WINS, Kind.STREAK, Kind.BEATEN, Kind.GOALS -> "A következő rangadó $derby jön. Addig erősítsd azt a klubodat, amelyik még nem játszott!"
             Kind.STAR_GALAXY -> own.maxByOrNull { game.level(it.code) }?.let {
-                if (game.level(it.code) < GALACTIC) "Építsd tovább ezt: ${it.name}. Még ${GALACTIC - game.level(it.code)} szint a csúcsig." else "Igazolj sztárt ide: ${it.name}!"
+                if (game.level(it.code) < GALACTIC) "Építsd tovább ezt: ${it.name}. Még ${GALACTIC - game.level(it.code)} szint a csúcsig." else "Vigyél sztárt ide: ${it.name}!"
             } ?: "Vegyél egy olcsó klubot, azt a legolcsóbb végigépíteni."
             Kind.ARENA_HUES, Kind.ARENAS -> build(ARENA, if (kind == Kind.ARENA_HUES) fresh(ARENA) else { _ -> true })
             Kind.TEMPLE_HUES -> build(TEMPLE, fresh(TEMPLE))
@@ -215,10 +215,10 @@ class Task(
                 if (ring == null || own.any { Board.ringOf(it.code) == ring }) build(ARENA) { Board.ringOf(it.code) == ring }
                 else "Kell egy klub a(z) ${ringNames[ring]} körről, ${away(ring)}."
             }
-            Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS -> own.filter { it.code !in game.stars && game.level(it.code) >= ARENA }.minByOrNull { starPrice(it) }
-                ?.let { "Igazolj sztárt ide: ${it.name}. ${starPrice(it) / 2} millióba kerül." } ?: if (own.any { it.code in game.stars }) "Állj ki a sztáros klubjaiddal a rangadón!" else build(ARENA) + " Oda már jöhet sztár."
+            Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS -> own.filter { !game.hasStar(it.code) && game.level(it.code) >= ARENA }.minByOrNull { it.group!!.price }
+                ?.let { "Vigyél sztárt ide: ${it.name}. A piacon vagy a licitben vehetsz, de az akadémián nevelhetsz is!" } ?: if (own.any { game.hasStar(it.code) }) "Állj ki a sztáros klubjaiddal a rangadón!" else build(ARENA) + " Oda már jöhet sztár."
             Kind.SQUADS, Kind.POWER, Kind.HIRES -> own.filter { game.staffOf(it.code).size < staffNames.size }.maxByOrNull { game.staffOf(it.code).size * 10 + game.basePower(it) }
-                ?.let { "Igazolj játékost ide: ${it.name}. Az IGAZ mezőn vagy a saját klubodra lépve teheted meg." } ?: "Vegyél még egy klubot, ahová igazolhatsz!"
+                ?.let { "Igazolj játékost ide: ${it.name}. A piacon, az IGAZ mezőn vagy a saját klubodra lépve teheted meg." } ?: "Vegyél még egy klubot, ahová igazolhatsz!"
             Kind.KEEPER_RINGS -> ringClub(own.map { it.code }.filter { 0 in game.staffOf(it) }, "Kapust ide igazolj")
             Kind.CUPS, Kind.FINALS, Kind.FINAL_CLUBS -> "A Nagydöntő mezőig még ${game.stepsTo(index) { ring, field -> ring == Board.GOLD && field.code == "DÖNTŐ" }} mező. Addig erősítsd a legjobb csapatodat!"
             Kind.PAIRS -> Board.pairs.firstNotNullOfOrNull { (a, b) ->
@@ -329,7 +329,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.ARENA_RINGS, "Legyen arénád # különböző körön", 2, 2, 3)
     ),
     SZTAR(
-        "Sztárparádé", "A Gólvágó pihen egyet meccs után, a Vezér mindig játszhat.",
+        "Sztárparádé", "A piacon mindig van két sztár, és az akadémián nevelt sztárod is számít.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
         Task(Kind.STAR_HUES, "Legyen # sztárod, mind más színű klubnál", 2, 3, 4),
@@ -343,7 +343,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.POWER, "Legyen egy legalább #-as erejű klubod", 8, 8, 8)
     ),
     KUTATO(
-        "Tehetségkutató", "A saját klubodra lépve is igazolhatsz.",
+        "Tehetségkutató", "A piacon és a saját klubodra lépve is igazolhatsz.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
         Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
         Task(Kind.HIRES, "Igazolj # játékost", 5, 8, 12),

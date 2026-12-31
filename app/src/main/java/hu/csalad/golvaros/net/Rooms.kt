@@ -163,7 +163,7 @@ class Rooms {
         } catch (_: IllegalArgumentException) {
             null
         }
-        if (game == null || game.edition != EDITION) {
+        if (game == null || game.edition !in 3..EDITION) {
             throw RoomException("Ez a szoba másik verzióval készült. Frissítsen mindenki, és nyissatok új szobát!")
         }
         return game
