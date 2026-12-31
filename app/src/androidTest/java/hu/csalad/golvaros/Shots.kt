@@ -251,9 +251,12 @@ class Shots {
         val d = Derby("BAR", 1, "FTC", by = 0, star = 0, starName = "Yamal", match = m, round = true)
         go(g.copy(phase = Phase.PENALTY, derby = d, matchSeq = g.matchSeq + 1, duel = Duel(false, true)))
         Thread.sleep(2200 + d.millis + 3500)
+        fun seen(x: android.view.accessibility.AccessibilityNodeInfo?, t: String): Boolean = x != null && (x.text?.contains(t) == true || (0 until x.childCount).any { seen(x.getChild(it), t) })
+        fun await(t: String) { repeat(80) { if (!seen(i.uiAutomation.rootInActiveWindow, t)) Thread.sleep(250) } }
+        await("TARTSD")
         press(800f, 1080f, 200, "c0"); shot("c1", 400); press(540f, 2150f, 900, "c2")
         val a = Kick(1, true, Aim(2.4f, 1.4f, .5f), Aim(-2.2f, 1f), Beat.GOAL, false)
-        go(g.copy(duel = Duel(false, false, kicks = listOf(a)), kick = a)); shot("c3", 1900); shot("c4", 300); Thread.sleep(5500)
+        go(g.copy(duel = Duel(false, false, kicks = listOf(a)), kick = a)); shot("c3", 1900); shot("c4", 300); Thread.sleep(3000); await("VETŐDÉS"); Thread.sleep(300)
         press(300f, 1080f, 200, "c5"); shot("c6", 400); press(540f, 2150f, 200, "c7")
         val b = Kick(2, false, Aim(2.3f, .9f, .5f), Aim(2.3f, .9f), Beat.SAVE, false)
         go(g.copy(duel = Duel(false, true, kicks = listOf(a, b)), kick = b)); shot("c8", 1900); shot("c9", 400); Thread.sleep(4500)
