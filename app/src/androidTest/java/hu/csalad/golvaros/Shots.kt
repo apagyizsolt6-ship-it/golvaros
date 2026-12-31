@@ -131,7 +131,7 @@ class Shots {
         }
     }
 
-    @Test fun uj() {
+    @org.junit.Ignore @Test fun uj() {
         i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
         val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 8, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
         val levels = listOf("FTC", "UTE", "HON", "BAR", "AJA", "MIL", "RMA", "CHE", "PUS", "TOT", "INT", "GAL", "BEN", "PSV", "DEB", "ROM").mapIndexed { i, c -> c to i % 15 }.toMap()
@@ -162,6 +162,67 @@ class Shots {
             Thread.sleep(2300)
             repeat(9) { shot("d$k$it", 2500); ask(DerbyPage, "diag()+' '+window.ok3+' '+window.weak") }
             Thread.sleep(16000)
+        }
+        android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
+    }
+
+    @Test fun piac() {
+        i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
+        val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 8, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
+        val levels = listOf("FTC", "UTE", "HON", "BAR", "AJA", "MIL", "RMA", "CHE", "PUS", "TOT", "INT", "GAL", "BEN", "PSV", "DEB", "ROM").mapIndexed { i, c -> c to i % 15 }.toMap()
+        var g = Game(phase = Phase.UPGRADE, players = people, owners = levels.keys.mapIndexed { i, c -> c to i % 4 }.toMap(), levels = levels, stars = mapOf("BAR" to 0, "TOT" to 1), settings = Settings(45, quest = true, pick = QuestPick.FIVE), round = 12, dice = listOf(3, 4), rollSeq = 5, move = Move(4, 3, listOf(203)), edition = EDITION)
+        val app = i.targetContext.applicationContext as Application
+        val scenario = ActivityScenario.launch(ComponentActivity::class.java)
+        lateinit var vm: GameViewModel
+        var rev = 1L
+        fun call(name: String, type: Class<*>, value: Any) = GameViewModel::class.java.getDeclaredMethod(name, type).apply { isAccessible = true }.invoke(vm, value)
+        fun go(next: Game) { g = next; scenario.onActivity { call("received", Room::class.java, Room("ABC234", "a", listOf("a", "b", "c", "d"), rev++, g)) } }
+        scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
+        fun drag(hold: Long, dx: Float, dy: Float, name: String) {
+            val t = SystemClock.uptimeMillis()
+            fun ev(a: Int, x: Float, y: Float) = i.uiAutomation.injectInputEvent(MotionEvent.obtain(t, SystemClock.uptimeMillis(), a, x, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true)
+            ev(MotionEvent.ACTION_DOWN, 540f, 1300f)
+            for (k in 1..10) { ev(MotionEvent.ACTION_MOVE, 540f + dx * k / 10, 1300f + dy * k / 10); Thread.sleep(hold / 10) }
+            shot(name, 0)
+            ev(MotionEvent.ACTION_UP, 540f + dx, 1300f + dy)
+        }
+        val lots = listOf(Lot(Ware.STAR, StarRef("GAL", 0), half = true), Lot(Ware.STAR, StarRef("MCI", 0)), Lot(Ware.PLAYER, kind = 0), Lot(Ware.COACH, kind = 3), Lot(Ware.TALENT, sold = 2))
+        val talents = listOf(Talent(1, "Marci", false, 0, "BAR", 2, 1), Talent(2, "Zoé", true, 0, "HON", 3, 0, 4))
+        g = g.copy(turn = 0, market = lots, talents = talents, coaches = mapOf("BAR" to Coach.MAGUS), owners = g.owners + mapOf("BAR" to 0, "HON" to 0, "TOT" to 0), levels = g.levels + ("HON" to 6), staff = mapOf("BAR" to listOf(0, 1, 2), "HON" to listOf(1)))
+        go(g); Thread.sleep(16000)
+        shot("p00", 0)
+        tap("Piac"); shot("p01", 1500)
+        i.uiAutomation.injectInputEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 0, 540f, 1500f, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true)
+        i.uiAutomation.injectInputEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), 1, 540f, 1500f, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true)
+        tap("Leigazolom"); shot("p02", 1500); tap("Mégse"); Thread.sleep(700)
+        tap("Csapataim"); shot("p03", 1200); tap("Akadémia"); shot("p04", 1200); tap("Vissza a táblához"); Thread.sleep(700)
+        val a = Auction(1, listOf(StarRef("RMA", 0), StarRef("LIV", 1), StarRef("PSG", 0)), mapOf(2 to listOf(0, 0, 0)))
+        go(g.copy(phase = Phase.AUCTION, auction = a)); Thread.sleep(2500); tap("+"); shot("p05", 1200)
+        go(g.copy(phase = Phase.AUCTION, auction = a.copy(bids = a.bids + (0 to listOf(0, 0, 0))))); shot("p06", 1500)
+        go(g.copy(phase = Phase.ROLL, auction = a.copy(bids = mapOf(0 to listOf(200, 0, 160), 1 to listOf(190, 0, 170), 2 to listOf(150, 0, 0), 3 to listOf(0, 0, 0)), winners = listOf(0, null, 1), clubs = listOf("BAR", null, "MIL")))); shot("p07", 7300); Thread.sleep(2500)
+        go(g.copy(phase = Phase.UPGRADE, signing = Signing(1, 0, "BAR", Ware.STAR, "Mbappé", 0, before = 11, after = 16))); shot("p08", 900); shot("p09", 900); Thread.sleep(3000)
+        go(g.copy(signing = Signing(2, 0, "HON", Ware.COACH, "Motivátor", 2))); shot("p10", 1800); Thread.sleep(2000)
+        val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(60, Beat.GOAL, false)), reel = 3)
+        for (solid in listOf(true, false)) {
+            scenario.onActivity { vm.useSolid(solid) }
+            val s = if (solid) "3" else "2"
+            val d = Derby("BAR", 1, "FTC", by = 0, star = 0, starName = "Yamal", match = m.copy(seq = g.matchSeq + 1), round = true)
+            go(g.copy(phase = Phase.PENALTY, derby = d, matchSeq = g.matchSeq + 1, duel = Duel(false, true)))
+            Thread.sleep(2200 + d.millis - 1500); shot("k${s}0", 0); Thread.sleep(3500); shot("k${s}1", 0)
+            if (solid) ask(DerbyPage, "diag()+' '+JSON.stringify(kapu())")
+            drag(1200, 260f, -120f, "k${s}2"); Thread.sleep(900); shot("k${s}3", 0)
+            var seq = g.kick?.seq ?: 0
+            var kicks = listOf<Kick>()
+            for ((n, k) in listOf(Kick(0, true, Aim(2.6f, 1.6f, .6f), Aim(-2f, 1f), Beat.GOAL, false), Kick(0, false, Aim(-2.2f, .8f, .4f), Aim(-2.2f, .8f), Beat.SAVE, false)).withIndex()) {
+                kicks = kicks + k.copy(seq = ++seq)
+                go(g.copy(duel = Duel(false, n == 1, kicks = kicks), kick = kicks.last()))
+                shot("k${s}4$n", 1500); shot("k${s}5$n", 600); shot("k${s}6$n", 900); Thread.sleep(3200)
+            }
+            go(g.copy(kick = null, duel = Duel(false, false, kicks = kicks))); 
+            go(g.copy(kick = kicks.last())); Thread.sleep(1500); shot("k${s}7", 0); drag(500, -200f, 60f, "k${s}8")
+            kicks = kicks + Kick(++seq, true, Aim(-3.1f, .5f, .5f), Aim(2f, 1f), Beat.GOAL, false)
+            go(g.copy(phase = Phase.ROLL, turn = 1, derby = d.copy(match = d.match!!.copy(pens = listOf(2, 0))), duel = Duel(false, true, kicks = kicks, over = true), kick = kicks.last(), log = g.log + "BAR 1 : 1 FTC, tizenegyesekkel 2 : 0. Zsolt nyert, +40 M."))
+            Thread.sleep(6500); shot("k${s}9", 0); Thread.sleep(4500); shot("k${s}x", 0)
         }
         android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
     }
