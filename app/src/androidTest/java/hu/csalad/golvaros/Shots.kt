@@ -189,6 +189,7 @@ class Shots {
         val lots = listOf(Lot(Ware.STAR, StarRef("GAL", 0), half = true), Lot(Ware.STAR, StarRef("MCI", 0)), Lot(Ware.PLAYER, kind = 0), Lot(Ware.COACH, kind = 3), Lot(Ware.TALENT, sold = 2))
         val talents = listOf(Talent(1, "Marci", false, 0, "BAR", 2, 1), Talent(2, "Zoé", true, 0, "HON", 3, 0, 4))
         g = g.copy(turn = 0, market = lots, talents = talents, coaches = mapOf("BAR" to Coach.MAGUS), owners = g.owners + mapOf("BAR" to 0, "HON" to 0, "TOT" to 0), levels = g.levels + ("HON" to 6), staff = mapOf("BAR" to listOf(0, 1, 2), "HON" to listOf(1)))
+        Thread { repeat(4000) { runCatching { i.runOnMainSync { vm.message = null } }; Thread.sleep(120) } }.apply { isDaemon = true }.start()
         go(g); Thread.sleep(16000)
         shot("p00", 0)
         tap("Piac"); shot("p01", 1500)
