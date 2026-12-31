@@ -87,7 +87,7 @@ A kihívó bárkit kihívhat, akinek van klubja.
 Szabad a vásár, vagyis nincs színmegkötés: mindketten a saját klubjaik közül választanak.
 Egy dologra viszont figyelni kell, ez a körforgó!
 Amelyik klubod játszott, az pihen, amíg az összes többi klubod sorra nem került.
-Ez a kihívóra és a kihívottra is érvényes, és a Rangadó mezőn is így van.
+Ez a kihívóra és a kihívottra is érvényes.
 A pihenő klubokat a játék szürkén mutatja, így nem lehet eltéveszteni.
 Ha minden klubod sorra került, elölről kezdődik a körforgó.
 Csak a Nagydöntő kivétel: oda bármelyik klubodat viheted.
@@ -115,11 +115,11 @@ A második fejezetben felépül a stadion, elkészülnek a szektorok, és a vég
 A szektoroktól kezdve a szurkolóid segítenek a tizenegyeseknél.
 Az aréna pedig megnyitja az utat a sztárigazolás előtt.
 A harmadik fejezet a szurkolóké: első székek, fél lelátó, teljes lelátó.
-Ha az első székek a helyükön vannak, a sztárod már nem sérülhet meg.
+Ha az első székek a helyükön vannak, a tehetséged egy körrel hamarabb lép szintet.
 A teljes lelátó egy ponttal erősebbé teszi a csapatodat.
 A negyedik fejezet a luxus: páholyok, nyitható tető és a Focitemplom.
-A tető megvéd a beázástól.
-A Focitemplom még egy pont erőt ad, és minden ötödik körben fizet neked a névadó szponzor.
+A nyitható tetőtől kezdve minden ötödik körben fizet neked a névadó szponzor.
+A Focitemplom még egy pont erőt ad.
 Az ötödik fejezet a legenda: stadionváros, fénypalota, és végül a Galaktikus Aréna.
 Ez az utolsó egyenesen a csillagok közé repül!
 Az első hét fejlesztés egyenként a klub árának a felébe kerül, utána egyre drágábbak.
@@ -163,11 +163,10 @@ Ha a Kupa mezőn állsz meg, dobsz is egyet, és a dobás tízszeresét kapod mi
 A Szponzor a dobásod ötszörösét adja.
 A Kincstár a húszszorosát!
 A VIP páholyban minden klubod után tíz millió jár.
-Az Átigazolás mezőn játékosokat vehetsz és adhatsz el, és utána a piacon is minden féláron van.
-Az Építőnapon egy szintet ingyen fejleszthetsz.
+Átigazolás mezőből nyolc van a táblán.
+Itt játékosokat vehetsz és adhatsz el, és utána a piacon is minden féláron van.
 Az Aranyeső pedig a dobásod harmincszorosát adja!
-A Rangadó mezőn kihívhatsz valakit egy meccsre.
-A Kerék mezőn pörgetsz, a Hír mezőn pedig kártyát húzol.
+A Kerék mezőn pedig pörgetsz.
 #13|Szerencsekerék
 Itt a következő fejezet: Szerencsekerék!
 A keréken nyolc mező van.
@@ -192,16 +191,7 @@ Minden ötödik körben közös feladatot kaptok.
 Lehet, hogy aranyklubot kell fejleszteni, új klubot venni, vagy három gólt lőni egy meccsen.
 Aki a leggyorsabb, az ötven milliót visz haza!
 A verseny állását mindenki látja, és Imre is bejelenti.
-#16|Sporthír-kártyák
-Itt a következő fejezet: Sporthír-kártyák!
-Hat kártya van a pakliban.
-Telt ház: a következő jegybevételed dupla.
-Beázott az öltöző: fizess tíz milliót a banknak, kivéve, ha valamelyik klubodnak már van teteje.
-Sztár a lelátón: minden játékostól öt milliót kapsz.
-Lekésett csapatbusz: a következő körből kimaradsz.
-Utolsó perces gól: a következő rangadódon két ponttal erősebb a csapatod.
-Megsérült a sztár: egy sztárod két körig nem játszhat.
-#17|Az átigazolási piac
+#16|Az átigazolási piac
 Itt a következő fejezet: Az átigazolási piac!
 A köröd végén, a fejlesztésnél megnyithatod a piacot.
 Öt lap van kiterítve: két sztár, egy játékos, egy edző és egy fiatal tehetség.
@@ -214,7 +204,7 @@ A kapus jobban védi a tizenegyest, a csatár pontosabban lövi, a védő pedig 
 Ha mind a hárman megvannak, az az összeszokott csapat, és ez még egy pontot ér.
 A saját klubodra lépve a piacon felül is vehetsz oda egy játékost.
 A Nagy Küldetés módban a rangadót nyerő klubhoz ingyen csatlakozik egy játékos, amíg nincs teljes kerete.
-#18|Így zajlik a rangadó
+#17|Így zajlik a rangadó
 Itt a következő fejezet: Így zajlik a rangadó!
 Választasz egy saját klubot, és kihívsz egy ellenfelet.
 Ő is választ egy klubot, és már kezdődik is a meccs!
@@ -239,19 +229,20 @@ Aki három rangadót nyer sorban, ötven millió ráadást kap.
 Ha pedig két ősi rivális találkozik, az Örökrangadó!
 Ilyen a Fradi és az Újpest, vagy a Real Madrid és a Barcelona meccse.
 Itt hatvan millió a nyeremény.
-#19|Tizenegyesek
+#18|Tizenegyesek
 Itt a következő fejezet: Tizenegyesek!
 A tizenegyest nem a gép rúgja, hanem ti!
 Néha a meccs végén ítél egyet a bíró, döntetlen után pedig mindig párbaj jön.
-Aki lő, az a képernyőn húzza a célkeresztet, és nyomva tartja az ujját.
-Minél tovább nyomja, annál erősebb a lövés, de annál pontatlanabb is.
-Az ellenfél közben a saját telefonján húzza a kapusát oda, ahová vetődjön.
+Aki lő, az a kapuban oda koppint, ahová a labdát szánja.
+Utána nyomva tartja a gombot, és ha elengedi, repül a labda.
+Minél tovább nyomja, annál erősebb a lövés, de a piros résznél már nagyon szór.
+Az ellenfél közben a saját telefonján oda koppint, ahová a kapusa vetődjön.
 Egyikőtök sem látja, mire készül a másik.
-Tíz másodpercetek van, utána a gép dönt helyettetek.
+Tizenöt másodpercetek van, utána a gép dönt helyettetek.
 A sima rangadón három rúgás jár mindkét csapatnak, a nagy meccseken öt.
 Ha így sincs győztes, jön a hirtelen halál!
 Az erősebb csapat pontosabban lő, és a kapusa messzebbre ér.
-#20|Sztárok
+#19|Sztárok
 Itt a következő fejezet: Sztárok!
 Sztárt csak olyan klubhoz vihetsz, amelyiknek már van arénája.
 Bármelyik sztár bármelyik klubodban játszhat, akár Haaland is a Fradiban!
@@ -263,15 +254,14 @@ Körönként egyszer ingyen átviheted egy másik arénás klubodhoz.
 Egy sztár ára negyven és százötven millió között van.
 Ha új sztárt hozol a régi helyére, a régiért a bank a fél árát adja.
 A sztáros klubnál a jegy másfélszer annyiba kerül.
-Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat, de az első székektől kezdve ez már nem fenyeget!
-#21|Határidőnap
+#20|Határidőnap
 Itt a következő fejezet: Határidőnap!
 Az ötödik, a tizenötödik és a huszonötödik kör elején, és így tovább, három nagy név kerül kalapács alá.
 Mindenki titokban írja be a telefonján, melyikért mennyit adna.
 A legtöbbet ajánló nyer, és csak ő fizet.
 Egyenlő ajánlatnál az viszi, akinek kevesebb pénze van.
 Licitálni az tud, akinek van arénás klubja.
-#22|Edzők
+#21|Edzők
 Itt a következő fejezet: Edzők!
 Minden klubodnak lehet egy edzője, de összesen legfeljebb három edződ.
 A Szigorú két erőt ad, ha téged hívnak ki.
@@ -280,7 +270,7 @@ A Motivátor sztárja sosem fárad el.
 A Tizenegyes mesternél pontosabb a lövés, és messzebbre ér a kapus.
 A Tanár gyorsabban neveli a tehetségeket.
 Az Üzletember stadionjában húsz százalékkal drágább a jegy.
-#23|Az akadémia
+#22|Az akadémia
 Itt a következő fejezet: Az akadémia!
 A piacon fiatal tehetséget is indíthatsz, és te adsz neki nevet.
 Akár a gyereked neve is lehet a mezén!
@@ -291,13 +281,13 @@ A rövid játékban három, a hosszabbakban négy vagy öt körönként lép egy
 Szabadon átviheted egy másik klubodhoz, és el is cserélheted.
 Ha eladod a klubját, a tehetséged nálad marad.
 A saját sztárod sosem fárad el, de ha kell a pénz, a bank hatvan milliót ad érte.
-#24|A kommentátor
+#23|A kommentátor
 Itt a következő fejezet: A kommentátor!
 A játékot Imre közvetíti, de a telefon női hangját is választhatod.
 Ha a női hang rosszul mond ki egy szót, a Kiejtés gombnál kiválaszthatod, melyik változat hangzik jól.
 A szoba nyitója választja ki, melyik telefonból szóljon.
 A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosat mondja, vagy hallgasson.
-#25|A tábla és a nézetek
+#24|A tábla és a nézetek
 Itt a következő fejezet: A tábla és a nézetek!
 Nyolcféle tábla közül választhatsz, és mindenki a saját telefonján állítja be, ami neki tetszik.
 Van Lelátó, Klasszikus, Zseton és Mezek.
@@ -312,7 +302,7 @@ A Küldetésnézet zölddel jelöli, ami még kell neked, és ezt csak te látod
 A Mi történt eddig visszajátssza a többiek lépéseit.
 A Közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.
 Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsoltra állíthatók, és ez mindenkinél egyszerre vált.
-#26|Klubcsere
+#25|Klubcsere
 Itt a következő fejezet: Klubcsere!
 A köröd elején, még dobás előtt, egyszer ajánlatot tehetsz valakinek.
 Cserélhetsz klubot klubért, de adhatsz vagy kérhetsz pénzt is.
@@ -320,7 +310,7 @@ A másik játékos elfogadja vagy elutasítja.
 A klubbal együtt megy a stadionja, minden igazolt játékosa és az edzője.
 A tehetségedet külön is elcserélheted.
 Trófeát nem lehet cserélni.
-#27|Ha elfogy a pénzed
+#26|Ha elfogy a pénzed
 Itt a következő fejezet: Ha elfogy a pénzed!
 Semmi pánik!
 Ha nem tudsz fizetni, ötven millió kölcsönt kapsz.
@@ -330,7 +320,7 @@ A bank az ár és a fejlesztések felét fizeti ki, a klub pedig újra szabad le
 Ha már klubod sincs, kifizeted, amid van.
 Kiesni nem lehet.
 Ráadásul tíz körönként az utolsó helyezett harminc millió segítséget kap.
-#28|Küldetések a Birodalom módban
+#27|Küldetések a Birodalom módban
 Itt a következő fejezet: Küldetések a Birodalom módban!
 Mindenki véletlenszerűen kap egy titkos küldetést, amit csak ő lát.
 A Küldetés gombbal bármikor megnézheted, hol tartasz.
@@ -340,7 +330,7 @@ Lehet, hogy magyar klubokat kell gyűjtened, rangadókat nyerned, vagy arénáka
 A pontos számot a játék mutatja, mert a meccs hosszától függ.
 A játék végén minden küldetés felfordul.
 Ha nem sikerült a tiéd, nem veszítesz semmit, csak nem jár érte jutalom.
-#29|Hosszú futamok és szünet
+#28|Hosszú futamok és szünet
 Itt a következő fejezet: Hosszú futamok és szünet!
 A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.
 Minden szezon végén kiderülnek a küldetések, és mindenki újat húz.
@@ -348,7 +338,7 @@ Az első helyezett száz, a második ötven milliót kap.
 Újra lehet kölcsönt kérni, de a régi tartozás megmarad.
 Ha elfáradtatok, a menüben bárki szünetet kérhet.
 A játék elmentődik, és másnap ugyanonnan folytathatjátok.
-#30|Gépi játékosok
+#29|Gépi játékosok
 Itt a következő fejezet: Gépi játékosok!
 A gépi játékosnak három szintje van: könnyű, közepes és nehéz.
 A gép ugyanúgy dob, mint bárki más, tehát nem csal.
@@ -356,7 +346,7 @@ A Nagy Küldetés módban néha cserét is ajánl.
 Ha valaki kilép, vagy megszakad a nete, hatvan másodperc után a gép ugrik be a helyére.
 Ezt a szoba nyitója ki is kapcsolhatja.
 Ha a gép helyetted nyer, a győzelem akkor is a tiéd!
-#31|A játék vége
+#30|A játék vége
 Itt a következő fejezet: A játék vége!
 A Nagy Küldetés akkor ér véget, amikor valaki teljesíti mind a négy feladatát, vagy ha mindenki kéri a befejezést.
 Ekkor felfordul minden küldetéskártya, és hull a konfetti.
