@@ -127,7 +127,7 @@ Minden szinttel nő a jegy ára.
 Sőt, a székek is számítanak: minden megkezdett ötezer szék egy millióval drágítja a jegyet.
 Minden stadion a valódi férőhelyével szerepel a játékban.
 Egy körben összesen két szintet léphetsz, ha van rá pénzed.
-Minden építkezés látszik minden telefonon.
+Minden építkezés nagyban látszik minden telefonon: a szemetek előtt nő meg a stadion.
 Ha rákoppintasz egy klubra, bármikor megnézheted a stadionját.
 Sőt, a táblán is ott áll minden klub kis stadionja, és szintről szintre nő.
 #9|A három kör
@@ -215,8 +215,13 @@ Választasz egy saját klubot, és kihívsz egy ellenfelet.
 Ő is választ egy klubot, és már kezdődik is a meccs!
 A meccset a kihívó stadionjában látjátok, pontosan olyan állapotban, ahol az építkezés tart.
 A meccs igazi háromdimenziós közvetítés, a két csapat színeiben, és minden telefonon egyszerre megy.
+Nagy meccsen a játékosok kisgyerekek kezét fogva vonulnak be, aztán a két kapitány kezet fog.
+Minden játékosnak saját arca és frizurája van, a mezén ott a csapata neve, a sztárén pedig a saját neve.
 Lehet benne szabadrúgás, tizenegyes, fejes, szóló, ollózás, sőt még piros lap is.
 Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállingózik a hó.
+Esőben messzebbre csúsznak a játékosok, és fröccsen a víz.
+Gól után jön az ünneplés: van, aki hason csúszik, van, aki szaltózik, és van, akinek a társai a nyakába ugranak.
+Nagy meccsen a kispadot is látjátok, ahogy gólnál felugrik az edző és a cserék.
 A döntő gólt lassítva is megnézhetitek.
 Egy rangadó nagyjából fél perc, a Nagydöntő és az Örökrangadó viszont körülbelül egy perc.
 A Nagydöntő végén a győztes a magasba emeli a kupát!
@@ -244,6 +249,7 @@ Vigyázz, a sztár meg is sérülhet, és akkor két körig nem játszhat, de az
 #20|A kommentátor
 Itt a következő fejezet: A kommentátor!
 A játékot Imre közvetíti, de a telefon női hangját is választhatod.
+Ha a női hang rosszul mond ki egy szót, a Kiejtés gombnál kiválaszthatod, melyik változat hangzik jól.
 A szoba nyitója választja ki, melyik telefonból szóljon.
 A saját telefonodon beállíthatod, hogy sokat beszéljen, csak a fontosat mondja, vagy hallgasson.
 #21|A tábla és a nézetek
