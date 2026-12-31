@@ -180,7 +180,7 @@ fun MarketOverlay(vm: GameViewModel, game: Game, me: Int, onClose: () -> Unit) {
     var tab by remember { mutableIntStateOf(0) }
     val look = LocalLook.current
     val mine = vm.myTurn && !vm.busy
-    Column(
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides look.text) { Column(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(look.top, look.bottom)))
             .pointerInput(Unit) { detectTapGestures { } }.safeDrawingPadding().padding(horizontal = 12.dp)
     ) {
@@ -202,7 +202,7 @@ fun MarketOverlay(vm: GameViewModel, game: Game, me: Int, onClose: () -> Unit) {
             Spacer(Modifier.height(4.dp))
         }
         GoldButton(onClose, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { Text("Vissza a táblához", fontWeight = FontWeight.Bold) }
-    }
+    } }
 }
 
 @Composable
@@ -247,7 +247,7 @@ private fun LotCard(game: Game, lot: Lot, open: Boolean, modifier: Modifier, onP
                 }
             }
             Text(lot.ware.label, color = Color.White, fontSize = 12.sp)
-            Text(lot.title(), color = Color.White, fontSize = 18.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold)
+            Text(lot.title(), color = Color.White, fontSize = if (lot.title().length > 13) 14.sp else 18.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold)
             Text(lot.about(), color = Color.White, fontSize = 13.sp, lineHeight = 17.sp)
             Spacer(Modifier.height(4.dp).weight(1f))
             Row(verticalAlignment = Alignment.Bottom) {
@@ -464,7 +464,8 @@ fun BidOverlay(vm: GameViewModel, game: Game, auction: Auction) {
     var left by remember(auction.seq) { mutableIntStateOf(AUCTION_SECONDS) }
     LaunchedEffect(auction.seq, mine) {
         while (mine && left > 0) { delay(1_000); left-- }
-        if (mine) vm.bid(bids)
+        // Ha egyszerre többen küldték be, újra próbálja
+        while (mine) { vm.bid(bids); delay(2_500) }
     }
     val cash = game.players.getOrNull(me)?.money ?: 0
     Overlay {
@@ -582,6 +583,10 @@ fun SigningOverlay(game: Game, signing: Signing) {
                     else -> Image(painterResource(R.drawable.lap_tehetseg), null, Modifier.size(200.dp))
                 }
             }
+            Column(
+                Modifier.graphicsLayer { alpha = ((rise.value - 0.8f) * 5).coerceIn(0f, 1f) },
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
             GoldText(signing.name, 34.sp)
             val who = game.players[signing.player].name
             Text(
@@ -595,6 +600,7 @@ fun SigningOverlay(game: Game, signing: Signing) {
             )
             Text("${club.name}, $who klubja", color = Color.White, fontSize = 16.sp, textAlign = TextAlign.Center)
             if (signing.after > signing.before) Text("Erő: ${signing.before} → ${signing.after}", color = Color(0xFFFFE594), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

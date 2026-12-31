@@ -586,11 +586,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val waited = now() - revSeenAt
 
         // A lépés animációját mindenki megvárja
-        val early = waited < 1_300L || now() < animatedUntil + 900L
+        val early = if (game.phase == Phase.PENALTY) waited < 800L || now() < animatedUntil + 400L else waited < 1_300L || now() < animatedUntil + 900L
         when {
             early && bot != null -> Unit
             game.phase == Phase.AUCTION && (bot != null || absent) -> if (iDrive(game)) step { if (seat in it.bidders()) Bot.bid(it, seat, bot, Random.Default) else it }
-            game.phase == Phase.PENALTY && (bot != null || absent) -> if (iDrive(game)) step { if (seat in it.aimers()) Rules.aim(it, seat, Kicker.guess(Random.Default), Random.Default) else it }
+            game.phase == Phase.PENALTY && (bot != null || absent) -> if (iDrive(game)) step { start ->
+                // Ha mindkettő helyett a gép dönt, egyszerre rúg és véd
+                waiting.filter { i -> game.players[i].let { it.bot != null || it.away || isMissing(it) } }.fold(start) { g, i ->
+                    if (i in g.aimers()) Rules.aim(g, i, Kicker.guess(Random.Default), Random.Default) else g
+                }
+            }
             bot != null -> if (iDrive(game)) step { Bot.step(it, bot, Random.Default) }
             absent -> if (iDrive(game)) step { if (it.phase == Phase.ROLL) Rules.skip(it) else timeUp(it) }
         }

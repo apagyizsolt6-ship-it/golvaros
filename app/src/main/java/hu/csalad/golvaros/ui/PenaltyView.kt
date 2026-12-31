@@ -137,6 +137,7 @@ fun PenaltyPad(vm: GameViewModel, game: Game, derby: Derby, kick: Kick?, start: 
             kick != null || won -> null
             aiming && shooting -> "Te lősz! Tartsd nyomva az ujjad, húzd oda, ahová célzol, és engedd el. Ha sokáig nyomod, erősebb, de pontatlanabb."
             aiming -> "Te védesz! Húzd a kapusodat oda, ahová vetődjön, és engedd el."
+            vm.aiming -> "Készülj…"
             vm.myIndex == game.shooter || vm.myIndex == game.goalie -> "Megvan! Várunk a másikra…"
             else -> "${names[game.shooter].name} lő, ${names[game.goalie].name} véd."
         }
@@ -195,7 +196,8 @@ private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolea
     fun send() = vm.aim(Aim(aim.x, aim.y, if (shooting) power else 0f))
     LaunchedEffect(key, duel.spot) {
         while (left > 0) { delay(1_000); left-- }
-        if (held) send() else vm.aim(null)
+        // Ha a két telefon egyszerre küldött, újra próbálja
+        while (true) { if (held) send() else vm.aim(null); delay(2_000) }
     }
     LaunchedEffect(held) {
         if (!held || !shooting) return@LaunchedEffect

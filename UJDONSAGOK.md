@@ -1,12 +1,15 @@
-Gólváros 1.14
+Gólváros 1.15
 
-🧍 Élethű játékosok a 3D-s rangadón: igazi arc, szálas haj, mozgó ujjak, gyűrődő mez. A mezen ott a csapat neve, a sztárén a saját neve is.
-⚽ Szebb mozgások: futás, lövés, ollózás, fejes, kapusvetődés, becsúszás.
-🤝 Nagy meccsen kivonulás kisgyerekekkel, kézfogás és kezdőrúgás, gólnál ugráló kispad, a végén új aranykupa.
-🎉 Nyolc gólöröm: hasalós és térdelős csúszás, babaringatás, csitítás, szaltó, repülő, tánc, és a társak a góllövő nyakában.
-🌧 Esőben vizes, tükröződő pálya és fröccsenő víz, hóban kesztyű és lehelet.
-🏟 Minden stadionfejlesztés nagyban látszik, mindegyik táblán és mind a 15 szinten.
-🔊 Kiejtés: a Menüben, a női hangnál kiválaszthatod, hogyan mondja a „tapsol”, a „kapus” és a „Lyon” szót.
-🔧 A bábu alatt is olvasható a klub rövidítése.
+⚽ Te lövöd a tizenegyest! Célozz az ujjaddal, az ellenfél pedig a saját telefonján véd. Döntetlennél tizenegyespárbaj jön: 3–3 rúgás, nagy meccsen 5–5.
+🛒 Átigazolási piac: a köröd végén mindig öt lap vár, két sztár, egy játékos, egy edző és egy tehetség. Aki előbb lép, az viszi el!
+⭐ Szabad sztárok: bárki játszhat bármelyik arénás klubodban, és körönként egyet ingyen átvihetsz.
+⏰ Határidőnap: az 5., 15., 25. körben titkos licit három nagy névért.
+🧢 Hat edző: Szigorú, Mágus, Motivátor, Tizenegyes-mester, Tanár, Üzletember.
+🌱 Akadémia: nevezd el a tehetségedet, és nevelj belőle saját sztárt! Új díj: Az év felfedezettje.
+🧤 Számít a poszt: a kapus jobban védi, a csatár pontosabban lövi a tizenegyest, a védő idegenben segít.
+🤝 Összeszokott csapat és hazatérő sztár: +1 erő.
+🎉 Bemutató konfettivel minden nagy igazolásnál.
+🔊 19 új hang, a Menüben kikapcsolható.
+🎯 A küldetések célszámai az új piachoz igazodnak.
 
-A megkezdett 1.13-as játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
+A megkezdett 1.14-es játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
