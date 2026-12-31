@@ -308,7 +308,6 @@ class GameTest {
     @Test
     fun botGamesAlwaysFinish() {
         val phases = mutableSetOf<Phase>()
-        val cards = mutableSetOf<Card>()
         val prizes = mutableSetOf<Prize>()
         val crazies = mutableSetOf<Crazy>()
         val phrases = Phrases(java.io.File("src/main/assets/mondatok.txt").readLines())
@@ -332,7 +331,6 @@ class GameTest {
                     break
                 }
                 phases += game.phase
-                game.card?.let { cards += it }
                 game.wheel?.let { prizes += it.prize }
                 game.crazy?.let { crazies += it }
                 val before = game
@@ -1026,7 +1024,7 @@ class GameTest {
                 starCount += Board.clubs.keys.count { game.hasStar(it) }
                 temples += game.levels.values.count { it >= 11 }
                 topTicket += game.players.maxOf { it.stats.bestTicket }
-                if (withTemple >= 0 && game.templesOf(game.ranking().first()).isNotEmpty()) templeWins++
+                if (withTemple >= 0 && game.sponsored(game.ranking().first()).isNotEmpty()) templeWins++
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
                 full += game.staff.values.count { it.size == 3 }
                 length += game.round
