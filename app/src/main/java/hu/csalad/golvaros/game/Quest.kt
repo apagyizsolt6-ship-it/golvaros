@@ -340,7 +340,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
         Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
         Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 4),
-        Task(Kind.POWER, "Legyen egy legalább #-as erejű klubod", 10, 11, 12)
+        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 10, 11, 12)
     ),
     KUTATO(
         "Tehetségkutató", "A piacon és a saját klubodra lépve is igazolhatsz.",

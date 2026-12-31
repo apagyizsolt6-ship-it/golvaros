@@ -506,7 +506,7 @@ function kam(t,o){const d=(DU?DU.home:job.spot!==false)?1:-1,as=cv.width/cv.heig
  if(DU&&DU.st=='vissza')return{e:[46.2*d,.85,7.4*Math.sign(DU.k.z||1)],l:[51.4*d,1.1,DU.k.z*.45],f:.92};
  const k=DU&&DU.k?ss(KT,KT+.5,t):0,D=17.6;return{e:[(34.6+2.2*k)*d,2.8-.3*k,2.5+.4*k],l:[52.4*d,as<1?.4:1.0,0],f:as<1?2*Math.atan(4.55/as/D):.5/.72}}
 const fel=()=>mem.forEach(m=>m.seg=-1);
-function allit(s,sc){SEG=[{at:0,dur:1e6,s,t0:0,sc:sc||[0,0],rate:1,near:1.2,sima:1,tt:()=>DU?DU.PT:0,cam:kam}];TOT=1e6;job.t0=performance.now();now=0;fel()}
+function allit(s,sc){SEG=[{at:0,dur:1e6,s,t0:0,sc:sc||[0,0],rate:1,near:1.2,sima:1,tt:()=>DU?DU.PT:0,cam:kam}];TOT=1e6;job.t0=performance.now();now=0;VPL=null;fel()}
 window.duel=j=>{if(!job)return'';DU={st:'cel',home:j.home,PT:2.85};allit(tizen(j.home),j.sc);return'ok'};
 window.rug=j=>{if(!job)return'';const s=tizen(j.home,j);DU={st:'fut',home:j.home,k:j,PT:3.1,s0:performance.now()-(j.at||0),P:plan(s)};allit(s,j.sc);return'ok'};
 window.gyoz=j=>{if(!job)return'';DU=null;job.score=j.pens;job.shown=j.text;job.prize=j.prize;SEG=[{at:0,dur:1e6,mode:'end',end:1,sc:j.pens,t0:0,rate:1,cam:t=>{const a=.6+t*.3,u=max(0,t-3.4),r=2.6+u*1.2;return{e:[cos(a)*r,1.3+u*.35,sin(a)*r],l:[0,1.55,0],f:1.02}}}];TOT=1e6;job.t0=performance.now();now=0;fel();return'ok'};
