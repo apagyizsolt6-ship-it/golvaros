@@ -55,7 +55,6 @@ import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.levelNames
-import hu.csalad.golvaros.game.starsOf
 import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
@@ -91,12 +90,12 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
     }
     LaunchedEffect(match.seq) {
         var at = 0L
-        for (i in match.scenes.indices) {
+        for (i in match.film.indices) {
             delay(derby.classicStart(i) - at)
             at = derby.classicStart(i)
             landed = false
             scene = i
-            val s = match.scenes[i]
+            val s = match.film[i]
             val goal = if (s.home) 0.975f else 0.025f
             val side = if (s.home) 1 else -1
             val lane = 0.5f + ((s.min * 7) % 17 - 8) / 100f
@@ -124,13 +123,13 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             ball.animateTo(Offset(0.5f, 0.5f), tween(450))
             at = derby.classicStart(i) + length - 250
         }
-        delay((derby.classicStart(match.scenes.size) - at).coerceAtLeast(0))
-        scene = match.scenes.size
+        delay((derby.classicStart(match.film.size) - at).coerceAtLeast(0))
+        scene = match.film.size
     }
     val shown = if (landed) scene + 1 else scene
-    val upTo = shown.coerceIn(0, match.scenes.size)
-    val current = match.scenes.getOrNull(scene)
-    val over = scene >= match.scenes.size
+    val upTo = shown.coerceIn(0, match.film.size)
+    val current = match.film.getOrNull(scene)
+    val over = scene >= match.film.size
     val home = Board.clubs.getValue(derby.club)
     val away = Board.clubs.getValue(derby.rivalClub ?: return)
     val a = game.players[derby.by]
@@ -141,9 +140,9 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             derby.title(), 24.sp
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Team(home.name, a.name, game.derbyPower(home, derby.by), derby.star?.let { starsOf(home.code)[it] }, a.look.main, Modifier.weight(1f))
+            Team(home.name, a.name, game.derbyPower(home, derby.by), derby.starName, a.look.main, Modifier.weight(1f))
             GoldText("${match.score(true, upTo)} : ${match.score(false, upTo)}", 38.sp, Modifier.padding(horizontal = 8.dp))
-            Team(away.name, b.name, game.derbyPower(away, derby.rival), derby.rivalStar?.let { starsOf(away.code)[it] }, b.look.main, Modifier.weight(1f))
+            Team(away.name, b.name, game.derbyPower(away, derby.rival, true), derby.rivalStarName, b.look.main, Modifier.weight(1f))
         }
         val field = Modifier.fillMaxWidth().aspectRatio(1.32f).clip(RoundedCornerShape(14.dp))
         if (!StadiumPage.broken) MatchStadium(game, derby, match, a.look.main, b.look.main, field)
@@ -166,13 +165,14 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
         val level = game.level(home.code)
         Text("${home.name}: ${levelNames[level]}", color = levelColor(level), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         val (title, sub) = when {
+            over && match.reel >= 0 -> (if (match.spot != null) "Tizenegyes!" else "Döntetlen!") to "Jönnek a tizenegyesek!"
             over -> "Győztes: ${if (match.homeWon) home.name else away.name}" to prize.orEmpty()
             current == null -> "Kezdődik a meccs!" to if (derby.eternal) "Ősi riválisok, óriási a tét!" else "Hajrá!"
             !landed -> "Támadás…" to "${current.min}. perc"
             else -> {
                 val club = if (current.home) home else away
-                val scorer = (if (current.home) derby.star else derby.rivalStar)?.takeIf { current.star }
-                current.beat.caption to "${current.min}. perc, " + (scorer?.let { "★ ${starsOf(club.code)[it]}" } ?: club.name)
+                val scorer = derby.nameOf(current.home)?.takeIf { current.star }
+                current.beat.caption to "${current.min}. perc, " + (scorer?.let { "★ $it" } ?: club.name)
             }
         }
         Column(Modifier.heightIn(min = 74.dp), horizontalAlignment = Alignment.CenterHorizontally) {

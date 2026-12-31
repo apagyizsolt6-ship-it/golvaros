@@ -1,11 +1,12 @@
-Gólváros 1.13
+Gólváros 1.14
 
-⚽ Rangadó 3D-ben: igazi stadionban, a hazai klub mostani szintjén, a két csapat színeiben. Szabadrúgás, tizenegyes, fejes, ollózás, piros lap, lassított visszajátszás. A Nagydöntő és az Örökrangadó körülbelül egyperces, a végén kupaemeléssel. A régi rangadó is megmaradt, a menüben választható.
-🎨 Nyolc választható tábla: Lelátó, Klasszikus, Zseton, Mezek, Metrótérkép, Galaxis, Ónix és arany, Svájci óra. Mindenki a saját telefonján választ.
-🏟 A stadion a táblán is látszik, és szintenként nő.
-✨ Új animációk: világító út, repülő érmék, átforduló mező konfettivel, reflektorok, mexikói hullám, villám az Őrült körben, szívdobbanás, ha valaki közel jár.
-👁 Nézet gomb: Kié mi?, Jegyárak, Hová léphetek?, Küldetésnézet, Mi történt eddig?, Közelítés.
-⏩ A menüben: Animációk teljes, gyors vagy ki. Ez mindenkinél egyszerre vált.
-🤖 Javítás: a gép egyforma esélyeknél eddig mindig ugyanazt a játékost hívta ki, most sorsol.
+🧍 Élethű játékosok a 3D-s rangadón: igazi arc, szálas haj, mozgó ujjak, gyűrődő mez. A mezen ott a csapat neve, a sztárén a saját neve is.
+⚽ Szebb mozgások: futás, lövés, ollózás, fejes, kapusvetődés, becsúszás.
+🤝 Nagy meccsen kivonulás kisgyerekekkel, kézfogás és kezdőrúgás, gólnál ugráló kispad, a végén új aranykupa.
+🎉 Nyolc gólöröm: hasalós és térdelős csúszás, babaringatás, csitítás, szaltó, repülő, tánc, és a társak a góllövő nyakában.
+🌧 Esőben vizes, tükröződő pálya és fröccsenő víz, hóban kesztyű és lehelet.
+🏟 Minden stadionfejlesztés nagyban látszik, mindegyik táblán és mind a 15 szinten.
+🔊 Kiejtés: a Menüben, a női hangnál kiválaszthatod, hogyan mondja a „tapsol”, a „kapus” és a „Lyon” szót.
+🔧 A bábu alatt is olvasható a klub rövidítése.
 
-A megkezdett 1.12-es játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
+A megkezdett 1.13-as játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!

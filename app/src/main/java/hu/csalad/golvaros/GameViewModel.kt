@@ -18,6 +18,8 @@ import hu.csalad.golvaros.game.BotLevel
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.EDITION
 import hu.csalad.golvaros.game.Phase
+import hu.csalad.golvaros.game.Aim
+import hu.csalad.golvaros.game.Kicker
 import hu.csalad.golvaros.game.Quest
 import hu.csalad.golvaros.game.RACE_EVERY
 import hu.csalad.golvaros.game.Player
@@ -121,6 +123,36 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     var newMission by mutableStateOf(false)
     var sound by mutableStateOf(prefs.getBoolean("sound", true))
         private set
+    /** A tábla és a rangadó hangjai: kocka, pénz, lövés, gól… */
+    var effects by mutableStateOf(prefs.getBoolean("effects", true))
+        private set
+    private var effectJob: Job? = null
+
+    fun useEffects(value: Boolean) {
+        effects = value
+        prefs.edit().putBoolean("effects", value).apply()
+        if (value) signals.play(Sound.PENZ)
+    }
+
+    /** Egy hang rögtön, például célzás közben. */
+    fun play(sound: Sound, volume: Float = 1f) {
+        if (effects) signals.play(sound, volume)
+    }
+
+    /** A változáshoz tartozó hangok, az animációval egy időben. */
+    private fun play(old: Game, fresh: Game) {
+        effectJob?.cancel()
+        if (!effects) return
+        val list = Sounds.script(old, fresh, solid && !DerbyPage.broken, myIndex)
+        val start = now()
+        effectJob = viewModelScope.launch {
+            list.forEach { cue ->
+                delay((start + cue.at - now()).coerceAtLeast(0))
+                signals.play(cue.sound, cue.volume, cue.rate)
+            }
+        }
+    }
+
     var vibration by mutableStateOf(prefs.getBoolean("vibration", true))
         private set
 
@@ -128,7 +160,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val myIndex: Int get() = room?.game?.players?.indexOfFirst { it.id == uid } ?: -1
     val me: Player? get() = room?.game?.players?.getOrNull(myIndex)
     val myTurn: Boolean
-        get() = room?.game?.let { it.playing && it.pausedBy == null && it.phase != Phase.CHOOSE && it.actor == myIndex && !it.players[myIndex].away } == true
+        get() = room?.game?.let { it.playing && it.pausedBy == null && it.phase !in together && it.actor == myIndex && !it.players[myIndex].away } == true
+
+    /** Ezekben egyszerre többen döntenek, nem csak a soron lévő. */
+    private val together = setOf(Phase.CHOOSE, Phase.AUCTION, Phase.PENALTY)
+    private val live: Game? get() = room?.game?.takeIf { it.pausedBy == null && me?.away == false }
+
+    /** Még nem adtam be a licitemet, illetve még nem lőttem vagy védtem. */
+    val bidding: Boolean get() = live?.let { it.phase == Phase.AUCTION && myIndex in it.bidders() } == true
+    val aiming: Boolean get() = live?.let { it.phase == Phase.PENALTY && myIndex in it.aimers() } == true
 
     /** Nekem kell most küldetést választanom. */
     val choosing: Boolean get() = room?.game?.let { it.phase == Phase.CHOOSE && it.pausedBy == null } == true && me?.quest == null
@@ -344,10 +384,13 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             Banner.CRAZY.takeIf { old != null && fresh.game.crazy != null && old.game.round != fresh.game.round },
             Banner.RACE.takeIf { old != null && fresh.game.race != null && old.game.round != fresh.game.round && fresh.game.round % RACE_EVERY == 0 }
         )
-        if (old != null) narrate(old, fresh)
+        if (old != null) {
+            narrate(old, fresh)
+            play(old.game, fresh.game)
+        }
         val swapped = old != null && fresh.game.playing && fresh.game.players.getOrNull(myIndex)?.swapped == true && old.game.players.getOrNull(myIndex)?.swapped == false
         if (swapped) newMission = true
-        if (started || newSeason || notices.isNotEmpty() || (old != null && !wasMine && myTurn)) signal(started, newSeason, notices)
+        if (started || newSeason || notices.isNotEmpty() || (old != null && !wasMine && myTurn) || (bidding && old?.game?.phase != Phase.AUCTION)) signal(started, newSeason, notices)
     }
 
     /** Sípszó a kezdéskor, rövid jelzés, amikor én jövök. */
@@ -372,7 +415,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 delay(2_600)
                 banner = null
             }
-            if (myTurn) {
+            if (myTurn || bidding) {
                 if (vibration) signals.shortBuzz()
                 banner = Banner.TURN
                 delay(1_400)
@@ -396,6 +439,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         roomJob = null
         signalJob?.cancel()
         talkJob?.cancel()
+        effectJob?.cancel()
         commentator.hush()
         caption = ""
         banner = null
@@ -473,6 +517,25 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         message = "Nem sikerült a választás, próbáld újra."
     }
 
+    /** Licit és tizenegyes: ketten is írhatnak egyszerre, ezért ütközésnél a friss állással újra próbálja. */
+    private fun share(ready: () -> Boolean, change: (Game) -> Game) {
+        viewModelScope.launch {
+            guarded {
+                repeat(8) {
+                    val current = room ?: return@guarded
+                    if (!ready()) return@guarded
+                    if (rooms.write(current, change(current.game))) return@guarded
+                    delay(250)
+                }
+            }
+        }
+    }
+
+    fun bid(bids: List<Int>) = share({ bidding }) { Rules.bid(it, myIndex, bids) }
+
+    /** A lövésem vagy a vetődésem; ha lejárt az idő, a gép választ helyettem. */
+    fun aim(aim: Aim?) = share({ aiming }) { Rules.aim(it, myIndex, aim ?: Kicker.guess(Random.Default), Random.Default) }
+
     private suspend fun step(change: (Game) -> Game) {
         val current = room ?: return
         if (acting) return
@@ -509,8 +572,15 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             }
             return
         }
-        val player = game.players[game.actor]
+        // Licitnél és tizenegyesnél az első olyan játékos, aki helyett a gép dönt
         val settings = game.settings
+        val waiting = when (game.phase) {
+            Phase.AUCTION -> game.bidders()
+            Phase.PENALTY -> game.aimers()
+            else -> listOf(game.actor)
+        }
+        val seat = waiting.firstOrNull { i -> game.players[i].let { it.bot != null || it.away || isMissing(it) } } ?: waiting.firstOrNull() ?: return
+        val player = game.players[seat]
         val absent = isMissing(player)
         val bot = player.bot ?: settings.substituteLevel.takeIf { player.away || (absent && settings.substitute) }
         val waited = now() - revSeenAt
@@ -519,6 +589,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         val early = waited < 1_300L || now() < animatedUntil + 900L
         when {
             early && bot != null -> Unit
+            game.phase == Phase.AUCTION && (bot != null || absent) -> if (iDrive(game)) step { if (seat in it.bidders()) Bot.bid(it, seat, bot, Random.Default) else it }
+            game.phase == Phase.PENALTY && (bot != null || absent) -> if (iDrive(game)) step { if (seat in it.aimers()) Rules.aim(it, seat, Kicker.guess(Random.Default), Random.Default) else it }
             bot != null -> if (iDrive(game)) step { Bot.step(it, bot, Random.Default) }
             absent -> if (iDrive(game)) step { if (it.phase == Phase.ROLL) Rules.skip(it) else timeUp(it) }
         }
@@ -537,7 +609,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         Phase.SELL -> Rules.sell(game, game.clubsOf(game.turn).minBy { game.value(it) }.code)
         Phase.TRADE_REPLY -> Rules.answer(game, accept = false)
         Phase.DERBY_REPLY -> Rules.reply(game, game.derbyClubs(game.actor).maxBy { game.power(it) }.code, Random.Default)
-        Phase.CHOOSE, Phase.LOBBY, Phase.OVER -> game
+        Phase.CHOOSE, Phase.LOBBY, Phase.OVER, Phase.AUCTION, Phase.PENALTY -> game
     }
 
     private fun now() = SystemClock.elapsedRealtime()

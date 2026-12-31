@@ -105,7 +105,7 @@ class BoardStage {
         val n = new.players.size
         val move = time.move
         val cell = move?.path?.lastOrNull()
-        val home = time.derby?.let { Board.cellOf(it.club) }
+        val home = (time.derby ?: new.derby?.takeIf { time.won })?.let { Board.cellOf(it.club) }
 
         // Vásárlás: a mező átfordul az új gazda színében
         val bought = new.owners.keys - old.owners.keys
@@ -121,7 +121,7 @@ class BoardStage {
         // Pénz: érmék repülnek attól, aki fizet, ahhoz, aki kapja
         val change = new.players.indices.map { new.players[it].money - old.players[it].money }
         val at = when {
-            time.derby != null -> now + time.matchStart + time.derby.millis
+            time.derby != null || time.won -> now + time.wheelStart
             time.wheel != null -> now + time.wheelStart + tempo.wheel
             else -> landed
         }
@@ -132,21 +132,22 @@ class BoardStage {
             time.wheel != null || cell == null -> Spot.Middle
             else -> Spot.Field(cell)
         }
-        if (bought.isEmpty() && payer != null && getter != null && time.derby == null) {
+        if (bought.isEmpty() && payer != null && getter != null && home == null) {
             effects += Effect.Coins(Spot.Chip(payer, n), place, at, t(900))
             effects += Effect.Coins(place, Spot.Chip(getter, n), at + t(1_000), t(900))
             effects += Effect.Pop(place, money(change[payer]), 20f, Color(0xFFFF8A6B), at, t(1_700))
         } else if (bought.isEmpty()) change.forEachIndexed { i, diff ->
             // Az eladásból és a cseréből nem lesz érmeeső, csak abból, amit a mező, a kerék vagy a meccs adott
-            if (diff >= million(5) && (move != null || time.wheel != null || time.derby != null)) {
+            if (diff >= million(5) && (move != null || time.wheel != null || home != null)) {
                 effects += Effect.Coins(place, Spot.Chip(i, n), at, t(1_000), if (diff >= million(50)) 14 else 9)
                 effects += Effect.Pop(place, "+${money(diff)}", 20f, Color(0xFF7CE08A), at, t(1_700))
             }
         }
-        if (time.derby != null) {
+        val decided = time.derby?.takeIf { it.match!!.reel < 0 } ?: new.derby?.takeIf { time.won }
+        if (decided != null) {
             effects += Effect.Wave(at, t(1_900))
-            val match = time.derby.match!!
-            val winner = if (match.homeWon) time.derby.club else time.derby.rivalClub
+            val match = decided.match!!
+            val winner = if (match.homeWon) decided.club else decided.rivalClub
             if (winner != null) effects += Effect.Burst(Spot.Field(Board.cellOf(winner)), 90f, at, t(1_600))
         }
         for ((code, star) in new.stars) if (old.stars[code] != star) effects += Effect.Burst(Spot.Field(Board.cellOf(code)), 80f, now, t(1_600))

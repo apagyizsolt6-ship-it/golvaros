@@ -94,5 +94,5 @@ dependencies {
 
 // A küldetések mért teljesítési aránya így látszik a GitHub naplójában
 tasks.withType<Test> {
-    testLogging { showStandardStreams = true }
+    testLogging { showStandardStreams = true; events("started", "failed") }
 }
