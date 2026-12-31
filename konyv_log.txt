@@ -1,43 +1,50 @@
-0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30-50, 100 vagy 150 körös lehet.
+0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30, 50, 100 vagy 150 körös lehet.
+0.99|Esőben messzebbre csúsznak a játékosok, és fröccsen a víz.|Esőben messzebbre csúsznak a játékosok, és föccsen a víz.
+0.91|Az első helyezett száz, a második ötven milliót kap.|Az első helyezett száz a második 50 milliót kap.
+0.72|Tizenkét bábu és harminc szín közül lehet válogatni.|12 bábú és 30 szín közül lehet válogatni.
+0.98|Gól után jön az ünneplés: van, aki hason csúszik, van, aki szaltózik, és van, akinek a társai a nyakába ugranak.|Gól után jön az ünneplés, van, aki hason csúszik, van, aki szahatózik, és van, akinek a társai anyakába ugranak.
+0.78|Minden trófea százhúsz milliót ér.|Minden trófe a 120 milliót ér.
+0.98|Nagy meccsen a játékosok kisgyerekek kezét fogva vonulnak be, aztán a két kapitány kezet fog.|Nagy meccsen a játékosok kis gyerekek kezét fogva vonulnak be, aztán a két kapitán kezed fog.
+0.70|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közepes 50, a nehéz 70 milliót ér.
+0.98|Minden játékosnak saját arca és frizurája van, a mezén ott a csapata neve, a sztárén pedig a saját neve.|Minden játékosnak saját arca és frizúrája van, a mezén óta csapata neve, a sztár én pedig a saját neve.
+0.79|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A birodalom módban a 100 és a 150 körös játék 50 körös szezonokból áll.
+0.73|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy színből legfeljebb 4 trub.
+0.98|Nagy meccsen a kispadot is látjátok, ahogy gólnál felugrik az edző és a cserék.|Nagy meccsen a kispadot is látjátok, ahogy golná felugrik az edző és a cserék.
+0.77|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívók ára 10, a nagyágyúké 15, a státkluboké 20 millió.
+0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
+0.88|A legdrágábbak az aranyklubok, negyven millióért.|A legdrágábbak az arany klubok 40 millió ért.
+0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
+0.88|A szektoroktól kezdve hetven százalék eséllyel te lövöd az aranygólt.|A szektoroktól kezdve 70 százalék esélyel telövöd az aran volt.
+0.89|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangvadót nyel sorban 50 millió ráadást kap.
+1.00|Minden építkezés nagyban látszik minden telefonon: a szemetek előtt nő meg a stadion.|Minden építkezés nagyban látszik minden telefonon, a szemetek előtt nő meg a stadion.
+0.78|Itt hatvan millió a nyeremény.|Itt 60 millió nyeremény.
+0.87|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Mindkettő 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
+0.81|Egy sztár ára negyven és százötven millió között van, a klub árától függően.|Egy sztárára 40 és 150 millió között van a klub bárától függően.
+0.84|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyeső pedig a dobásot 30 szolos átadja.
+0.98|Ha a női hang rosszul mond ki egy szót, a Kiejtés gombnál kiválaszthatod, melyik változat hangzik jól.|Ha a női hang rosszul mond ki egy szót, a kiejtésbombnák kiválaszthatod, melyik változat hangzik jól.
+0.99|Aki a leggyorsabb, az ötven milliót visz haza!|Aki a leggyorsabb, az ötven milliót vissza haza.
+0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
 0.98|Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállingózik a hó.|Van, hogy tiszta az ég, van, hogy esik az eső, vagy szállengózik a hó.
 0.97|Van Lelátó, Klasszikus, Zseton és Mezek.|Van lelátó klasszikus seton és mezek.
-0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
-0.73|Tizenkét bábu és harminc szín közül lehet válogatni.|12 báb és 30 szín közül lehet válogatni.
 0.98|A döntő gólt lassítva is megnézhetitek.|A döntő gót lassítva is megnézhetitek.
 0.95|Van Metrótérkép, Galaxis, Ónix és arany, meg Svájci óra.|Van metrótérkép, galaxis, Onyx és arany, meg Svájcióra.
-0.68|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közetes 50, a nehéz 70 milliót ér.
 1.00|A meccs igazi háromdimenziós közvetítés, a két csapat színeiben, és minden telefonon egyszerre megy.|A meccs igazi háromdimenziós közvetítés a két csapat színeiben és minden telefonon egyszerre megy.
 1.00|Itt a következő fejezet: A tábla és a nézetek!|Itt a következő fejezet, a tábla és a nézetek.
 1.00|A Közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.|A közelítésnél pedig a kép követi a bábut, ami kis telefonon nagy segítség.
 0.99|Lehet benne szabadrúgás, tizenegyes, fejes, szóló, ollózás, sőt még piros lap is.|Lehet benne szabadrúgás, tizenegyes, fejes, szóló, oldózás, sőt még piros lap is.
 0.99|Nyolcféle tábla közül választhatsz, és mindenki a saját telefonján állítja be, ami neki tetszik.|Nyolcféle tábla közül választhatsz, és mindenki a saját telefonnyán állítja be, ami neki tetszik.
 0.99|Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsoltra állíthatók, és ez mindenkinél egyszerre vált.|Ha gyorsabban játszanátok, a menüben az animációk gyorsra vagy kikapcsolatra állíthatók, és ez mindenkimél egyszerre vált.
-0.72|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy címből legfeljebb 4 klub.
 1.00|Egy rangadó nagyjából fél perc, a Nagydöntő és az Örökrangadó viszont körülbelül egy perc.|Egy rangadó nagyjából fél perc, a nagy döntő és az örök rangadó viszont körülbelül egy perc.
 1.00|A szabályok mindegyiken ugyanazok, csak a látvány más.|A szabályok mindegyiken ugyanazok, csak a látvány más.
-0.78|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és a 150 körös játék 50 körös szezonokból vál.
-0.77|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívók ára 10, a nagyágyúké 15, a státkluboké 20 millió.
 0.99|A Nagydöntő végén a győztes a magasba emeli a kupát!|A nagyöntő végén a győztes a magasba emeli a kupát.
 0.98|A megvett klub kerete mindig a gazdája színét kapja.|A megvedt lub kerete mindig a gazdája színét kapja.
-0.83|Az első helyezett száz, a második ötven milliót kap.|Az első helyezett 100 a második 50 milliót kap.
-0.88|A legdrágábbak az aranyklubok, negyven millióért.|a legdrágábbak az aranyklubok 40 millióért.
 0.98|Aki jobban szereti a régi, felülnézetes rangadót, a menüben visszakapcsolhatja a saját telefonján.|Aki jobban szereti a régi, felülnézetes rangadót, a menüben visszakapcsolhatja a saját telefonnál.
 0.99|A Nézet gombbal kérdezhetsz is a táblától.|A nézet gomba kérdezhetsz is a táblától.
-0.78|Minden trófea százhúsz milliót ér.|Minden trófe a 120 milliót ér.
-0.88|A szektoroktól kezdve hetven százalék eséllyel te lövöd az aranygólt.|A szektoroktól kezdve 70 százalék eséllyel telövöd az aran volt.
-0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
 0.96|A Kié mi megmutatja, melyik klub kihez tartozik, és hányadik szinten áll.|a Kiémi megmutatja, melyik klubkihez tartozik és hány eddig szinten áll.
 0.97|Sőt, a táblán is ott áll minden klub kis stadionja, és szintről szintre nő.|Sőt, a táblán is ott áll minden klubkis stadi jönja, és szintről szintrenő.
-0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
 1.00|A Jegyáraknál látod, hol mennyit fizetnél most.|A jegyáraknál látod, hol mennyit fizetnél most.
-0.87|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Mindkettő 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
-0.82|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangadót néhány sorban 50 millió rávást kap.
 0.97|A Hová léphetek kiírja, melyik mezőre mekkora eséllyel jutsz.|A hová léthetek írja, melyik mezőre mekkora esélyel jutsz?
-0.84|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyos ő pedig a dobásot 30 szorosát adja.
-0.78|Itt hatvan millió a nyeremény.|Itt 60 millióan eremény.
 0.98|A Küldetésnézet zölddel jelöli, ami még kell neked, és ezt csak te látod.|A küldetés nézet zöldei jelöli, ami még kell neked, és ezt csak te látod.
-0.89|Aki a leggyorsabb, az ötven milliót visz haza!|aki a leggyorsabb az 50 milliót visz haza.
-0.80|Egy sztár ára negyven és százötven millió között van, a klub árától függően.|Egy stárára 40 és 150 millió között van a klubbárától függően.
 0.99|A Mi történt eddig visszajátssza a többiek lépéseit.|Ah, mit történt, eddig visszajátsz a többiek lépéseit.
 0.98|A Sorozatgyőztes egymás után többször is nyer, a Gólgyáros pedig a gólokat gyűjti.|A sorozatgyőztes egymás után többször is nyelv, a gólgyáros pedig a gólokat gyűjti.
 1.00|A kihívó bárkit kihívhat, akinek van klubja.|A kihívó bárkit kihívhat, akinek van klubja.
