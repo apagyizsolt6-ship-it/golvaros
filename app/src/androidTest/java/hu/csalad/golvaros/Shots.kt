@@ -166,7 +166,7 @@ class Shots {
         android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
     }
 
-    @Test fun piac() {
+    @org.junit.Ignore @Test fun piac() {
         i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
         val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 8, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
         val levels = listOf("FTC", "UTE", "HON", "BAR", "AJA", "MIL", "RMA", "CHE", "PUS", "TOT", "INT", "GAL", "BEN", "PSV", "DEB", "ROM").mapIndexed { i, c -> c to i % 15 }.toMap()
@@ -226,5 +226,38 @@ class Shots {
             Thread.sleep(6500); shot("k${s}9", 0); Thread.sleep(4500); shot("k${s}x", 0)
         }
         android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
+    }
+    @Test fun celzas() {
+        i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
+        val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 8, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
+        val levels = listOf("FTC", "UTE", "HON", "BAR", "AJA", "MIL", "RMA", "CHE", "PUS", "TOT", "INT", "GAL", "BEN", "PSV", "DEB", "ROM").mapIndexed { i, c -> c to i % 15 }.toMap()
+        var g = Game(phase = Phase.UPGRADE, players = people, owners = levels.keys.mapIndexed { i, c -> c to i % 4 }.toMap(), levels = levels, stars = mapOf("BAR" to 0, "TOT" to 1), settings = Settings(45, quest = true, pick = QuestPick.FIVE), round = 12, dice = listOf(3, 4), rollSeq = 5, move = Move(4, 3, listOf(203)), edition = EDITION)
+        val app = i.targetContext.applicationContext as Application
+        val scenario = ActivityScenario.launch(ComponentActivity::class.java)
+        lateinit var vm: GameViewModel
+        var rev = 1L
+        fun call(name: String, type: Class<*>, value: Any) = GameViewModel::class.java.getDeclaredMethod(name, type).apply { isAccessible = true }.invoke(vm, value)
+        fun go(next: Game) { g = next; scenario.onActivity { call("received", Room::class.java, Room("ABC234", "a", listOf("a", "b", "c", "d"), rev++, g)) } }
+        scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
+        fun press(x: Float, y: Float, hold: Long, name: String) {
+            val t = SystemClock.uptimeMillis()
+            fun ev(a: Int) = i.uiAutomation.injectInputEvent(MotionEvent.obtain(t, SystemClock.uptimeMillis(), a, x, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true)
+            ev(MotionEvent.ACTION_DOWN); Thread.sleep(hold); shot(name, 0); ev(MotionEvent.ACTION_UP)
+        }
+        Thread { repeat(4000) { runCatching { i.runOnMainSync { vm.message = null } }; Thread.sleep(120) } }.apply { isDaemon = true }.start()
+        g = g.copy(turn = 0, owners = g.owners + mapOf("BAR" to 0, "FTC" to 1), phase = Phase.UPGRADE)
+        go(g); Thread.sleep(16000)
+        val m = Match(g.matchSeq + 1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(60, Beat.GOAL, false)), reel = 3)
+        val d = Derby("BAR", 1, "FTC", by = 0, star = 0, starName = "Yamal", match = m, round = true)
+        go(g.copy(phase = Phase.PENALTY, derby = d, matchSeq = g.matchSeq + 1, duel = Duel(false, true)))
+        Thread.sleep(2200 + d.millis + 3500)
+        press(800f, 1080f, 200, "c0"); shot("c1", 400); press(540f, 2150f, 900, "c2")
+        val a = Kick(1, true, Aim(2.4f, 1.4f, .5f), Aim(-2.2f, 1f), Beat.GOAL, false)
+        go(g.copy(duel = Duel(false, false, kicks = listOf(a)), kick = a)); shot("c3", 1900); shot("c4", 300); Thread.sleep(5500)
+        press(300f, 1080f, 200, "c5"); shot("c6", 400); press(540f, 2150f, 200, "c7")
+        val b = Kick(2, false, Aim(2.3f, .9f, .5f), Aim(2.3f, .9f), Beat.SAVE, false)
+        go(g.copy(duel = Duel(false, true, kicks = listOf(a, b)), kick = b)); shot("c8", 1900); shot("c9", 400); Thread.sleep(4500)
+        go(g.copy(kick = null, duel = null, derby = null, phase = Phase.ROLL)); shot("ca", 2500)
+        android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken}")
     }
 }
