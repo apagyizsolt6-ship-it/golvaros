@@ -1,50 +1,66 @@
-0.69|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birődalom harminc 50-100 vagy 150 körös lehet.
+0.59|A Birodalom harminc, ötven, száz vagy százötven körös lehet.|A birodalom 30-50, 100 vagy 150 körös lehet.
+0.86|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyeső pedig a dobásot 30 szoros átadja.
+0.72|Egy sztár ára negyven és százötven millió között van.|Egy sztár ára 40 és 150 millió között van.
+0.72|Tizenkét bábu és harminc szín közül lehet válogatni.|12 bábú és 30 szín közül lehet válogatni.
+1.00|A Kerék mezőn pedig pörgetsz.|A kerékmezőn pedig pörgetsz.
+0.89|A Tizenegyes mesternél pontosabb a lövés, és messzebbre ér a kapus.|A 11-es mesternél pontosabb a lövés, és messzedre ér a kapus.
+1.00|Átigazolás mezőből nyolc van a táblán.|Átigazolás mezőből nyolc van a táblán.
+1.00|Az ellenfél közben a saját telefonján oda koppint, ahová a kapusa vetődjön.|Az ellenfél közben a saját telefonján odakopint, a hová a kapusa vetődjön.
+1.00|Itt játékosokat vehetsz és adhatsz el, és utána a piacon is minden féláron van.|Itt játékosokat vehetsz és adhatsz el, és utána a piacon is minden féláron van.
+0.89|Tizenöt másodpercetek van, utána a gép dönt helyettetek.|15 másodpercetek van, utána a gép dönt helyettetek.
+1.00|Ez a kihívóra és a kihívottra is érvényes.|Ez a kihívóra és a kihívottra is érvényes.
+0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
+0.83|Az Üzletember stadionjában húsz százalékkal drágább a jegy.|Az őzletember stadionjában 20%-kal drágába jegy.
+0.70|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy címből legfelje 4 klub.
+0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
+0.76|Az első tíz, a második húsz, a többi harminc millióba kerül.|Az első 10, a második 20, a többi 30 millióba kerül.
+0.76|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívók ára 10, a nagyjágyúké 15, a státkluboké 20 millió.
+0.90|Döntetlennél tizenegyespárbaj dönt, és az így szerzett győzelem tíz millióval többet ér.|Döntetlenél 11-es párbaj dönt, és az így szerzett győzelem 10 millióval többet ér.
+0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
+0.88|A legdrágábbak az aranyklubok, negyven millióért.|A legdrágábbak az aranyklubok 40 millióért.
+0.78|Itt hatvan millió a nyeremény.|Itt 60 millió nyeremény.
+0.70|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közepes 50, a nehéz 70 milliót ér.
+0.99|Ha az első székek a helyükön vannak, a tehetséged egy körrel hamarabb lép szintet.|ha az első székek a helyük ön vannak, ha tehetséged egy körel hamarabb lépszintet.
+0.81|A tizenegyest nem a gép rúgja, hanem ti!|A 11-es nem a gép rúgja, hanem ti.
+0.79|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és a 150 körös játék 50 körös szezonokból áll.
+0.98|A nyitható tetőtől kezdve minden ötödik körben fizet neked a névadó szponzor.|A nyitható tetőtől kezdve minden ötölig körben fizet neked a névadó szponzor.
+0.99|Aki lő, az a kapuban oda koppint, ahová a labdát szánja.|A kilő, az a kapuban odakopint, ahová a labbát szánja.
+0.78|Minden trófea százhúsz milliót ér.|Minden trófe a 120 milliót ér.
+1.00|A Focitemplom még egy pont erőt ad.|A focitemplom még egy pont erőt ad.
+1.00|Utána nyomva tartja a gombot, és ha elengedi, repül a labda.|Utána nyomva tartja a gombot, és ha elengedi, repül a labda.
+0.86|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Minkető 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
+0.99|Minél tovább nyomja, annál erősebb a lövés, de a piros résznél már nagyon szór.|Minél tovább nyomja, annál erősebb a lövés, de a piros résznél már nagyon szó.
 0.98|Mind a négyen ugyanazokat a lapokat látjátok, ezért aki előbb lép, az viszi el!|Minden égyen ugyanazokat alapokat láttátok, ezért aki előbb lép, az viszi el.
 0.90|Aki három rangadót nyer sorban, ötven millió ráadást kap.|aki három rangvadót nyert sorban, 50 millió ráadást kap.
 0.98|Az erősebb csapat pontosabban lő, és a kapusa messzebbre ér.|Az erősebb csapat pontosabban nő, és a kapussal messzebbre ér.
 1.00|Az ötödik, a tizenötödik és a huszonötödik kör elején, és így tovább, három nagy név kerül kalapács alá.|Az ötödik, a tizenötödik és a huszonötödik kör elején, és így tovább három nagy név kerül kalapácsalá.
-0.83|Az Üzletember stadionjában húsz százalékkal drágább a jegy.|Az őzletember stadionjában 20%-kal drágába jegy.
 1.00|A tehetségedet külön is elcserélheted.|A tehetségedet külön is elcserélheted.
-0.73|Tizenkét bábu és harminc szín közül lehet válogatni.|12 báb és 30 szín közül lehet válogatni.
 1.00|Egy körben egyet igazolhatsz.|Egy körben egyet igazolhatsz.
-0.84|Itt hatvan millió a nyeremény.|Itt vatva a milliónér emény.
 1.00|Itt a következő fejezet: Sztárok!|Itt a következő fejezet, sztárok!
 1.00|Mindenki titokban írja be a telefonján, melyikért mennyit adna.|Mindenki titokban írja be a telefonján, melyikért mennyit adna.
 1.00|Itt a következő fejezet: Az akadémia!|Itt a következő fejezet, az akadémia.
-0.89|A játék végén ezért hatvan milliót von le a bank.|A játék végén ezért 60 milliót von le a bank.
 1.00|A köröd végén, a fejlesztésnél megnyithatod a piacot.|A körödvégén a fejlesztés nél megnyithatod a piacot.
-0.88|A győztes harminc milliót kap, a vesztes nem fizet.|A győztes 30 milliót kap, a vesztes nem fizet.
 0.97|A sima rangadón három rúgás jár mindkét csapatnak, a nagy meccseken öt.|A sima rangadon három rúgásjár mindkét csapatnak a nagy meccseken ölt.
 0.98|Ha új sztárt hozol a régi helyére, a régiért a bank a fél árát adja.|Ha újsztát hozolva régi helyére, a régiért a banka fél árát adja.
-0.89|A Tizenegyes mesternél pontosabb a lövés, és messzebbre ér a kapus.|A 11-es mesternél pontosabb a lövés és messzedre ér a kapus.
 0.90|A saját sztárod sosem fárad el, de ha kell a pénz, a bank hatvan milliót ad érte.|A saját stárot sosem fárad el, de ha kell a pénz, a bank 60 milliót ad érte.
 0.98|Öt lap van kiterítve: két sztár, egy játékos, egy edző és egy fiatal tehetség.|Öt lap van kiterítve, két sztár, egy játékos, egy edző és egy fiatal tertség.
-0.88|Döntetlennél tizenegyespárbaj dönt, és az így szerzett győzelem tíz millióval többet ér.|Döntetlenél 11, és párbaj dönt, és az így szerzett győzelem 10 millióval többet ér.
 0.93|Ha így sincs győztes, jön a hirtelen halál!|Ha én sincs, győztes, jön a hirtelen halál.
 1.00|Itt a következő fejezet: Határidőnap!|Itt a következő fejezet határidőnap.
 0.97|A Tanár gyorsabban neveli a tehetségeket.|A tanád gyorsabban neveli a tehetségeket.
 0.98|A klubbal együtt megy a stadionja, minden igazolt játékosa és az edzője.|A klubból együtt megy a stadionja, minden igazolt játékosa és az edzője.
-0.67|A táblán tizennégy szín van, és egy színből legfeljebb négy klub.|A táblán 14 cím van, és egy címből legfeljebb 4 trub.
 1.00|Minden harmadik körben az egyik lap féláron van.|Minden harmadik körben az egyik lap fél áron van.
 1.00|Itt a következő fejezet: Tizenegyesek!|Itt a következő fejezet, tizenegyesek!
 0.99|Sztárt csak olyan klubhoz vihetsz, amelyiknek már van arénája.|Sztár csak olyan klubhoz vihetsz, amelyiknek már van arénája.
 1.00|A legtöbbet ajánló nyer, és csak ő fizet.|A legtöbbet ajánló nyer, és csak ő fizet.
 0.98|A piacon fiatal tehetséget is indíthatsz, és te adsz neki nevet.|A piacon fiatal tehetséget is indíthatsz, és te adsz neki mevet.
-0.70|A könnyű harminc, a közepes ötven, a nehéz hetven milliót ér.|A könnyű 30, a közepes 50, a nehéz 70 milliót ér.
-0.77|A kihívók ára tíz, a nagyágyúké tizenöt, a sztárkluboké húsz millió.|A kihívókára 10, a nagyágyúké 15, a sztátluboké 20 millió.
 0.98|Ha az Átigazolás mezőre léptél, abban a körben minden lap féláron a tiéd lehet.|Ha az átigazolás mezőre léptél, abban a körben minden nap féláron a tiér lehet.
-0.81|A tizenegyest nem a gép rúgja, hanem ti!|A 11-es nem a géprúgja, hanem ti.
 0.98|Bármelyik sztár bármelyik klubodban játszhat, akár Haaland is a Fradiban!|Bármelyik sztár, bármelyik klubotban játszhat, akár halland is a Fradi-ban.
 0.98|Egyenlő ajánlatnál az viszi, akinek kevesebb pénze van.|Egyenlő ajánlatnáz viszi, akinek kevesebb pénze van.
 1.00|Akár a gyereked neve is lehet a mezén!|Akár a gyereked neve is lehet a mezén.
-0.78|A Birodalom módban a száz és a százötven körös játék ötven körös szezonokból áll.|A Birodalom módban a 100 és 150 körös játék 50 körös szezonokból áll.
-0.88|A legdrágábbak az aranyklubok, negyven millióért.|A legdrágábbak az aranyklubok 40 millióért.
 0.98|Egy játékos három millióba kerül, és egy ponttal erősebb lesz tőle a klubod.|Egy játékos három millióba kerül, és egy ponttal erősebb lesz tőle a klubot.
 0.98|Néha a meccs végén ítél egyet a bíró, döntetlen után pedig mindig párbaj jön.|Néha a meccs végén ítélek egyet a bíró, döntetlen, utána pedig mindig párba jön.
 1.00|Mindenkiből csak egy van, ezért jól nézd meg, kit visznek el előled.|Mindenkiből csak egy van, ezért jól nézd meg, kit visznek el előled!
 1.00|Licitálni az tud, akinek van arénás klubja.|Licitálni az tud, akinek van a rénás klubja.
-0.76|Az első tíz, a második húsz, a többi harminc millióba kerül.|Az első 10, a második 20, a többi 30 millióba kerül.
-0.81|Minden trófea százhúsz milliót ér.|Minden trófe az 120 milliót ér.
 0.96|A szektoroktól kezdve a szurkolóid segítenek a tizenegyeseknél.|A szektoroktól kezdve a szurkolóit segítenek a tizenedgeseknél.
 0.94|A kapus jobban védi a tizenegyest, a csatár pontosabban lövi, a védő pedig idegenben segít még egy ponttal.|A kapus jobban védi a 11-est, a csatár pontosabban lövi, a védő pedig idegenben segít még egy ponttal.
 0.97|Aki lő, az a képernyőn húzza a célkeresztet, és nyomva tartja az ujját.|A kilő, az a képernyő húzza a célkeresztet és nyomva tartja az újját.
@@ -52,7 +68,6 @@
 1.00|Itt a következő fejezet: Edzők!|Itt a következő fejezet, edzők!
 0.98|Klubonként egy, összesen egyszerre három tehetséged nevelkedhet.|Clubonként egy összesen egyszerre három tehetséged nevelkedhet.
 0.97|Az év felfedezettje pedig a legtöbb gólt lövő saját nevelésű sztár lesz.|Az év felfedezettje pedig a legtöbb gólt lövő saját nevelésű üztán lesz.
-0.87|Mindkettő hatvan millióba kerül, de a játék végén százhúsz milliót ér, és senki sem veheti el tőled.|Mindkettő 60 millióba kerül, de a játék végén 120 milliót ér, és senki sem veheti el tőled.
 0.98|Ha mind a hárman megvannak, az az összeszokott csapat, és ez még egy pontot ér.|Ha mind a hárman megvannak, az az összeszokott csapat és ez még egy pontot él.
 1.00|Minél tovább nyomja, annál erősebb a lövés, de annál pontatlanabb is.|Minél tovább nyomja, annál erősebb a lövés, de annál pontatlanabb is.
 0.95|A Vezér négy erőt ad, viszont minden meccsen játszhat.|A vezérmény erőtad, viszont minden meccsen játszhat.
@@ -64,16 +79,13 @@
 0.99|Ha egy sztár a saját igazi klubjában játszik, ő a hazatérő, és még egy ponttal erősebb.|Ha egy stár a saját igazi klubjában játszik, ő a hazatérő és még egy ponttal erősebb.
 1.00|A Szigorú két erőt ad, ha téged hívnak ki.|A szigorú két erőt ad, ha téged hívnak ki.
 0.98|A rövid játékban három, a hosszabbakban négy vagy öt körönként lép egy szintet.|A rövig játékban három, a hosszabbakban négy vagy öt körönként lép egy szintet.
-0.84|Az Aranyeső pedig a dobásod harmincszorosát adja!|Az aranyesű pedig a dobásot 30 szorosát adja.
 0.99|Lehet benne szabadrúgás, fejes, szóló, ollózás, sőt még piros lap is.|Lehet benne szabad rúgás, fejes, szóló, oldózás, sőt még piros lap is.
 1.00|Egyikőtök sem látja, mire készül a másik.|Egyikőtök sem látja, mire készül a másik.
 0.98|Körönként egyszer ingyen átviheted egy másik arénás klubodhoz.|Körönként egyszer ingyen átviheted egy másik arénás klubothoz.
 0.94|A Mágus az egygólos vereségből néha tizenegyespárbajt varázsol.|A mágus az egybólos feleségből néha tizenegyes párbajt varásol.
 0.98|Szabadon átviheted egy másik klubodhoz, és el is cserélheted.|Szabadon átviheted egy másik klubot hoz, és el is cserélheted.
 0.99|Itt a következő fejezet: Az átigazolási piac!|Itt a következő fejezet, az átigazolási piarc.
-0.84|Egy ponttal erősebben már hatvanöt, három ponttal erősebben nyolcvanhét százalék az esélyed.|Egy ponttal erősebben már 65, három ponttal erősebben 87 százalék az esélyed.
 1.00|Tíz másodpercetek van, utána a gép dönt helyettetek.|Tíz másodpercetek van, utána a gépdönt helyettetek.
-0.72|Egy sztár ára negyven és százötven millió között van.|Egy sztárára 40 és 150 millió között van.
 1.00|A Motivátor sztárja sosem fárad el.|A motivátorsztárja sosem fárad el.
 1.00|Ha eladod a klubját, a tehetséged nálad marad.|Ha eladod a klubját, a tehetséged nálad marad.
 0.99|Esőben messzebbre csúsznak a játékosok, és fröccsen a víz.|Esőben messzebbre csúsznak a játékosok, és föccsen a víz.
