@@ -185,6 +185,18 @@ fun BoardView(
                 val shift = if (together.size > 1) spread[together.indexOf(index)] else Offset.Zero
                 Pawn(game, index, cell, shift, unit, plan, stage, follow, if (busy) 0.25f else 1f)
             }
+            // A bábu eltakarná a klub nevét, ezért az a talpa alatt is ott van
+            if (!busy && stage.trail.isEmpty()) Canvas(Modifier.fillMaxSize()) {
+                val pen = Pen(measurer, size.width / Board.WIDTH, density)
+                units {
+                    game.players.map { Board.cell(it.ring, it.pos) }.distinct().forEach { cell ->
+                        val code = Board.field(cell).takeIf { it.group != null }?.code ?: return@forEach
+                        val at = plan[cell].at + Offset(0f, 20f)
+                        drawRoundRect(Color(0xE617130D), at - Offset(15f, 6f), Size(30f, 12f), CornerRadius(6f))
+                        pen.write(this, code, at, 8.4f, Color.White)
+                    }
+                }
+            }
 
             Canvas(Modifier.fillMaxSize()) {
                 val u = size.width / Board.WIDTH

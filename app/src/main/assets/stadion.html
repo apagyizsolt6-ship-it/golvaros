@@ -182,6 +182,7 @@ function stop(){job=null;main.setTransform(1,0,0,1,0,0);main.clearRect(0,0,cv.wi
 function confetti(t){for(let i=0;i<80;i++){const x=rnd(i)*W+Math.sin(t*3+i)*18,y=((rnd(i+5)+t*(.35+rnd(i+9)*.5))%1.1)*H;c.save();c.translate(x,y);c.rotate(t*4+i);c.fillStyle=[rgb(G.side<0?G.A:G.B),'#f0cc6a','#fff'][i%3];c.fillRect(-7,-4,14,8);c.restore()}}
 function loop(){raf=0;if(!job)return;raf=requestAnimationFrame(loop);
  if(innerWidth!=vw||innerHeight!=vh||cv.width<2){if(!size())return}
+ if(job.mode=='build'&&!job.seen){job.seen=1;job.t0=performance.now()}// az építkezés az első látható képpel indul
  const now=performance.now(),e=(now-job.t0)/1000,l=job.level;
  if(job.mode=='match'){setE(done(l));
   if(!layers)layers={back:layer(60,'back',0),idle:[layer(60,'front',0)],cheer:[]};

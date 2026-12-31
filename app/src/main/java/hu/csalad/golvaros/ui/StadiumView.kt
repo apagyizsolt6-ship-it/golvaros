@@ -199,7 +199,7 @@ fun BuildOverlay(old: Game, game: Game, build: Build) {
             "${level / 3 + 1}. fejezet: ${chapterNames[level / 3]}", color = levelColor(level),
             fontWeight = FontWeight.Bold, fontSize = 14.sp
         )
-        StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(16.dp)))
+        StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(0.92f).clip(RoundedCornerShape(16.dp)))
         GoldText("${level + 1}. ${levelNames[level]}", 24.sp)
         Text(perk(level), color = Color(0xFF7EE08F), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
