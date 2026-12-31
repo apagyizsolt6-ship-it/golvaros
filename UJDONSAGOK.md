@@ -1,15 +1,12 @@
-Gólváros 1.15
+Gólváros 1.16
 
-⚽ Te lövöd a tizenegyest! Célozz az ujjaddal, az ellenfél pedig a saját telefonján véd. Döntetlennél tizenegyespárbaj jön: 3–3 rúgás, nagy meccsen 5–5.
-🛒 Átigazolási piac: a köröd végén mindig öt lap vár, két sztár, egy játékos, egy edző és egy tehetség. Aki előbb lép, az viszi el!
-⭐ Szabad sztárok: bárki játszhat bármelyik arénás klubodban, és körönként egyet ingyen átvihetsz.
-⏰ Határidőnap: az 5., 15., 25. körben titkos licit három nagy névért.
-🧢 Hat edző: Szigorú, Mágus, Motivátor, Tizenegyes-mester, Tanár, Üzletember.
-🌱 Akadémia: nevezd el a tehetségedet, és nevelj belőle saját sztárt! Új díj: Az év felfedezettje.
-🧤 Számít a poszt: a kapus jobban védi, a csatár pontosabban lövi a tizenegyest, a védő idegenben segít.
-🤝 Összeszokott csapat és hazatérő sztár: +1 erő.
-🎉 Bemutató konfettivel minden nagy igazolásnál.
-🔊 19 új hang, a Menüben kikapcsolható.
-🎯 A küldetések célszámai az új piachoz igazodnak.
+🎯 Megjavult a tizenegyes! Az 1.15-ben a kép tükrözve mutatta a rúgást, ezért ment minden a másik oldalra. Most a labda és a kapus is oda megy, ahová állítod.
+👆 Könnyebb célzás: koppints a kapuba, a célkereszt ott marad. Utána tartsd nyomva a gombot, és engedd el. A gomb mutatja, hol szór már a lövés.
+🧤 A kapusnál is: koppintás, aztán VETŐDÉS IDE!
+⏱ 10 helyett 15 másodperc van célozni. Ha lejár, a már beállított célpont számít.
+📐 Kisebb a lövés szórása.
+🔁 Nyolc IGAZ mező van a táblán: a Sporthír, a Rangadó és az Építőnap helyén is igazolhatsz, féláron.
+🏟 Új jutalom két stadionszinten: az Első székektől gyorsabban fejlődik a tehetséged, a Nyitható tetőtől szponzorpénz jár.
+🎖 A küldetések célszámai az új táblához igazodnak.
 
-A megkezdett 1.14-es játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
+A megkezdett játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
