@@ -247,14 +247,14 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     GALAKTIKUS(
         "Galaktikus Álom", "Olcsó klubbal kezdd! Pirosnál 105, aranynál 700 millió végigépíteni.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6, 7, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 9),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
         Task(Kind.STAR_GALAXY, "Építs # Galaktikus Arénát, sztárral", 1, 1, 1),
         Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 3, 4)
     ),
     TEMPLOM(
         "Templomépítő", "Ne kezdj egyszerre ötöt, inkább hármat építs végig.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 9),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
         Task(Kind.TEMPLE_HUES, "Építs # Focitemplomot, mind más színből", 2, 3, 3),
         Task(Kind.CITIES, "Legyen # Stadionvárosod (13. szint)", 1, 1, 3)
     ),
@@ -275,7 +275,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     DERBI(
         "Derbikirály", "A körforgó miatt több jó csapat kell, ne csak egyet erősíts.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 9),
+        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
         Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 2, 3, 4),
         Task(Kind.BEATEN, "Győzz le # különböző ellenfelet", 2, 2, 2)
     ),
