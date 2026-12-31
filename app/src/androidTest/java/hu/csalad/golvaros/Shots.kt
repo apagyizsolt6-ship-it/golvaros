@@ -22,7 +22,7 @@ class Shots {
     private fun shot(name: String, wait: Long) {
         Thread.sleep(wait)
         val f = File(i.targetContext.getExternalFilesDir(null), "${number++}_$name.png")
-        f.outputStream().use { i.uiAutomation.takeScreenshot().compress(Bitmap.CompressFormat.PNG, 90, it) }
+        f.outputStream().use { (i.uiAutomation.takeScreenshot() ?: return).compress(Bitmap.CompressFormat.PNG, 90, it) }
     }
     private fun press(x: Float, y: Float) {
         val t = SystemClock.uptimeMillis()
@@ -146,14 +146,15 @@ class Shots {
         go(g); Thread.sleep(20000)
         shot("tabla", 0)
         var n = 3
-        for ((code, level) in listOf("HON" to 1, "UTE" to 3, "HON" to 5, "FTC" to 7, "BAR" to 10, "RMA" to 14)) {
+        for ((code, level) in listOf("HON" to 1)) {
             go(g.copy(build = Build(n++, 0, code, level), levels = g.levels + (code to level)))
             shot("e${level}a", 1500); shot("e${level}b", 1500); ask(StadiumPage, "cv.width+' '+vw+' '+vh+' '+best+' '+(job&&(performance.now()-job.t0))"); Thread.sleep(4500)
         }
         shot("utana", 0)
         scenario.onActivity { vm.useNarrator(Narrator.WOMAN) }
-        tap("Menü"); Thread.sleep(1500); shot("menu", 0); tap("Kiejtés"); shot("kiejtes", 1500); android.util.Log.e("STADION", "hang ${vm.voiceState} ${vm.voiceCount}")
-        press(540f, 200f); Thread.sleep(800); tap("Bezárás"); Thread.sleep(1000)
+        tap("Menü"); Thread.sleep(1500); shot("menu", 0); run { val t = SystemClock.uptimeMillis(); for (k in 0..20) { val y = 1700f - k * 55f; i.uiAutomation.injectInputEvent(MotionEvent.obtain(t, SystemClock.uptimeMillis(), if (k == 0) MotionEvent.ACTION_DOWN else if (k == 20) MotionEvent.ACTION_UP else MotionEvent.ACTION_MOVE, 540f, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true); Thread.sleep(20) } }
+        Thread.sleep(1500); shot("menu2", 0); tap("Kiejtés: rosszul mond valamit?"); shot("kiejtes", 1800); tap("Kész"); Thread.sleep(900); android.util.Log.e("STADION", "hang ${vm.voiceState} ${vm.voiceCount}")
+        tap("Bezárás"); Thread.sleep(1000)
         val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(71, Beat.CARD, true), Scene(80, Beat.GOAL, true)))
         for (k in 1..2) {
             i.runOnMainSync { DerbyPage.retry() }
