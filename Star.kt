@@ -6,8 +6,10 @@ const val LEADER = 1
 val starNames = listOf("Gólvágó", "Vezér")
 val starPowers = listOf(5, 4)
 
-/** A Gólvágó csapata döntetlennél legalább ekkora eséllyel lövi az aranygólt. */
-const val GOLDEN_CHANCE = 0.65
+/** Ennyivel pontosabb a tizenegyese annak, akinél Gólvágó játszik, illetve van csatár, kapus vagy Tizenegyes-mester. */
+const val SCORER_EDGE = 0.3f
+const val ROLE_EDGE = 0.35f
+const val MASTER_EDGE = 0.6f
 
 /** Ennyi körig nem játszhat a megsérült sztár. */
 const val INJURY_ROUNDS = 2

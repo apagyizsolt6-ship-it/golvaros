@@ -178,10 +178,9 @@ ado: Jaj, a luxusadó! Oda a pénz tizede!
 ado: Az adóhivatal is szurkol, csak másnak!
 igazolas_mezo: Átigazolási piac! Itt be lehet vásárolni!
 igazolas_mezo: A menedzserek telefonjai izzanak!
+igazolas_mezo: Kiárusítás a piacon! Ma minden féláron van!
 igazolas_otthon: Aki hazai pályán erősít, az {n}!
 igazolas_otthon: Az elnök úr új játékost nézett ki!
-igazolas_ablak: Átigazolási időszak! Aki igazolhat, az {n}!
-igazolas_ablak: Itt az átigazolási időszak!
 rangado_mezo: Ez rangadómező! Aki ellenfelet választ, az {n}!
 rangado_mezo: Itt meccs lesz! Aki ellenfelet választ, az {n}!
 dontohivas: Uraim, ez a Nagydöntő! Százmillió a tét!
@@ -368,10 +367,35 @@ sarga: Ezért otthon is szobafogság járna!
 sarga: Akkorát esett, hogy díjat érdemel!
 sarga: A mez is elszakadt!
 
-aranygol: @gol / Ez aranygól! Ezzel vége!
-aranygol: Itt a hosszabbítás! / @gol / Ez aranygól! Ezzel vége!
 
-aranygol_sztar: @gol / Ez aranygól! Ezzel vége! / Aki betalált, az {j}!
+tizenegyes_vegen: Tizenegyes a kilencvenedik percben! Ki meri elrúgni?
+tizenegyes_vegen: A bíró a pontra mutat! Tizenegyes!
+tizenegyes_vegen: Tizenegyes! Az utolsó percben! Ezt nem hiszem el!
+parbaj: Döntetlen! Jöhet a tizenegyespárbaj!
+parbaj: Nincs győztes! Tizenegyesek döntenek!
+parbaj: Most jönnek az idegek! Tizenegyespárbaj!
+hirtelen: Hirtelen halál! Mostantól minden rúgás dönthet!
+hirtelen: Még mindig döntetlen! Aki hibáz, az veszíthet!
+pen_gol: @gol / A hálóban a tizenegyes!
+pen_gol: @gol / Ezt nem lehetett kivédeni!
+pen_gol: @gol / Jéghideg fejjel lőtte be!
+pen_gol: @gol / A kapus rossz felé ment!
+pen_melle: Mellélőtte! Ezt nem hiszem el!
+pen_melle: Kihagyta! Fogja a fejét!
+pen_melle: Elszállt a labda! Oda a tizenegyes!
+vege_parbaj: @sip / Vége a tizenegyespárbajnak! / És nyert {ak}! / Aki most ünnepel, az {n}!
+vege_parbaj: @sip / Az idegek csatája véget ért! / És nyert {ak}! / Aki most ünnepel, az {n}!
+edzo: Új edző ült le a kispadra! / Az új klubja: {k}!
+edzo: Edzőváltás! / Az új klubja: {k}!
+akademia: Új tehetség érkezett az akadémiára!
+akademia: Egy kölyök, akiről még sokat fogunk hallani!
+sajat_sztar: Megszületett a saját nevelésű sztár!
+sajat_sztar: Kölyökből sztár lett! Ezt nevezem nevelésnek!
+licit: Határidőnap! Kezdődik a titkos licit!
+licit: Három nagy név kalapács alatt! Ki mennyit ad értük?
+licit_nyert: Leütötték! / Aki elvitte, az {n}! / Aki most aláírt, az {j}!
+licit_nyert: Senki többet! / Aki elvitte, az {n}! / Aki most aláírt, az {j}!
+licit_senki: Senki nem emelte a kezét! A sztárok hazamentek!
 vege: @sip / És nyert {ak}! / A végeredmény: {s}! / Aki most ünnepel, az {n}!
 vege: @sip / Ennyi volt! / És nyert {ak}! / Aki most ünnepel, az {n}!
 vege: @sip / A végeredmény: {s}! / És nyert {ak}!
