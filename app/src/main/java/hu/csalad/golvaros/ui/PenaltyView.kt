@@ -142,8 +142,8 @@ fun PenaltyPad(vm: GameViewModel, game: Game, derby: Derby, kick: Kick?, start: 
         val text = when {
             won && !solid -> "Győztes: ${names[if (match.homeWon) derby.by else derby.rival].name}! ${scoreText(match, duel)}\n$prize"
             kick != null || won -> null
-            aiming && shooting -> "1. Koppints a kapuban oda, ahová lőnél!  2. Tartsd nyomva a gombot, és engedd el, ha elég erős!"
-            aiming -> "1. Koppints a kapuban oda, ahová vetődjön a kapusod!  2. Nyomd meg a gombot!"
+            aiming && shooting -> "1. Koppints a kapuban oda, ahová lőnél!\n2. Tartsd nyomva a gombot, és engedd el, ha elég erős!"
+            aiming -> "1. Koppints a kapuban oda, ahová vetődjön a kapusod!\n2. Nyomd meg a gombot!"
             vm.aiming -> "Készülj…"
             vm.myIndex == game.shooter || vm.myIndex == game.goalie -> "Megvan! Várunk a másikra…"
             else -> "${names[game.shooter].name} lő, ${names[game.goalie].name} véd."
@@ -252,6 +252,8 @@ private fun AimLayer(vm: GameViewModel, game: Game, duel: Duel, shooting: Boolea
         val r = f.meter * (if (shooting) Kicker.spread(power, edge) else Kicker.reach(0.5f, edge))
         drawCircle(color.copy(alpha = 0.22f), r, at)
         drawCircle(color, r, at, style = Stroke(3.dp.toPx(), pathEffect = if (placed) null else PathEffect.dashPathEffect(floatArrayOf(18f, 14f))))
+        // Az álló célkereszt akkor is jól látszik, ha a szórás még pici
+        if (shooting) drawCircle(Color.White, 20.dp.toPx(), at, style = Stroke(2.dp.toPx()))
         val c = 11.dp.toPx()
         drawLine(Color.White, at - Offset(c, 0f), at + Offset(c, 0f), 2.5.dp.toPx())
         drawLine(Color.White, at - Offset(0f, c), at + Offset(0f, c), 2.5.dp.toPx())
