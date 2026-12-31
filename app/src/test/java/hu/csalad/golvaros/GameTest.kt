@@ -932,11 +932,12 @@ class GameTest {
     @Test
     fun marketAlwaysHasFiveCards() {
         var g = Rules.start(Game(players = players(3), settings = Settings(60)), Random(1))
+        val random = Random(2)
         repeat(40) {
             assertEquals(listOf(Ware.STAR, Ware.STAR, Ware.PLAYER, Ware.COACH, Ware.TALENT), g.market.map { it.ware })
             assertTrue(g.market[0].star!!.price < million(80) && g.market[1].star!!.price >= million(80))
             val round = g.round
-            while (g.round == round) g = Bot.step(g, BotLevel.HARD, Random(it))
+            while (g.round == round) g = Bot.step(g, BotLevel.HARD, random)
         }
         val taken = g.stars.keys.map { g.starOf(it) }
         assertEquals(taken.size, taken.toSet().size)
