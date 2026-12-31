@@ -234,12 +234,12 @@ fun TalkSettings(vm: GameViewModel) {
     val phone = vm.narrator == Narrator.WOMAN
     var spelling by remember { mutableStateOf(false) }
     if (spelling) SpokenDialog(vm) { spelling = false }
+    if (phone && vm.voiceState == VoiceState.READY) TextButton(onClick = { spelling = true }) { Text("Kiejtés: rosszul mond valamit?") }
     if (!phone || vm.voiceState == VoiceState.READY) Row(verticalAlignment = Alignment.CenterVertically) {
         TextButton(onClick = vm::tryVoice) { Text("Meghallgatom") }
         if (phone && vm.voiceCount > 1) TextButton(onClick = vm::nextVoice) {
             Text("Másik hang (${vm.voice.mod(vm.voiceCount) + 1}/${vm.voiceCount})")
         }
-        if (phone) TextButton(onClick = { spelling = true }) { Text("Kiejtés") }
     } else Text(
         when (vm.voiceState) {
             VoiceState.NO_HUNGARIAN -> "Ezen a telefonon nincs magyar hang. A telefon beállításaiban a szövegfelolvasásnál töltsd le a magyart, vagy válaszd Imrét."
