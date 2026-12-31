@@ -429,19 +429,30 @@ data class Game(
     fun refund(code: String): Int = starOf(code)?.let { it.price / 2 } ?: 0
 
     /** Melyik klubjaihoz jöhet a lap, ha a pénzt nem nézzük. */
-    fun lotClubs(lot: Lot): List<Field> = if (lot.sold != null) emptyList() else clubsOf(turn).filter { c ->
-        when (lot.ware) {
-            Ware.STAR -> level(c.code) >= ARENA
-            Ware.PLAYER -> lot.kind !in staffOf(c.code)
-            Ware.COACH -> coaches[c.code]?.ordinal != lot.kind && (c.code in coaches || coachesOf(turn) < MAX_COACHES)
-            Ware.TALENT -> junior(c.code) == null && talentsOf(turn).count { !it.grown } < MAX_TALENTS
+    fun lotClubs(lot: Lot): List<Field> {
+        if (lot.sold != null) return emptyList()
+        val own = clubsOf(turn)
+        // Akinek betelt az edzői vagy az akadémiai kerete, az csak cserélhet, illetve nem vehet
+        val room = when (lot.ware) {
+            Ware.COACH -> own.count { it.code in coaches } < MAX_COACHES
+            Ware.TALENT -> talents.count { it.owner == turn && !it.grown } < MAX_TALENTS
+            else -> true
+        }
+        return own.filter { c ->
+            when (lot.ware) {
+                Ware.STAR -> level(c.code) >= ARENA
+                Ware.PLAYER -> lot.kind !in staffOf(c.code)
+                Ware.COACH -> coaches[c.code]?.ordinal != lot.kind && (room || c.code in coaches)
+                Ware.TALENT -> room && junior(c.code) == null
+            }
         }
     }
-    fun canSignLot(lot: Lot, club: Field): Boolean =
-        club in lotClubs(lot) && current.money + (if (lot.ware == Ware.STAR) refund(club.code) else 0) >= lotPrice(lot)
+    private fun affords(lot: Lot, club: Field): Boolean =
+        current.money + (if (lot.ware == Ware.STAR) refund(club.code) else 0) >= lotPrice(lot)
+    fun canSignLot(lot: Lot, club: Field): Boolean = affords(lot, club) && club in lotClubs(lot)
 
     /** Van-e olyan lap a piacon, amit a soron lévő most meg tud venni. */
-    val canDeal: Boolean get() = !signed && market.any { lot -> lotClubs(lot).any { canSignLot(lot, it) } }
+    val canDeal: Boolean get() = !signed && market.any { lot -> lotClubs(lot).any { affords(lot, it) } }
 
     /** Akik beszállhatnak a licitbe: van arénájuk, ahová a sztár mehet. */
     fun canBid(player: Int): Boolean =
@@ -1660,7 +1671,7 @@ object Bot {
                 // A Milliárdos a végén már csak gyűjt
                 if (aim == null && Kind.MONEY in tasks && !game.freeUpgrade) return Rules.endTurn(game)
                 val pick = aim ?: when (level) {
-                    BotLevel.EASY -> if (random.nextInt(4) == 0) options.random(random) else null
+                    BotLevel.EASY -> if (random.nextInt(4) == 0) options.randomOrNull(random) else null
                     BotLevel.MEDIUM -> options.filter { money - game.upgradeCost(it) >= million(30) }
                         .maxByOrNull { it.group!!.ticket }
                     // Ahol egy millióért a legtöbbet nő a jegyár
@@ -1685,7 +1696,7 @@ object Bot {
         val starred = game.clubsOf(game.turn).filter { game.hasStar(it.code) }
         game.market.forEachIndexed { i, lot ->
             val price = game.lotPrice(lot)
-            val clubs = game.lotClubs(lot).filter { game.canSignLot(lot, it) }
+            val clubs = game.lotClubs(lot).filter { money + (if (lot.ware == Ware.STAR) game.refund(it.code) else 0) >= price }
             when (lot.ware) {
                 Ware.STAR -> {
                     val club = clubs.filter { !game.hasStar(it.code) }.maxByOrNull { c ->
