@@ -281,24 +281,13 @@ class Shots {
         fun swipe() { val t = SystemClock.uptimeMillis(); for (k in 0..20) { val y = 1900f - k * 75f; i.uiAutomation.injectInputEvent(MotionEvent.obtain(t, SystemClock.uptimeMillis(), if (k == 0) MotionEvent.ACTION_DOWN else if (k == 20) MotionEvent.ACTION_UP else MotionEvent.ACTION_MOVE, 540f, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true); Thread.sleep(20) } }
         swipe(); swipe(); shot("t00", 900); swipe(); shot("t00b", 900)
         go(g.copy(phase = Phase.UPGRADE)); Thread.sleep(16000)
-        shot("t01", 0)
-        tap("Fejlesztek"); shot("t02", 1500); tap("Mégse"); Thread.sleep(800)
-        tap("Küldetés"); shot("t03", 1500); i.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK); Thread.sleep(900)
-        var n = 3
-        for (level in listOf(2, 4, 5, 9)) {
-            go(g.copy(build = Build(n++, 0, "HON", level), levels = g.levels + ("HON" to level)))
-            shot("e${level}a", 1500); shot("e${level}b", 2300); Thread.sleep(6500)
-        }
-        go(g.copy(build = Build(n++, 0, "FTC", 8), levels = g.levels + ("FTC" to 8)))
-        shot("e8a", 1500); shot("e8b", 3000); shot("nev", 4500)
-        tap("Most nem"); Thread.sleep(900)
-        go(g.copy(stadiums = mapOf("FTC" to "Zsolt Zöld Katlana"))); Thread.sleep(900)
-        scenario.onActivity { }
-        tap("Zsolt"); shot("t04", 1500)
-        tap("Ferencváros"); shot("t05", 3000); tap("Mind a 10 szint"); shot("t06", 1200); tap("Bezárás"); Thread.sleep(700); tap("Bezárás"); Thread.sleep(700)
+        tap("Rendben"); Thread.sleep(900); tap("Fejlesztek"); shot("t02", 1500); tap("Mégse"); Thread.sleep(800)
+        tap("Piac"); shot("t03", 1500); tap("Vissza a táblához"); Thread.sleep(900)
+        go(g.copy(build = Build(3, 0, "HON", 2), levels = g.levels + ("HON" to 2))); shot("e2a", 700); shot("e2b", 900); shot("e2c", 900); Thread.sleep(5000)
+        g = g.copy(stadiums = mapOf("FTC" to "Zsolt Zöld Katlana"), levels = g.levels + ("FTC" to 8))
         val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(80, Beat.GOAL, true)))
         go(g.copy(derby = Derby("FTC", 1, "RMA", by = 0, match = m, round = true), matchSeq = g.matchSeq + 1))
-        Thread.sleep(2300); repeat(4) { shot("d$it", 1800) }
+        Thread.sleep(2300); repeat(12) { shot("d$it", 2200); ask(DerbyPage, "diag()+job.stad") }
         android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken} regi=${StadiumPage.broken}")
     }
 }
