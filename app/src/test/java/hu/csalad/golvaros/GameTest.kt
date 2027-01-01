@@ -24,7 +24,8 @@ import hu.csalad.golvaros.game.Clash
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Mission
 import hu.csalad.golvaros.game.Quest
-import hu.csalad.golvaros.game.questRounds
+import hu.csalad.golvaros.game.QUEST_ROUNDS
+import hu.csalad.golvaros.game.STAR_LEVEL
 import hu.csalad.golvaros.game.starsOf
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.SEASON
@@ -40,11 +41,11 @@ import hu.csalad.golvaros.game.ticket
 import hu.csalad.golvaros.game.upgradePrice
 import hu.csalad.golvaros.game.seats
 import hu.csalad.golvaros.game.ARENA
-import hu.csalad.golvaros.game.CITY
+import hu.csalad.golvaros.game.COMPLEX
 import hu.csalad.golvaros.game.FULL_SEATS
 import hu.csalad.golvaros.game.GALACTIC
 import hu.csalad.golvaros.game.MAX_LEVEL
-import hu.csalad.golvaros.game.TEMPLE
+import hu.csalad.golvaros.game.builtPrice
 import hu.csalad.golvaros.game.capacity
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.levelNames
@@ -259,9 +260,9 @@ class GameTest {
     @Test
     fun taskRewardIsPaidOnce() {
         val g = game(Phase.UPGRADE, Player("a", "A", 0, money = 0, quest = Quest.EDZO), Player("b", "B", 1, quest = Quest.JEGY))
-            .copy(settings = Settings(45, quest = true), owners = mapOf("RMA" to 0, "HON" to 0, "FTC" to 0), staff = listOf("RMA", "HON", "FTC").associateWith { listOf(0, 1, 2) }, levels = mapOf("RMA" to FULL_SEATS))
+            .copy(settings = Settings(45, quest = true), owners = listOf("RMA", "HON", "FTC", "KVA", "VAS").associateWith { 0 }, staff = listOf("RMA", "HON", "FTC", "KVA", "VAS").associateWith { listOf(0, 1, 2) }, levels = mapOf("RMA" to GALACTIC), stars = mapOf("RMA" to 1))
         val once = Rules.endTurn(g)
-        // Három teljes keret és tizenegyes erő: két kész feladat
+        // Öt teljes keret és tizennégyes erő: két kész feladat
         assertEquals(million(60), once.players[0].money)
         val again = Rules.endTurn(once.copy(phase = Phase.UPGRADE, turn = 0))
         assertEquals(million(60), again.players[0].money)
@@ -296,12 +297,11 @@ class GameTest {
         assertEquals("–0,5 M", money(-1))
         assertEquals(15, upgradePrice(Board.clubs.getValue("ROM")))
         val real = Board.clubs.getValue("RMA")
-        assertEquals(listOf(12, 24, 36, 60, 72, 96, 111, 129, 149).map(::million), (0..8).map { ticket(real, it) })
-        assertEquals(million(293), ticket(real, MAX_LEVEL))
-        assertEquals(million(51), ticket(Board.clubs.getValue("FTC"), MAX_LEVEL))
-        assertEquals(listOf(0, 3_700, 11_000, 22_043), (5..8).map { seats("FTC", it) })
-        assertEquals(15, levelNames.size)
-        assertEquals(listOf(ARENA, FULL_SEATS, TEMPLE, GALACTIC), (0..MAX_LEVEL).filter(::isMilestone))
+        assertEquals(listOf(6, 12, 18, 24, 30, 36, 42, 48, 54, 60).map(::million), (0..9).map { ticket(real, it) })
+        assertEquals(million(10), ticket(Board.clubs.getValue("FTC"), MAX_LEVEL))
+        assertEquals(listOf(0, 11_000, 11_000, 22_043), (3..6).map { seats("FTC", it) })
+        assertEquals(10, levelNames.size)
+        assertEquals(listOf(STAR_LEVEL, ARENA, FULL_SEATS, COMPLEX, GALACTIC), (0..MAX_LEVEL).filter(::isMilestone))
         assertTrue(Board.clubs.keys.all { Board.field(Board.cellOf(it)).code == it && capacity(it) > 0 })
     }
 
@@ -319,7 +319,7 @@ class GameTest {
                 Game(
                     players = players(2 + seed % 3),
                     settings = if (seed % 2 == 0) Settings(roundChoices[seed / 2 % 4].first, dice = 1 + seed / 8 % 2)
-                    else Settings(questRounds[seed / 2 % 3].first, dice = 1 + seed / 8 % 2, quest = true, pick = QuestPick.entries[seed % 3])
+                    else Settings(QUEST_ROUNDS, dice = 1 + seed / 8 % 2, quest = true, pick = QuestPick.entries[seed % 3])
                 ),
                 random
             )
@@ -467,9 +467,9 @@ class GameTest {
         val levels = Board.clubs.keys.associateWith { ARENA } - "HON" - "FTC"
         val start = game(Phase.ROLL, Player("a", "A", 0, money = 2, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = owners, levels = levels)
-        // Kihívó arénában 24 M a jegy: a kölcsönnel kijön
+        // Kihívó Kis Arénában 9 M a jegy: a kölcsönnel kijön
         val paid = (0..50).map { Rules.roll(start, Random(it)) }.first { it.field.group == Group.KIHIVO && !it.spin && it.wheel == null }
-        assertEquals(million(24), paid.players[1].money)
+        assertEquals(million(9), paid.players[1].money)
         assertTrue(paid.players[0].loan)
         // Ha a szezonban már volt kölcsöne, választania kell
         val broke = start.copy(players = start.players.map { it.copy(loan = it.id == "a") })
@@ -522,7 +522,7 @@ class GameTest {
         val start = game(Phase.ROLL, Player("a", "A", 0, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
         val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && Board.field(it.move!!.path.last()).group == Group.KIHIVO }
-        assertEquals(million(6), paid.players[1].money)
+        assertEquals(million(3), paid.players[1].money)
     }
 
     @Test
@@ -563,12 +563,12 @@ class GameTest {
         val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(900)), Player("b", "B", 1))
             .copy(owners = mapOf("AJA" to 0), turn = 1, round = 5)
         fun at(level: Int) = g.copy(levels = mapOf("AJA" to level))
-        assertEquals(listOf(3, 3, 4, 5, 5, 6), listOf(0, ARENA, FULL_SEATS, TEMPLE, CITY, GALACTIC).map { at(it).power(aja) })
-        assertEquals(listOf(900, 910, 910, 920), listOf(FULL_SEATS, ROOF, TEMPLE, CITY).map { Rules.endTurn(at(it)).players[0].money / 2 })
+        assertEquals(listOf(3, 3, 4, 4, 5, 6), listOf(0, ARENA, FULL_SEATS, ROOF, COMPLEX, GALACTIC).map { at(it).power(aja) })
+        assertEquals(listOf(900, 910, 910, 920), listOf(FULL_SEATS, ROOF, COMPLEX, GALACTIC).map { Rules.endTurn(at(it)).players[0].money / 2 })
         // A legfelső szintről nincs tovább
         assertTrue(at(MAX_LEVEL).copy(turn = 0).upgradable().isEmpty())
-        // A teljes út ára a klub árának 17 és félszerese
-        assertEquals(million(175), (1..MAX_LEVEL).sumOf { upgradePrice(aja, it) })
+        // A teljes út ára a klub árának négy és félszerese
+        assertEquals(million(45), builtPrice(aja, MAX_LEVEL))
     }
 
     @Test
@@ -590,7 +590,7 @@ class GameTest {
     @Test
     fun imreKnowsEveryTicketPrice() {
         val files = java.io.File("src/main/assets/imre").list()!!.toSet()
-        val prices = Board.clubs.values.flatMap { club -> (0..MAX_LEVEL).flatMap { l -> ticket(club, l).let { t -> if (l < ARENA) listOf(t) else listOf(t, t * 3 / 2) } } }
+        val prices = Board.clubs.values.flatMap { club -> (0..MAX_LEVEL).flatMap { l -> ticket(club, l).let { t -> if (l < STAR_LEVEL) listOf(t) else listOf(t, t * 3 / 2) } } }
             .flatMap { listOf(it, maxOf(it + 1, (it * 6 / 5 + 1) / 2 * 2)) }
         val missing = prices.flatMap { listOf(it, it * 2) }.toSet().map { "Az ára ${money(it).removeSuffix(" M")} millió!" }.filter { Phrases.clip(it) + ".ogg" !in files }
         assertTrue("$missing", missing.isEmpty())
@@ -799,7 +799,7 @@ class GameTest {
         assertEquals(million(250), g.players[0].money)
         // A hazatérő sztár eggyel erősebb, és egy körben csak egyszer lehet igazolni
         assertEquals(12, g.power(bar))
-        assertEquals(million(144), g.ticketOf(bar))
+        assertEquals(million(54), g.ticketOf(bar))
         assertTrue(g.signed && !g.canDeal && g.market[0].sold == 0 && g.signing!!.after == 12)
         fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0, players = state.players.map { it.copy(used = emptySet()) }), "BAR", 1), "RMA", Random(3)).kicks(Random(3))
         val once = play(g)
@@ -835,7 +835,7 @@ class GameTest {
         assertEquals(listOf(3, 4), listOf(false, true).map { Rules.sign(g, 1, "FTC").derbyPower(ftc, 0, it) })
         // Teljes keret: három játékos és az összeszokottság
         assertEquals(6, g.copy(staff = mapOf("FTC" to listOf(0, 1, 2))).power(ftc))
-        assertEquals(million(2) * 6 / 5 / 2 * 2 + 1, g.copy(coaches = mapOf("FTC" to Coach.UZLETEMBER)).ticketOf(ftc))
+        assertEquals(3, g.copy(coaches = mapOf("FTC" to Coach.UZLETEMBER)).ticketOf(ftc))
         // Az IGAZ mezőn minden féláron van
         assertEquals(million(45) / 2, g.copy(sale = true).lotPrice(g.market[0]))
         val full = g.copy(owners = listOf("FTC", "MTK", "VAS", "DEB").associateWith { 0 }, coaches = listOf("MTK", "VAS", "DEB").associateWith { Coach.TANAR })
@@ -954,7 +954,7 @@ class GameTest {
         val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT", "VAS", "UTE")
         val stats = Stats(wins = mapOf("HON" to 30), derbyWins = 30)
         val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.TEMPLOM), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
-            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), staff = mapOf("RMA" to listOf(0, 1, 2), "HON" to listOf(0, 1, 2), "INT" to listOf(0, 1)))
+            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), levels = mapOf("RMA" to GALACTIC), staff = listOf("RMA", "HON", "FTC").associateWith { listOf(0, 1, 2) } + ("INT" to listOf(0, 1)))
         val near = Rules.endTurn(g)
         assertTrue(near.players[1].near && near.winner == null)
         val done = Rules.endTurn(g.copy(staff = g.staff + ("INT" to listOf(0, 1, 2))))
@@ -980,13 +980,13 @@ class GameTest {
     /** Kiírja, melyik nagy küldetéssel milyen gyakran nyernek; ebből vannak beállítva a célszámok. */
     @Test
     fun questsAreBalanced() {
-        for ((rounds, count, start) in questRounds.flatMap { (r, _) -> (2..4).map { Triple(r, it, 800) } } ) {
+        for ((rounds, count, start) in (2..4).map { Triple(QUEST_ROUNDS, it, 800) }) {
             val won = mutableMapOf<Quest, Int>()
             val dealt = mutableMapOf<Quest, Int>()
             val parts = mutableMapOf<Quest, IntArray>()
             var finished = 0
             var length = 0
-            val total = if (count == 4) 1500 else 500
+            val total = if (count == 4) 4000 else 1500
             val lengths = mutableListOf<Int>()
             val seat = IntArray(4)
             val income = LongArray(6)
@@ -1006,7 +1006,7 @@ class GameTest {
                     if (game.clashSeq != old.clashSeq) draws++
                     if (old.phase == Phase.SELL) sells++
                     if (old.phase != Phase.UPGRADE && game.phase == Phase.UPGRADE) chances++
-                    if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 11 && game.levels.values.count { it >= 11 } == 1) { firstTemple += game.round; withTemple++ } } }
+                    if (game.levels.size >= old.levels.size) game.levels.forEach { (c, l) -> if (l > old.level(c)) { ups++; reached[l]++; if (l == 7 && game.levels.values.count { it >= 7 } == 1) { firstTemple += game.round; withTemple++ } } }
                     game.players.forEachIndexed { i, p -> if (p.stats.tickets - old.players[i].stats.tickets >= million(100)) big++ }
                     if (old.phase == Phase.DERBY_REPLY && game.derby?.match?.let { it.reel < 0 } == true) {
                         val d = game.derby!!
@@ -1022,7 +1022,7 @@ class GameTest {
                     owned[c.group!!.ordinal]++; spent[c.group!!.ordinal] += game.value(c).toLong(); income[c.group!!.ordinal] += (game.income[code] ?: 0).toLong()
                 }
                 starCount += Board.clubs.keys.count { game.hasStar(it) }
-                temples += game.levels.values.count { it >= 11 }
+                temples += game.levels.values.count { it >= 7 }
                 topTicket += game.players.maxOf { it.stats.bestTicket }
                 if (withTemple >= 0 && game.sponsored(game.ranking().first()).isNotEmpty()) templeWins++
                 game.players.forEach { loans += it.debts + (if (it.loan) 1 else 0); hired += it.stats.hired; cash[0] += it.money.toLong() }
@@ -1080,5 +1080,43 @@ class GameTest {
             val gap = Board.radius(a) + Board.radius(b)
             assertTrue((ax - bx) * (ax - bx) + (ay - by) * (ay - by) > gap * gap)
         }
+    }
+
+    @Test
+    fun openingBringsAPlayerAndTheComplexGetsAName() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(100)), Player("b", "B", 1))
+            .copy(owners = mapOf("FTC" to 0), levels = mapOf("FTC" to 1))
+        val open = Rules.upgrade(g, "FTC")
+        assertEquals(listOf(0), open.staffOf("FTC"))
+        assertEquals(1, open.players[0].stats.hired)
+        // A teljes keret mellé már nem jön negyedik
+        assertEquals(3, Rules.upgrade(g.copy(staff = mapOf("FTC" to listOf(0, 1, 2))), "FTC").staffOf("FTC").size)
+        assertEquals(g, Rules.nameStadium(g, 0, "FTC", "Zöld Katlan"))
+        val done = g.copy(levels = mapOf("FTC" to COMPLEX))
+        assertEquals("Zöld Katlan", Rules.nameStadium(done, 0, "FTC", "  Zöld   Katlan ").stadiums["FTC"])
+        assertEquals(done, Rules.nameStadium(done, 1, "FTC", "Nem az enyém"))
+        assertEquals(hu.csalad.golvaros.game.STADIUM_NAME, Rules.nameStadium(done, 0, "FTC", "A".repeat(60)).stadiums["FTC"]!!.length)
+    }
+
+    @Test
+    fun oldFifteenLevelsFitTheNewTen() {
+        val all = (0..14).map { hu.csalad.golvaros.game.fromFifteen(it) }
+        assertEquals(all.sorted(), all)
+        assertEquals(listOf(0, MAX_LEVEL), listOf(all.first(), all.last()))
+        assertEquals((1..15).toList().size - 5, (0..MAX_LEVEL).map { hu.csalad.golvaros.game.derbyLook(it) }.toSet().size)
+    }
+
+    @Test
+    fun matchQuestsCountCleanAndBigWins() {
+        var clean = 0; var big = 0
+        repeat(200) { seed ->
+            val g = Rules.reply(Rules.challenge(derbyGame(), "RMA", 1), "HON", Random(seed)).kicks(Random(seed))
+            val m = g.derby!!.match!!
+            val won = m.score(m.homeWon); val lost = m.score(!m.homeWon)
+            assertEquals(if (lost == 0) 1 else 0, g.players.sumOf { it.stats.cleanWins })
+            assertEquals(if (won - lost >= 2) 1 else 0, g.players.sumOf { it.stats.bigWins })
+            if (lost == 0) clean++; if (won - lost >= 2) big++
+        }
+        assertTrue("$clean $big", clean > 10 && big > 10)
     }
 }

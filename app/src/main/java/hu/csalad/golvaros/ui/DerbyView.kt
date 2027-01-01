@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Derby
+import hu.csalad.golvaros.game.derbyLook
 import hu.csalad.golvaros.game.FINAL_REWARD
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Show
@@ -69,7 +70,8 @@ fun derbyJob(before: Game, derby: Derby, prize: String, sound: Boolean): JsonObj
     val rival = derby.rivalClub ?: return null
     val (homeKit, awayKit) = strips(derby.club, rival)
     return buildJsonObject {
-        put("level", before.level(derby.club) + 1)
+        put("level", derbyLook(before.level(derby.club)))
+        put("stad", before.stadiums[derby.club].orEmpty())
         put("weather", show.weather.code)
         put("big", show.big)
         put("cup", show.cup)

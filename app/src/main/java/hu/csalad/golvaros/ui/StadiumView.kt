@@ -42,10 +42,15 @@ import androidx.compose.ui.viewinterop.AndroidView
 import hu.csalad.golvaros.game.Board
 import hu.csalad.golvaros.game.Build
 import hu.csalad.golvaros.game.Derby
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import hu.csalad.golvaros.game.Field
+import hu.csalad.golvaros.game.STADIUM_NAME
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Tempo
-import hu.csalad.golvaros.game.chapterNames
 import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.levelNames
@@ -57,7 +62,7 @@ val chapterColors = listOf(
     Color(0xFF5FD07A), Color(0xFF5AA8FF), Color(0xFFFF7F5C), Color(0xFFC08CFF), Color(0xFFFFD666)
 )
 
-fun levelColor(level: Int): Color = chapterColors[level / 3]
+fun levelColor(level: Int): Color = chapterColors[level / 2]
 
 /** Egy jelenet a stadionrajzolónak; a [start] óta eltelt idővel indul, így a hanggal és a felirattal együtt jár. */
 class StadiumScene(private val body: String, val start: Long = SystemClock.elapsedRealtime()) {
@@ -67,7 +72,10 @@ class StadiumScene(private val body: String, val start: Long = SystemClock.elaps
         private fun rgb(color: Int): String = "[${color shr 16 and 255},${color shr 8 and 255},${color and 255}]"
         private fun kit(code: String): String = kits.getValue(code).let { (a, b) -> "a:${rgb(a)},b:${rgb(b)}" }
 
-        fun view(code: String, level: Int) = StadiumScene("mode:'view',level:$level,${kit(code)}")
+        /** A stadion neve a rajzolónak; idézőjel és kötőjeles trükk nem törheti el a lapot. */
+        private fun quote(name: String?): String = org.json.JSONObject.quote(name.orEmpty())
+
+        fun view(code: String, level: Int, name: String? = null) = StadiumScene("mode:'view',level:$level,nev:${quote(name)},${kit(code)}")
 
         fun build(code: String, level: Int, speed: Float) = StadiumScene("mode:'build',level:$level,speed:$speed,${kit(code)}")
 
@@ -172,12 +180,12 @@ fun StadiumView(scene: StadiumScene, modifier: Modifier = Modifier) {
     }
 }
 
-/** A 15 szint pöttyei, fejezetenként más színnel. */
+/** A 10 szint pöttyei, kettesével más színnel. */
 @Composable
 fun LevelDots(level: Int, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         levelNames.indices.forEach { i ->
-            if (i > 0 && i % 3 == 0) Spacer(Modifier.width(3.dp))
+            if (i > 0 && i % 2 == 0) Spacer(Modifier.width(3.dp))
             Box(
                 Modifier.size(if (isMilestone(i)) 13.dp else 8.dp).clip(CircleShape)
                     .background(if (i <= level) levelColor(i) else Color(0x44FFFFFF))
@@ -195,12 +203,9 @@ fun BuildOverlay(old: Game, game: Game, build: Build) {
     Overlay {
         GoldText(club.name, 26.sp)
         LevelDots(level)
-        Text(
-            "${level / 3 + 1}. fejezet: ${chapterNames[level / 3]}", color = levelColor(level),
-            fontWeight = FontWeight.Bold, fontSize = 14.sp
-        )
         StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(0.92f).clip(RoundedCornerShape(16.dp)))
         GoldText("${level + 1}. ${levelNames[level]}", 24.sp)
+        game.stadiums[club.code]?.let { Text(it, color = Color.White, fontWeight = FontWeight.Bold) }
         Text(perk(level), color = Color(0xFF7EE08F), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Figure("Jegyár", "${money(old.ticketOf(club, level - 1))} → ${money(game.ticketOf(club, level))}", Modifier.weight(1f))
@@ -209,6 +214,24 @@ fun BuildOverlay(old: Game, game: Game, build: Build) {
         }
         Text("${game.players[build.player].name} építkezik", color = Color.White, fontSize = 14.sp)
     }
+}
+
+/** A Focikomplexum jutalma: a klub gazdája nevet ad a stadionjának. */
+@Composable
+fun NameDialog(club: Field, now: String?, onClose: () -> Unit, onName: (String) -> Unit) {
+    var name by remember { mutableStateOf(now.orEmpty()) }
+    AlertDialog(
+        onDismissRequest = onClose, modifier = Modifier.imePadding(),
+        title = { Text("Mi legyen a stadionod neve?", fontSize = 18.sp) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("${club.name}: ez a név látszik majd a stadionon és a rangadókon, mindenkinél.", fontSize = 14.sp)
+                OutlinedTextField(name, { name = it.take(STADIUM_NAME) }, Modifier.fillMaxWidth(), label = { Text("A stadion neve") }, singleLine = true)
+            }
+        },
+        confirmButton = { TextButton(onClick = { onName(name); onClose() }, enabled = name.isNotBlank()) { Text("Kész") } },
+        dismissButton = { TextButton(onClick = onClose) { Text("Most nem") } }
+    )
 }
 
 @Composable

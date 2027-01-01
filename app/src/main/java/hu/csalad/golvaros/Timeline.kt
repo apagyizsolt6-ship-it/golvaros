@@ -6,7 +6,7 @@ import hu.csalad.golvaros.game.Tempo
 import hu.csalad.golvaros.game.WIN_MILLIS
 import hu.csalad.golvaros.game.Ware
 import hu.csalad.golvaros.game.Signing
-import hu.csalad.golvaros.game.isMilestone
+import hu.csalad.golvaros.game.buildMillis
 import hu.csalad.golvaros.game.millis
 
 /** Az animációk hossza az egyes tempókban. */
@@ -31,8 +31,8 @@ val Tempo.night: Long get() = pick(2_200, 1_100, 0)
 val Tempo.clashStops: Long get() = pick(2_000, 1_000, 0)
 val Tempo.clash: Long get() = pick(5_200, 3_400, 2_200)
 
-/** Egy fejlesztés építkezése nagy stadionrajzzal; a mérföldkő kicsit tovább tart. */
-fun Tempo.build(level: Int): Long = if (isMilestone(level)) pick(4_800, 2_800, 0) else pick(4_000, 2_200, 0)
+/** Egy fejlesztés építkezése nagy stadionrajzzal; a nagyobb szintek tovább tartanak. */
+fun Tempo.build(level: Int): Long = buildMillis(level).let { pick(it, it * 10 / 17, 0) }
 
 /** Az igazolás bemutatója: fények, konfetti és a név; edzőnél és tehetségnél rövidebb. */
 fun Tempo.show(signing: Signing): Long =

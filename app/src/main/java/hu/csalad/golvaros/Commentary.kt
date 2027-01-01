@@ -151,6 +151,7 @@ class Commentary private constructor(
 
     private fun business() {
         val at = time.landed
+        if (new.stadiums.any { (code, name) -> old.stadiums[code] != name } && old.phase != Phase.LOBBY) say(at, "stadionnev", true)
         val me = name(old.turn)
         for ((code, owner) in new.owners) if (code !in old.owners) {
             say(at, "vetel", true, false, name(owner), club(Board.clubs.getValue(code)))

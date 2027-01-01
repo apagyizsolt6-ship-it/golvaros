@@ -6,6 +6,7 @@ import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Source
 import hu.csalad.golvaros.game.EDITION
+import hu.csalad.golvaros.game.fromFifteen
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Player
@@ -163,7 +164,9 @@ class Rooms {
         } catch (_: IllegalArgumentException) {
             null
         }
-        if (game == null || game.edition !in 3..EDITION) {
+        // A 15 szintes szobák stadionjai átkerülnek a tíz új szintre
+        if (game != null && game.edition in 3..4) return game.copy(edition = EDITION, levels = game.levels.mapValues { fromFifteen(it.value) }, build = null)
+        if (game == null || game.edition != EDITION) {
             throw RoomException("Ez a szoba másik verzióval készült. Frissítsen mindenki, és nyissatok új szobát!")
         }
         return game

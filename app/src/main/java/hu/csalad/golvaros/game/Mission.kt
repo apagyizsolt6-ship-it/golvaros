@@ -41,7 +41,12 @@ data class Stats(
     val payers: Set<Int> = emptySet(),
     val ticketRings: Set<Int> = emptySet(),
     val beaten: Set<Int> = emptySet(),
-    val finalClubs: Set<String> = emptySet()
+    val finalClubs: Set<String> = emptySet(),
+    /** Hányszor fizettek neki jegyet. */
+    val visits: Int = 0,
+    /** Győzelmek kapott gól nélkül, illetve legalább két gól különbséggel. */
+    val cleanWins: Int = 0,
+    val bigWins: Int = 0
 )
 
 /**

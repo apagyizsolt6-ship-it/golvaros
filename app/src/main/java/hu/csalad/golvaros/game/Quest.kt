@@ -3,8 +3,8 @@ package hu.csalad.golvaros.game
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
-/** A küldetések választható hossza; a szám csak azonosít, körkorlát nincs. */
-val questRounds = listOf(30 to "Rövid", 45 to "Normál", 60 to "Hosszú")
+/** A küldetéses játéknak nincs körkorlátja, csak a sebességeket (például a tehetségekét) állítja ez a szám. */
+const val QUEST_ROUNDS = 45
 
 /** Eddig a körig lehet egyszer küldetést cserélni, ennyi millióért. */
 const val SWAP_UNTIL = 10
@@ -32,39 +32,28 @@ const val OFFERED = 5
 
 /** A feladatok fajtái; a körökre (RINGS) és a színekre (HUES) osztott feladatok az egész táblára szétszórják a küldetést. */
 enum class Kind {
-    SPREAD, WINS, STAR_GALAXY, ARENA_HUES, TEMPLE_HUES, CITIES, SEATS, FULL_HUES, LEVELS, ARENAS, WIN_HUES, BEATEN,
-    UPSETS, AWAY, STREAK, WIN_RINGS, GOALS, GOAL_RINGS, TICKETS, PAYERS, BEST, TICKET_RINGS, MONEY, SPONSOR, ARENA_RINGS,
+    SPREAD, WINS, STAR_GALAXY, ARENA_HUES, ROOF_HUES, COMPLEXES, SEATS, FULL_HUES, LEVELS, ARENAS, WIN_HUES, BEATEN,
+    UPSETS, AWAY, STREAK, WIN_RINGS, GOALS, GOAL_RINGS, VISITS, PAYERS, CLEAN_WINS, BIG_WINS, DEFENCE, SPONSOR, ARENA_RINGS,
     STAR_HUES, STAR_WINS, SQUADS, POWER, HIRES, KEEPER_RINGS, STAR_GOALS, STAR_RINGS, CUPS, FINALS, FINAL_CLUBS, PAIRS, PAIR_ARENA
 }
 
 /**
- * Egy küldetés egyik feladata. A célszámok sorban a rövid, a normál és a hosszú játékhoz tartoznak;
- * a [text] kettőskeresztje helyére a célszám kerül. Egyik feladat sem köt meg színt, országot vagy klubot.
+ * Egy küldetés egyik feladata; a [text] kettőskeresztje helyére a célszám kerül.
+ * Egyik feladat sem köt meg színt, országot vagy klubot.
  */
-class Task(
-    val kind: Kind,
-    val text: String,
-    private val short: Int,
-    private val normal: Int,
-    private val long: Int
-) {
+class Task(val kind: Kind, val text: String, private val goal: Int) {
     /** A körönkénti rangadó győzelmei a játékosszám szerint oszlanak el, ezért ott más a cél. */
-    fun target(game: Game): Int {
-        val base = when {
-            game.settings.rounds < 45 -> short
-            game.settings.rounds < 60 -> normal
-            else -> long
+    fun target(game: Game): Int = when (kind) {
+        Kind.WINS -> when (game.players.size) {
+            2 -> (goal * 4 + 1) / 3
+            4 -> (goal * 3 + 2) / 4
+            else -> goal
         }
-        return when (kind) {
-            Kind.WINS -> when (game.players.size) {
-                2 -> (base * 4 + 1) / 3
-                4 -> (base * 3 + 2) / 4
-                else -> base
-            }
-            // Ennyi ellenfél van összesen
-            Kind.PAYERS, Kind.BEATEN -> minOf(base, game.players.size - 1).coerceAtLeast(1)
-            else -> base
-        }
+        // Kevesebb ellenfél ritkábban lép rá a klubokra
+        Kind.VISITS -> (goal * (game.players.size - 1) + 2) / 3
+        // Ennyi ellenfél van összesen
+        Kind.PAYERS, Kind.BEATEN -> minOf(goal, game.players.size - 1).coerceAtLeast(1)
+        else -> goal
     }
 
     fun describe(game: Game): String = text.replace("#", target(game).toString())
@@ -83,8 +72,8 @@ class Task(
             Kind.WINS -> stats.wins.values.sum()
             Kind.STAR_GALAXY -> level(GALACTIC).count { game.hasStar(it.code) }
             Kind.ARENA_HUES -> hues(level(ARENA))
-            Kind.TEMPLE_HUES -> hues(level(TEMPLE))
-            Kind.CITIES -> level(CITY).size
+            Kind.ROOF_HUES -> hues(level(ROOF))
+            Kind.COMPLEXES -> level(COMPLEX).size
             Kind.SEATS -> own.sumOf { seats(it.code, game.level(it.code)) } / 1_000
             Kind.FULL_HUES -> hues(level(FULL_SEATS))
             Kind.LEVELS -> game.levelsOf(index)
@@ -97,11 +86,11 @@ class Task(
             Kind.WIN_RINGS -> rings(stats.wins.keys)
             Kind.GOALS -> stats.goals.values.sum()
             Kind.GOAL_RINGS -> rings(stats.goals.keys)
-            Kind.TICKETS -> stats.tickets / 2
+            Kind.VISITS -> stats.visits
             Kind.PAYERS -> stats.payers.size
-            Kind.BEST -> stats.bestTicket / 2
-            Kind.TICKET_RINGS -> stats.ticketRings.size
-            Kind.MONEY -> player.money / 2
+            Kind.CLEAN_WINS -> stats.cleanWins
+            Kind.BIG_WINS -> stats.bigWins
+            Kind.DEFENCE -> own.count { game.staffOf(it.code).containsAll(listOf(0, 1)) }
             Kind.SPONSOR -> stats.sponsor / 2
             Kind.ARENA_RINGS -> rings(level(ARENA).map { it.code })
             Kind.STAR_HUES -> hues(stars())
@@ -139,13 +128,12 @@ class Task(
             else -> emptyList()
         }
         val ring = Board.ringOf(club.code)
-        val newRing = (own.map { it.code } + past).none { Board.ringOf(it) == ring } &&
-            !(kind == Kind.TICKET_RINGS && ring in stats.ticketRings)
+        val newRing = (own.map { it.code } + past).none { Board.ringOf(it) == ring }
         val hues = (own.map { it.hue } + past.map { Board.clubs.getValue(it).hue }).distinct()
         return when (kind) {
             Kind.SPREAD, Kind.PAIRS -> progress(game.copy(owners = game.owners + (club.code to index)), index) > now
-            Kind.ARENA_HUES, Kind.TEMPLE_HUES, Kind.FULL_HUES, Kind.WIN_HUES, Kind.STAR_HUES -> hues.size < target && club.hue !in hues
-            Kind.WIN_RINGS, Kind.GOAL_RINGS, Kind.TICKET_RINGS, Kind.ARENA_RINGS, Kind.KEEPER_RINGS, Kind.STAR_RINGS -> newRing
+            Kind.ARENA_HUES, Kind.ROOF_HUES, Kind.FULL_HUES, Kind.WIN_HUES, Kind.STAR_HUES -> hues.size < target && club.hue !in hues
+            Kind.WIN_RINGS, Kind.GOAL_RINGS, Kind.ARENA_RINGS, Kind.KEEPER_RINGS, Kind.STAR_RINGS -> newRing
             Kind.SEATS -> capacity(club.code) >= 40_000 && own.sumOf { capacity(it.code) } / 1_000 < target
             Kind.ARENAS, Kind.FINAL_CLUBS -> own.size < target
             else -> false
@@ -169,7 +157,7 @@ class Task(
         val derby = if (game.round % CLASH_EVERY == 0) "ennek a körnek a végén" else "a következő kör végén"
         /** A legközelebb álló klub, amelyiket az adott szintig érdemes építeni. */
         fun build(least: Int, fits: (Field) -> Boolean = { true }): String {
-            val club = own.filter { game.level(it.code) < least && fits(it) }.minByOrNull { c -> (game.level(c.code) + 1..least).sumOf { upgradePrice(c, it) } }
+            val club = own.filter { game.level(it.code) < least && fits(it) }.minByOrNull { c -> (least - game.level(c.code)) * upgradePrice(c) }
                 ?: return "Vegyél még egy klubot olyan színből vagy körről, ahol még nincs!"
             return "Fejleszd ezt: ${club.name}. Még ${least - game.level(club.code)} szint, és kész: ${levelNames[least]}."
         }
@@ -185,13 +173,13 @@ class Task(
         return when (kind) {
             Kind.SPREAD -> missing(own.map { it.code })?.let { "A(z) ${ringNames[it]} körről még nincs klubod, ${away(it)}. Tegyél félre rá pénzt!" }
                 ?: "Még $left klub hiányzik. Olyan színűt vegyél, amiből még nincs $HUE_LIMIT!"
-            Kind.WINS, Kind.STREAK, Kind.BEATEN, Kind.GOALS -> "A következő rangadó $derby jön. Addig erősítsd azt a klubodat, amelyik még nem játszott!"
+            Kind.WINS, Kind.STREAK, Kind.BEATEN, Kind.GOALS, Kind.CLEAN_WINS, Kind.BIG_WINS -> "A következő rangadó $derby jön. Addig erősítsd azt a klubodat, amelyik még nem játszott!"
             Kind.STAR_GALAXY -> own.maxByOrNull { game.level(it.code) }?.let {
                 if (game.level(it.code) < GALACTIC) "Építsd tovább ezt: ${it.name}. Még ${GALACTIC - game.level(it.code)} szint a csúcsig." else "Vigyél sztárt ide: ${it.name}!"
             } ?: "Vegyél egy olcsó klubot, azt a legolcsóbb végigépíteni."
             Kind.ARENA_HUES, Kind.ARENAS -> build(ARENA, if (kind == Kind.ARENA_HUES) fresh(ARENA) else { _ -> true })
-            Kind.TEMPLE_HUES -> build(TEMPLE, fresh(TEMPLE))
-            Kind.CITIES -> build(CITY)
+            Kind.ROOF_HUES -> build(ROOF, fresh(ROOF))
+            Kind.COMPLEXES -> build(COMPLEX)
             Kind.SEATS -> own.filter { game.level(it.code) < FULL_SEATS }.maxByOrNull { capacity(it.code) }
                 ?.let { "Építs lelátót itt: ${it.name}. ${"%,d".format(capacity(it.code)).replace(',', ' ')} férőhelyes lehet!" } ?: "Vegyél egy nagy stadionú klubot!"
             Kind.FULL_HUES -> build(FULL_SEATS, fresh(FULL_SEATS))
@@ -202,21 +190,16 @@ class Task(
             Kind.AWAY -> "Ez akkor sikerülhet, ha téged hívnak ki. Tartogass egy erős klubot, ami még nem játszott!"
             Kind.WIN_RINGS -> ringClub(player.stats.wins.keys, "A következő rangadón ezzel állj ki")
             Kind.GOAL_RINGS -> ringClub(player.stats.goals.keys, "A következő rangadón ezzel állj ki")
-            Kind.TICKETS, Kind.PAYERS, Kind.BEST -> own.filter { game.level(it.code) < MAX_LEVEL }.maxByOrNull { game.ticketOf(it, game.level(it.code) + 1) }
-                ?.let { "Fejleszd ezt: ${it.name}. A jegye ${money(game.ticketOf(it, game.level(it.code) + 1))} lesz!" } ?: "Vegyél klubot, hogy jegyet szedhess!"
-            Kind.TICKET_RINGS -> (0..2).firstOrNull { it !in player.stats.ticketRings }.let { ring ->
-                val name = ringNames[ring ?: 0]
-                if (own.any { Board.ringOf(it.code) == ring }) "A(z) $name körről még nincs jegybevételed. Fejleszd az ottani klubodat, és várd a vendégeket!"
-                else "A(z) $name körről még nincs klubod, ${away(ring ?: 0)}."
-            }
-            Kind.MONEY -> "Még $left millió hiányzik. Most inkább gyűjts, és csak a legfontosabbra költs!"
-            Kind.SPONSOR -> if (game.sponsored(index).isEmpty()) build(ROOF) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb Focitemplom még többet hoz!"
+            Kind.VISITS, Kind.PAYERS -> "Minél több klubod van, annál többen lépnek rád. Azt a színt vedd, ahol a többiek most járnak!"
+            Kind.DEFENCE -> own.filter { !game.staffOf(it.code).containsAll(listOf(0, 1)) }.maxByOrNull { c -> game.staffOf(c.code).count { it < 2 } * 10 + game.basePower(c) }
+                ?.let { "Igazolj ide: ${it.name}. Még kell ${if (0 !in game.staffOf(it.code)) "kapus" else "védő"}." } ?: "Vegyél még egy klubot, ahová igazolhatsz!"
+            Kind.SPONSOR -> if (game.sponsored(index).isEmpty()) build(ROOF) + " Onnantól minden 5. körben fizet a névadó szponzor." else "A névadó szponzor minden 5. körben fizet. Egy újabb nyitható tető még többet hoz!"
             Kind.ARENA_RINGS -> missing(own.filter { game.level(it.code) >= ARENA }.map { it.code }).let { ring ->
                 if (ring == null || own.any { Board.ringOf(it.code) == ring }) build(ARENA) { Board.ringOf(it.code) == ring }
                 else "Kell egy klub a(z) ${ringNames[ring]} körről, ${away(ring)}."
             }
-            Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS -> own.filter { !game.hasStar(it.code) && game.level(it.code) >= ARENA }.minByOrNull { it.group!!.price }
-                ?.let { "Vigyél sztárt ide: ${it.name}. A piacon vagy a licitben vehetsz, de az akadémián nevelhetsz is!" } ?: if (own.any { game.hasStar(it.code) }) "Állj ki a sztáros klubjaiddal a rangadón!" else build(ARENA) + " Oda már jöhet sztár."
+            Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS -> own.filter { !game.hasStar(it.code) && game.level(it.code) >= STAR_LEVEL }.minByOrNull { it.group!!.price }
+                ?.let { "Vigyél sztárt ide: ${it.name}. A piacon vagy a licitben vehetsz, de az akadémián nevelhetsz is!" } ?: if (own.any { game.hasStar(it.code) }) "Állj ki a sztáros klubjaiddal a rangadón!" else build(STAR_LEVEL) + " Oda már jöhet sztár."
             Kind.SQUADS, Kind.POWER, Kind.HIRES -> own.filter { game.staffOf(it.code).size < staffNames.size }.maxByOrNull { game.staffOf(it.code).size * 10 + game.basePower(it) }
                 ?.let { "Igazolj játékost ide: ${it.name}. A piacon, az IGAZ mezőn vagy a saját klubodra lépve teheted meg." } ?: "Vegyél még egy klubot, ahová igazolhatsz!"
             Kind.KEEPER_RINGS -> ringClub(own.map { it.code }.filter { 0 in game.staffOf(it) }, "Kapust ide igazolj")
@@ -245,144 +228,144 @@ private fun pairs(game: Game, index: Int): List<Pair<String, String>> =
 @Serializable
 enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     GALAKTIKUS(
-        "Galaktikus Álom", "Olcsó klubbal kezdd! Pirosnál 105, aranynál 700 millió végigépíteni.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6, 7, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
-        Task(Kind.STAR_GALAXY, "Építs # Galaktikus Arénát, sztárral", 1, 1, 1),
-        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 3, 4)
+        "Galaktikus Álom", "Olcsó klubbal kezdd! Pirosnál 27, aranynál 180 millió végigépíteni.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 7),
+        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.STAR_GALAXY, "Építs # Galaktikus Arénát, sztárral", 1),
+        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3)
     ),
     TEMPLOM(
-        "Templomépítő", "Ne kezdj egyszerre ötöt, inkább hármat építs végig.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
-        Task(Kind.TEMPLE_HUES, "Építs # Focitemplomot, mind más színből", 2, 3, 3),
-        Task(Kind.CITIES, "Legyen # Stadionvárosod (13. szint)", 1, 1, 3)
+        "Komplexumépítő", "Ne kezdj egyszerre ötöt, inkább hármat építs végig.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.ROOF_HUES, "Építs # nyitható tetős arénát, mind más színből", 4),
+        Task(Kind.COMPLEXES, "Legyen # Focikomplexumod (9. szint)", 3)
     ),
     TABOR(
         "Százezres tábor", "A nagy stadionú klubok viszik előre, például a Real, a Dortmund, a Milan vagy az Inter.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 100, 160, 250),
-        Task(Kind.FULL_HUES, "Legyen teljes lelátód # különböző színű klubnál", 3, 4, 5)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.SEATS, "Legyen # ezer megépített ülőhelyed", 250),
+        Task(Kind.FULL_HUES, "Legyen teljes lelátód # különböző színű klubnál", 5)
     ),
     EPITES(
         "Építésvezető", "Körönként kettőt léphetsz, ezért egyetlen kört se hagyj ki.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6, 7, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.LEVELS, "Legyen összesen # megépített szinted", 34, 40, 54),
-        Task(Kind.ARENAS, "Legyen # arénád, legalább 3 színből", 4, 5, 6)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 7),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.LEVELS, "Legyen összesen # megépített szinted", 42),
+        Task(Kind.ARENAS, "Legyen # arénád, legalább 3 színből", 5)
     ),
     DERBI(
         "Derbikirály", "A körforgó miatt több jó csapat kell, ne csak egyet erősíts.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 8),
-        Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 2, 3, 4),
-        Task(Kind.BEATEN, "Győzz le # különböző ellenfelet", 2, 2, 2)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 4),
+        Task(Kind.BEATEN, "Győzz le # különböző ellenfelet", 2)
     ),
     ORIAS(
         "Óriásölő", "A gyengébb csapatod a titkos fegyvered. A körforgó miatt úgyis sorra kerül!",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 4),
-        Task(Kind.UPSETS, "Győzz le # nálad erősebb csapatot", 1, 1, 1),
-        Task(Kind.AWAY, "Nyerj #-szer az ellenfél stadionjában", 1, 2, 2)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.UPSETS, "Győzz le # nálad erősebb csapatot", 1),
+        Task(Kind.AWAY, "Nyerj #-szer az ellenfél stadionjában", 1)
     ),
     SOROZAT(
-        "Sorozatgyőztes", "A legerősebb csapatodat tartogasd a harmadik meccsre.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 5, 6, 7),
-        Task(Kind.STREAK, "Nyerj # rangadót egymás után", 2, 3, 3),
-        Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 2, 2, 3)
+        "Sorozatgyőztes", "A legerősebb csapatodat tartogasd a második meccsre.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.STREAK, "Nyerj # rangadót egymás után", 2),
+        Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 2)
     ),
     GOLOK(
         "Gólgyáros", "A vesztes meccsen lőtt gól is számít, ezért játssz sokat.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.GOALS, "Lőjetek összesen # gólt", 9, 14, 20),
-        Task(Kind.GOAL_RINGS, "Lőjetek gólt mind a # kör klubjaival", 3, 3, 3)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.GOALS, "Lőjetek összesen # gólt", 10),
+        Task(Kind.GOAL_RINGS, "Lőjetek gólt mind a # kör klubjaival", 3)
     ),
     JEGY(
         "Jegykirály", "Ahol a többiek sűrűn járnak, ott építkezz először.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.TICKETS, "Szedj be # millió jegybevételt", 44, 72, 130),
-        Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3, 3, 3)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.VISITS, "Fizessen nálad jegyet # vendég", 4),
+        Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3)
     ),
     FOGAS(
-        "Nagy Fogás", "A sztár másfélszerezi, a telt ház duplázza a jegyet.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.BEST, "Kapj egyetlen jegyből # milliót", 19, 31, 46),
-        Task(Kind.TICKET_RINGS, "Legyen jegybevételed # különböző körről", 2, 2, 3)
+        "Betonvédelem", "Kapussal és védővel erősítsd azt a klubot, amelyikkel játszol.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.CLEAN_WINS, "Nyerj # rangadót úgy, hogy nem kapsz gólt", 1),
+        Task(Kind.DEFENCE, "Legyen kapusod és védőd # klubnál", 3)
     ),
     MILLIARD(
-        "Milliárdos", "Előbb építs, utána gyűjts!",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.MONEY, "Legyen egyszerre # millió a kasszádban", 900, 950, 1000),
-        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 3, 4)
+        "Fölényes Győző", "A legerősebb csapatoddal a legkönnyebb nagyot nyerni.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.BIG_WINS, "Nyerj # rangadót legalább 2 gól különbséggel", 2),
+        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3)
     ),
     SZPONZOR(
-        "Szponzorok Kedvence", "A SZP mező és a Focitemplom névadó szponzora is számít.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.SPONSOR, "Gyűjts # millió szponzorpénzt", 40, 80, 130),
-        Task(Kind.ARENA_RINGS, "Legyen arénád # különböző körön", 2, 2, 3)
+        "Szponzorok Kedvence", "A SZP mező és a Nyitható Tető névadó szponzora is számít.",
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.SPONSOR, "Gyűjts # millió szponzorpénzt", 110),
+        Task(Kind.ARENA_RINGS, "Legyen arénád # különböző körön", 2)
     ),
     SZTAR(
         "Sztárparádé", "A piacon mindig van két sztár, és az akadémián nevelt sztárod is számít.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
-        Task(Kind.STAR_HUES, "Legyen # sztárod, mind más színű klubnál", 3, 4, 5),
-        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 3, 4, 5)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.STAR_HUES, "Legyen # sztárod, mind más színű klubnál", 5),
+        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 5)
     ),
     EDZO(
         "Edzőzseni", "A győztes klub ingyen kap egy játékost.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 2, 3, 4),
-        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 10, 11, 12)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 4),
+        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 14)
     ),
     KUTATO(
         "Tehetségkutató", "A piacon és a saját klubodra lépve is igazolhatsz.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 11, 16, 24),
-        Task(Kind.KEEPER_RINGS, "Legyen kapusod mind a # kör egy-egy klubjánál", 3, 3, 3)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 24),
+        Task(Kind.KEEPER_RINGS, "Legyen kapusod mind a # kör egy-egy klubjánál", 3)
     ),
     CSATAR(
         "Sztárcsatár", "Minél hamarabb igazolj sztárt, mert a gólokhoz idő kell.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 6),
-        Task(Kind.STAR_GOALS, "Lőjenek a sztárjaid # gólt", 3, 5, 6),
-        Task(Kind.STAR_RINGS, "Legyen sztárod # különböző körön", 2, 2, 2)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.STAR_GOALS, "Lőjenek a sztárjaid # gólt", 5),
+        Task(Kind.STAR_RINGS, "Legyen sztárod # különböző körön", 2)
     ),
     TROFEA(
         "Trófeavadász", "A megnyert Nagydöntő is trófeának számít, így nem akadhatsz el.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 7),
-        Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is az)", 2, 2, 2),
-        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 3, 4, 6)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.CUPS, "Szerezz # trófeát (a megnyert Nagydöntő is az)", 2),
+        Task(Kind.ARENA_HUES, "Legyen arénád # különböző színből", 4)
     ),
     DONTO(
         "Döntőhős", "Az is számít, ha téged hívnak ki a Nagydöntőre.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 5, 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 5, 6),
-        Task(Kind.FINALS, "Nyerj # Nagydöntőt", 1, 1, 2),
-        Task(Kind.FINAL_CLUBS, "Játssz Nagydöntőt # különböző klubbal", 2, 2, 2)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.FINALS, "Nyerj # Nagydöntőt", 1),
+        Task(Kind.FINAL_CLUBS, "Játssz Nagydöntőt # különböző klubbal", 2)
     ),
     KORUTAZO(
         "Körutazó", "Aranyklub mindenkinek jut: 12 van, és egy játékosé csak 3 lehet.",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 8),
-        Task(Kind.WINS, "Nyerj # rangadót", 3, 4, 8),
-        Task(Kind.ARENA_RINGS, "Legyen arénád mind a # körön", 3, 3, 3),
-        Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 2, 3, 3)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.ARENA_RINGS, "Legyen arénád mind a # körön", 3),
+        Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 3)
     ),
     SZOMSZED(
         "Szomszédvár", "Bárhol jó a táblán. Figyeld, melyik klubod mellett szabad még a szomszéd!",
-        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5, 6, 7),
-        Task(Kind.WINS, "Nyerj # rangadót", 4, 5, 7),
-        Task(Kind.PAIRS, "Legyen # szomszédpárod: két egymás melletti klub", 1, 2, 2),
-        Task(Kind.PAIR_ARENA, "Legyen legalább 1 aréna egy szomszédpárodban", 1, 1, 1)
+        Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
+        Task(Kind.PAIRS, "Legyen # szomszédpárod: két egymás melletti klub", 2),
+        Task(Kind.PAIR_ARENA, "Legyen legalább 1 aréna egy szomszédpárodban", 1)
     );
 
     /** A legközelebb álló nyitott feladat tippje. */

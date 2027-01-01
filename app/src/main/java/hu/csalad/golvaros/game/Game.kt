@@ -51,7 +51,7 @@ const val GOLD_GIFT = 20
 const val ETERNAL_REWARD = 60
 
 /** A tábla változata; a régebbi szobákat az app nem nyitja meg. */
-const val EDITION = 4
+const val EDITION = 5
 const val TROPHY_PRICE = 60
 const val TROPHY_WORTH = 120
 const val FINAL_REWARD = 100
@@ -72,7 +72,7 @@ enum class Race(val text: String) {
     BUY("vesz új klubot"),
     ARENA("épít új arénát")
 }
-const val RACE_TICKET = 20
+const val RACE_TICKET = 10
 
 /** Ennyi körönként jön egy Őrült kör. */
 const val CRAZY_EVERY = 10
@@ -298,6 +298,8 @@ data class Game(
     val clash: Clash? = null,
     /** Ha nem null, csak ehhez a klubhoz lehet most igazolni, mert a bábu itt áll. */
     val hireClub: String? = null,
+    /** Az elnevezett stadionok, klubonként. */
+    val stadiums: Map<String, String> = emptyMap(),
     /** Egyetlen játékost lehet igazolni (saját klub vagy átigazolási időszak), eladni nem. */
     val hireOne: Boolean = false,
     /** Honnan jött a klub sztárja; ha nincs benne, a klub saját híressége. */
@@ -384,7 +386,7 @@ data class Game(
     /** A klub ereje a sztárja nélkül; a teljes keret még egyet hozzátesz. */
     fun basePower(club: Field): Int = club.group!!.power + staffOf(club.code).size +
         (if (staffOf(club.code).size == staffNames.size) 1 else 0) + (junior(club.code)?.power ?: 0) +
-        (if (level(club.code) >= FULL_SEATS) 1 else 0) + (if (level(club.code) >= TEMPLE) 1 else 0) + (if (level(club.code) >= GALACTIC) 1 else 0)
+        (if (level(club.code) >= FULL_SEATS) 1 else 0) + (if (level(club.code) >= COMPLEX) 1 else 0) + (if (level(club.code) >= GALACTIC) 1 else 0)
     fun power(club: Field): Int = basePower(club) + (ace(club.code)?.power ?: 0)
 
     /** A sztár, ha van, és most pályára léphet. */
@@ -414,7 +416,7 @@ data class Game(
     /** Ennyi kör kell egy szintlépéshez: hosszabb játékban lassabb, a Tanárnál eggyel gyorsabb. */
     fun growTime(code: String?): Int =
         maxOf(1, (if (settings.rounds < 45) 3 else if (settings.rounds < 100) 4 else 5) -
-            (if (coaches[code] == Coach.TANAR) 1 else 0) - (if (code != null && level(code) >= FIRST_SEATS) 1 else 0))
+            (if (coaches[code] == Coach.TANAR) 1 else 0) - (if (code != null && level(code) >= ARENA) 1 else 0))
 
     fun lotPrice(lot: Lot): Int {
         val full = when (lot.ware) {
@@ -441,7 +443,7 @@ data class Game(
         }
         return own.filter { c ->
             when (lot.ware) {
-                Ware.STAR -> level(c.code) >= ARENA
+                Ware.STAR -> level(c.code) >= STAR_LEVEL
                 Ware.PLAYER -> lot.kind !in staffOf(c.code)
                 Ware.COACH -> coaches[c.code]?.ordinal != lot.kind && (room || c.code in coaches)
                 Ware.TALENT -> room && junior(c.code) == null
@@ -535,12 +537,14 @@ data class Game(
     fun trophiesOf(player: Int): List<Field> = Board.trophies.filter { trophies[it.code] == player }
     fun trophiesWorth(player: Int): Int = million(TROPHY_WORTH) * trophiesOf(player).size
     fun arenasOf(player: Int): Int = clubsOf(player).count { level(it.code) >= ARENA }
+    /** Ahány klubjához már jöhet sztár. */
+    fun starRooms(player: Int): Int = clubsOf(player).count { level(it.code) >= STAR_LEVEL }
     fun sponsored(player: Int): List<Field> = clubsOf(player).filter { level(it.code) >= ROOF }
     fun seatsOf(player: Int): Int = clubsOf(player).sumOf { seats(it.code, level(it.code)) }
 
     /** Szabad klub ára, fél millióban; Akciónapon a fele. */
     fun price(club: Field): Int = million(club.group!!.price) / (if (crazy == Crazy.AKCIO) 2 else 1)
-    fun upgradeCost(club: Field): Int = if (freeUpgrade) 0 else upgradePrice(club, level(club.code) + 1)
+    fun upgradeCost(club: Field): Int = if (freeUpgrade) 0 else upgradePrice(club)
 
     /** Hány kockával dob a soron lévő; az Aranykörben mindig eggyel. */
     val diceCount: Int get() = if (current.ring == Board.GOLD) 1 else settings.dice
@@ -858,7 +862,7 @@ object Rules {
     /** Sztár átvitele egy másik saját arénás klubhoz, ingyen, körönként egyszer; ha ott is van sztár, helyet cserélnek. */
     fun moveStar(game: Game, from: String, to: String): Game {
         check(canMove(game) && !game.moved && from != to && from in game.stars)
-        check(game.owners[from] == game.turn && game.owners[to] == game.turn && game.level(to) >= ARENA)
+        check(game.owners[from] == game.turn && game.owners[to] == game.turn && game.level(to) >= STAR_LEVEL)
         val swap = mapOf(from to to, to to from)
         fun key(code: String) = swap[code] ?: code
         val origin = game.stars.keys.associateWith { game.starFrom[it] ?: it }
@@ -866,6 +870,17 @@ object Rules {
             moved = true, stars = game.stars.mapKeys { key(it.key) }, starFrom = origin.mapKeys { key(it.key) },
             tired = game.tired.map(::key).toSet(), injured = game.injured.mapKeys { key(it.key) }
         ).say("${game.starName(from)} mostantól itt játszik: ${Board.clubs.getValue(to).name}.").notice().let { champion(it) ?: it }
+    }
+
+    /** A Focikomplexumtól a klub gazdája bármikor elnevezheti a stadionját. */
+    fun canName(game: Game, player: Int, code: String): Boolean =
+        game.playing && game.owners[code] == player && game.level(code) >= COMPLEX
+
+    fun nameStadium(game: Game, player: Int, code: String, name: String): Game {
+        val clean = name.trim().replace(Regex("\\s+"), " ").take(STADIUM_NAME).trim()
+        if (!canName(game, player, code) || clean.isEmpty() || clean == game.stadiums[code]) return game
+        return game.copy(stadiums = game.stadiums + (code to clean))
+            .say("Új név a stadionon: $clean (${Board.clubs.getValue(code).name}).")
     }
 
     /** Tehetség átvitele egy másik saját klubhoz, ingyen; ha ott is van ugyanilyen, helyet cserélnek. */
@@ -964,11 +979,11 @@ object Rules {
         val clubs = mutableListOf<String?>()
         a.stars.forEachIndexed { i, star ->
             // Annyi sztárt vihet valaki, ahány arénája van
-            val best = game.players.indices.filter { (a.bids[it]?.get(i) ?: 0) > 0 && winners.count { w -> w == it } < game.arenasOf(it) }
+            val best = game.players.indices.filter { (a.bids[it]?.get(i) ?: 0) > 0 && winners.count { w -> w == it } < game.starRooms(it) }
                 .minWithOrNull(compareByDescending<Int> { a.bids.getValue(it)[i] }.thenBy { game.players[it].money }.thenBy { it })
             // Üres arénába kerül, ha van; különben a legolcsóbb sztárja helyére, akiért a bank a fél árát adja
             val club = best?.let { p ->
-                g.clubsOf(p).filter { g.level(it.code) >= ARENA && it.code !in clubs }
+                g.clubsOf(p).filter { g.level(it.code) >= STAR_LEVEL && it.code !in clubs }
                     .minWithOrNull(compareBy<Field> { g.refund(it.code) }.thenByDescending { if (it.code == star.from) 99 else g.basePower(it) })?.code
             }
             winners += best
@@ -1171,7 +1186,9 @@ object Rules {
                     eternal = if (derby.eternal) it.eternal.plusOne(club) else it.eternal,
                     away = it.away + (if (match.homeWon) 0 else 1),
                     bestStreak = maxOf(it.bestStreak, streak),
-                    beaten = it.beaten + loser
+                    beaten = it.beaten + loser,
+                    cleanWins = it.cleanWins + (if (match.score(!match.homeWon) == 0) 1 else 0),
+                    bigWins = it.bigWins + (if (match.score(match.homeWon) - match.score(!match.homeWon) >= 2) 1 else 0)
                 )
             }
             .recruit(winner, club)
@@ -1193,6 +1210,13 @@ object Rules {
         val role = staffNames.indices.firstOrNull { it !in staffOf(code) }
         if (!settings.quest || role == null || owners[code] != player) return this
         return copy(staff = staff + (code to staffOf(code) + role)).stat(player) { it.copy(hired = it.hired + 1) }
+    }
+
+    /** Megnyitó: az első hiányzó poszt játékosa ingyen csatlakozik. */
+    private fun Game.opening(code: String): Game {
+        val role = staffNames.indices.firstOrNull { it !in staffOf(code) } ?: return this
+        return copy(staff = staff + (code to staffOf(code) + role)).stat(turn) { it.copy(hired = it.hired + 1) }
+            .say("Megnyitó: ${staffNames[role].lowercase()} csatlakozott, ingyen!")
     }
 
     /** Egy meccs góljai és a Nagydöntőn szereplő klub a játékos számlálóiban. */
@@ -1334,7 +1358,7 @@ object Rules {
         val club = Board.clubs.getValue(code)
         val price = game.value(club) / 2
         val g = game.me { it.copy(money = it.money + price) }
-            .copy(owners = game.owners - code, levels = game.levels - code, staff = game.staff - code,
+            .copy(owners = game.owners - code, levels = game.levels - code, staff = game.staff - code, stadiums = game.stadiums - code,
                 stars = game.stars - code, tired = game.tired - code, injured = game.injured - code,
                 starFrom = game.starFrom - code, coaches = game.coaches - code)
             .settleTalents(game.turn)
@@ -1354,6 +1378,7 @@ object Rules {
                     it.copy(upgrades = it.upgrades + 1, arenas = it.arenas + (if (level == ARENA) 1 else 0))
                 }
                 .say("${game.current.name} fejlesztett: ${club.name} – ${levelNames[level]}.")
+                .let { if (level == OPENING) it.opening(code) else it }
                 .let { if (club.group == Group.ARANY) it.race(Race.GOLD, game.turn) else it }
                 .let { if (level == ARENA) it.race(Race.ARENA, game.turn) else it }
         // Egy körben két szintet is léphet
@@ -1466,9 +1491,9 @@ object Rules {
         }
     }
 
-    /** Névadó szponzor: minden Focitemplom a klub árát fizeti a gazdájának. */
+    /** Névadó szponzor: minden nyitható tetős stadion a klub árát fizeti a gazdájának. */
     private fun naming(game: Game): Game = game.players.indices.fold(game) { g, i ->
-        val sum = g.sponsored(i).sumOf { million(it.group!!.price) * (if (g.level(it.code) >= CITY) 2 else 1) }
+        val sum = g.sponsored(i).sumOf { million(it.group!!.price) * (if (g.level(it.code) >= GALACTIC) 2 else 1) }
         if (sum == 0) g
         else g.change(i) { it.copy(money = it.money + sum, stats = it.stats.copy(sponsor = it.stats.sponsor + sum)) }.say("Névadó szponzor: ${g.players[i].name} +${money(sum)}.")
     }
@@ -1521,7 +1546,7 @@ object Rules {
                     money = p.money + paid, tickets = p.tickets + paid,
                     stats = p.stats.copy(
                         tickets = p.stats.tickets + paid, bestTicket = maxOf(p.stats.bestTicket, paid),
-                        payers = p.stats.payers + g.turn, ticketRings = p.stats.ticketRings + g.current.ring
+                        payers = p.stats.payers + g.turn, visits = p.stats.visits + 1, ticketRings = p.stats.ticketRings + g.current.ring
                     )
                 )
                 else -> p
@@ -1637,8 +1662,6 @@ object Bot {
                     }
                 }.maxByOrNull { c -> game.level(c.code) * 100 - c.group!!.price }
                 val aim = old ?: plan(game, tasks, options.filter { money - game.upgradeCost(it) >= million(15) })
-                // A Milliárdos a végén már csak gyűjt
-                if (aim == null && Kind.MONEY in tasks && !game.freeUpgrade) return Rules.endTurn(game)
                 val pick = aim ?: when (level) {
                     BotLevel.EASY -> if (random.nextInt(4) == 0) options.randomOrNull(random) else null
                     BotLevel.MEDIUM -> options.filter { money - game.upgradeCost(it) >= million(30) }
@@ -1647,7 +1670,7 @@ object Bot {
                     BotLevel.HARD -> options.filter { money - game.upgradeCost(it) >= million(10) }
                         .maxByOrNull {
                             val now = game.level(it.code)
-                            (ticket(it, now + 1) - ticket(it, now)).toFloat() / upgradePrice(it, now + 1)
+                            (ticket(it, now + 1) - ticket(it, now)).toFloat() / upgradePrice(it)
                         }
                 }
                 if (pick != null) Rules.upgrade(game, pick.code) else Rules.endTurn(game)
@@ -1693,7 +1716,8 @@ object Bot {
                     val keeper = Kind.KEEPER_RINGS in tasks && lot.kind == 0
                     val kept = game.clubsOf(game.turn).filter { 0 in game.staffOf(it.code) }.map { Board.ringOf(it.code) }
                     val club = clubs.maxByOrNull {
-                        if (keeper && Board.ringOf(it.code) !in kept) 100
+                        if (Kind.DEFENCE in tasks && lot.kind < 2 && game.staffOf(it.code).any { s -> s < 2 }) 90 + game.power(it)
+                        else if (keeper && Board.ringOf(it.code) !in kept) 100
                         else game.power(it) + (if (Kind.SQUADS in tasks) game.staffOf(it.code).size * 10 else 0)
                     }
                     if (club != null && money - price >= million(20)) return Rules.sign(game, i, club.code)
@@ -1713,7 +1737,7 @@ object Bot {
         val tasks = if (game.settings.quest) open(game, player).map { it.kind } else emptyList()
         val keep = if (tasks.any { it in starKinds }) 30 else if (level == BotLevel.HARD) 180 else 250
         var left = game.players[player].money - million(keep)
-        var room = game.clubsOf(player).count { game.level(it.code) >= ARENA && !game.hasStar(it.code) }
+        var room = game.clubsOf(player).count { game.level(it.code) >= STAR_LEVEL && !game.hasStar(it.code) }
         return stars.map { star ->
             val bid = star.least + million(5) * random.nextInt(0, 7)
             if (room > 0 && bid <= left && random.nextInt(4) != 0) { left -= bid; room--; bid } else 0
@@ -1742,7 +1766,7 @@ object Bot {
     private fun open(game: Game, player: Int): List<Task> =
         game.players[player].quest?.tasks.orEmpty().filter { !it.done(game, player) }
 
-    private val starKinds = setOf(Kind.STAR_GALAXY, Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS, Kind.POWER, Kind.BEST)
+    private val starKinds = setOf(Kind.STAR_GALAXY, Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.STAR_WINS, Kind.POWER)
 
     /** Aki kiáll a rangadóra: a legerősebb, de előbb az, amelyikkel a küldetése is halad. */
     private fun line(game: Game, player: Int, clubs: List<Field>, quest: Boolean): Field {
@@ -1762,10 +1786,10 @@ object Bot {
         val own = game.clubsOf(game.turn)
         val (limit, count) = when {
             Kind.STAR_GALAXY in tasks -> GALACTIC to 1
-            Kind.TEMPLE_HUES in tasks || Kind.CITIES in tasks || Kind.SPONSOR in tasks -> CITY to 4
+            Kind.ROOF_HUES in tasks || Kind.COMPLEXES in tasks -> COMPLEX to 4
+            Kind.SPONSOR in tasks -> GALACTIC to 4
             Kind.SEATS in tasks || Kind.FULL_HUES in tasks -> FULL_SEATS to 5
             Kind.LEVELS in tasks -> FULL_SEATS to 7
-            Kind.BEST in tasks -> TEMPLE to 2
             else -> 0 to 0
         }
         val spread = tasks.any { it in setOf(Kind.ARENA_HUES, Kind.ARENA_RINGS, Kind.ARENAS, Kind.STAR_HUES, Kind.STAR_RINGS, Kind.STAR_GOALS, Kind.PAIR_ARENA) }
@@ -1773,7 +1797,7 @@ object Bot {
         val arenas = own.filter { game.level(it.code) >= ARENA }
         val paired = Board.pairs.filter { (a, b) -> game.owners[a] == game.turn && game.owners[b] == game.turn }.flatMap { listOf(it.first, it.second) }
         // Magasra különböző színű klubokat épít, az olcsókat előbb
-        val best = own.sortedWith(compareByDescending<Field> { game.level(it.code) }.thenBy { if (Kind.SEATS in tasks) -capacity(it.code) / 5_000 else if (Kind.BEST in tasks) -it.group!!.price else it.group!!.price })
+        val best = own.sortedWith(compareByDescending<Field> { game.level(it.code) }.thenBy { if (Kind.SEATS in tasks) -capacity(it.code) / 5_000 else it.group!!.price })
             .distinctBy { it.hue }.take(count)
         fun wants(c: Field): Int {
             val l = game.level(c.code)

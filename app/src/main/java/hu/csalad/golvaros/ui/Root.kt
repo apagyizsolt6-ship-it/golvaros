@@ -58,7 +58,7 @@ import hu.csalad.golvaros.game.Settings
 import hu.csalad.golvaros.game.Tempo
 import hu.csalad.golvaros.game.pawnNames
 import hu.csalad.golvaros.game.QuestPick
-import hu.csalad.golvaros.game.questRounds
+import hu.csalad.golvaros.game.QUEST_ROUNDS
 import hu.csalad.golvaros.game.roundChoices
 import hu.csalad.golvaros.net.Room
 import hu.csalad.golvaros.update.UpdateDialog
@@ -281,7 +281,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                         Triple(false, "Birodalom", "Az nyer, akinek a végén a legtöbbet ér a birodalma")
                     ).forEach { (quest, label, text) ->
                         Choice(game.settings.quest == quest, {
-                            vm.edit { it.copy(settings = it.settings.copy(quest = quest, rounds = if (quest) 45 else 50)) }
+                            vm.edit { it.copy(settings = it.settings.copy(quest = quest, rounds = if (quest) QUEST_ROUNDS else 50)) }
                         }, Modifier.weight(1f), !vm.busy) {
                             Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(text, fontSize = 11.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
@@ -304,16 +304,18 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                     }
                     Spacer(Modifier.height(12.dp))
                 }
-                Text(if (game.settings.quest) "Milyen hosszúak legyenek a küldetések?" else "A játék hossza", fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                (if (game.settings.quest) questRounds.chunked(3) else roundChoices.chunked(2)).forEach { row ->
+                if (!game.settings.quest) {
+                    Text("A játék hossza", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(8.dp))
+                }
+                (if (game.settings.quest) emptyList() else roundChoices.chunked(2)).forEach { row ->
                     Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEach { (rounds, label) ->
                             Choice(game.settings.rounds == rounds, {
                                 vm.edit { it.copy(settings = it.settings.copy(rounds = rounds)) }
                             }, Modifier.weight(1f), !vm.busy) {
                                 Text(label, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                Text(if (game.settings.quest) questTime(rounds) else "$rounds kör", fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
+                                Text("$rounds kör", fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
                             }
                         }
                     }
@@ -349,7 +351,7 @@ private fun LobbyScreen(vm: GameViewModel, room: Room) {
                 )
             }
         } else {
-            val goal = if (game.settings.quest) "Nagy Küldetés, ${questRounds.firstOrNull { it.first == game.settings.rounds }?.second?.lowercase() ?: "normál"} feladatokkal, ${game.settings.pick.label.lowercase()}"
+            val goal = if (game.settings.quest) "Nagy Küldetés, ${game.settings.pick.label.lowercase()}"
             else "Birodalom, ${game.settings.rounds} kör"
             Text("$goal, ${game.settings.dice} kockával", color = LocalLook.current.text)
             Text("Várjuk, hogy a szoba nyitója elindítsa a játékot…", textAlign = TextAlign.Center,
@@ -429,11 +431,4 @@ fun SwitchRow(label: String, checked: Boolean, enabled: Boolean, onChange: (Bool
         Spacer(Modifier.width(8.dp))
         Switch(checked, onChange, enabled = enabled)
     }
-}
-
-/** Négy fővel, gépi próbameccseken mért átlagos hossz. */
-private fun questTime(rounds: Int): String = when (rounds) {
-    30 -> "kb. 15 kör"
-    45 -> "kb. 20 kör"
-    else -> "kb. 25 kör"
 }

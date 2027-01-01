@@ -66,7 +66,7 @@ import androidx.compose.ui.unit.sp
 import hu.csalad.golvaros.GameViewModel
 import hu.csalad.golvaros.R
 import hu.csalad.golvaros.auction
-import hu.csalad.golvaros.game.ARENA
+import hu.csalad.golvaros.game.STAR_LEVEL
 import hu.csalad.golvaros.game.AUCTION_SECONDS
 import hu.csalad.golvaros.game.Auction
 import hu.csalad.golvaros.game.Board
@@ -272,7 +272,7 @@ private fun LotCard(game: Game, lot: Lot, open: Boolean, modifier: Modifier, onP
 private fun why(game: Game, lot: Lot, price: Int): String = when {
     game.lotClubs(lot).isNotEmpty() -> "Nincs rá elég pénzed (${money(price)})"
     game.clubsOf(game.turn).isEmpty() -> "Előbb kell egy klub"
-    lot.ware == Ware.STAR -> "Kell hozzá egy arénás klub (6. szint)"
+    lot.ware == Ware.STAR -> "Kell hozzá egy Stadion (4. szint)"
     lot.ware == Ware.PLAYER -> "Ilyened már minden klubban van"
     lot.ware == Ware.COACH -> "Már $MAX_COACHES edződ van"
     else -> "Most nincs hely az akadémián"
@@ -326,7 +326,7 @@ private fun Teams(vm: GameViewModel, game: Game, me: Int, mine: Boolean) {
     var moving by remember { mutableStateOf<String?>(null) }
     if (clubs.isEmpty()) Text("Még nincs klubod.")
     else Text(
-        "Edzőid: ${game.coachesOf(me)} / $MAX_COACHES. Körönként egy sztárt ingyen átvihetsz egy másik arénás klubodhoz.",
+        "Edzőid: ${game.coachesOf(me)} / $MAX_COACHES. Körönként egy sztárt ingyen átvihetsz egy másik klubodhoz, ahol már van Stadion.",
         fontSize = 14.sp, lineHeight = 19.sp
     )
     clubs.forEach { club ->
@@ -354,10 +354,10 @@ private fun Teams(vm: GameViewModel, game: Game, me: Int, mine: Boolean) {
                 val extras = listOfNotNull(
                     "🤝 Összeszokott csapat, +1".takeIf { game.staffOf(club.code).size == staffNames.size },
                     "🏠 Hazatérő sztár, +1".takeIf { game.starOf(club.code)?.from == club.code },
-                    "Sztár a 6. szinttől jöhet".takeIf { game.level(club.code) < ARENA }
+                    "Sztár a 4. szinttől jöhet".takeIf { game.level(club.code) < STAR_LEVEL }
                 )
                 if (extras.isNotEmpty()) Text(extras.joinToString("  "), Modifier.padding(horizontal = 12.dp).padding(bottom = 8.dp), fontSize = 13.sp, lineHeight = 18.sp)
-                val targets = clubs.filter { it != club && game.level(it.code) >= ARENA }
+                val targets = clubs.filter { it != club && game.level(it.code) >= STAR_LEVEL }
                 if (club.code in game.stars && targets.isNotEmpty()) LineButton(
                     { moving = club.code }, Modifier.fillMaxWidth().padding(horizontal = 10.dp).padding(bottom = 10.dp), can && !game.moved
                 ) { Text(if (game.moved && game.turn == me) "Ebben a körben már volt átvitel" else "${game.starName(club.code)} átviszem", maxLines = 1, overflow = TextOverflow.Ellipsis) }
@@ -365,7 +365,7 @@ private fun Teams(vm: GameViewModel, game: Game, me: Int, mine: Boolean) {
         }
     }
     moving?.let { from ->
-        MoveDialog(game, "${game.starName(from)} hová menjen?", clubs.filter { it.code != from && game.level(it.code) >= ARENA }, { c ->
+        MoveDialog(game, "${game.starName(from)} hová menjen?", clubs.filter { it.code != from && game.level(it.code) >= STAR_LEVEL }, { c ->
             listOfNotNull(game.starName(c.code)?.let { "Helyet cserél vele: $it" }, "🏠 Hazatérő: még +1 erő!".takeIf { game.starOf(from)?.from == c.code }).joinToString(" ").ifEmpty { null }
         }, { moving = null }) { to -> moving = null; vm.act { Rules.moveStar(it, from, to) } }
     }
@@ -494,7 +494,7 @@ fun BidOverlay(vm: GameViewModel, game: Game, auction: Auction) {
         } else {
             auction.stars.forEach { star -> StarRow(star) { Text(starLine(star.kind), color = Color(0xFFD9CFB4), fontSize = 13.sp, lineHeight = 17.sp) } }
             val waiting = game.bidders().map { game.players[it].name }
-            if (me in game.players.indices && !game.canBid(me)) Text("Te most nem licitálhatsz: arénás klub és elég pénz kell hozzá.", color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
+            if (me in game.players.indices && !game.canBid(me)) Text("Te most nem licitálhatsz: Stadion (4. szint) és elég pénz kell hozzá.", color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center)
             Text("Még gondolkodik: ${waiting.joinToString()}", color = Color.White, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         }
     }

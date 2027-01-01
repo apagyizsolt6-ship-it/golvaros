@@ -1,31 +1,27 @@
 package hu.csalad.golvaros.game
 
-/** A 15 fejlesztési szint, fejezetenként három; egy körben két szintet lehet lépni. */
+/** A 10 fejlesztési szint; egy körben két szintet lehet lépni. */
 val levelNames = listOf(
-    "Füves pálya", "Lelátó", "Kisstadion", "Stadion", "Szektorok", "Aréna", "Első székek", "Fél lelátó", "Teljes lelátó",
-    "VIP-páholyok", "Nyitható tető", "Focitemplom", "Stadionváros", "Fénypalota", "Galaktikus Aréna"
+    "Füves pálya", "Lelátó", "Kis Stadion", "Stadion", "Székes Stadion",
+    "Kis Aréna", "Aréna", "Nyitható Tető", "Focikomplexum", "Galaktikus Aréna"
 )
-val chapterNames = listOf("A kezdetek", "A stadion", "A szurkolók", "A luxus", "A legenda")
 
-/** Tizenegyesnél előny. */
+/** Megnyitó: a klubhoz ingyen csatlakozik egy játékos. */
+const val OPENING = 2
+/** Innentől igazolható sztár. */
+const val STAR_LEVEL = 3
+/** Szektorok és székek: tizenegyesnél előny, és a férőhely fele a helyén van. */
 const val SECTORS = 4
-/** Innentől igazolható sztár, és ettől számít arénának. */
+/** A tehetség egy körrel hamarabb lép szintet, és ettől számít arénának. */
 const val ARENA = 5
-/** A tehetség egy körrel hamarabb lép szintet. */
-const val FIRST_SEATS = 6
-const val HALF_FULL = 7
-/** +1 erő. */
-const val FULL_SEATS = 8
-const val VIP = 9
+/** Teljes lelátó: +1 erő. */
+const val FULL_SEATS = 6
 /** Innentől fizet a névadó szponzor. */
-const val ROOF = 10
-/** Még +1 erő. */
-const val TEMPLE = 11
-/** Dupla szponzorpénz. */
-const val CITY = 12
-const val PALACE = 13
-/** Még +1 erő. */
-const val GALACTIC = 14
+const val ROOF = 7
+/** Még +1 erő, és a gazdája elnevezheti a stadiont. */
+const val COMPLEX = 8
+/** Még +1 erő és dupla szponzorpénz. */
+const val GALACTIC = 9
 const val MAX_LEVEL = GALACTIC
 
 /** Ennyivel erősebb tizenegyesnél, akinek a szurkolói szektorokból buzdítanak. */
@@ -33,14 +29,6 @@ const val FANS_EDGE = 0.4f
 
 /** Ennyi körönként fizet a névadó szponzor a nyitható tetőtől, a klub árát. */
 const val NAMING_EVERY = 5
-
-/** Ennyi megkezdett ülőhely ad egy milliót a jegyárhoz. */
-const val SEATS_PER_MILLION = 5_000
-
-private val ticketTimes = listOf(1, 2, 3, 5, 6, 8, 9, 10, 11, 13, 14, 16, 18, 20, 23)
-
-/** A szint ára a klub fél árához képest. */
-private val costTimes = listOf(0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 4, 4, 6, 8)
 
 /** A stadionok valódi férőhelye. */
 private val capacities = mapOf(
@@ -57,44 +45,50 @@ private val capacities = mapOf(
 
 fun capacity(code: String): Int = capacities.getValue(code)
 
-/** Hány szék van már a helyén: hatod, fél, majd a teljes férőhely. */
-fun seats(code: String, level: Int): Int {
-    val all = capacity(code)
-    return when {
-        level < FIRST_SEATS -> 0
-        level == FIRST_SEATS -> (all + 300) / 600 * 100
-        level == HALF_FULL -> (all + 100) / 200 * 100
-        else -> all
-    }
+/** Hány szék van már a helyén: a fele, majd a teljes férőhely. */
+fun seats(code: String, level: Int): Int = when {
+    level < SECTORS -> 0
+    level < FULL_SEATS -> (capacity(code) + 100) / 200 * 100
+    else -> capacity(code)
 }
 
-/** A következő szint ára, fél millióban; az alap a klub árának a fele. */
-fun upgradePrice(club: Field, level: Int = 1): Int = club.group!!.price * costTimes[level]
+/** Minden szint a klub árának a felébe kerül, fél millióban. */
+fun upgradePrice(club: Field): Int = club.group!!.price
 
 /** Amennyibe a szintek eddig kerültek. */
-fun builtPrice(club: Field, level: Int): Int = (1..level).sumOf { upgradePrice(club, it) }
+fun builtPrice(club: Field, level: Int): Int = upgradePrice(club) * level
 
-fun ticket(club: Field, level: Int): Int = million(
-    club.group!!.ticket * ticketTimes[level] + (seats(club.code, level) + SEATS_PER_MILLION - 1) / SEATS_PER_MILLION
-)
+/** A jegy ára fél millióban: a csoport alapjegye annyiszor, ahányadik szinten áll a stadion. */
+fun ticket(club: Field, level: Int): Int = club.group!!.ticket * (level + 1)
 
-/** A nagy jutalmú szintek, fejezetenként az utolsó; ezek kapnak hosszabb animációt. */
-fun isMilestone(level: Int): Boolean = level >= ARENA && level % 3 == 2
+/** Egy stadionnév legfeljebb ilyen hosszú lehet. */
+const val STADIUM_NAME = 20
+
+/** A régi, 15 szintes mentések szintjei az új tíz szinten. */
+private val moved = listOf(0, 1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 8, 8, 9)
+fun fromFifteen(level: Int): Int = moved[level.coerceIn(moved.indices)]
+
+/** A 3D-s rangadó pályája 15 fokozatot tud rajzolni; melyik szinthez melyik illik. */
+private val derbyLook = listOf(1, 2, 3, 6, 7, 8, 9, 11, 13, 15)
+fun derbyLook(level: Int): Int = derbyLook[level]
+
+/** Az építkezés hossza rendes tempóban; a nagyobb szinteknél több minden épül fel egymás után. */
+private val buildMillis = listOf(3_000L, 3_600L, 3_800L, 4_400L, 5_400L, 4_400L, 5_600L, 5_200L, 5_600L, 8_200L)
+fun buildMillis(level: Int): Long = buildMillis[level]
+
+/** A nagy jutalmú szintek; ezek kapnak hosszabb animációt. */
+fun isMilestone(level: Int): Boolean = level in setOf(STAR_LEVEL, ARENA, FULL_SEATS, COMPLEX, GALACTIC)
 
 /** Mit ad a szint a jegyáron felül. */
 fun perk(level: Int): String = when (level) {
     0 -> "Megvetted a klubot!"
     1 -> "Dupla jegyár"
-    2 -> "Három oldalon lelátó"
-    3 -> "Kigyúltak a reflektorok"
+    OPENING -> "Megnyitó: egy játékos ingyen csatlakozik"
+    STAR_LEVEL -> "Jöhet a sztárigazolás!"
     SECTORS -> "Tizenegyesnél a szurkolóid segítenek"
-    ARENA -> "Jöhet a sztárigazolás!"
-    FIRST_SEATS -> "A tehetséged egy körrel hamarabb lép szintet"
-    HALF_FULL -> "Jönnek a szurkolók"
+    ARENA -> "A tehetséged egy körrel hamarabb lép szintet"
     FULL_SEATS -> "+1 erő minden rangadón"
-    VIP, PALACE -> "Nagyobb jegyárugrás"
     ROOF -> "Szponzorpénz minden $NAMING_EVERY. körben"
-    TEMPLE -> "Még +1 erő minden rangadón"
-    CITY -> "Dupla szponzorpénz"
-    else -> "Még +1 erő, a csillagok között!"
+    COMPLEX -> "Még +1 erő, és elnevezheted a stadionodat"
+    else -> "Még +1 erő és dupla szponzorpénz, a csillagok között!"
 }
