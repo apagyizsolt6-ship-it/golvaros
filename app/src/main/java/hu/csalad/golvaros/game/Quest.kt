@@ -49,6 +49,8 @@ class Task(val kind: Kind, val text: String, private val goal: Int) {
             4 -> (goal * 3 + 2) / 4
             else -> goal
         }
+        // Kevesebb ellenfél ritkábban lép rá a klubokra
+        Kind.VISITS -> (goal * (game.players.size - 1) + 2) / 3
         // Ennyi ellenfél van összesen
         Kind.PAYERS, Kind.BEATEN -> minOf(goal, game.players.size - 1).coerceAtLeast(1)
         else -> goal
@@ -250,13 +252,13 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Építésvezető", "Körönként kettőt léphetsz, ezért egyetlen kört se hagyj ki.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 7),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.LEVELS, "Legyen összesen # megépített szinted", 45),
+        Task(Kind.LEVELS, "Legyen összesen # megépített szinted", 42),
         Task(Kind.ARENAS, "Legyen # arénád, legalább 3 színből", 5)
     ),
     DERBI(
         "Derbikirály", "A körforgó miatt több jó csapat kell, ne csak egyet erősíts.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
         Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 3),
         Task(Kind.BEATEN, "Győzz le # különböző ellenfelet", 2)
     ),
@@ -270,7 +272,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     SOROZAT(
         "Sorozatgyőztes", "A legerősebb csapatodat tartogasd a harmadik meccsre.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
-        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.WINS, "Nyerj # rangadót", 5),
         Task(Kind.STREAK, "Nyerj # rangadót egymás után", 2),
         Task(Kind.WIN_RINGS, "Nyerj # különböző kör klubjával", 2)
     ),
@@ -278,14 +280,14 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Gólgyáros", "A vesztes meccsen lőtt gól is számít, ezért játssz sokat.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.GOALS, "Lőjetek összesen # gólt", 12),
+        Task(Kind.GOALS, "Lőjetek összesen # gólt", 10),
         Task(Kind.GOAL_RINGS, "Lőjetek gólt mind a # kör klubjaival", 3)
     ),
     JEGY(
         "Jegykirály", "Ahol a többiek sűrűn járnak, ott építkezz először.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.VISITS, "Fizessen nálad jegyet # vendég", 5),
+        Task(Kind.VISITS, "Fizessen nálad jegyet # vendég", 4),
         Task(Kind.PAYERS, "Fizessen neked jegyet mind a # ellenfeled", 3)
     ),
     FOGAS(
@@ -314,20 +316,20 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
         Task(Kind.STAR_HUES, "Legyen # sztárod, mind más színű klubnál", 5),
-        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 4)
+        Task(Kind.STAR_WINS, "Nyerj # rangadót pályán lévő sztárral", 5)
     ),
     EDZO(
         "Edzőzseni", "A győztes klub ingyen kap egy játékost.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
         Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 4),
-        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 12)
+        Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 14)
     ),
     KUTATO(
         "Tehetségkutató", "A piacon és a saját klubodra lépve is igazolhatsz.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 20),
+        Task(Kind.HIRES, "Igazolj # játékost vagy sztárt", 24),
         Task(Kind.KEEPER_RINGS, "Legyen kapusod mind a # kör egy-egy klubjánál", 3)
     ),
     CSATAR(
