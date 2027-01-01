@@ -206,21 +206,18 @@ epites: A betonkeverő sosem alszik! / Épült és szépült: {k}!
 epites: Ettől drágább lesz a jegy! / Épült és szépült: {k}!
 epites: Az új lelátó már áll! / Épült és szépült: {k}!
 epites: Aki a sisakot viseli, az {n}! / Épült és szépült: {k}!
-szint_2: Három oldalon már áll a lelátó! / Épült és szépült: {k}!
-szint_3: Kigyúltak a reflektorok! / Épült és szépült: {k}!
-szint_4: Készen állnak a szektorok! / Épült és szépült: {k}!
-szint_5: Elkészült az aréna! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
-szint_5: Ó, micsoda stadion! / Épült és szépült: {k}!
+szint_2: Megnyitó! Ingyen érkezik egy új játékos! / Épült és szépült: {k}!
+szint_3: Kigyúltak a reflektorok! Jöhet a sztár! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_3: Ó, micsoda stadion! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_4: Megérkeztek a székek a szektorokba! / Épült és szépült: {k}!
+szint_5: Elkészült a Kis Aréna! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
 szint_5: Az új arénában gyúlnak a fények! / Épült és szépült: {k}!
-szint_6: Megérkeztek az első székek! / Épült és szépült: {k}!
-szint_7: Már a lelátó fele készen van! / Épült és szépült: {k}!
-szint_8: Minden szék a helyén van! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
-szint_9: Itt vannak a luxuspáholyok! / Épült és szépült: {k}!
-szint_10: Jöhet az eső, itt a tető! / Épült és szépült: {k}!
-szint_11: Ez már nem stadion, hanem templom! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
-szint_12: Egy egész város épült az aréna köré! / Épült és szépült: {k}!
-szint_13: Itt a fénypalota! Napszemüveget fel! / Épült és szépült: {k}!
-szint_14: Kilövés! Az aréna a csillagok közé repül! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_6: Minden szék a helyén van! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_7: Jöhet az eső, itt a tető! / Épült és szépült: {k}!
+szint_8: Itt a Focikomplexum! Ez már egy egész város! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+szint_9: Kilövés! Az aréna a csillagok közé repül! / Aki ezt építette, az {n}! / Épült és szépült: {k}!
+stadionnev: Új név ragyog a stadionon!
+stadionnev: Táblát fel! Nevet kapott a stadion!
 szponzor: Fizet a névadó szponzor!
 szponzor: Pénzeső a legszebb stadionokra!
 teto_ved: Sporthír! Szakad az eső, de megvéd a tető!
@@ -455,7 +452,7 @@ dijkioszto: És most következzen a díjkiosztó!
 verseny_GOLD: Városi verseny! / Aki először fejleszt aranyklubot, ötvenmilliót kap!
 verseny_AWAY: Városi verseny! / Aki először nyer az ellenfél stadionjában, ötvenmilliót kap!
 verseny_GOALS: Városi verseny! / Aki először lő három gólt egy meccsen, ötvenmilliót kap!
-verseny_TICKET: Városi verseny! / Aki először kap húszmilliós jegyet, ötvenmilliót nyer!
+verseny_TICKET: Városi verseny! / Aki először kap tízmilliós jegyet, ötvenmilliót nyer!
 verseny_HIRE: Városi verseny! / Aki először igazol egy játékost, ötvenmilliót kap!
 verseny_START: Városi verseny! / Aki először halad át a Starton, ötvenmilliót kap!
 verseny_BUY: Városi verseny! / Aki először vesz új klubot, ötvenmilliót kap!
