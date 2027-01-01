@@ -321,8 +321,8 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
     EDZO(
         "Edzőzseni", "A győztes klub ingyen kap egy játékost.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
-        Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 5),
+        Task(Kind.WINS, "Nyerj # rangadót", 6),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 4),
         Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 14)
     ),
     KUTATO(
