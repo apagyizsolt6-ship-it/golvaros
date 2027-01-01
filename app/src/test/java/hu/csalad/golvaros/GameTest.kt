@@ -954,7 +954,7 @@ class GameTest {
         val clubs = listOf("FTC", "HON", "RMA", "MIL", "INT", "VAS", "UTE")
         val stats = Stats(wins = mapOf("HON" to 30), derbyWins = 30)
         val g = game(Phase.UPGRADE, Player("a", "A", 0, quest = Quest.TEMPLOM), Player("b", "B", 1, quest = Quest.EDZO, stats = stats))
-            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), levels = mapOf("RMA" to GALACTIC), staff = listOf("RMA", "HON", "FTC", "VAS").associateWith { listOf(0, 1, 2) } + ("INT" to listOf(0, 1)))
+            .copy(settings = Settings(45, quest = true), owners = clubs.associateWith { 1 }, stars = mapOf("RMA" to 1), levels = mapOf("RMA" to GALACTIC), staff = listOf("RMA", "HON", "FTC").associateWith { listOf(0, 1, 2) } + ("INT" to listOf(0, 1)))
         val near = Rules.endTurn(g)
         assertTrue(near.players[1].near && near.winner == null)
         val done = Rules.endTurn(g.copy(staff = g.staff + ("INT" to listOf(0, 1, 2))))
