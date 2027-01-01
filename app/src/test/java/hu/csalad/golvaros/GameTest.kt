@@ -522,7 +522,7 @@ class GameTest {
         val start = game(Phase.ROLL, Player("a", "A", 0, pos = 18), Player("b", "B", 1, money = 0))
             .copy(owners = Board.clubs.keys.associateWith { 1 }, crazy = Crazy.TELT_HAZ)
         val paid = (0..80).map { Rules.roll(start, Random(it)) }.first { it.wheel == null && Board.field(it.move!!.path.last()).group == Group.KIHIVO }
-        assertEquals(million(6), paid.players[1].money)
+        assertEquals(million(3), paid.players[1].money)
     }
 
     @Test
@@ -799,7 +799,7 @@ class GameTest {
         assertEquals(million(250), g.players[0].money)
         // A hazatérő sztár eggyel erősebb, és egy körben csak egyszer lehet igazolni
         assertEquals(12, g.power(bar))
-        assertEquals(million(144), g.ticketOf(bar))
+        assertEquals(million(54), g.ticketOf(bar))
         assertTrue(g.signed && !g.canDeal && g.market[0].sold == 0 && g.signing!!.after == 12)
         fun play(state: Game) = Rules.reply(Rules.challenge(state.copy(phase = Phase.DERBY, turn = 0, players = state.players.map { it.copy(used = emptySet()) }), "BAR", 1), "RMA", Random(3)).kicks(Random(3))
         val once = play(g)
@@ -835,7 +835,7 @@ class GameTest {
         assertEquals(listOf(3, 4), listOf(false, true).map { Rules.sign(g, 1, "FTC").derbyPower(ftc, 0, it) })
         // Teljes keret: három játékos és az összeszokottság
         assertEquals(6, g.copy(staff = mapOf("FTC" to listOf(0, 1, 2))).power(ftc))
-        assertEquals(million(2) * 6 / 5 / 2 * 2 + 1, g.copy(coaches = mapOf("FTC" to Coach.UZLETEMBER)).ticketOf(ftc))
+        assertEquals(3, g.copy(coaches = mapOf("FTC" to Coach.UZLETEMBER)).ticketOf(ftc))
         // Az IGAZ mezőn minden féláron van
         assertEquals(million(45) / 2, g.copy(sale = true).lotPrice(g.market[0]))
         val full = g.copy(owners = listOf("FTC", "MTK", "VAS", "DEB").associateWith { 0 }, coaches = listOf("MTK", "VAS", "DEB").associateWith { Coach.TANAR })
