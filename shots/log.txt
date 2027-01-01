@@ -1,0 +1,80 @@
+01-01 19:26:56.573  6125  6125 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-01 19:26:56.640  6125  6125 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-01 19:27:04.710   521   552 I ActivityManager: Start proc 6360:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {hu.csalad.golvaros/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 19:27:04.740  6360  6360 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 19:27:04.799   521   552 I ActivityManager: Start proc 6394:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-01 19:27:05.745  6394  6432 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+01-01 19:27:32.145  6360  6379 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 19:27:50.842  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:27:50.993  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=true 1080x2209 hw=true
+01-01 19:27:51.261  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.262  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.263  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.263  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.263  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.264  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.264  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:27:51.315  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.315  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.315  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.315  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.316  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.316  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:27:51.316  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00caa900]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:28:01.992  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:02.843  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=true 1080x2209 hw=true
+01-01 19:28:06.121  6174  6502 W chromium: [WARNING:sync_reader.cc(175)] ASR: No room in socket buffer.: Broken pipe (32)
+01-01 19:28:07.506  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: diag is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:07.507  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:09.237  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:09.237  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:11.557  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:11.557  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:13.861  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:13.861  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:16.177  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:16.177  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:18.489  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:28:18.489  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:28:35.829  6360  6379 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+01-01 19:28:37.395  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:00.930  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=true 1080x2209 hw=true
+01-01 19:29:01.388  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.389  6174  6408 E chromium: [ERROR:gles2_cmd_decoder.cc(10688)] [.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2
+01-01 19:29:01.444  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.445  6174  6174 I chromium: [INFO:CONSOLE(0)] "[.WebGL-0x2a4e00c3b100]RENDER WARNING: there is no texture bound to the unit 2", source: file:///android_asset/rangado.html#1.5 (0)
+01-01 19:29:01.448  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:13.553  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=true 1080x2209 hw=true
+01-01 19:29:15.310  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:15.348  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 1080x2209 hw=false
+01-01 19:29:17.729  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:17.730  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:29:20.062  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:20.062  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:29:22.362  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:22.362  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:29:24.664  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:24.664  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:29:26.966  6174  6174 I chromium: [INFO:CONSOLE(1)] "Uncaught ReferenceError: job is not defined", source: file:///android_asset/rangado.html#1.5 (1)
+01-01 19:29:26.966  6174  6174 E STADION : diag()+' '+(job&&job.stad)+' '+lv -> null att=false 0x0 hw=false
+01-01 19:29:43.078  6174  6242 E THREAD_STATE:     Yj.run(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:3)
+01-01 19:29:43.120  6125  6125 I AndroidRuntime: VM exiting with result code 0.
+01-01 19:29:43.347   521  2424 I ActivityManager: Killing 6360:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
