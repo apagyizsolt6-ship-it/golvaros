@@ -531,7 +531,7 @@ private fun NeedNote(game: Game, player: Int, club: Field) {
     if (quest != null) {
         val why = game.why(player, club)
         val needed = why != null
-        val tickets = quest.tasks.any { it.kind in setOf(Kind.TICKETS, Kind.BEST, Kind.PAYERS) && !it.done(game, player) }
+        val tickets = quest.tasks.any { it.kind in setOf(Kind.VISITS, Kind.PAYERS) && !it.done(game, player) }
         val same = game.sameHue(player, club)
         Text(
             when {
@@ -589,7 +589,7 @@ private fun UpgradeButtons(vm: GameViewModel, game: Game, enabled: Boolean, onMa
                         Column(Modifier.weight(1f)) {
                             Text("${club.name}: ${level + 2}. ${levelNames[level + 1]}", fontWeight = FontWeight.Bold)
                             Text(
-                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club, level + 1))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
+                                "Ára ${if (game.freeUpgrade) "most ingyen" else money(upgradePrice(club))} · jegy: ${money(game.ticketOf(club, level))} → ${money(game.ticketOf(club, level + 1))}",
                                 fontSize = 12.sp
                             )
                             Text(perk(level + 1), fontSize = 12.sp, lineHeight = 16.sp, color = levelColor(level + 1))
@@ -1120,7 +1120,7 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                     Text("${level + 1}. szint: ${levelNames[level]}", fontWeight = FontWeight.Bold, color = levelColor(level))
                     Line("Jegy most", money(game.ticketOf(field, level)), true)
                     if (level < MAX_LEVEL) {
-                        Line("Következő: ${levelNames[level + 1]}", money(upgradePrice(field, level + 1)))
+                        Line("Következő: ${levelNames[level + 1]}", money(upgradePrice(field)))
                         Line("Jegy ott", money(game.ticketOf(field, level + 1)))
                         Text(perk(level + 1), fontSize = 12.sp, lineHeight = 16.sp, color = levelColor(level + 1))
                     }
@@ -1129,7 +1129,7 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                 var all by remember { mutableStateOf(false) }
                 TextButton(onClick = { all = !all }) { Text(if (all) "Szintek elrejtése" else "Mind a 15 szint") }
                 if (all) levelNames.forEachIndexed { i, name ->
-                    val cost = if (i == 0) game.price(field) else upgradePrice(field, i)
+                    val cost = if (i == 0) game.price(field) else upgradePrice(field)
                     Line("${i + 1}. $name", "${money(cost)} · jegy ${money(game.ticketOf(field, i))}", owner != null && level == i)
                 }
                 Line("Erő", "+${game.power(field)}")

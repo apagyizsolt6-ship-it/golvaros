@@ -45,7 +45,6 @@ import hu.csalad.golvaros.game.Derby
 import hu.csalad.golvaros.game.Game
 import hu.csalad.golvaros.game.Match
 import hu.csalad.golvaros.game.Tempo
-import hu.csalad.golvaros.game.chapterNames
 import hu.csalad.golvaros.game.classicStart
 import hu.csalad.golvaros.game.isMilestone
 import hu.csalad.golvaros.game.levelNames
@@ -57,7 +56,7 @@ val chapterColors = listOf(
     Color(0xFF5FD07A), Color(0xFF5AA8FF), Color(0xFFFF7F5C), Color(0xFFC08CFF), Color(0xFFFFD666)
 )
 
-fun levelColor(level: Int): Color = chapterColors[level / 3]
+fun levelColor(level: Int): Color = chapterColors[level / 2]
 
 /** Egy jelenet a stadionrajzolónak; a [start] óta eltelt idővel indul, így a hanggal és a felirattal együtt jár. */
 class StadiumScene(private val body: String, val start: Long = SystemClock.elapsedRealtime()) {
@@ -172,12 +171,12 @@ fun StadiumView(scene: StadiumScene, modifier: Modifier = Modifier) {
     }
 }
 
-/** A 15 szint pöttyei, fejezetenként más színnel. */
+/** A 10 szint pöttyei, kettesével más színnel. */
 @Composable
 fun LevelDots(level: Int, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         levelNames.indices.forEach { i ->
-            if (i > 0 && i % 3 == 0) Spacer(Modifier.width(3.dp))
+            if (i > 0 && i % 2 == 0) Spacer(Modifier.width(3.dp))
             Box(
                 Modifier.size(if (isMilestone(i)) 13.dp else 8.dp).clip(CircleShape)
                     .background(if (i <= level) levelColor(i) else Color(0x44FFFFFF))
@@ -195,10 +194,6 @@ fun BuildOverlay(old: Game, game: Game, build: Build) {
     Overlay {
         GoldText(club.name, 26.sp)
         LevelDots(level)
-        Text(
-            "${level / 3 + 1}. fejezet: ${chapterNames[level / 3]}", color = levelColor(level),
-            fontWeight = FontWeight.Bold, fontSize = 14.sp
-        )
         StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(0.92f).clip(RoundedCornerShape(16.dp)))
         GoldText("${level + 1}. ${levelNames[level]}", 24.sp)
         Text(perk(level), color = Color(0xFF7EE08F), fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
