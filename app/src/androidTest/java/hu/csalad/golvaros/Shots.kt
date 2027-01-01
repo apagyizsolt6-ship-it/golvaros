@@ -277,8 +277,10 @@ class Shots {
         fun go(next: Game) { g = next; scenario.onActivity { call("received", Room::class.java, Room("ABC234", "a", listOf("a", "b", "c", "d"), rev++, g)) } }
         scenario.onActivity { vm = GameViewModel(app); call("setUid", String::class.java, "a"); it.setContent { GolvarosTheme(vm.shownLook) { Backdrop { GolvarosRoot(vm) } } } }
         Thread { repeat(4000) { runCatching { i.runOnMainSync { vm.message = null } }; Thread.sleep(120) } }.apply { isDaemon = true }.start()
-        go(g.copy(phase = Phase.LOBBY)); shot("t00", 9000)
-        go(g); Thread.sleep(16000)
+        go(g.copy(phase = Phase.LOBBY)); Thread.sleep(8000)
+        fun swipe() { val t = SystemClock.uptimeMillis(); for (k in 0..20) { val y = 1900f - k * 75f; i.uiAutomation.injectInputEvent(MotionEvent.obtain(t, SystemClock.uptimeMillis(), if (k == 0) MotionEvent.ACTION_DOWN else if (k == 20) MotionEvent.ACTION_UP else MotionEvent.ACTION_MOVE, 540f, y, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }, true); Thread.sleep(20) } }
+        swipe(); swipe(); shot("t00", 900); swipe(); shot("t00b", 900)
+        go(g.copy(phase = Phase.UPGRADE)); Thread.sleep(16000)
         shot("t01", 0)
         tap("Fejlesztek"); shot("t02", 1500); tap("Mégse"); Thread.sleep(800)
         tap("Küldetés"); shot("t03", 1500); i.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK); Thread.sleep(900)
