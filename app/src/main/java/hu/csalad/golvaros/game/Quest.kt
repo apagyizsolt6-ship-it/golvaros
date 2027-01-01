@@ -270,7 +270,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         Task(Kind.AWAY, "Nyerj #-szer az ellenfél stadionjában", 1)
     ),
     SOROZAT(
-        "Sorozatgyőztes", "A legerősebb csapatodat tartogasd a harmadik meccsre.",
+        "Sorozatgyőztes", "A legerősebb csapatodat tartogasd a második meccsre.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 5),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
         Task(Kind.STREAK, "Nyerj # rangadót egymás után", 2),
