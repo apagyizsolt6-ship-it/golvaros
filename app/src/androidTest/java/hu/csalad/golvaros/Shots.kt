@@ -109,9 +109,9 @@ class Shots {
         val web = page.javaClass.getDeclaredField("web").apply { isAccessible = true }.get(page) as android.webkit.WebView?
         i.runOnMainSync { web?.evaluateJavascript(js) { android.util.Log.e("STADION", "$js -> $it att=${web.isAttachedToWindow} ${web.width}x${web.height} hw=${web.isHardwareAccelerated}") } }
     }
-    @org.junit.Ignore @Test fun derby() {
+    @Test fun derby() {
         val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 9, quest = Quest.EPITES, money = 700), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611))
-        var g = Game(phase = Phase.ROLL, players = people, owners = mapOf("FTC" to 0, "BAR" to 1, "HON" to 0), levels = mapOf("FTC" to 9, "HON" to 4), settings = Settings(45, quest = true, pick = QuestPick.FIVE), round = 12, edition = EDITION)
+        var g = Game(phase = Phase.ROLL, players = people, owners = mapOf("FTC" to 0, "BAR" to 1, "HON" to 0), levels = mapOf("FTC" to 8, "HON" to 4), settings = Settings(45, quest = true, pick = QuestPick.FIVE), round = 12, edition = EDITION)
         val app = i.targetContext.applicationContext as Application
         val scenario = ActivityScenario.launch(ComponentActivity::class.java)
         lateinit var vm: GameViewModel
@@ -123,10 +123,10 @@ class Shots {
         val m = Match(1, listOf(Scene(12, Beat.GOAL, true, true), Scene(33, Beat.SAVE, false), Scene(40, Beat.GOAL, false), Scene(71, Beat.CARD, true), Scene(80, Beat.GOAL, true)))
         for (n in 1..2) {
             i.runOnMainSync { DerbyPage.retry() }
-            g = g.copy(levels = mapOf("FTC" to listOf(0, 0, 14, 2, 0)[n - 1]))
+            g = g.copy(levels = mapOf("FTC" to listOf(8, 3)[n - 1]), stadiums = if (n == 1) mapOf("FTC" to "Zsolt Zöld Katlana") else emptyMap())
             go(g.copy(derby = Derby("FTC", 1, "BAR", by = 0, star = 0, match = m.copy(seq = n), round = true), matchSeq = g.matchSeq + 1))
             Thread.sleep(2300)
-            repeat(8) { shot("d$n$it", 1800); ask(DerbyPage, "diag()") }
+            repeat(8) { shot("d$n$it", 1800); ask(DerbyPage, "diag()+' '+(job&&job.stad)+' '+lv") }
             Thread.sleep(14000)
         }
     }
@@ -264,7 +264,7 @@ class Shots {
         android.util.Log.e("STADION", "kesz hibas=${DerbyPage.broken}")
     }
 
-    @Test fun tiz() {
+    @org.junit.Ignore @Test fun tiz() {
         i.uiAutomation.serviceInfo = i.uiAutomation.serviceInfo.apply { flags = flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS }
         val people = listOf(Player("a", "Zsolt", 0, color = 18, pos = 8, quest = Quest.FOGAS, money = 1400), Player("b", "Niki", 1, color = 20, ring = 1, pos = 11, quest = Quest.JEGY, money = 611), Player("c", "Máté", 2, color = 1, ring = 1, pos = 4, quest = Quest.DERBI, money = 1200), Player("d", "Réka", 3, color = 10, ring = 2, pos = 3, quest = Quest.KORUTAZO, money = 900))
         val levels = mapOf("FTC" to 7, "HON" to 1, "BAR" to 3, "AJA" to 5, "RMA" to 9, "ROM" to 4, "MIL" to 6, "PSV" to 2)
