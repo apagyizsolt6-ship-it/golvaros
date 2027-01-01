@@ -259,7 +259,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Derbikirály", "A körforgó miatt több jó csapat kell, ne csak egyet erősíts.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 3),
+        Task(Kind.WIN_HUES, "Nyerj # különböző színű klubbal", 4),
         Task(Kind.BEATEN, "Győzz le # különböző ellenfelet", 2)
     ),
     ORIAS(
@@ -322,7 +322,7 @@ enum class Quest(val title: String, val tip: String, vararg val tasks: Task) {
         "Edzőzseni", "A győztes klub ingyen kap egy játékost.",
         Task(Kind.SPREAD, "Legyen # klubod, minden körről legalább 1", 6),
         Task(Kind.WINS, "Nyerj # rangadót", 5),
-        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 4),
+        Task(Kind.SQUADS, "Legyen # klubodnak teljes kerete", 5),
         Task(Kind.POWER, "Legyen egy klubod, aminek az ereje legalább #", 14)
     ),
     KUTATO(
