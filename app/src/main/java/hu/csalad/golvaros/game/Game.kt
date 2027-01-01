@@ -51,7 +51,7 @@ const val GOLD_GIFT = 20
 const val ETERNAL_REWARD = 60
 
 /** A tábla változata; a régebbi szobákat az app nem nyitja meg. */
-const val EDITION = 4
+const val EDITION = 5
 const val TROPHY_PRICE = 60
 const val TROPHY_WORTH = 120
 const val FINAL_REWARD = 100
@@ -72,7 +72,7 @@ enum class Race(val text: String) {
     BUY("vesz új klubot"),
     ARENA("épít új arénát")
 }
-const val RACE_TICKET = 20
+const val RACE_TICKET = 10
 
 /** Ennyi körönként jön egy Őrült kör. */
 const val CRAZY_EVERY = 10
@@ -298,6 +298,8 @@ data class Game(
     val clash: Clash? = null,
     /** Ha nem null, csak ehhez a klubhoz lehet most igazolni, mert a bábu itt áll. */
     val hireClub: String? = null,
+    /** Az elnevezett stadionok, klubonként. */
+    val stadiums: Map<String, String> = emptyMap(),
     /** Egyetlen játékost lehet igazolni (saját klub vagy átigazolási időszak), eladni nem. */
     val hireOne: Boolean = false,
     /** Honnan jött a klub sztárja; ha nincs benne, a klub saját híressége. */
@@ -870,6 +872,17 @@ object Rules {
         ).say("${game.starName(from)} mostantól itt játszik: ${Board.clubs.getValue(to).name}.").notice().let { champion(it) ?: it }
     }
 
+    /** A Focikomplexumtól a klub gazdája bármikor elnevezheti a stadionját. */
+    fun canName(game: Game, player: Int, code: String): Boolean =
+        game.playing && game.owners[code] == player && game.level(code) >= COMPLEX
+
+    fun nameStadium(game: Game, player: Int, code: String, name: String): Game {
+        val clean = name.trim().replace(Regex("\\s+"), " ").take(STADIUM_NAME).trim()
+        if (!canName(game, player, code) || clean.isEmpty() || clean == game.stadiums[code]) return game
+        return game.copy(stadiums = game.stadiums + (code to clean))
+            .say("Új név a stadionon: $clean (${Board.clubs.getValue(code).name}).")
+    }
+
     /** Tehetség átvitele egy másik saját klubhoz, ingyen; ha ott is van ugyanilyen, helyet cserélnek. */
     fun moveTalent(game: Game, id: Int, to: String): Game {
         val talent = game.talents.first { it.id == id }
@@ -1345,7 +1358,7 @@ object Rules {
         val club = Board.clubs.getValue(code)
         val price = game.value(club) / 2
         val g = game.me { it.copy(money = it.money + price) }
-            .copy(owners = game.owners - code, levels = game.levels - code, staff = game.staff - code,
+            .copy(owners = game.owners - code, levels = game.levels - code, staff = game.staff - code, stadiums = game.stadiums - code,
                 stars = game.stars - code, tired = game.tired - code, injured = game.injured - code,
                 starFrom = game.starFrom - code, coaches = game.coaches - code)
             .settleTalents(game.turn)

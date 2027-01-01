@@ -1081,4 +1081,42 @@ class GameTest {
             assertTrue((ax - bx) * (ax - bx) + (ay - by) * (ay - by) > gap * gap)
         }
     }
+
+    @Test
+    fun openingBringsAPlayerAndTheComplexGetsAName() {
+        val g = game(Phase.UPGRADE, Player("a", "A", 0, money = million(100)), Player("b", "B", 1))
+            .copy(owners = mapOf("FTC" to 0), levels = mapOf("FTC" to 1))
+        val open = Rules.upgrade(g, "FTC")
+        assertEquals(listOf(0), open.staffOf("FTC"))
+        assertEquals(1, open.players[0].stats.hired)
+        // A teljes keret mellé már nem jön negyedik
+        assertEquals(3, Rules.upgrade(g.copy(staff = mapOf("FTC" to listOf(0, 1, 2))), "FTC").staffOf("FTC").size)
+        assertEquals(g, Rules.nameStadium(g, 0, "FTC", "Zöld Katlan"))
+        val done = g.copy(levels = mapOf("FTC" to COMPLEX))
+        assertEquals("Zöld Katlan", Rules.nameStadium(done, 0, "FTC", "  Zöld   Katlan ").stadiums["FTC"])
+        assertEquals(done, Rules.nameStadium(done, 1, "FTC", "Nem az enyém"))
+        assertEquals(hu.csalad.golvaros.game.STADIUM_NAME, Rules.nameStadium(done, 0, "FTC", "A".repeat(60)).stadiums["FTC"]!!.length)
+    }
+
+    @Test
+    fun oldFifteenLevelsFitTheNewTen() {
+        val all = (0..14).map { hu.csalad.golvaros.game.fromFifteen(it) }
+        assertEquals(all.sorted(), all)
+        assertEquals(listOf(0, MAX_LEVEL), listOf(all.first(), all.last()))
+        assertEquals((1..15).toList().size - 5, (0..MAX_LEVEL).map { hu.csalad.golvaros.game.derbyLook(it) }.toSet().size)
+    }
+
+    @Test
+    fun matchQuestsCountCleanAndBigWins() {
+        var clean = 0; var big = 0
+        repeat(200) { seed ->
+            val g = Rules.reply(Rules.challenge(derbyGame(), "RMA", 1), "HON", Random(seed)).kicks(Random(seed))
+            val m = g.derby!!.match!!
+            val won = m.score(m.homeWon); val lost = m.score(!m.homeWon)
+            assertEquals(if (lost == 0) 1 else 0, g.players.sumOf { it.stats.cleanWins })
+            assertEquals(if (won - lost >= 2) 1 else 0, g.players.sumOf { it.stats.bigWins })
+            if (lost == 0) clean++; if (won - lost >= 2) big++
+        }
+        assertTrue("$clean $big", clean > 10 && big > 10)
+    }
 }

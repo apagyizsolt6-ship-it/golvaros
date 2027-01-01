@@ -83,6 +83,7 @@ import hu.csalad.golvaros.game.Phase
 import hu.csalad.golvaros.game.Rules
 import hu.csalad.golvaros.game.Build
 import hu.csalad.golvaros.game.MAX_LEVEL
+import hu.csalad.golvaros.game.COMPLEX
 import hu.csalad.golvaros.game.capacity
 import hu.csalad.golvaros.game.perk
 import hu.csalad.golvaros.game.levelNames
@@ -130,6 +131,9 @@ fun GameScreen(vm: GameViewModel, room: Room) {
     var menu by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(false) }
     var mission by remember { mutableStateOf(false) }
+    var naming by remember { mutableStateOf<Field?>(null) }
+    // Aki felépítette a Focikomplexumot, az építkezés után rögtön nevet adhat neki
+    var asked by remember { mutableIntStateOf(game.build?.seq ?: 0) }
 
     val view = LocalView.current
     DisposableEffect(view) {
@@ -331,7 +335,14 @@ fun GameScreen(vm: GameViewModel, room: Room) {
         MissionDialog(game, vm.myIndex) { vm.newMission = false; mission = false }
     }
 
-    field?.let { cell -> FieldDialog(game, cell, vm.myIndex) { field = null } }
+    LaunchedEffect(building, arrived) {
+        val done = game.build ?: return@LaunchedEffect
+        if (building != null || arrived != seq || done.seq == asked) return@LaunchedEffect
+        asked = done.seq
+        if (done.player == vm.myIndex && done.level == COMPLEX && done.code !in game.stadiums) naming = Board.clubs.getValue(done.code)
+    }
+    naming?.let { club -> NameDialog(club, game.stadiums[club.code], { naming = null }) { vm.nameStadium(club.code, it) } }
+    field?.let { cell -> FieldDialog(game, cell, vm.myIndex, { naming = it }) { field = null } }
     player?.let { index ->
         PlayerDialog(game, index, onClub = { code -> player = null; field = Board.cellOf(code) }) { player = null }
     }
@@ -1090,7 +1101,7 @@ private fun BannerOverlay(banner: Banner, crazy: Crazy?, race: Race?) {
 }
 
 @Composable
-private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
+private fun FieldDialog(game: Game, cell: Int, me: Int, onName: (Field) -> Unit, onClose: () -> Unit) {
     val field = Board.field(cell)
     val holder = game.trophies[field.code]?.let { "\n\nA gazdája: ${game.players[it].name}." }.orEmpty()
     AlertDialog(
@@ -1114,10 +1125,15 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                 Line(if (game.crazy == Crazy.AKCIO) "Ár (Akciónap)" else "Ár", money(game.price(field)))
                 val level = game.level(field.code)
                 if (owner != null) {
-                    val scene = remember(field.code, level) { StadiumScene.view(field.code, level) }
+                    val called = game.stadiums[field.code]
+                    val scene = remember(field.code, level, called) { StadiumScene.view(field.code, level, called) }
+                    if (called != null) Text("🏟️ $called", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                     StadiumView(scene, Modifier.fillMaxWidth().aspectRatio(1.15f).clip(RoundedCornerShape(14.dp)))
                     LevelDots(level, Modifier.align(Alignment.CenterHorizontally))
                     Text("${level + 1}. szint: ${levelNames[level]}", fontWeight = FontWeight.Bold, color = levelColor(level))
+                    if (Rules.canName(game, me, field.code)) LineButton({ onClose(); onName(field) }, Modifier.fillMaxWidth()) {
+                        Text(if (called == null) "✍️ Elnevezem a stadiont" else "✍️ Átnevezem a stadiont", fontWeight = FontWeight.Bold)
+                    }
                     Line("Jegy most", money(game.ticketOf(field, level)), true)
                     if (level < MAX_LEVEL) {
                         Line("Következő: ${levelNames[level + 1]}", money(upgradePrice(field)))
@@ -1127,7 +1143,7 @@ private fun FieldDialog(game: Game, cell: Int, me: Int, onClose: () -> Unit) {
                 }
                 Line("Férőhely", "%,d".format(capacity(field.code)).replace(',', ' '))
                 var all by remember { mutableStateOf(false) }
-                TextButton(onClick = { all = !all }) { Text(if (all) "Szintek elrejtése" else "Mind a 15 szint") }
+                TextButton(onClick = { all = !all }) { Text(if (all) "Szintek elrejtése" else "Mind a 10 szint") }
                 if (all) levelNames.forEachIndexed { i, name ->
                     val cost = if (i == 0) game.price(field) else upgradePrice(field)
                     Line("${i + 1}. $name", "${money(cost)} · jegy ${money(game.ticketOf(field, i))}", owner != null && level == i)

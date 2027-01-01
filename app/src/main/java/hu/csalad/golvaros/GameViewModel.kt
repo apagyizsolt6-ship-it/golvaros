@@ -427,6 +427,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     val isEnoughOffered: Boolean get() = room?.game?.let { it.settings.quest && it.playing && it.winner == null } == true
 
+    /** A stadiont a gazdája akkor is elnevezheti, ha éppen más jön. */
+    fun nameStadium(code: String, name: String) = edit { game -> Rules.nameStadium(game, myIndex, code, name) }
+
     fun enough(wants: Boolean) = edit { game -> uid?.let { Rules.enough(game, it, wants) } ?: game }
 
     fun pause() = edit { it.copy(pausedBy = me?.name ?: "Valaki") }

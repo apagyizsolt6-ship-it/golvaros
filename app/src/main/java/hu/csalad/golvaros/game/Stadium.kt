@@ -61,6 +61,21 @@ fun builtPrice(club: Field, level: Int): Int = upgradePrice(club) * level
 /** A jegy ára fél millióban: a csoport alapjegye annyiszor, ahányadik szinten áll a stadion. */
 fun ticket(club: Field, level: Int): Int = club.group!!.ticket * (level + 1)
 
+/** Egy stadionnév legfeljebb ilyen hosszú lehet. */
+const val STADIUM_NAME = 20
+
+/** A régi, 15 szintes mentések szintjei az új tíz szinten. */
+private val moved = listOf(0, 1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 8, 8, 9)
+fun fromFifteen(level: Int): Int = moved[level.coerceIn(moved.indices)]
+
+/** A 3D-s rangadó pályája 15 fokozatot tud rajzolni; melyik szinthez melyik illik. */
+private val derbyLook = listOf(1, 2, 3, 6, 7, 8, 9, 11, 13, 15)
+fun derbyLook(level: Int): Int = derbyLook[level]
+
+/** Az építkezés hossza rendes tempóban; a nagyobb szinteknél több minden épül fel egymás után. */
+private val buildMillis = listOf(3_000L, 3_600L, 3_800L, 4_400L, 5_400L, 4_400L, 5_600L, 5_200L, 5_600L, 8_200L)
+fun buildMillis(level: Int): Long = buildMillis[level]
+
 /** A nagy jutalmú szintek; ezek kapnak hosszabb animációt. */
 fun isMilestone(level: Int): Boolean = level in setOf(STAR_LEVEL, ARENA, FULL_SEATS, COMPLEX, GALACTIC)
 

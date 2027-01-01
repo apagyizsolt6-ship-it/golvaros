@@ -163,7 +163,7 @@ fun MatchOverlay(game: Game, derby: Derby, match: Match, prize: String?) {
             if (flash) confetti(clock, if (current?.home == true) a.look.main else b.look.main)
         }
         val level = game.level(home.code)
-        Text("${home.name}: ${levelNames[level]}", color = levelColor(level), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(game.stadiums[home.code]?.let { "$it, ${home.name}" } ?: "${home.name}: ${levelNames[level]}", color = levelColor(level), fontSize = 13.sp, fontWeight = FontWeight.Bold)
         val (title, sub) = when {
             over && match.reel >= 0 -> (if (match.spot != null) "Tizenegyes!" else "Döntetlen!") to "Jönnek a tizenegyesek!"
             over -> "Győztes: ${if (match.homeWon) home.name else away.name}" to prize.orEmpty()
