@@ -1,12 +1,13 @@
-Gólváros 1.16
+Gólváros 1.17
 
-🎯 Megjavult a tizenegyes! Az 1.15-ben a kép tükrözve mutatta a rúgást, ezért ment minden a másik oldalra. Most a labda és a kapus is oda megy, ahová állítod.
-👆 Könnyebb célzás: koppints a kapuba, a célkereszt ott marad. Utána tartsd nyomva a gombot, és engedd el. A gomb mutatja, hol szór már a lövés.
-🧤 A kapusnál is: koppintás, aztán VETŐDÉS IDE!
-⏱ 10 helyett 15 másodperc van célozni. Ha lejár, a már beállított célpont számít.
-📐 Kisebb a lövés szórása.
-🔁 Nyolc IGAZ mező van a táblán: a Sporthír, a Rangadó és az Építőnap helyén is igazolhatsz, féláron.
-🏟 Új jutalom két stadionszinten: az Első székektől gyorsabban fejlődik a tehetséged, a Nyitható tetőtől szponzorpénz jár.
-🎖 A küldetések célszámai az új táblához igazodnak.
+🏟 Új stadionépítés: 15 helyett 10 szint, minden szinten új, nagy animációval. Füves pálya, Lelátó, Kis Stadion, Stadion, Székes Stadion, Kis Aréna, Aréna, Nyitható Tető, Focikomplexum, Galaktikus Aréna!
+⭐ Hamarabb jöhet a sztár: már a 4. szinten, a Stadionnál.
+🎉 Megnyitó: a Kis Stadionhoz ingyen csatlakozik egy játékos.
+✍️ Saját stadionnév: a Focikomplexumnál elnevezheted a stadionodat. A név mindenkinél látszik, a rangadókon is.
+🎟 Sokkal olcsóbb jegyek: a csúcson a Honvéd 5, a Fradi 10, a Real 60 millió.
+🏗 Olcsóbb építkezés: minden szint a klub árának a fele.
+🃏 Új küldetések: Komplexumépítő, Betonvédelem és Fölényes Győző, a többi kártya számai is átálltak. A rangadók és a küldetés dönt, nem a pénz.
+⏱ Nincs több rövid, normál és hosszú küldetés: egyféle van, és addig tart, amíg valaki nyer.
+🏁 A Városi versenyen már a tízmilliós jegy is nyer.
 
-A megkezdett játék folytatható. Mindenki frissítsen, mielőtt együtt játszotok!
+A megkezdett játék folytatható, a stadionok átkerülnek a tíz új szintre. Mindenki frissítsen, mielőtt együtt játszotok!
