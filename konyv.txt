@@ -15,8 +15,8 @@ A Birodalom módban az utolsó kör végén az nyer, akinek a birodalma a legtö
 Itt a következő fejezet: Előkészületek!
 Az egyik játékos szobát nyit, a többiek a szobakóddal csatlakoznak.
 Az üres helyekre gépi játékos is ülhet.
-A szoba nyitója kiválasztja a játékmódot és a játék hosszát.
-A Nagy Küldetésnél rövid, normál vagy hosszú feladatok közül lehet választani.
+A szoba nyitója kiválasztja a játékmódot.
+A Nagy Küldetés addig tart, amíg valaki nyer.
 A Birodalom harminc, ötven, száz vagy százötven körös lehet.
 Azt is ő dönti el, hogy egy vagy két kockával játszotok, és hogy melyik telefon legyen a kommentátor.
 Ezután mindenki bábut és színt választ.
@@ -44,7 +44,7 @@ Egy küldetés négy feladatból áll, és mind a négy kell hozzá.
 Minden feladatért, amit először teljesítesz, harminc millió részjutalmat kapsz.
 Aki elsőként elkészül, azonnal nyer, és felfedi a küldetését.
 Vigyázz, a klubhoz kötött feladat újra megnyílhat, ha eladod a klubot!
-A rangadó-győzelmek és a jegybevétel viszont megmaradnak.
+A rangadó-győzelmek viszont megmaradnak.
 Ha valaki három feladattal kész, a játék riadót fúj: valaki közel jár!
 Azt persze nem árulja el, hogy ki az.
 Ha nem tetszik a küldetésed, a tizedik körig egyszer másikat kérhetsz, ötven millióért.
@@ -59,20 +59,21 @@ Minden küldetéshez kell klub a külső, a középső és az aranykörről is, 
 Egy színből legfeljebb két klubod számít bele.
 A harmadikat is megveheted, de a játék előre szól, hogy az már nem számít.
 A Galaktikus Álom egy klubot egészen a csúcsig épít.
-A Templomépítő Focitemplomokat, a Százezres tábor hatalmas lelátókat szeretne.
+A Komplexumépítő Focikomplexumokat, a Százezres tábor hatalmas lelátókat szeretne.
 Az Építésvezető a szinteket számolja.
 A Derbikirály sokféle csapattal nyer.
 Az Óriásölő nála erősebb csapatokat győz le.
 A Sorozatgyőztes egymás után többször is nyer, a Gólgyáros pedig a gólokat gyűjti.
-A Jegykirály a kasszát tölti, a Nagy Fogás egyetlen óriási jegyre vár.
-A Milliárdos vagyont halmoz, a Szponzorok Kedvence szponzorpénzt.
+A Jegykirálynál az számít, hány vendég fizet nálad.
+A Betonvédelem kapott gól nélkül nyer, a Fölényes Győző pedig legalább két gól különbséggel.
+A Szponzorok Kedvence szponzorpénzt gyűjt.
 A Sztárparádé sztárokat gyűjt, a Sztárcsatár pedig a sztárok góljait.
 Az Edzőzseni teljes kereteket nevel, a Tehetségkutató sok játékost igazol.
 A Trófeavadász a serlegeket hajtja, a Döntőhős a Nagydöntőben remekel.
 A Körutazó mindhárom körön épít és nyer.
 A Szomszédvár egymás melletti klubokat keres.
 A megnyert Nagydöntő trófeának is számít.
-A pontos számokat a Küldetés gomb mutatja, mert a játék hosszától és a játékosok számától függenek.
+A pontos számokat a Küldetés gomb mutatja, mert a játékosok számától is függenek.
 A játék segít is neked.
 A Küldetés gombnál ott van a következő jó lépésed.
 Alatta az Útiterv mutatja, melyik körről van már klubod, és milyen messze van a többi.
@@ -108,23 +109,21 @@ Ilyen például a Real Madrid és a Barcelona.
 Minél drágább egy klub, annál drágább a jegy is.
 #8|Stadionfejlesztés
 Itt a következő fejezet: Stadionfejlesztés!
-Minden klub füves pályával indul, és tizenöt szintig juthat.
-A szintek öt fejezetben követik egymást.
-Az első fejezet a kezdetek: füves pálya, lelátó és kisstadion.
-A második fejezetben felépül a stadion, elkészülnek a szektorok, és a végén ott áll az aréna.
-A szektoroktól kezdve a szurkolóid segítenek a tizenegyeseknél.
-Az aréna pedig megnyitja az utat a sztárigazolás előtt.
-A harmadik fejezet a szurkolóké: első székek, fél lelátó, teljes lelátó.
-Ha az első székek a helyükön vannak, a tehetséged egy körrel hamarabb lép szintet.
-A teljes lelátó egy ponttal erősebbé teszi a csapatodat.
-A negyedik fejezet a luxus: páholyok, nyitható tető és a Focitemplom.
-A nyitható tetőtől kezdve minden ötödik körben fizet neked a névadó szponzor.
-A Focitemplom még egy pont erőt ad.
-Az ötödik fejezet a legenda: stadionváros, fénypalota, és végül a Galaktikus Aréna.
+Minden klub füves pályával indul, és tíz szintig juthat.
+A második szint a Lelátó, ez rögtön megduplázza a jegyárat.
+A harmadik a Kis Stadion: a megnyitóra ingyen csatlakozik egy játékos.
+A negyedik a Stadion, és innentől jöhet a sztár!
+Az ötödik szinten szektorok és székek épülnek, és a szurkolóid segítenek a tizenegyeseknél.
+A hatodik a Kis Aréna, ahol a tehetséged egy körrel hamarabb lép szintet.
+A hetedik az Aréna, teljes lelátóval, és egy ponttal erősebb csapattal.
+A nyolcadik szinten megépül a nyitható tető, és minden ötödik körben fizet neked a névadó szponzor.
+A kilencedik a Focikomplexum, edzőpályákkal, szállodával és múzeummal.
+Ez még egy pont erőt ad, és te adhatsz nevet a stadionodnak!
+A tizedik szint a Galaktikus Aréna: még egy pont erő, és dupla szponzorpénz.
 Ez az utolsó egyenesen a csillagok közé repül!
-Az első hét fejlesztés egyenként a klub árának a felébe kerül, utána egyre drágábbak.
-Minden szinttel nő a jegy ára.
-Sőt, a székek is számítanak: minden megkezdett ötezer szék egy millióval drágítja a jegyet.
+Minden szint a klub árának a felébe kerül.
+A jegy ára is minden szinttel ugyanannyival nő.
+A csúcson a Honvédnál öt, a Ferencvárosnál tíz, a Real Madridnál hatvan millió a jegy.
 Minden stadion a valódi férőhelyével szerepel a játékban.
 Egy körben összesen két szintet léphetsz, ha van rá pénzed.
 Minden építkezés nagyban látszik minden telefonon: a szemetek előtt nő meg a stadion.
@@ -244,13 +243,13 @@ Ha így sincs győztes, jön a hirtelen halál!
 Az erősebb csapat pontosabban lő, és a kapusa messzebbre ér.
 #19|Sztárok
 Itt a következő fejezet: Sztárok!
-Sztárt csak olyan klubhoz vihetsz, amelyiknek már van arénája.
+Sztárt csak olyan klubhoz vihetsz, ahol már áll a Stadion, vagyis a negyedik szint.
 Bármelyik sztár bármelyik klubodban játszhat, akár Haaland is a Fradiban!
 Mindenkiből csak egy van, ezért jól nézd meg, kit visznek el előled.
 A Gólvágó öt erőt ad, de egy rangadó után pihen egyet.
 A Vezér négy erőt ad, viszont minden meccsen játszhat.
 Ha egy sztár a saját igazi klubjában játszik, ő a hazatérő, és még egy ponttal erősebb.
-Körönként egyszer ingyen átviheted egy másik arénás klubodhoz.
+Körönként egyszer ingyen átviheted egy másik klubodhoz, ahol szintén áll már a Stadion.
 Egy sztár ára negyven és százötven millió között van.
 Ha új sztárt hozol a régi helyére, a régiért a bank a fél árát adja.
 A sztáros klubnál a jegy másfélszer annyiba kerül.
@@ -260,7 +259,7 @@ Az ötödik, a tizenötödik és a huszonötödik kör elején, és így tovább
 Mindenki titokban írja be a telefonján, melyikért mennyit adna.
 A legtöbbet ajánló nyer, és csak ő fizet.
 Egyenlő ajánlatnál az viszi, akinek kevesebb pénze van.
-Licitálni az tud, akinek van arénás klubja.
+Licitálni az tud, akinek van legalább negyedik szintű klubja.
 #21|Edzők
 Itt a következő fejezet: Edzők!
 Minden klubodnak lehet egy edzője, de összesen legfeljebb három edződ.
@@ -277,7 +276,7 @@ Akár a gyereked neve is lehet a mezén!
 Az első tíz, a második húsz, a többi harminc millióba kerül.
 Klubonként egy, összesen egyszerre három tehetséged nevelkedhet.
 Kölyökként kezd, aztán ifi lesz, majd nagy reménység, végül saját sztár, öt erővel.
-A rövid játékban három, a hosszabbakban négy vagy öt körönként lép egy szintet.
+A Nagy Küldetésben négy körönként lép egy szintet.
 Szabadon átviheted egy másik klubodhoz, és el is cserélheted.
 Ha eladod a klubját, a tehetséged nálad marad.
 A saját sztárod sosem fárad el, de ha kell a pénz, a bank hatvan milliót ad érte.
